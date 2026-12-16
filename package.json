@@ -1,0 +1,22 @@
+{
+  "name": "crabploy-templates",
+  "version": "0.1.0",
+  "description": "Convert Dokploy templates (docker-compose + template.toml) into native Crabploy templates (crabploy.toml).",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "convert": "bun run src/cli.ts convert",
+    "validate": "bun run src/cli.ts validate"
+  },
+  "dependencies": {
+    "smol-toml": "^1.9.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  }
+}

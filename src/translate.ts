@@ -1,0 +1,415 @@
+// Dokploy template (docker-compose.yml + template.toml) -> native Crabploy template.
+//
+// Pure and deterministic: no I/O, no network, no LLM calls.
+//
+// The overall shape (translate(input) -> files + warnings, the warning levels, the domain/port
+// handling and the shlex helper) is adapted from the author's own MIT-licensed
+// haloy-templates converter. See NOTICE.
+import { parse as parseYaml } from "yaml";
+import { parse as parseToml, stringify as toToml } from "smol-toml";
+import { refs, splitColon, strings } from "./refs";
+
+export type Level = "note" | "partial" | "manual";
+export interface Warning {
+  level: Level;
+  service?: string;
+  code: string;
+  message: string;
+}
+export interface Result {
+  id: string;
+  status: "ok" | "partial" | "manual";
+  warnings: Warning[];
+  /** Relative path -> file contents. */
+  files: Record<string, string>;
+  services: string[];
+}
+export interface Input {
+  id: string;
+  compose: string;
+  templateToml?: string;
+  /** Optional upstream metadata entry (from Dokploy's meta.json) for this template. */
+  meta?: Record<string, unknown>;
+}
+
+export const DB_IMAGES = new Set([
+  "postgres", "postgis", "pgvector", "mysql", "mariadb", "mongo", "redis", "valkey",
+  "clickhouse-server", "clickhouse", "timescaledb", "elasticsearch", "opensearch",
+  "memcached", "cassandra", "couchdb", "influxdb", "rabbitmq", "nats", "keydb",
+]);
+const IMAGE_PORTS: Record<string, number> = {
+  postgres: 5432, postgis: 5432, pgvector: 5432, timescaledb: 5432, mysql: 3306, mariadb: 3306,
+  mongo: 27017, redis: 6379, valkey: 6379, keydb: 6379, "clickhouse-server": 8123,
+  clickhouse: 8123, elasticsearch: 9200, opensearch: 9200, memcached: 11211,
+  rabbitmq: 5672, nats: 4222, couchdb: 5984, influxdb: 8086, cassandra: 9042,
+};
+/** Images whose "/" is not a 2xx, so a generic HTTP check on "/" would fail. */
+const HEALTH_PATH: Record<string, string> = { rustfs: "/health", minio: "/minio/health/live" };
+
+/** POSIX word splitting, the way Compose parses a string `command:` / `entrypoint:` (no shell involved). */
+export function shlex(input: string): string[] {
+  const out: string[] = [];
+  let cur = "";
+  let has = false;
+  let i = 0;
+  while (i < input.length) {
+    const c = input[i];
+    if (/\s/.test(c)) { if (has) { out.push(cur); cur = ""; has = false; } i++; continue; }
+    has = true;
+    if (c === "'") {
+      const j = input.indexOf("'", i + 1);
+      const end = j < 0 ? input.length : j;
+      cur += input.slice(i + 1, end);
+      i = end + 1;
+    } else if (c === '"') {
+      i++;
+      while (i < input.length && input[i] !== '"') {
+        if (input[i] === "\\" && /["\\$`\n]/.test(input[i + 1] ?? "")) { if (input[i + 1] !== "\n") cur += input[i + 1]; i += 2; }
+        else cur += input[i++];
+      }
+      i++;
+    } else if (c === "\\") {
+      if (input[i + 1] !== "\n") cur += input[i + 1] ?? "";
+      i += 2;
+    } else { cur += c; i++; }
+  }
+  if (has) out.push(cur);
+  return out;
+}
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const upper = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^(\d)/, "T_$1");
+const imageBase = (image: string) => image.split("/").pop()!.split(":")[0].split("@")[0];
+
+const HELPER_NAME = /^(password|base64|hash|uuid|jwt|randomPort)(?::[^}]*)?$/;
+const HELPER_FULL = /^\$\{(password|base64|hash|uuid|jwt|randomPort)(?::[^}]*)?\}$/;
+
+/** Escape marker for compose `$$` while we rewrite `${...}` references. */
+const ESC = "\u0000";
+
+export function translate(input: Input): Result {
+  const { id } = input;
+  const warnings: Warning[] = [];
+  const warn = (level: Level, code: string, message: string, service?: string) =>
+    warnings.push({ level, code, message, service });
+  const files: Record<string, string> = {};
+  const compose: any = parseYaml(input.compose, { merge: true }) ?? {};
+  const tpl: any = input.templateToml ? parseToml(input.templateToml) : {};
+  const cfg = tpl.config ?? {};
+
+  // ---- template variables -> deploy-time inputs and generators -------------------------------
+  const generate: Record<string, string> = {}; // ENV_NAME -> "password:32"
+  const inputs: Record<string, { description: string; required: boolean }> = {};
+  inputs.DOMAIN = { description: "Public hostname the app is served on (DNS must point at the server)", required: true };
+  const secretVars = new Map<string, string>(); // template var name -> ENV_NAME
+  const plain: Record<string, string> = {};
+  const rawVars: Record<string, string> = {};
+  for (const [k, v] of Object.entries<any>(tpl.variables ?? {})) rawVars[k] = String(v);
+
+  // Each template variable defined as `${domain}` is its own public hostname (Dokploy generates a
+  // distinct domain per variable). The primary one is DOMAIN; the others become their own inputs.
+  const domainVars = new Map<string, string>();
+  {
+    const names = Object.keys(rawVars).filter((k) => rawVars[k].trim() === "${domain}");
+    const primary = names.includes("main_domain") ? "main_domain" : names[0];
+    for (const k of names) {
+      const input = k === primary ? "DOMAIN" : upper(k);
+      domainVars.set(k, input);
+      if (input !== "DOMAIN") {
+        inputs[input] = { description: `Public hostname for ${k} (DNS must point at the server)`, required: true };
+      }
+    }
+  }
+
+  for (const [k, s] of Object.entries(rawVars)) {
+    if (!HELPER_FULL.test(s)) continue;
+    const spec = s.slice(2, -1);
+    if (spec === "randomPort") { plain[k] = "8080"; warn("note", "random-port", `variable ${k} (randomPort) is replaced by a fixed port 8080; Crabploy does not publish host ports`); continue; }
+    if (spec.startsWith("jwt")) { warn("manual", "unsupported-jwt", `variable ${k} uses the jwt helper, which has no generator yet`); continue; }
+    secretVars.set(k, upper(k));
+    generate[upper(k)] = spec;
+  }
+
+  const inlineKey = (name: string) => upper("INLINE_" + name.replace(/[^a-z0-9]+/gi, "_"));
+  /** Map a Dokploy `${...}` expression to a Crabploy deploy-time variable. */
+  const subTpl = (s: string, depth = 0): string =>
+    s.replace(/\$\{([^}]+)\}/g, (m, name: string) => {
+      if (name === "domain") return "${DOMAIN}";
+      if (domainVars.has(name)) return "${" + domainVars.get(name) + "}";
+      if (name === "email") return "admin@${DOMAIN}";
+      if (name === "username") return "admin";
+      if (secretVars.has(name)) return "${" + secretVars.get(name) + "}";
+      if (name in plain) return plain[name];
+      if (name in rawVars && depth < 5 && !HELPER_FULL.test(rawVars[name])) return subTpl(rawVars[name], depth + 1);
+      if (HELPER_NAME.test(name)) {
+        if (name.startsWith("jwt")) { warn("manual", "unsupported-jwt", `inline ${name} has no generator yet`); return m; }
+        if (name === "randomPort") return "8080";
+        const key = inlineKey(name);
+        generate[key] ??= name;
+        return "${" + key + "}";
+      }
+      return m;
+    });
+  for (const [k, v] of Object.entries(rawVars)) {
+    if (!secretVars.has(k) && !(k in plain) && !HELPER_FULL.test(v)) plain[k] = subTpl(v);
+  }
+  const knownInputs = new Set(Object.keys(inputs));
+
+  // template.toml [config.env] is written by Dokploy to a `.env` file next to the compose file.
+  const tplEnv: Record<string, string> = {};
+  if (Array.isArray(cfg.env)) {
+    for (const e of cfg.env) {
+      const i = String(e).indexOf("=");
+      if (i > 0) tplEnv[String(e).slice(0, i)] = subTpl(String(e).slice(i + 1));
+    }
+  } else {
+    for (const [k, v] of Object.entries(cfg.env ?? {})) tplEnv[k] = subTpl(String(v));
+  }
+
+  /** Resolve compose `${VAR}` against template env; deploy-time variables stay as `${VAR}`. */
+  const unresolved = new Set<string>();
+  const resolve = (s: string, depth = 0): string => {
+    const guarded = s.replace(/\$\$/g, ESC);
+    const out = guarded.replace(
+      /\$\{([A-Za-z_][A-Za-z0-9_]*)(?::?([-?+])([^}]*))?\}|\$([A-Za-z_][A-Za-z0-9_]*)/g,
+      (m, a, op, arg, b) => {
+        const name = a ?? b;
+        if (generate[name] !== undefined || knownInputs.has(name)) return "${" + name + "}";
+        if (secretVars.has(name)) return "${" + secretVars.get(name) + "}";
+        if (name in tplEnv) {
+          const v = tplEnv[name];
+          if (v === "${" + name + "}") { unresolved.add(name); return v; }
+          return /\$\{[^}]+\}/.test(v) && depth < 4 ? resolve(v, depth + 1) : v;
+        }
+        if (name in plain) return plain[name];
+        if (name === "DOMAIN") return "${DOMAIN}";
+        if (op === "-" || op === "+") return m.startsWith("${") ? m : arg;
+        unresolved.add(name);
+        return "${" + name + "}";
+      },
+    );
+    return out.replaceAll(ESC, () => "$$");
+  };
+
+  // ---- domains from template.toml -----------------------------------------------------------
+  interface Route { host: string; port?: number; path?: string }
+  const normHost = (h: string) => {
+    // underscores are not valid in hostnames; leave `${VAR_NAME}` references alone
+    const x = h.replace(/\$\{[^}]*\}|_/g, (m) => (m === "_" ? "-" : m));
+    return x.includes(".") || x.includes("${") ? x : `${x}.\${DOMAIN}`;
+  };
+  const routesBySvc: Record<string, Route[]> = {};
+  for (const d of cfg.domains ?? []) {
+    const host = normHost(subTpl(String(d.host ?? "${domain}")));
+    const r: Route = { host };
+    if (d.port != null) r.port = Number(d.port);
+    if (d.path && d.path !== "/") r.path = String(d.path);
+    (routesBySvc[d.serviceName] ??= []).push(r);
+  }
+  const allHosts = new Set(Object.values(routesBySvc).flat().map((r) => r.host));
+
+  // ---- mounted config files ----------------------------------------------------------------
+  const mounts = (cfg.mounts ?? []).map((m: any) => ({
+    rel: String(m.filePath).replace(/^\.?\//, ""),
+    content: subTpl(String(m.content ?? "")),
+  }));
+  const usedMounts = new Set<string>();
+
+  // ---- services ----------------------------------------------------------------------------
+  const services: Record<string, any> = compose.services ?? {};
+  const out: Record<string, any> = {};
+  const declared = new Set<string>(Object.keys(compose.volumes ?? {}));
+  const routeOwner = new Map<string, string>();
+
+  for (const [svc, def] of Object.entries<any>(services)) {
+    const o: Record<string, any> = {};
+    if (!def.image && def.build) {
+      warn("manual", "build", "service uses `build:`; the image must be built from source and pushed to a registry first", svc);
+    }
+    const image: string = def.image ? resolve(String(def.image)) : `${slug(id)}-${slug(svc)}`;
+    o.image = image;
+    const base = imageBase(image);
+    const isDb = DB_IMAGES.has(base);
+
+    for (const [key, why] of [
+      ["privileged", "privileged mode"], ["network_mode", "custom network_mode"], ["devices", "device passthrough"],
+      ["cap_add", "extra capabilities"], ["pid", "host pid namespace"], ["sysctls", "sysctls"],
+    ] as const) if (def[key]) warn("manual", `unsupported-${key}`, `${why} is not supported`, svc);
+    if (def.deploy?.resources) warn("note", "resources", "resource limits dropped", svc);
+    if (def.ulimits) warn("note", "ulimits", "ulimits dropped", svc);
+
+    // command / entrypoint (kept as argv arrays; no image rebuild needed)
+    const toArr = (v: any) => (v == null ? undefined : Array.isArray(v) ? v.map(String) : shlex(String(v)));
+    const entry = toArr(def.entrypoint)?.map((x) => resolve(x));
+    const cmd = toArr(def.command)?.map((x) => resolve(x));
+    if (entry) o.entrypoint = entry;
+    if (cmd) o.command = cmd;
+
+    // depends_on
+    const deps = Array.isArray(def.depends_on) ? def.depends_on : Object.keys(def.depends_on ?? {});
+    if (deps.length) o.depends_on = deps.map(String);
+
+    // environment (+ env_file: .env => all template.toml env)
+    const env: Record<string, string> = {};
+    const rawEnv = def.environment;
+    const pairs: [string, string][] = Array.isArray(rawEnv)
+      ? rawEnv.map((e: string) => { const i = e.indexOf("="); return i < 0 ? [e, `\${${e}}`] : [e.slice(0, i), e.slice(i + 1)]; })
+      : Object.entries(rawEnv ?? {}).map(([k, v]) => [k, v == null ? `\${${k}}` : String(v)]);
+    const envFiles: string[] = def.env_file == null ? [] : Array.isArray(def.env_file) ? def.env_file.map(String) : [String(def.env_file)];
+    for (const f of envFiles) {
+      if (/^(\.\/)?\.env$/.test(f)) for (const [k, v] of Object.entries(tplEnv)) env[k] = resolve(v);
+      else warn("manual", "env_file", `env_file ${f} is not provided by the template`, svc);
+    }
+    for (const [k, v] of pairs) env[k] = resolve(v);
+    for (const [k, v] of Object.entries(env)) {
+      let value = v;
+      for (const h of allHosts) value = value.replaceAll(`http://${h}`, `https://${h}`);
+      env[k] = value;
+    }
+    for (const k of Object.keys(env)) if (env[k] === "") delete env[k];
+    if (Object.keys(env).length) o.env = env;
+
+    // volumes
+    const vols: string[] = [];
+    for (const v of def.volumes ?? []) {
+      const str = resolve(typeof v === "string" ? v : `${v.source}:${v.target}${v.read_only ? ":ro" : ""}`);
+      const parts = splitColon(str);
+      const src = parts[0];
+      const dst = parts[1];
+      const ro = parts[2] === "ro";
+      if (!dst) continue;
+      if (/^(\.|\.\.)\/|^\.$/.test(src)) {
+        const rel = src.replace(/^(\.\.\/files\/|\.\/|\.\.\/)/, "").replace(/\/$/, "");
+        const matched = mounts.filter((m: any) => m.rel === rel || m.rel.startsWith(rel + "/"));
+        if (matched.length) {
+          for (const m of matched) { files[`files/${m.rel}`] = m.content; usedMounts.add(m.rel); }
+          vols.push(`./files/${rel}:${dst}${ro ? ":ro" : ""}`);
+          continue;
+        }
+        if (!/\.[A-Za-z0-9]+$/.test(rel)) { vols.push(`${slug(rel)}:${dst}${ro ? ":ro" : ""}`); declared.add(slug(rel)); continue; }
+        warn("partial", "bind-mount-missing", `bind mount ${src} points at a file that template.toml does not provide; dropped`, svc);
+        continue;
+      }
+      if (src.startsWith("/")) {
+        if (src.includes("docker.sock")) warn("partial", "docker-sock", "mounts the host Docker socket (gives the container control of every container on the server)", svc);
+        else warn("partial", "host-path", `host path ${src} mounted as-is; it must exist on the server`, svc);
+        vols.push(`${src}:${dst}${ro ? ":ro" : ""}`);
+        continue;
+      }
+      declared.add(src);
+      vols.push(`${src}:${dst}${ro ? ":ro" : ""}`);
+    }
+    if (vols.length) o.volumes = vols;
+
+    // routes / port
+    const routes = routesBySvc[svc] ?? [];
+    const cp = (x: any) => {
+      if (x == null) return undefined;
+      const t = typeof x === "object" ? x.target : x;
+      const n = Number(resolve(String(t)).split(":").pop()!.split("/")[0]);
+      return Number.isFinite(n) && n > 0 ? n : undefined;
+    };
+    const exposed = cp((def.expose ?? [])[0]) ?? cp((def.ports ?? [])[0]);
+    const hostMapped = (def.ports ?? []).some((p: any) => typeof p === "string" && /^\d+:\d+/.test(p));
+    if (hostMapped && routes.length === 0) {
+      warn("partial", "host-ports", `published host ports (${(def.ports ?? []).join(", ")}) are not exposed; add a domain route or reach the service on the app network`, svc);
+    }
+    for (const r of routes) r.port ??= exposed ?? IMAGE_PORTS[base];
+    for (const r of routes) if (r.port == null) { r.port = 8080; warn("partial", "guessed-port", "container port could not be determined; defaulted to 8080", svc); }
+    // Two services claiming the same host and path cannot both be served: the first one wins.
+    for (const r of [...routes]) {
+      const key = `${r.host}${r.path ?? "/"}`;
+      const owner = routeOwner.get(key);
+      if (owner && owner !== svc) {
+        warn("partial", "route-conflict", `${key} is already routed to service ${owner} in the source template; this service's route was dropped`, svc);
+        routes.splice(routes.indexOf(r), 1);
+      } else routeOwner.set(key, svc);
+    }
+    const simple = routes.length === 1 && !routes[0].path;
+    if (simple) {
+      o.domain = routes[0].host;
+      o.port = routes[0].port;
+    } else if (routes.length) {
+      o.routes = routes.map((r) => (r.path ? { host: r.host, path: r.path, port: r.port } : { host: r.host, port: r.port }));
+    } else {
+      const p = exposed ?? IMAGE_PORTS[base];
+      if (p != null) o.port = p;
+    }
+
+    if (isDb && routes.length === 0) o.kind = "database";
+
+    // health
+    const hc = def.healthcheck?.test;
+    let health: string | undefined;
+    if (hc) {
+      const text = Array.isArray(hc) ? hc.join(" ") : String(hc);
+      const m = text.match(/https?:\/\/(?:localhost|127\.0\.0\.1|0\.0\.0\.0)(?::\d+)?(\/[^\s"'\]]*)?/);
+      if (m) health = m[1] ?? "/";
+      else if (!isDb) warn("note", "healthcheck", "command-style healthcheck dropped; a TCP check on the port is used", svc);
+    }
+    health ??= HEALTH_PATH[base];
+    if (o.port != null || o.routes) {
+      if (!health) {
+        health = "tcp";
+        if (!isDb && (o.domain || o.routes)) warn("note", "health-unknown", "no HTTP health path is known for this image; a TCP check on the port is used", svc);
+      }
+      o.health = health;
+    }
+    out[svc] = o;
+  }
+
+  // unreferenced mounted files are still shipped (harmless, may be used through directory mounts)
+  for (const m of mounts) if (!usedMounts.has(m.rel)) files[`files/${m.rel}`] = m.content;
+
+  // ---- variables used but never defined -----------------------------------------------------
+  for (const str of strings(out)) {
+    for (const [name, hasDefault] of refs(str)) {
+      if (!hasDefault && !(name in generate) && !(name in inputs)) unresolved.add(name);
+    }
+  }
+  for (const name of [...unresolved].sort()) {
+    if (name in generate || name in inputs) continue;
+    inputs[name] = { description: "Value expected by the template; left empty if unset", required: false };
+  }
+  const unset = [...unresolved].filter((n) => !(n in generate));
+  if (unset.length) {
+    warn("partial", "unset-vars", `${unset.length} variables have no value in template.toml and become optional inputs: ${unset.slice(0, 8).join(", ")}${unset.length > 8 ? ", ..." : ""}`);
+  }
+
+  // ---- unreferenced named volumes (declared but unused) are fine; compose-level extras ------
+  for (const key of ["configs", "secrets"] as const) {
+    if (compose[key]) warn("manual", `unsupported-${key}`, `top-level compose ${key} are not supported`);
+  }
+
+  // ---- files -------------------------------------------------------------------------------
+  const config: Record<string, any> = { name: slug(id), services: out };
+  files["crabploy.toml"] =
+    `# ${slug(id)}: generated from the Dokploy template by crabploy-templates. Do not edit by hand.\n` +
+    toToml(config) + "\n";
+  const varsDoc: Record<string, any> = { inputs, generate };
+  files["vars.toml"] = toToml(varsDoc) + "\n";
+
+  const meta: Record<string, unknown> = {
+    id: slug(id),
+    ...(input.meta ? pick(input.meta, ["name", "version", "description", "links", "tags"]) : {}),
+    source: { repo: "Dokploy/templates", path: `blueprints/${id}` },
+  };
+  files["meta.json"] = JSON.stringify(meta, null, 2) + "\n";
+
+  const status: Result["status"] = warnings.some((w) => w.level === "manual")
+    ? "manual"
+    : warnings.some((w) => w.level === "partial") ? "partial" : "ok";
+  files["REPORT.md"] =
+    `# ${id}\n\nStatus: **${status}**\n\n` +
+    (warnings.length
+      ? warnings.map((w) => `- [${w.level}] ${w.service ? `\`${w.service}\` ` : ""}${w.code}: ${w.message}`).join("\n") + "\n"
+      : "No issues.\n") +
+    `\nNot deployed: this template has only been converted and validated. It has no deployment evidence.\n`;
+  return { id, status, warnings, files, services: Object.keys(out) };
+}
+
+function pick(o: Record<string, unknown>, keys: string[]) {
+  const r: Record<string, unknown> = {};
+  for (const k of keys) if (o[k] !== undefined) r[k] = o[k];
+  return r;
+}

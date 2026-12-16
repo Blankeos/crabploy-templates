@@ -1,0 +1,37 @@
+# Third-party notices
+
+## Dokploy templates (source of the converted templates)
+
+The templates under `templates/` are machine-converted from templates in
+https://github.com/Dokploy/templates (docker-compose.yml and template.toml per template). The upstream
+license, reproduced below, applies to that material. Changes: each template was converted to the
+Crabploy template format (`crabploy.toml`, `vars.toml`, `files/`, `meta.json`); variables, domains and
+mounted files were rewritten, and unsupported settings were dropped or flagged in `REPORT.md`.
+
+MIT License
+
+Copyright (c) 2024 Dokploy and Carlos Ortiz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## haloy-templates (converter design)
+
+`src/translate.ts` follows the structure of the converter in https://github.com/Blankeos/haloy-templates
+(MIT, same author): the pure `translate(input) -> files + warnings` shape, the warning levels, the
+domain and port handling, and the `shlex` helper.

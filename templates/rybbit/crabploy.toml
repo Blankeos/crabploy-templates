@@ -1,0 +1,66 @@
+# rybbit: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "rybbit"
+
+[services.rybbit_clickhouse]
+image = "clickhouse/clickhouse-server:25.5"
+volumes = [ "clickhouse_data:/var/lib/clickhouse", "./files/clickhouse_config:/etc/clickhouse-server/config.d" ]
+port = 8123
+kind = "database"
+health = "/ping"
+
+[services.rybbit_clickhouse.env]
+CLICKHOUSE_DB = "analytics"
+CLICKHOUSE_USER = "default"
+CLICKHOUSE_PASSWORD = "${CLICKHOUSE_PASSWORD}"
+
+[services.rybbit_postgres]
+image = "postgres:17.5"
+volumes = [ "postgres_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.rybbit_postgres.env]
+POSTGRES_DB = "analytics"
+POSTGRES_USER = "frog"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.rybbit_backend]
+image = "ghcr.io/rybbit-io/rybbit-backend:v1.5.1"
+depends_on = [ "rybbit_clickhouse", "rybbit_postgres" ]
+health = "/api/health"
+
+[services.rybbit_backend.env]
+NODE_ENV = "production"
+CLICKHOUSE_HOST = "http://rybbit_clickhouse:8123"
+CLICKHOUSE_DB = "analytics"
+CLICKHOUSE_USER = "default"
+CLICKHOUSE_PASSWORD = "${CLICKHOUSE_PASSWORD}"
+POSTGRES_HOST = "rybbit_postgres"
+POSTGRES_PORT = "5432"
+POSTGRES_DB = "analytics"
+POSTGRES_USER = "frog"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+BETTER_AUTH_SECRET = "${BETTER_AUTH_SECRET}"
+BASE_URL = "https://${DOMAIN}"
+DOMAIN_NAME = "${DOMAIN}"
+DISABLE_SIGNUP = "false"
+
+[[services.rybbit_backend.routes]]
+host = "${DOMAIN}"
+path = "/api"
+port = 3001
+
+[services.rybbit_client]
+image = "ghcr.io/rybbit-io/rybbit-client:v1.5.1"
+depends_on = [ "rybbit_backend" ]
+domain = "${DOMAIN}"
+port = 3002
+health = "tcp"
+
+[services.rybbit_client.env]
+NODE_ENV = "production"
+NEXT_PUBLIC_BACKEND_URL = "https://${DOMAIN}"
+DOMAIN_NAME = "${DOMAIN}"
+NEXT_PUBLIC_DISABLE_SIGNUP = "false"
+
