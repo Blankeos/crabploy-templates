@@ -60,7 +60,37 @@ re-run after converter fixes, and the results below are from the latest conversi
 | audiobookshelf | image pull failed: layer digest not found | registry or image problem, not Crabploy |
 | minio | not deployed: needs two public hostnames and the smoke test supplies only `DOMAIN` | test harness limit, not a template result |
 
+## Re-run after the engine fixes (2026-12-17)
+
+Same method, after these changes: `${VAR}` expanded inside shipped files for the names a template declares, empty-string arguments
+allowed, long service names shortened, `${VAR-default}` and nested defaults, variables expanded in volume strings, routes in the
+one-service form, and a service with several routes carries the port of its first route (its health check uses it).
+
+| Template | Before | Now | Notes |
+|---|---|---|---|
+| ghost | app unhealthy | 301 | app + MySQL |
+| umami | exits, cannot reach database | 200 | app + Postgres |
+| wordpress | 502 throughout | 302 | app + database |
+| ntfy | `${DOMAIN}` literal in `server.yml` | 200 | shipped file expansion |
+| heimdall | container disappeared | 200 | |
+| rybbit | not attempted (needs routes) | 200 | app + Postgres + ClickHouse + Redis. The request goes to `/` on the host (the client service); the `/api` route was not requested separately |
+| bookstack | new | 302 | app + MariaDB |
+| metabase | new | 200 | |
+| nocodb | new | 200 | |
+| uptime-kuma | new | 302 | |
+| wikijs | new | 200 | app + Postgres |
+| vikunja | new | not deployed | `crabploy.toml` uses `VIKUNJA_PUBLIC_PORT` and `jwt_secret`, which `vars.toml` does not declare (converter gap) |
+
+**Totals.** 39 templates have been deployed or attempted for real; 36 passed. The three that did not: audiobookshelf (image pull
+failed, registry problem, not re-run), minio (needs two public hostnames, harness limit, not re-run) and vikunja (undeclared variables).
+
+**About ghost, umami, wordpress and heimdall.** They pass now, but the earlier failures were not reproduced, so the cause was not
+isolated. The converter had added inferred database dependencies in the meantime, which is the most likely fix. A start-up race
+between an app and its database could still appear on a slower machine: the engine's readiness check is the TCP or HTTP health of the
+dependency and nothing more.
+
+**Disk.** One run hit "no space left on device" on a nearly full disk; the affected template (uptime-kuma) was re-run and passed.
+
 ## Not attempted
 
-Everything else (about 770 templates), including all with `routes` (rybbit and others), ClickHouse-heavy stacks beyond plausible,
-GPU or privileged apps, and apps that need external services.
+Everything else (about 765 templates), including GPU or privileged apps and apps that need external services.

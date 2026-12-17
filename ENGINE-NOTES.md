@@ -2,6 +2,13 @@
 
 Written for the Crabploy engine work. Each item says how it was found. The engine was not changed from this repo.
 
+**Status (2026-12-17).** Fixed in the engine and converter: 1 (routes, also in the one-service form), 2 (shipped files expand the
+variables a template declares in `vars.toml`; other `${...}` stay as written; `$${` is a literal `${`), 3 (empty-string arguments),
+4 (long names are shortened with a stable hash), 6 (`${VAR-default}` and nested defaults; substrings such as `${v:8}` are still
+refused). Item 5 could not be reproduced: umami and ghost pass now (see DEPLOY-RESULTS.md); no new readiness option was added.
+Item 7 is unchanged. Also fixed: variables in volume strings are expanded before they are read, and a service with routes carries
+its first route's port (its health check uses it).
+
 1. **`routes` (several hosts or paths per service) is not supported, and not accepted in the one-service shorthand.**
    37 of the 804 templates need it (GAPS.md, G8 and G9). Dry-run error: ``service X: `routes` (several hosts or paths per service) is not supported yet``.
 2. **Shipped files are not interpolated.** A template file such as `server.yml` containing `${DOMAIN}` is placed in the container
