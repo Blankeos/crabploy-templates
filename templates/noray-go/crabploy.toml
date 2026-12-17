@@ -1,0 +1,15 @@
+# noray-go: written by hand for Crabploy. It is not converted from a Dokploy template (see README.md).
+# A connection orchestrator and UDP relay for online multiplayer games (Godot, Netfox and others).
+name = "noray-go"
+image = "ghcr.io/blankeos/noray-go:latest"      # not published yet: see README.md
+port = 8890                                      # the TCP port Crabploy checks before it calls the deploy healthy
+health = "tcp"
+# Players register over TCP 8890, a UDP registrar listens on 8809, and every relayed connection takes one UDP
+# port from the relay range. The range is one variable so the two places that name it cannot differ.
+ports = ["8890", "8809/udp", "${RELAY_PORTS:-49152-49351}/udp"]
+
+[env]
+NORAY_UDP_RELAY_PORTS = "${RELAY_PORTS:-49152-49351}"
+NORAY_ENABLE_WORDS_OID = "${ENABLE_WORDS_OID:-false}"
+NORAY_UDP_RELAY_WAIT_FOR_PEER = "${RELAY_WAIT_FOR_PEER:-false}"
+NORAY_LOGLEVEL = "${LOG_LEVEL:-info}"

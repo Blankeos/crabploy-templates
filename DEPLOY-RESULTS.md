@@ -91,6 +91,16 @@ dependency and nothing more.
 
 **Disk.** One run hit "no space left on device" on a nearly full disk; the affected template (uptime-kuma) was re-run and passed.
 
+## Hand-written templates (not part of the 804)
+
+Templates written by hand for Crabploy rather than converted from Dokploy. Same real binaries (`crabployd` and `crabploy`, built from the Crabploy `main` that has `ports`, ADR 0027) in Linux containers sharing the Docker host's socket and network, a throwaway server (`crabployd init --no-tls`, logged in with its bootstrap key), then `crabploy env init`, `crabploy deploy`, checks on the published ports, `crabploy destroy`. Not run on a real server, with real players, or from a published image.
+
+| Template | Result | What was checked |
+|---|---|---|
+| noray-go | passed | `crabploy deploy --dry-run` passes. Real deploy: healthy on the TCP check, `crabploy status` lists `ports 8890, 8809/udp, 49152-49351/udp`. TCP 8890 answered `register-host` with `set-oid` and `set-pid`; the UDP registrar on 8809 answered `OK` to that private id; the first and last UDP port of the relay range were bound, the next one was not. Setting `RELAY_PORTS=50000-50049` in `.env` and redeploying published and configured the smaller range (`NORAY_UDP_RELAY_PORTS=50000-50049`). `crabploy destroy` removed the container and TCP 8890, UDP 8809 and the relay ports stopped answering. |
+
+The image was not pulled from `ghcr.io/blankeos/noray-go`: it is not published (no workflow and no release in the noray-go repository). The test deployed an image built from the noray-go repository and pushed to a local registry, with only the `image` line of the template changed to that name. That is the step the template README tells users to do.
+
 ## Not attempted
 
 Everything else (about 765 templates), including GPU or privileged apps and apps that need external services.

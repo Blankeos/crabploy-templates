@@ -35,3 +35,8 @@ SOFTWARE.
 `src/translate.ts` follows the structure of the converter in https://github.com/Blankeos/haloy-templates
 (MIT, same author): the pure `translate(input) -> files + warnings` shape, the warning levels, the
 domain and port handling, and the `shlex` helper.
+
+## Hand-written templates
+
+`templates/noray-go` is written by hand for Crabploy and is not derived from Dokploy's templates. It deploys
+https://github.com/Blankeos/noray-go (MIT), a Go port of Noray (https://github.com/foxssake/noray, MIT).

@@ -12,7 +12,8 @@ for t in "$dir"/*/; do
   w="$scratch/$name"; cp -R "$t" "$w"
   sets=""
   if [ -f "$w/vars.toml" ]; then
-    for v in $(sed -n 's/^\[inputs\.\([A-Za-z0-9_]*\)\].*/\1/p' "$w/vars.toml"); do
+    # only the inputs the template requires; optional ones keep their defaults
+    for v in $(awk '/^\[inputs\./ { gsub(/^\[inputs\.|\].*$/, ""); cur=$0; req[cur]=1 } /^required *= *false/ { req[cur]=0 } END { for (k in req) if (req[k]) print k }' "$w/vars.toml"); do
       sets="$sets --set $v=$(printf '%s' "$v" | tr 'A-Z_' 'a-z-').$(printf '%s' "$name" | tr '_' '-').test"
     done
   fi

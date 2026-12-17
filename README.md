@@ -2,7 +2,8 @@
 
 Dokploy templates, converted into native [Crabploy](https://github.com/Blankeos/crabploy) templates.
 
-> **Status.** All 804 upstream Dokploy templates are converted. The Crabploy engine's dry run accepts 796 of them
+> **Status.** All 804 upstream Dokploy templates are converted, and there is one template written by hand (`noray-go`, a game
+> relay: see [templates/noray-go](templates/noray-go)). Of the 804 converted, the Crabploy engine's dry run accepts 796
 > ([VALIDATION.md](VALIDATION.md)). **36 of 39 attempted were deployed for real and answered HTTP**; the rest have not been
 > deployed ([DEPLOY-RESULTS.md](DEPLOY-RESULTS.md)). What the engine still needs is in [ENGINE-NOTES.md](ENGINE-NOTES.md).
 
@@ -31,7 +32,7 @@ name). Check the template's `REPORT.md` first: it says whether the template was 
 | `src/validate.ts` | Offline validator for the draft format. Checks structure, references and files without a server. |
 | `src/secrets.ts` | Stand-in for first-deploy secret generation (`gen-env`). |
 | `src/cli.ts` | `convert`, `validate`, `gen-env`. |
-| `templates/` | All 804 converted upstream templates, one folder each. |
+| `templates/` | All 804 converted upstream templates, one folder each, plus the hand-written ones (a `handWritten` flag in `meta.json`). Today: `noray-go`. The converter never touches a folder it did not create. |
 | `scripts/validate-engine.sh` | Runs the real client's `deploy --dry-run` on every template. |
 | `UPSTREAM` | The upstream commit the templates were converted from. |
 | `VALIDATION.md` | Engine dry-run results, with the reason for each failure. |

@@ -5,6 +5,8 @@ All 804 converted templates were run through the real client with `scripts/valid
 - **796 pass**: the engine accepts the file and the environment (747 before the engine fixes).
 - **8 fail**, listed below with the reason.
 
+The hand-written `noray-go` template also passes (797 of 805 templates in all).
+
 Passing a dry run means the file is accepted. It does **not** mean the template works: see DEPLOY-RESULTS.md for what was really deployed.
 
 ## A volume source that is a host path (3)

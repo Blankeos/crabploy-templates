@@ -1,0 +1,19 @@
+# Nothing is required: every input has a default. noray-go needs no domain and no secrets of its own.
+
+[inputs.RELAY_PORTS]
+description = "UDP relay port range as first-last (default 49152-49351, 200 ports = 200 relayed connections at the same time). Docker starts one helper per published port, so a big range is slow to start and stop (2049 ports took about 23 s to start in a test, 201 took 1.4 s) unless Docker runs with userland-proxy off."
+required = false
+
+[inputs.ENABLE_WORDS_OID]
+description = "true gives share codes made of words (like FalconTimberYolk) instead of random characters (default false)"
+required = false
+
+[inputs.RELAY_WAIT_FOR_PEER]
+description = "true relays to an address only after it has sent to the sender's relay port; helps with routers that block early packets (default false, see the noray-go README)"
+required = false
+
+[inputs.LOG_LEVEL]
+description = "silent, trace, debug, info, warn, error or fatal (default info)"
+required = false
+
+[generate]
