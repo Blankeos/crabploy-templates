@@ -3,7 +3,7 @@ name = "inngest"
 
 [services.inngest]
 image = "inngest/inngest:v1.12.1"
-command = [ "inngest", "start", "--host", "0.0.0.0", "--port", "8288", "--event-key", "${event_key}", "--signing-key", "${signing_key}", "--postgres-uri", "postgresql://inngest:${POSTGRES_PASSWORD}@postgres:5432/inngest?sslmode=disable", "--redis-uri", "redis://redis:6379", "--poll-interval", "60", "--queue-workers", "100" ]
+command = [ "inngest", "start", "--host", "0.0.0.0", "--port", "8288", "--event-key", "${EVENT_KEY}", "--signing-key", "${SIGNING_KEY}", "--postgres-uri", "postgresql://inngest:${POSTGRES_PASSWORD}@postgres:5432/inngest?sslmode=disable", "--redis-uri", "redis://redis:6379", "--poll-interval", "60", "--queue-workers", "100" ]
 depends_on = [ "postgres", "redis" ]
 volumes = [ "inngest_data:/home/inngest/.inngest" ]
 domain = "${DOMAIN}"
@@ -13,8 +13,8 @@ health = "/health"
 [services.inngest.env]
 INNGEST_PORT = "8288"
 INNGEST_HOST = "0.0.0.0"
-INNGEST_EVENT_KEY = "${event_key}"
-INNGEST_SIGNING_KEY = "${signing_key}"
+INNGEST_EVENT_KEY = "${EVENT_KEY}"
+INNGEST_SIGNING_KEY = "${SIGNING_KEY}"
 INNGEST_POSTGRES_URI = "postgresql://inngest:${POSTGRES_PASSWORD}@postgres:5432/inngest?sslmode=disable"
 INNGEST_REDIS_URI = "redis://redis:6379"
 INNGEST_POLL_INTERVAL = "60"

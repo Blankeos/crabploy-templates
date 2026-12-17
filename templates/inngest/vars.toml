@@ -2,14 +2,8 @@
 description = "Public hostname the app is served on (DNS must point at the server)"
 required = true
 
-[inputs.event_key]
-description = "Value expected by the template; left empty if unset"
-required = false
-
-[inputs.signing_key]
-description = "Value expected by the template; left empty if unset"
-required = false
-
 [generate]
+EVENT_KEY = "hash:64"
+SIGNING_KEY = "hash:64"
 POSTGRES_PASSWORD = "password:24"
 

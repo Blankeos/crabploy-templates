@@ -8,5 +8,5 @@ health = "tcp"
 
 [env]
 VERSION = "win11"
-KVM = "${KVM}"
+KVM = "${KVM:-}"
 

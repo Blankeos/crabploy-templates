@@ -48,11 +48,3 @@ POSTGRES_USER = "artex"
 POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 POSTGRES_DB = "artex"
 
-[services.artex-worker]
-image = "ghcr.io/baarai/artex-worker:0.7.1"
-depends_on = [ "postgres" ]
-
-[services.artex-egress-proxy]
-image = "ghcr.io/baarai/artex-egress-proxy:0.7.1"
-depends_on = [ "postgres" ]
-

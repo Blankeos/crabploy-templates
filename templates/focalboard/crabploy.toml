@@ -13,7 +13,7 @@ depends_on = [ "postgres" ]
 VIRTUAL_HOST = "${DOMAIN}"
 VIRTUAL_PORT = "8000 # Do Not Alter"
 DB_TYPE = "postgres"
-DB_CONFIG = "postgres://focalboard:${POSTGRES_password}@postgres:5432/${postgres_db}?sslmode=disable"
+DB_CONFIG = "postgres://focalboard:${POSTGRES_password:-}@postgres:5432/${postgres_db:-}?sslmode=disable"
 
 [services.postgres]
 image = "postgres:17"

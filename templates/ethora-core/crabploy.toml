@@ -9,10 +9,10 @@ depends_on = [ "mongo", "mongo-init", "redis" ]
 
 [services.config.env]
 ROOT_DOMAIN = "${DOMAIN}"
-API_DOMAIN = "${API_DOMAIN:-api.${ROOT_DOMAIN}}"
-WEB_DOMAIN = "${WEB_DOMAIN:-app.${ROOT_DOMAIN}}"
-XMPP_DOMAIN = "${XMPP_DOMAIN:-xmpp.${ROOT_DOMAIN}}"
-FILES_DOMAIN = "${FILES_DOMAIN:-files.${ROOT_DOMAIN}}"
+API_DOMAIN = "${API_DOMAIN:-api.${DOMAIN}}"
+WEB_DOMAIN = "${WEB_DOMAIN:-app.${DOMAIN}}"
+XMPP_DOMAIN = "${XMPP_DOMAIN:-xmpp.${DOMAIN}}"
+FILES_DOMAIN = "${FILES_DOMAIN:-files.${DOMAIN}}"
 
 [services.mongo]
 image = "mongo:6.0.8"
@@ -86,7 +86,7 @@ port = 5280
 health = "tcp"
 
 [services.xmpp.env]
-XMPP_DOMAIN = "${XMPP_DOMAIN:-xmpp.${ROOT_DOMAIN}}"
+XMPP_DOMAIN = "${XMPP_DOMAIN:-xmpp.${DOMAIN}}"
 XMPP_ADMIN_PASSWORD = "${XMPP_ADMIN_PASSWORD}"
 
 [[services.xmpp.routes]]
@@ -122,13 +122,6 @@ entrypoint = [ "tini", "--", "bash", "/ethora/scripts/api-entrypoint.sh" ]
 command = [ "init" ]
 depends_on = [ "api", "xmpp" ]
 volumes = [ "config:/ethora/config:ro", "./files/scripts:/ethora/scripts:ro" ]
-
-[services.verify]
-image = "docker.io/dappros/ethora-api:2610"
-entrypoint = [ "tini", "--", "bash", "/ethora/scripts/api-entrypoint.sh" ]
-command = [ "verify" ]
-volumes = [ "config:/ethora/config:ro", "./files/scripts:/ethora/scripts:ro" ]
-depends_on = [ "mongo", "mongo-init", "mysql", "redis" ]
 
 [services.frontend]
 image = "docker.io/dappros/ethora-frontend:2610"

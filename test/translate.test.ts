@@ -222,3 +222,52 @@ describe("gen-env", () => {
     expect(Object.keys(varsOf(r).inputs)).toEqual(["DOMAIN"]);
   });
 });
+
+describe("translate: dry-run gaps", () => {
+  const one = (compose: string, templateToml = "") => translate({ id: "app", compose, templateToml });
+
+  test("an optional variable the template never defines gets an empty default", () => {
+    const r = one(`services:\n  app:\n    image: app:1\n    environment:\n      SMTP_HOST: \${SMTP_HOST}\n`);
+    expect(cfgOf(r).services.app.env.SMTP_HOST).toBe("${SMTP_HOST:-}");
+    expect(varsOf(r).inputs.SMTP_HOST.required).toBe(false);
+  });
+
+  test("jwt:N is a random hex secret of N bytes", () => {
+    const r = one(`services:\n  app:\n    image: app:1\n    environment:\n      KEY: \${key}\n`, `[variables]\nkey = "\${jwt:32}"\n`);
+    expect(varsOf(r).generate.KEY).toBe("hash:64");
+    expect(cfgOf(r).services.app.env.KEY).toBe("${KEY}");
+  });
+
+  test("a *_secret variable that signs a throwaway token becomes a random secret", () => {
+    const r = one(`services:\n  app:\n    image: app:1\n    environment:\n      S: \${jwt_secret}\n`, `[variables]\njwt_secret = "\${jwt:db_password}"\n`);
+    expect(varsOf(r).generate.JWT_SECRET).toBe("password:64");
+  });
+
+  test("references nested inside a default are resolved", () => {
+    const r = one(
+      `services:\n  app:\n    image: app:1\n    environment:\n      URL: \${ROOT_URL:-http://\${APP_HOST}:3000}\n`,
+      `[variables]\nmain_domain = "\${domain}"\n[config]\n[config.env]\nAPP_HOST = "\${main_domain}"\n`,
+    );
+    expect(cfgOf(r).services.app.env.URL).toBe("${ROOT_URL:-http://${DOMAIN}:3000}");
+  });
+
+  test("a route host reached through an alias variable is its own hostname input", () => {
+    const r = one(
+      `services:\n  app:\n    image: app:1\n`,
+      `[variables]\ndash = "\${domain}"\napi = "\${domain}"\napi_url = "\${api}"\ndash_url = "\${dash}"\n[[config.domains]]\nserviceName = "app"\nport = 1\nhost = "\${api_url}"\n[[config.domains]]\nserviceName = "app"\nport = 2\nhost = "\${dash_url}"\n`,
+    );
+    const hosts = (cfgOf(r).services.app.routes as any[]).map((x) => x.host).sort();
+    expect(hosts).toEqual(["${API}", "${DOMAIN}"]);
+  });
+
+  test("a service behind a compose profile is left out, and nothing depends on it", () => {
+    const r = one(`services:\n  app:\n    image: app:1\n    depends_on: [tool]\n  tool:\n    image: tool:1\n    profiles: [maintenance]\n`);
+    expect(r.services).toEqual(["app"]);
+    expect(cfgOf(r).services.app.depends_on).toBeUndefined();
+  });
+
+  test("folder volumes given as a variable default or as name/sub become named volumes", () => {
+    const r = one(`services:\n  app:\n    image: app:1\n    volumes:\n      - \${DATA_DIR:-./metadata}:/data\n      - app/config:/config\n`);
+    expect(cfgOf(r).services.app.volumes).toEqual(["metadata:/data", "app-config:/config"]);
+  });
+});

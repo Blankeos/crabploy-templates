@@ -9,7 +9,7 @@ port = 3000
 health = "tcp"
 
 [services.web.env]
-DISABLE_SIGNUPS = "${DISABLE_SIGNUPS}"
+DISABLE_SIGNUPS = "${DISABLE_SIGNUPS:-}"
 NEXTAUTH_URL = "https://${DOMAIN}"
 NEXTAUTH_SECRET = "${NEXT_SECRET}"
 MEILI_ADDR = "http://meilisearch:7700"

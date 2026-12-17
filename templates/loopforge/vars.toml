@@ -6,6 +6,10 @@ required = true
 description = "Value expected by the template; left empty if unset"
 required = false
 
+[inputs.COMPOSE_PROJECT_NAME]
+description = "Value expected by the template; left empty if unset"
+required = false
+
 [generate]
 DB_PASSWORD = "password:32"
 DB_ROOT_PASSWORD = "password:32"

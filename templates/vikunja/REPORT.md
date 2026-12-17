@@ -1,9 +1,9 @@
 # vikunja
 
-Status: **manual**
+Status: **partial**
 
-- [manual] unsupported-jwt: variable jwt_secret uses the jwt helper, which has no generator yet
+- [note] jwt-as-secret: variable jwt_secret signs a token only to use it as a secret; a random 64-character secret is generated instead
 - [note] `vikunja` health-unknown: no HTTP health path is known for this image; a TCP check on the port is used
-- [partial] unset-vars: 2 variables have no value in template.toml and become optional inputs: VIKUNJA_PUBLIC_PORT, jwt_secret
+- [partial] unset-vars: 1 variables have no value in template.toml and become optional inputs: VIKUNJA_PUBLIC_PORT
 
 Not deployed: this template has only been converted and validated. It has no deployment evidence.

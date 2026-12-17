@@ -43,7 +43,7 @@ US_MASTER_TOKEN = "fake-us-master-token"
 
 [services.pg-us]
 image = "postgres:16-alpine"
-volumes = [ "${VOLUME_US:-./metadata}:/var/lib/postgresql/data" ]
+volumes = [ "metadata:/var/lib/postgresql/data" ]
 port = 5432
 kind = "database"
 health = "tcp"

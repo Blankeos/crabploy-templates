@@ -116,6 +116,14 @@ export function translate(input: Input): Result {
     // is not a separate public hostname: it follows the primary one.
     const hostRefs = new Set<string>();
     for (const d of cfg.domains ?? []) for (const m of String(d.host ?? "").matchAll(/\$\{([A-Za-z_][A-Za-z0-9_]*)\}/g)) hostRefs.add(m[1]);
+    // follow aliases: a route host `${api_url}` with `api_url = "${api_domain}"` uses `api_domain`
+    for (let changed = true; changed; ) {
+      changed = false;
+      for (const r of [...hostRefs]) {
+        const m = /^\$\{([A-Za-z_][A-Za-z0-9_]*)\}$/.exec((rawVars[r] ?? "").trim());
+        if (m && !hostRefs.has(m[1])) { hostRefs.add(m[1]); changed = true; }
+      }
+    }
     for (const k of names) {
       const input = k === primary || !hostRefs.has(k) ? "DOMAIN" : upper(k);
       domainVars.set(k, input);
@@ -129,9 +137,18 @@ export function translate(input: Input): Result {
     if (!HELPER_FULL.test(s)) continue;
     const spec = s.slice(2, -1);
     if (spec === "randomPort") { plain[k] = "8080"; warn("note", "random-port", `variable ${k} (randomPort) is replaced by a fixed port 8080; Crabploy does not publish host ports`); continue; }
-    if (spec.startsWith("jwt")) { warn("manual", "unsupported-jwt", `variable ${k} uses the jwt helper, which has no generator yet`); continue; }
+    const jwtLen = jwtBytes(spec);
+    if (spec.startsWith("jwt") && jwtLen == null && /secret/i.test(k) && spec.split(":").length === 2) {
+      // `jwt_secret = "${jwt:other_var}"` signs a throwaway token only to get a long random string; the app
+      // reads it as a secret, so a random secret is the faithful equivalent.
+      warn("note", "jwt-as-secret", `variable ${k} signs a token only to use it as a secret; a random 64-character secret is generated instead`);
+      secretVars.set(k, upper(k));
+      generate[upper(k)] = "password:64";
+      continue;
+    }
+    if (spec.startsWith("jwt") && jwtLen == null) { warn("manual", "unsupported-jwt", `variable ${k} uses the jwt helper to sign a token, which has no generator yet`); continue; }
     secretVars.set(k, upper(k));
-    generate[upper(k)] = spec;
+    generate[upper(k)] = jwtLen != null ? `hash:${jwtLen * 2}` : spec;
   }
 
   const inlineKey = (name: string) => upper("INLINE_" + name.replace(/[^a-z0-9]+/gi, "_"));
@@ -141,12 +158,15 @@ export function translate(input: Input): Result {
       if (name === "domain") return "${DOMAIN}";
       if (domainVars.has(name)) return "${" + domainVars.get(name) + "}";
       if (name === "email") return "admin@${DOMAIN}";
-      if (name === "username") return "admin";
+      // `${username}` and `${username:N}` are a generated user name in Dokploy; a fixed one is enough here
+      if (name === "username" || /^username:\d+$/.test(name)) return "admin";
       if (secretVars.has(name)) return "${" + secretVars.get(name) + "}";
       if (name in plain) return plain[name];
       if (name in rawVars && depth < 5 && !HELPER_FULL.test(rawVars[name])) return subTpl(rawVars[name], depth + 1);
       if (HELPER_NAME.test(name)) {
-        if (name.startsWith("jwt")) { warn("manual", "unsupported-jwt", `inline ${name} has no generator yet`); return m; }
+        const inlineJwt = jwtBytes(name);
+        if (name.startsWith("jwt") && inlineJwt == null) { warn("manual", "unsupported-jwt", `inline ${name} signs a token, which has no generator yet`); return m; }
+        if (inlineJwt != null) { const key = inlineKey(name); generate[key] ??= `hash:${inlineJwt * 2}`; return "${" + key + "}"; }
         if (name === "randomPort") return "8080";
         const key = inlineKey(name);
         generate[key] ??= name;
@@ -174,27 +194,50 @@ export function translate(input: Input): Result {
   const unresolved = new Set<string>();
   const resolve = (s: string, depth = 0): string => {
     const guarded = s.replace(/\$\$/g, ESC);
-    const out = guarded.replace(
-      /\$\{([A-Za-z_][A-Za-z0-9_]*)(?::?([-?+])([^}]*))?\}|\$([A-Za-z_][A-Za-z0-9_]*)/g,
-      (m, a, op, arg, b) => {
-        const name = a ?? b;
-        // a template env named DOMAIN (for example `https://${main_domain}`) is the app's own setting,
-        // not the public hostname input of the same name
-        if (name === "DOMAIN" && depth === 0 && tplEnv.DOMAIN !== undefined && tplEnv.DOMAIN !== "${DOMAIN}") return resolve(tplEnv.DOMAIN, 1);
-        if (generate[name] !== undefined || knownInputs.has(name)) return "${" + name + "}";
-        if (secretVars.has(name)) return "${" + secretVars.get(name) + "}";
-        if (name in tplEnv) {
-          const v = tplEnv[name];
-          if (v === "${" + name + "}") { unresolved.add(name); return v; }
-          return /\$\{[^}]+\}/.test(v) && depth < 4 ? resolve(v, depth + 1) : v;
+    /** One `${NAME[op arg]}` or `$NAME` reference, after its name has been read. */
+    const one = (m: string, name: string, op: string | undefined, arg: string | undefined): string => {
+      // a template env named DOMAIN (for example `https://${main_domain}`) is the app's own setting,
+      // not the public hostname input of the same name
+      if (name === "DOMAIN" && depth === 0 && tplEnv.DOMAIN !== undefined && tplEnv.DOMAIN !== "${DOMAIN}") return resolve(tplEnv.DOMAIN, 1);
+      if (generate[name] !== undefined || knownInputs.has(name)) return "${" + name + "}";
+      if (secretVars.has(name)) return "${" + secretVars.get(name) + "}";
+      if (name in tplEnv) {
+        const v = tplEnv[name];
+        if (v === "${" + name + "}") { unresolved.add(name); return v; }
+        return /\$\{[^}]+\}/.test(v) && depth < 4 ? resolve(v, depth + 1) : v;
+      }
+      if (name in plain) return plain[name];
+      if (name === "DOMAIN") return "${DOMAIN}";
+      // the default may itself hold references (`${A:-x.${B}}`): resolve them too
+      const a = arg === undefined ? undefined : depth < 4 ? resolve(arg, depth + 1) : arg;
+      if (op === "-" || op === "+") return m.startsWith("${") ? m.replace(/^(\$\{[A-Za-z_][A-Za-z0-9_]*:?[-+])[\s\S]*\}$/, (_x, head: string) => head + a + "}") : (a ?? "");
+      unresolved.add(name);
+      return "${" + name + "}";
+    };
+    let out = "";
+    for (let i = 0; i < guarded.length; ) {
+      const c = guarded[i];
+      if (c === "$" && guarded[i + 1] === "{") {
+        // find the matching brace, allowing nested `${...}` in the default
+        let j = i + 2, d = 1;
+        while (j < guarded.length && d > 0) {
+          if (guarded[j] === "$" && guarded[j + 1] === "{") { d++; j += 2; continue; }
+          if (guarded[j] === "}") d--;
+          j++;
         }
-        if (name in plain) return plain[name];
-        if (name === "DOMAIN") return "${DOMAIN}";
-        if (op === "-" || op === "+") return m.startsWith("${") ? m : arg;
-        unresolved.add(name);
-        return "${" + name + "}";
-      },
-    );
+        const whole = guarded.slice(i, j);
+        const mm = /^\$\{([A-Za-z_][A-Za-z0-9_]*)(?::?([-?+])([\s\S]*))?\}$/.exec(whole);
+        out += mm ? one(whole, mm[1], mm[2], mm[3]) : whole;
+        i = j;
+        continue;
+      }
+      if (c === "$") {
+        const mm = /^\$([A-Za-z_][A-Za-z0-9_]*)/.exec(guarded.slice(i));
+        if (mm) { out += one(mm[0], mm[1], undefined, undefined); i += mm[0].length; continue; }
+      }
+      out += c;
+      i++;
+    }
     return out.replaceAll(ESC, () => "$$");
   };
 
@@ -228,6 +271,17 @@ export function translate(input: Input): Result {
   const declared = new Set<string>(Object.keys(compose.volumes ?? {}));
   const routeOwner = new Map<string, string>();
 
+  // services behind a compose profile are not started by `docker compose up`; leave them out
+  for (const [svc, def] of Object.entries<any>(services)) {
+    if (Array.isArray(def?.profiles) && def.profiles.length) {
+      warn("note", "profile-service", `service ${svc} only runs with the compose profile ${def.profiles.join(", ")}; left out`, svc);
+      delete services[svc];
+    }
+  }
+  for (const def of Object.values<any>(services)) {
+    if (Array.isArray(def?.depends_on)) def.depends_on = def.depends_on.filter((d: string) => d in services);
+    else if (def?.depends_on && typeof def.depends_on === "object") for (const d of Object.keys(def.depends_on)) if (!(d in services)) delete def.depends_on[d];
+  }
   for (const [svc, def] of Object.entries<any>(services)) {
     const o: Record<string, any> = {};
     if (!def.image && def.build) {
@@ -284,8 +338,16 @@ export function translate(input: Input): Result {
     for (const v of def.volumes ?? []) {
       const str = resolve(typeof v === "string" ? v : `${v.source}:${v.target}${v.read_only ? ":ro" : ""}`);
       const parts = splitColon(str);
-      const src = parts[0];
+      let src = parts[0];
       const dst = parts[1];
+      // `${VOLUME:-./data}`: a variable that only picks the data folder; use its default path
+      const varPath = /^\$\{[A-Za-z_][A-Za-z0-9_]*:?-([^}]+)\}$/.exec(src);
+      if (varPath && /^(\.{1,2}\/|\/|\.$)/.test(varPath[1])) {
+        warn("note", "volume-variable", `volume source ${src} is a variable for a folder; its default ${varPath[1]} is used`, svc);
+        src = varPath[1];
+      }
+      // compose reads `name/sub` (a slash, no leading ./) as a path relative to the project
+      if (/^[A-Za-z0-9_][A-Za-z0-9_.-]*\/./.test(src) && !src.includes("${")) src = "./" + src;
       const ro = parts[2] === "ro";
       if (!dst) continue;
       if (/^(\.|\.\.)\/|^\.$/.test(src)) {
@@ -389,6 +451,13 @@ export function translate(input: Input): Result {
     inputs[name] = { description: "Value expected by the template; left empty if unset", required: false };
   }
   const unset = [...unresolved].filter((n) => !(n in generate));
+  // An optional input may be left out of `.env`. A bare `${NAME}` would then make the deploy refuse
+  // the file, so optional names get an explicit empty default: `${NAME:-}` (compose and Crabploy both
+  // read it as "empty when unset"). Required inputs and generated secrets keep the bare form.
+  const optional = new Set(unset.filter((n) => inputs[n] && !inputs[n].required));
+  if (optional.size) {
+    for (const k of Object.keys(out)) out[k] = withEmptyDefaults(out[k], optional);
+  }
   if (unset.length) {
     warn("partial", "unset-vars", `${unset.length} variables have no value in template.toml and become optional inputs: ${unset.slice(0, 8).join(", ")}${unset.length > 8 ? ", ..." : ""}`);
   }
@@ -455,4 +524,26 @@ function pick(o: Record<string, unknown>, keys: string[]) {
   const r: Record<string, unknown> = {};
   for (const k of keys) if (o[k] !== undefined) r[k] = o[k];
   return r;
+}
+
+/** Rewrites `${NAME}` to `${NAME:-}` for the given names, in every string of a value (keys untouched). */
+export function withEmptyDefaults<T>(v: T, names: Set<string>): T {
+  if (typeof v === "string") {
+    return v.replace(/(\$+)\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (all, dollars: string, name: string) =>
+      dollars.length % 2 === 1 && names.has(name) ? `${dollars}{${name}:-}` : all,
+    ) as T;
+  }
+  if (Array.isArray(v)) return v.map((x) => withEmptyDefaults(x, names)) as T;
+  if (v && typeof v === "object") {
+    const r: Record<string, unknown> = {};
+    for (const [k, x] of Object.entries(v)) r[k] = withEmptyDefaults(x, names);
+    return r as T;
+  }
+  return v;
+}
+
+/** Dokploy's `jwt:N` (N a number) is a random hex string of N bytes, not a token. Returns N, or null for the signing forms. */
+function jwtBytes(spec: string): number | null {
+  const m = /^jwt:(\d+)$/.exec(spec);
+  return m ? Number(m[1]) : null;
 }

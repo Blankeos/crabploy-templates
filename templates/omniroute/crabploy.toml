@@ -12,7 +12,7 @@ depends_on = [ "redis" ]
 [services.omniroute.env]
 NODE_ENV = "production"
 PORT = "20128"
-DASHBOARD_PORT = "${DASHBOARD_PORT:-${PORT:-20128}}"
+DASHBOARD_PORT = "${DASHBOARD_PORT:-20128}"
 API_PORT = "20129"
 API_HOST = "${API_HOST:-0.0.0.0}"
 HOSTNAME = "0.0.0.0"

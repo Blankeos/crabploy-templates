@@ -49,29 +49,6 @@ NO_SENDGRID = "1"
 KEYGEN_ADMIN_EMAIL = "admin@${DOMAIN}"
 KEYGEN_ADMIN_PASSWORD = "${INLINE_HASH_64}"
 
-[services.migrate]
-image = "keygen/api:v1.7.5@sha256:278c5db64340d23a0b5b594aa101afa76668e93c550b4dad395e2119b1914031"
-entrypoint = [ "bundle", "exec", "ruby", "/opt/keygen/database.rb" ]
-command = [ "migrate" ]
-depends_on = [ "postgres", "redis" ]
-volumes = [ "./files/scripts/database.rb:/opt/keygen/database.rb:ro" ]
-
-[services.migrate.env]
-DATABASE_URL = "postgres://keygen:${INLINE_HASH_64}@postgres:5432/keygen"
-REDIS_URL = "redis://:${INLINE_HASH_64}@redis:6379/0"
-SECRET_KEY_BASE = "${INLINE_HASH_128}"
-ENCRYPTION_PRIMARY_KEY = "${INLINE_HASH_64}"
-ENCRYPTION_DETERMINISTIC_KEY = "${INLINE_HASH_64}"
-ENCRYPTION_KEY_DERIVATION_SALT = "${INLINE_HASH_64}"
-KEYGEN_HOST = "${DOMAIN}"
-KEYGEN_PORTAL_HOST = "${PORTAL_HOST}"
-KEYGEN_ACCOUNT_ID = "${INLINE_UUID}"
-KEYGEN_EDITION = "CE"
-KEYGEN_MODE = "singleplayer"
-NO_WORKOS = "1"
-NO_CRONITOR = "1"
-NO_SENDGRID = "1"
-
 [services.web]
 image = "keygen/api:v1.7.5@sha256:278c5db64340d23a0b5b594aa101afa76668e93c550b4dad395e2119b1914031"
 command = [ "web" ]

@@ -2,8 +2,8 @@
 
 Status: **manual**
 
-- [manual] unsupported-jwt: variable anon_key uses the jwt helper, which has no generator yet
-- [manual] unsupported-jwt: variable service_role_key uses the jwt helper, which has no generator yet
+- [manual] unsupported-jwt: variable anon_key uses the jwt helper to sign a token, which has no generator yet
+- [manual] unsupported-jwt: variable service_role_key uses the jwt helper to sign a token, which has no generator yet
 - [note] `api-gw` healthcheck: command-style healthcheck dropped; a TCP check on the port is used
 - [note] `api-gw` health-unknown: no HTTP health path is known for this image; a TCP check on the port is used
 - [note] `rest` healthcheck: command-style healthcheck dropped; a TCP check on the port is used

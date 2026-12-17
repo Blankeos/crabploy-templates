@@ -11,7 +11,7 @@ health = "tcp"
 [services.cakephp.env]
 DEBUG = "false"
 SECURITY_SALT = "${SECURITY_SALT}"
-DATABASE_URL = "mysql://${username:8}:${DATABASE_PASSWORD}@mariadb:3306/cakephp?encoding=utf8mb4"
+DATABASE_URL = "mysql://admin:${DATABASE_PASSWORD}@mariadb:3306/cakephp?encoding=utf8mb4"
 
 [services.mariadb]
 image = "mariadb:11"
@@ -23,6 +23,6 @@ health = "tcp"
 [services.mariadb.env]
 MARIADB_ROOT_PASSWORD = "${ROOT_PASSWORD}"
 MARIADB_DATABASE = "cakephp"
-MARIADB_USER = "${username:8}"
+MARIADB_USER = "admin"
 MARIADB_PASSWORD = "${DATABASE_PASSWORD}"
 

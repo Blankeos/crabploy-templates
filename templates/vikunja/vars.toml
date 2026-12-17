@@ -6,10 +6,7 @@ required = true
 description = "Value expected by the template; left empty if unset"
 required = false
 
-[inputs.jwt_secret]
-description = "Value expected by the template; left empty if unset"
-required = false
-
 [generate]
 DB_PASSWORD = "password:32"
+JWT_SECRET = "password:64"
 

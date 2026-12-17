@@ -17,9 +17,9 @@ MYSQL_ROOT_PASSWORD = "${DB_ROOT_PASSWORD}"
 
 [services.loopforge]
 image = "ghcr.io/tencent/loopforge:0.4.3"
-command = [ "-workspaces", "/etc/dokploy/compose/${APP_NAME}/files/loopforge-data/workspaces" ]
+command = [ "-workspaces", "/etc/dokploy/compose/${APP_NAME:-}/files/loopforge-data/workspaces" ]
 depends_on = [ "mysql" ]
-volumes = [ "platform-data:/data", "loopforge-data:/etc/dokploy/compose/${APP_NAME}/files/loopforge-data" ]
+volumes = [ "platform-data:/data", "loopforge-data:/etc/dokploy/compose/${APP_NAME:-}/files/loopforge-data" ]
 domain = "${DOMAIN}"
 port = 8080
 health = "/api/health?ready=1"
@@ -42,11 +42,11 @@ AGENTFLOW_BOT_RECORD_RETENTION_DAYS = "180"
 AGENTFLOW_WORKSPACE_IDLE_TIMEOUT = "1h"
 AGENTFLOW_ASSISTANT_SESSION_DIR = "/data/assistant"
 AGENTFLOW_CLARIFY_SESSION_DIR = "/data/clarify"
-AGENTFLOW_DOCKER_NETWORK = "${AGENTFLOW_DOCKER_NETWORK:-${COMPOSE_PROJECT_NAME}_default}"
+AGENTFLOW_DOCKER_NETWORK = "${AGENTFLOW_DOCKER_NETWORK:-${COMPOSE_PROJECT_NAME:-}_default}"
 AGENTFLOW_ISOLATED_IMAGE = "ghcr.io/tencent/loopforge:0.4.3"
-AGENTFLOW_CONVERSATION_DIR = "/etc/dokploy/compose/${APP_NAME}/files/loopforge-data/conversations"
-AGENTFLOW_RUNTIME_CLI_DIR = "/etc/dokploy/compose/${APP_NAME}/files/loopforge-data/cli"
-HOME = "/etc/dokploy/compose/${APP_NAME}/files/loopforge-data/home"
+AGENTFLOW_CONVERSATION_DIR = "/etc/dokploy/compose/${APP_NAME:-}/files/loopforge-data/conversations"
+AGENTFLOW_RUNTIME_CLI_DIR = "/etc/dokploy/compose/${APP_NAME:-}/files/loopforge-data/cli"
+HOME = "/etc/dokploy/compose/${APP_NAME:-}/files/loopforge-data/home"
 AGENTFLOW_RUNNER_BINARY = "/app/bin/agentflow-runner-{os}-{arch}"
 AGENTFLOW_GATE_MCP_BINARY = "/app/bin/agentflow-gate-mcp-{os}-{arch}"
 LOOPFORGE_OFFLINE = "0"

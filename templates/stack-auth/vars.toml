@@ -2,6 +2,10 @@
 description = "Public hostname the app is served on (DNS must point at the server)"
 required = true
 
+[inputs.API_DOMAIN]
+description = "Public hostname for api_domain (DNS must point at the server)"
+required = true
+
 [inputs.STACK_EMAIL_HOST]
 description = "Value expected by the template; left empty if unset"
 required = false
