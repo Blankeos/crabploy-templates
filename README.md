@@ -2,9 +2,26 @@
 
 Dokploy templates, converted into native [Crabploy](https://github.com/Blankeos/crabploy) templates.
 
-> **Status.** All 804 upstream Dokploy templates are converted. The Crabploy engine's dry run accepts 747 of them
-> ([VALIDATION.md](VALIDATION.md)). **25 were deployed for real and answered HTTP**; the rest have not been deployed
-> ([DEPLOY-RESULTS.md](DEPLOY-RESULTS.md)). What the engine still needs is in [ENGINE-NOTES.md](ENGINE-NOTES.md).
+> **Status.** All 804 upstream Dokploy templates are converted. The Crabploy engine's dry run accepts 796 of them
+> ([VALIDATION.md](VALIDATION.md)). **36 of 39 attempted were deployed for real and answered HTTP**; the rest have not been
+> deployed ([DEPLOY-RESULTS.md](DEPLOY-RESULTS.md)). What the engine still needs is in [ENGINE-NOTES.md](ENGINE-NOTES.md).
+
+## Use a template
+
+A template is a folder under `templates/`. Pick one, set its inputs, deploy it with the Crabploy CLI
+(install and `crabploy login <server>` first, see the Crabploy docs).
+
+```sh
+git clone https://github.com/Blankeos/crabploy-templates
+cd crabploy-templates/templates/directus
+
+crabploy env init --set DOMAIN=cms.example.com   # writes .env from vars.toml: your inputs, generated secrets
+crabploy deploy --dry-run                        # check the file and environment, sends nothing
+crabploy deploy
+```
+
+`DOMAIN` must have a DNS record pointing at the server (or use `domain = "auto"` in `crabploy.toml` for a generated
+name). Check the template's `REPORT.md` first: it says whether the template was deployed for real or only converted.
 
 ## What is here
 
@@ -65,11 +82,11 @@ files by hand, as the next conversion overwrites them. Deploying is done with th
 (see [DEPLOY-RESULTS.md](DEPLOY-RESULTS.md)). A template is only called working after a deploy that answered requests;
 conversion and a dry run are never enough.
 
-## Publishing as a separate repository (proposal, not done)
+## Publishing (plan)
 
-If these should live on GitHub, as `crabploy-templates`:
+This repository is `Blankeos/crabploy-templates`. It is private for now and meant to become public (MIT, `NOTICE` kept).
 
-1. Create the repo (public, MIT, with `NOTICE` kept) and push this history.
+1. Done: the repo exists and this history is pushed.
 2. Record the upstream commit in `UPSTREAM`. A weekly scheduled workflow clones `Dokploy/templates` into a clean directory, runs the
    converter, and opens a pull request with the diff and the new coverage numbers. A human reviews new warning codes and any
    template that moves out of `ok`.
