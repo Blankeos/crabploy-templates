@@ -3,7 +3,7 @@
 Dokploy templates, converted into native [Crabploy](https://github.com/Blankeos/crabploy) templates.
 
 > **Status.** All 804 upstream Dokploy templates are converted, and there is one template written by hand (`noray-go`, a game
-> relay: see [templates/noray-go](templates/noray-go)). Of the 804 converted, the Crabploy engine's dry run accepts 796
+> relay: see [templates/noray-go](templates/noray-go)). Of the 804 converted, the Crabploy engine's dry run accepts all 804
 > ([VALIDATION.md](VALIDATION.md)). **36 of 39 attempted were deployed for real and answered HTTP**; the rest have not been
 > deployed ([DEPLOY-RESULTS.md](DEPLOY-RESULTS.md)). What the engine still needs is in [ENGINE-NOTES.md](ENGINE-NOTES.md).
 
