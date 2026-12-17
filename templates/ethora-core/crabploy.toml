@@ -3,6 +3,7 @@ name = "ethora-core"
 
 [services.config]
 image = "docker.io/dappros/ethora-xmpp:2610"
+user = "0:0"
 entrypoint = [ "/bin/sh", "/ethora/scripts/render-config.sh" ]
 volumes = [ "config:/out/config", "mysql-initdb:/out/mysql-initdb", "./files/scripts:/ethora/scripts:ro", "./files/templates:/ethora/templates:ro" ]
 depends_on = [ "mongo", "mongo-init", "redis" ]

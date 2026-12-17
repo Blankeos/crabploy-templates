@@ -33,13 +33,13 @@ export interface Input {
 }
 
 export const DB_IMAGES = new Set([
-  "postgres", "postgis", "pgvector", "mysql", "mariadb", "mongo", "redis", "valkey",
+  "postgres", "postgis", "pgvector", "mysql", "mariadb", "mongo", "mongodb", "redis", "valkey",
   "clickhouse-server", "clickhouse", "timescaledb", "elasticsearch", "opensearch",
   "memcached", "cassandra", "couchdb", "influxdb", "rabbitmq", "nats", "keydb",
 ]);
 const IMAGE_PORTS: Record<string, number> = {
   postgres: 5432, postgis: 5432, pgvector: 5432, timescaledb: 5432, mysql: 3306, mariadb: 3306,
-  mongo: 27017, redis: 6379, valkey: 6379, keydb: 6379, "clickhouse-server": 8123,
+  mongo: 27017, mongodb: 27017, redis: 6379, valkey: 6379, keydb: 6379, "clickhouse-server": 8123,
   clickhouse: 8123, elasticsearch: 9200, opensearch: 9200, memcached: 11211,
   rabbitmq: 5672, nats: 4222, couchdb: 5984, influxdb: 8086, cassandra: 9042,
 };
@@ -79,6 +79,20 @@ export function shlex(input: string): string[] {
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const upper = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^(\d)/, "T_$1");
+/** Images that need longer than a minute to answer on their first start (migrations), in seconds. */
+const SLOW_START: Record<string, number> = { "rocket.chat": 240 };
+
+/** Seconds in a compose duration such as "90s", "2m" or "1m30s"; 0 when absent or unreadable. */
+export function durationSecs(v: unknown): number {
+  if (v == null) return 0;
+  let total = 0;
+  for (const m of String(v).matchAll(/(\d+(?:\.\d+)?)(ms|us|ns|h|m|s)/g)) {
+    const n = Number(m[1]);
+    total += m[2] === "h" ? n * 3600 : m[2] === "m" ? n * 60 : m[2] === "s" ? n : 0;
+  }
+  return Math.round(total);
+}
+
 const imageBase = (image: string) => image.split("/").pop()!.split(":")[0].split("@")[0];
 
 const HELPER_NAME = /^(password|base64|hash|uuid|jwt|randomPort)(?::[^}]*)?$/;
@@ -287,7 +301,14 @@ export function translate(input: Input): Result {
     if (!def.image && def.build) {
       warn("manual", "build", "service uses `build:`; the image must be built from source and pushed to a registry first", svc);
     }
-    const image: string = def.image ? resolve(String(def.image)) : `${slug(id)}-${slug(svc)}`;
+    let image: string = def.image ? resolve(String(def.image)) : `${slug(id)}-${slug(svc)}`;
+    // Bitnami removed versioned tags from `bitnami/*` on Docker Hub in 2025; they live on in `bitnamilegacy/*`
+    const bitnami = /^(?:docker\.io\/)?bitnami\/([^:@]+):(?!latest$)(.+)$/.exec(image);
+    if (bitnami) {
+      const moved = `docker.io/bitnamilegacy/${bitnami[1]}:${bitnami[2]}`;
+      warn("note", "bitnami-legacy", `${image} is no longer published; ${moved} is used (Bitnami's legacy repository, no further updates)`, svc);
+      image = moved;
+    }
     o.image = image;
     const base = imageBase(image);
     const isDb = DB_IMAGES.has(base);
@@ -296,6 +317,8 @@ export function translate(input: Input): Result {
       ["privileged", "privileged mode"], ["network_mode", "custom network_mode"], ["devices", "device passthrough"],
       ["cap_add", "extra capabilities"], ["pid", "host pid namespace"], ["sysctls", "sysctls"],
     ] as const) if (def[key]) warn("manual", `unsupported-${key}`, `${why} is not supported`, svc);
+    // `user:` (for example "0:0" or "1000") is kept: some images need it to write to their volumes
+    if (def.user != null && String(def.user).trim() !== "") o.user = resolve(String(def.user));
     if (def.deploy?.resources) warn("note", "resources", "resource limits dropped", svc);
     if (def.ulimits) warn("note", "ulimits", "ulimits dropped", svc);
 
@@ -427,6 +450,10 @@ export function translate(input: Input): Result {
       else if (!isDb) warn("note", "healthcheck", "command-style healthcheck dropped; a TCP check on the port is used", svc);
     }
     health ??= HEALTH_PATH[base];
+    // A slow first start: a compose `start_period` of a minute or more, or an image known to start slowly.
+    // Crabploy gives a new version 60s by default; give these that grace period on top.
+    const startSecs = Math.max(durationSecs(def.healthcheck?.start_period), SLOW_START[base] ?? 0);
+    if (startSecs >= 60) o.health_timeout = startSecs + 60;
     if (o.port != null || o.routes) {
       if (!health) {
         health = "tcp";

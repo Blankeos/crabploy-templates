@@ -97,6 +97,7 @@ command = [ "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicod
 volumes = [ "db-data:/var/lib/mysql" ]
 port = 3306
 kind = "database"
+health_timeout = 180
 health = "tcp"
 
 [services.db.env]

@@ -1,6 +1,7 @@
 # code-server: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
 name = "code-server"
 image = "codercom/code-server:4.121.0"
+user = "1000:1000"
 volumes = [ "code-server-home:/home/coder" ]
 domain = "${DOMAIN}"
 port = 8080

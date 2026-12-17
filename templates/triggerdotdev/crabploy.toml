@@ -83,6 +83,7 @@ health = "tcp"
 
 [services.docker-provider]
 image = "ghcr.io/triggerdotdev/provider/docker:${TRIGGER_IMAGE_TAG:-v3}"
+user = "root"
 depends_on = [ "webapp" ]
 port = 9020
 health = "tcp"
@@ -121,6 +122,7 @@ PLATFORM_SECRET = "${PROVIDER_SECRET}"
 
 [services.coordinator]
 image = "ghcr.io/triggerdotdev/coordinator:${TRIGGER_IMAGE_TAG:-v3}"
+user = "root"
 depends_on = [ "webapp" ]
 port = 9020
 health = "tcp"

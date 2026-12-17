@@ -20,6 +20,7 @@ depends_on = [ "backend" ]
 image = "ghcr.io/ary0520/leaka-backend:0.1.1"
 depends_on = [ "postgres", "redis" ]
 volumes = [ "screenshots:/data/screenshots" ]
+health_timeout = 120
 
 [services.backend.env]
 DATABASE_URL = "postgresql+psycopg2://postgres:postgres@postgres:5432/leaka"
@@ -41,6 +42,7 @@ image = "ghcr.io/ary0520/leaka-backend:0.1.1"
 command = [ "celery", "-A", "app.celery_app.celery_app", "worker", "-B", "-s", "/tmp/celerybeat-schedule", "--loglevel=info", "--concurrency=2" ]
 depends_on = [ "backend" ]
 volumes = [ "screenshots:/data/screenshots" ]
+health_timeout = 120
 
 [services.worker.env]
 DATABASE_URL = "postgresql+psycopg2://postgres:postgres@postgres:5432/leaka"

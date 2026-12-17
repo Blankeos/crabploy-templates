@@ -7,6 +7,7 @@ command = [ "-c", "config_file=/etc/postgresql.conf" ]
 volumes = [ "pgdata:/var/lib/postgresql/data", "./files/postgresql.conf:/etc/postgresql.conf", "./files/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d" ]
 port = 5432
 kind = "database"
+health_timeout = 120
 health = "tcp"
 
 [services.catalog.env]

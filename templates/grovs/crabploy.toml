@@ -116,6 +116,7 @@ command = [ "bundle", "exec", "puma", "-b", "tcp://0.0.0.0:3000" ]
 depends_on = [ "migrate" ]
 volumes = [ "storage:/app/storage" ]
 port = 3000
+health_timeout = 120
 health = "/up"
 
 [services.web.env]

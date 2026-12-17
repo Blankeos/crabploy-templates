@@ -7,6 +7,7 @@ depends_on = [ "db" ]
 volumes = [ "portabase-data:/data" ]
 domain = "${DOMAIN}"
 port = 80
+health_timeout = 120
 health = "/api/health"
 
 [services.portabase.env]

@@ -17,6 +17,7 @@ depends_on = [ "silentsuite-postgres" ]
 
 [services.silentsuite-init]
 image = "ghcr.io/silent-suite/silentsuite-server:v0.5.22-beta@sha256:e6db5a437a7c5ec6d64289037ab1dce19616ea5feee9cee068fe91c2a39130a0"
+user = "0:0"
 entrypoint = [ "/bin/sh", "/bootstrap/init.sh" ]
 volumes = [ "./files/silentsuite/init.sh:/bootstrap/init.sh:ro", "silentsuite-server-data:/data", "silentsuite-server-config:/config" ]
 depends_on = [ "silentsuite-postgres" ]
@@ -30,6 +31,7 @@ entrypoint = [ "/bin/sh", "/bootstrap/server-start.sh" ]
 depends_on = [ "silentsuite-init", "silentsuite-postgres" ]
 volumes = [ "./files/silentsuite/server-start.sh:/bootstrap/server-start.sh:ro", "silentsuite-server-data:/data", "silentsuite-server-config:/etc/etebase-server:ro" ]
 port = 3735
+health_timeout = 120
 health = "tcp"
 
 [services.silentsuite-server.env]

@@ -4,6 +4,7 @@ image = "databasus/databasus:latest"
 volumes = [ "databasus-data:/databasus-data" ]
 domain = "${DOMAIN}"
 port = 4005
+health_timeout = 120
 health = "tcp"
 
 [env]

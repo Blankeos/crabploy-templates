@@ -8,6 +8,7 @@ depends_on = [ "postgres" ]
 volumes = [ "synapse-data:/data", "./files/homeserver.yaml:/config/homeserver.yaml:ro", "./files/log.config:/config/log.config:ro" ]
 domain = "${DOMAIN}"
 port = 8008
+health_timeout = 150
 health = "/health"
 
 [services.synapse.env]

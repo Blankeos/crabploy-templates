@@ -22,6 +22,7 @@ image = "supabase/gotrue:v2.189.0@sha256:385184459f57569c54c25209f51f3b2be99ddd7
 entrypoint = [ "/bin/sh", "-c", "echo \"$$KORTIX_BOOT\" | base64 -d | gzip -dc > /tmp/kortix-boot.sh && exec sh /tmp/kortix-boot.sh" ]
 depends_on = [ "db" ]
 port = 9999
+health_timeout = 180
 health = "/health"
 
 [services.auth.env]
@@ -95,6 +96,7 @@ entrypoint = [ "/bin/sh", "-c", "echo \"$$KORTIX_BOOT\" | base64 -d | gzip -dc >
 depends_on = [ "db", "rest" ]
 volumes = [ "kortix-storage-data:/var/lib/storage" ]
 port = 5000
+health_timeout = 180
 health = "/status"
 
 [services.storage.env]
@@ -148,6 +150,7 @@ entrypoint = [ "/bin/sh", "-c", "echo \"$$KORTIX_BOOT\" | base64 -d | gzip -dc >
 depends_on = [ "db", "auth", "kong" ]
 domain = "${API_DOMAIN}"
 port = 8008
+health_timeout = 180
 health = "/v1/health"
 
 [services.api.env]

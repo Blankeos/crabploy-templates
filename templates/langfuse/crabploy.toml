@@ -17,6 +17,7 @@ PGTZ = "UTC"
 
 [services.clickhouse]
 image = "docker.io/clickhouse/clickhouse-server:25.12"
+user = "101:101"
 volumes = [ "langfuse-clickhouse-data:/var/lib/clickhouse", "langfuse-clickhouse-logs:/var/log/clickhouse-server" ]
 port = 8123
 kind = "database"

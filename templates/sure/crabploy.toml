@@ -7,6 +7,7 @@ depends_on = [ "postgresql", "redis" ]
 volumes = [ "sure-app-storage:/rails/storage" ]
 domain = "${DOMAIN}"
 port = 3000
+health_timeout = 180
 health = "/up"
 
 [services.sure.env]

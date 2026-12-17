@@ -3,6 +3,7 @@ name = "langflow"
 
 [services.langflow]
 image = "langflowai/langflow:latest"
+user = "root"
 depends_on = [ "postgres-langflow" ]
 volumes = [ "app-data:/app/langflow", "app-config:/app/config" ]
 domain = "${DOMAIN}"

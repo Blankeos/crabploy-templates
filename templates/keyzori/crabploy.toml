@@ -6,6 +6,7 @@ image = "ghcr.io/keyzori/keyzori:93b5d75ac8e5a4cd0740bfe1a46b5663674767fb"
 depends_on = [ "postgres", "redis" ]
 domain = "${DOMAIN}"
 port = 6284
+health_timeout = 120
 health = "/ready"
 
 [services.keyzori.env]

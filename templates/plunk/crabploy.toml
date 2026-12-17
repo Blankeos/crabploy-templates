@@ -39,6 +39,7 @@ image = "ghcr.io/useplunk/plunk:latest"
 depends_on = [ "postgres", "redis", "minio" ]
 volumes = [ "etc-dokploy-traefik-dynamic-acme-json:/certs/acme.json:ro" ]
 port = 80
+health_timeout = 120
 health = "/"
 
 [services.plunk.env]

@@ -7,6 +7,7 @@ depends_on = [ "thingsboard-db", "thingsboard-init" ]
 volumes = [ "thingsboard-logs:/var/log/thingsboard" ]
 domain = "${DOMAIN}"
 port = 8080
+health_timeout = 360
 health = "tcp"
 
 [services.thingsboard.env]
@@ -20,6 +21,7 @@ SECURITY_CORS_ALLOWED_ORIGINS = "https://${DOMAIN},https://${DOMAIN}"
 
 [services.thingsboard-init]
 image = "thingsboard/tb-node:4.3.1.1"
+user = "root"
 command = [ "bash", "-c", "set -e\nif [ -f /data/.thingsboard-installed ]; then\n  echo \"ThingsBoard database already initialized.\"\n  exit 0\nfi\nINSTALL_TB=true LOAD_DEMO=$${LOAD_DEMO:-false} start-tb-node.sh\ntouch /data/.thingsboard-installed\n" ]
 depends_on = [ "thingsboard-db" ]
 volumes = [ "thingsboard-install:/data", "thingsboard-logs:/var/log/thingsboard" ]

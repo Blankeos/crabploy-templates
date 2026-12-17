@@ -7,6 +7,7 @@ command = [ "sh", "-c", "bundle exec rails db:prepare && bundle exec rails s -p 
 depends_on = [ "postgres", "redis" ]
 domain = "${DOMAIN}"
 port = 3001
+health_timeout = 180
 health = "/up"
 
 [services.evo-auth.env]
@@ -60,6 +61,7 @@ depends_on = [ "evo-auth" ]
 volumes = [ "evo-crm-data:/app/storage" ]
 domain = "${API_DOMAIN}"
 port = 3000
+health_timeout = 180
 health = "/health/live"
 
 [services.evo-crm.env]

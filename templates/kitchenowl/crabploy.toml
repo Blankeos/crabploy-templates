@@ -22,6 +22,7 @@ image = "postgres:17"
 volumes = [ "kitchenowl_db:/var/lib/postgresql/data" ]
 port = 5432
 kind = "database"
+health_timeout = 140
 health = "tcp"
 
 [services.db.env]

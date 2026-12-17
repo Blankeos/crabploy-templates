@@ -67,6 +67,7 @@ KAFKA_HOSTS = "kafka:9092"
 image = "posthog/posthog:1e7b36ebe0da38a738fed250d175809a899ef422"
 command = [ "sh", "-c", "./bin/migrate && exec ./bin/docker-server" ]
 depends_on = [ "db", "redis7", "clickhouse", "kafka", "kafka-init", "objectstorage" ]
+health_timeout = 660
 
 [services.web.env]
 DATABASE_URL = "postgres://posthog:posthog@db:5432/posthog"

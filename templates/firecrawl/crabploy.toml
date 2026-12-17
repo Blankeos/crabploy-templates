@@ -78,6 +78,7 @@ image = "ghcr.io/firecrawl/firecrawl:2.11.230@sha256:7c5bf28dd3397be9a5bfb103ade
 command = [ "node", "dist/src/harness.js", "--start-docker" ]
 depends_on = [ "firecrawl-db-seed", "nuq-postgres", "redis", "rabbitmq", "playwright-service" ]
 port = 3002
+health_timeout = 120
 health = "/v0/health/liveness"
 
 [services.firecrawl.env]

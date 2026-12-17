@@ -6,6 +6,7 @@ image = "docker.elastic.co/elasticsearch/elasticsearch:9.5.3"
 volumes = [ "es_data:/usr/share/elasticsearch/data" ]
 domain = "${API_DOMAIN}"
 port = 9200
+health_timeout = 180
 health = "/"
 
 [services.elasticsearch.env]

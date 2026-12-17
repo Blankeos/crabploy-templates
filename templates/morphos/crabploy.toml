@@ -4,5 +4,6 @@ image = "ghcr.io/danvergara/morphos-server:latest"
 volumes = [ "morphos-upload:/upload" ]
 domain = "${DOMAIN}"
 port = 8080
+health_timeout = 150
 health = "tcp"
 

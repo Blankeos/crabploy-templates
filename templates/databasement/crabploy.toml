@@ -4,6 +4,7 @@ image = "davidcrty/databasement:1.8.4"
 volumes = [ "databasement-data:/data" ]
 domain = "${DOMAIN}"
 port = 2226
+health_timeout = 120
 health = "/health"
 
 [env]

@@ -1,9 +1,11 @@
 # ponos: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
 name = "ponos"
 image = "ghcr.io/hermez-agency/ponos:0.2.0"
+user = "ponos"
 volumes = [ "ponos-data:/data", "ponos-workspace:/workspace", "ponos-claude:/home/ponos/.claude", "ponos-gh:/home/ponos/.config/gh" ]
 domain = "${DOMAIN}"
 port = 8787
+health_timeout = 120
 health = "/healthz"
 
 [env]

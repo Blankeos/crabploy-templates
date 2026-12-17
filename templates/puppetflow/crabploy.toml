@@ -180,6 +180,7 @@ depends_on = [ "redis" ]
 
 [services.pinokio]
 image = "ghcr.io/puppetflow/pinokio:v2026.11.1"
+user = "33:33"
 depends_on = [ "init-volumes" ]
 volumes = [ "puppetflow-execution:/app/data/execution", "pinokio-downloads:/opt/browsers" ]
 

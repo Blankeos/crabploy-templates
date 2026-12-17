@@ -7,6 +7,7 @@ depends_on = [ "db", "search" ]
 volumes = [ "bonfire-uploads:/opt/app/data/uploads" ]
 domain = "${DOMAIN}"
 port = 4000
+health_timeout = 180
 health = "/"
 
 [services.bonfire.env]

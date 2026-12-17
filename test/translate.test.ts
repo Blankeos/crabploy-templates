@@ -271,3 +271,28 @@ describe("translate: dry-run gaps", () => {
     expect(cfgOf(r).services.app.volumes).toEqual(["metadata:/data", "app-config:/config"]);
   });
 });
+
+describe("translate: user", () => {
+  test("a service's user is kept", () => {
+    const r = translate({ id: "app", compose: `services:\n  app:\n    image: app:1\n    user: "0:0"\n` });
+    expect(cfgOf(r).services.app.user).toBe("0:0");
+  });
+});
+
+describe("translate: images", () => {
+  test("a versioned bitnami image moves to bitnamilegacy", () => {
+    const r = translate({ id: "app", compose: `services:\n  db:\n    image: docker.io/bitnami/mongodb:5.0\n` });
+    expect(cfgOf(r).services.db.image).toBe("docker.io/bitnamilegacy/mongodb:5.0");
+  });
+});
+
+describe("translate: slow starts", () => {
+  test("a start_period of a minute or more becomes a longer health_timeout", () => {
+    const r = translate({ id: "app", compose: `services:\n  app:\n    image: app:1\n    expose: [80]\n    healthcheck:\n      test: ["CMD", "true"]\n      start_period: 2m\n` });
+    expect(cfgOf(r).services.app.health_timeout).toBe(180);
+  });
+  test("a short start_period keeps the server default", () => {
+    const r = translate({ id: "app", compose: `services:\n  app:\n    image: app:1\n    expose: [80]\n    healthcheck:\n      test: ["CMD", "true"]\n      start_period: 30s\n` });
+    expect(cfgOf(r).services.app.health_timeout).toBeUndefined();
+  });
+});

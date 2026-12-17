@@ -4,6 +4,7 @@ image = "ghcr.io/coollabsio/shoutrrr:1.5.4"
 volumes = [ "shoutrrr-storage:/var/www/html/storage", "shoutrrr-sqlite:/var/www/html/database/sqlite" ]
 domain = "${DOMAIN}"
 port = 8080
+health_timeout = 120
 health = "/up"
 
 [env]

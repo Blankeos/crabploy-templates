@@ -4,6 +4,7 @@ image = "manganate06/openlmnp:1.6.6"
 volumes = [ "openlmnp-database:/var/www/html/database", "openlmnp-storage:/var/www/html/storage" ]
 domain = "${DOMAIN}"
 port = 8000
+health_timeout = 150
 health = "/up"
 
 [env]

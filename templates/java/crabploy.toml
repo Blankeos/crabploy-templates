@@ -1,6 +1,7 @@
 # java: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
 name = "java"
 image = "ghcr.io/pterodactyl/yolks:java_21"
+user = "container"
 volumes = [ "app-data:/home/container" ]
 domain = "${DOMAIN}"
 port = 25565

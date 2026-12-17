@@ -24,6 +24,7 @@ volumes = [ "appdata:/data" ]
 
 [services.supervisor]
 image = "${RAKAZO_IMAGE:-ghcr.io/elie222/rakazo/app}:${RAKAZO_IMAGE_TAG:-v0.15.0}"
+user = "root"
 entrypoint = [ "sh", "/run/rakazo-secrets/start", "docker-entrypoint.sh" ]
 command = [ "pnpm", "--filter", "@rakazo/sandbox-supervisor", "start" ]
 depends_on = [ "computer", "data-init", "secrets" ]
@@ -460,6 +461,7 @@ entrypoint = [ "sh", "/run/rakazo-secrets/start", "docker-entrypoint.sh" ]
 command = [ "node", "--enable-source-maps", "--max-semi-space-size=64", "dist/index.js" ]
 depends_on = [ "postgres", "data-init", "supervisor", "api", "secrets" ]
 volumes = [ "appdata:/data", "secrets-worker:/run/rakazo-secrets:ro" ]
+health_timeout = 180
 
 [services.worker.env]
 NODE_ENV = "production"

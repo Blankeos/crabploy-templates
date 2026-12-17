@@ -23,11 +23,13 @@ volumes = [ "nebulynk_redis_data:/data" ]
 
 [services.garage-volume-init]
 image = "alpine:3.21.5"
+user = "0:0"
 command = [ "sh", "-ec", "chown -R 65532:65532 /var/lib/garage/meta /var/lib/garage/data" ]
 volumes = [ "nebulynk_garage_meta:/var/lib/garage/meta", "nebulynk_garage_data:/var/lib/garage/data" ]
 
 [services.garage]
 image = "${NEBULYNK_GARAGE_IMAGE:-dxflrs/garage:v2.3.0}"
+user = "65532:65532"
 command = [ "/garage", "server", "--single-node", "--default-bucket" ]
 depends_on = [ "garage-volume-init" ]
 volumes = [ "nebulynk_garage_meta:/var/lib/garage/meta", "nebulynk_garage_data:/var/lib/garage/data" ]
@@ -43,6 +45,7 @@ GARAGE_DEFAULT_BUCKET = "nebulynk-files"
 
 [services.livekit]
 image = "${NEBULYNK_LIVEKIT_SERVER_IMAGE:-livekit/livekit-server:v1.13.4}"
+user = "65532:65532"
 command = [ "--config", "/livekit.yaml" ]
 depends_on = [ "redis" ]
 domain = "${LIVEKIT_DOMAIN}"
@@ -54,6 +57,7 @@ LIVEKIT_KEYS = "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
 
 [services.livekit-egress]
 image = "${NEBULYNK_LIVEKIT_EGRESS_IMAGE:-livekit/egress:v1.13.0}"
+user = "egress"
 command = [ "--config", "/livekit-egress.yaml" ]
 depends_on = [ "livekit", "redis", "garage" ]
 
@@ -71,6 +75,7 @@ image = "nebulynk-backend"
 depends_on = [ "postgres", "redis", "garage", "livekit", "livekit-egress" ]
 domain = "${BACKEND_DOMAIN}"
 port = 3030
+health_timeout = 120
 health = "/"
 
 [services.backend.env]
@@ -122,6 +127,7 @@ TRUST_PROXY = "true"
 image = "nebulynk-transcription-worker"
 command = [ "node", "src/transcription-worker.js" ]
 depends_on = [ "backend" ]
+health_timeout = 120
 
 [services.transcription-worker.env]
 NODE_ENV = "development"

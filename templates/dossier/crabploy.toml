@@ -8,6 +8,7 @@ depends_on = [ "dossier-postgres" ]
 volumes = [ "dossier-data:/data" ]
 domain = "${DOMAIN}"
 port = 3000
+health_timeout = 120
 health = "/api/health"
 
 [services.dossier.env]

@@ -1,6 +1,7 @@
 # surrealdb: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
 name = "surrealdb"
 image = "surrealdb/surrealdb:v2.3.10"
+user = "root"
 command = [ "start", "rocksdb:/db_data/data.db" ]
 volumes = [ "db_data:/usr/app/data" ]
 domain = "${DOMAIN}"

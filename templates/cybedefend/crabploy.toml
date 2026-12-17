@@ -22,6 +22,7 @@ POSTGRES_DB = "postgres"
 
 [services.redis]
 image = "redis:7.4.12-alpine3.21@sha256:c5d34a98396a4775e223c74e929162c35c5a2182901ba26b50ade939941ce14b"
+user = "999:1000"
 entrypoint = [ "sh", "-c", "password=\"$$(cat /run/cybedefend-secrets/redis-password)\" && [ -n \"$$password\" ] || { echo \"redis: /run/cybedefend-secrets/redis-password is missing or empty\" >&2; exit 1; }\nexec docker-entrypoint.sh redis-server - --appendonly yes <<EOF\nrequirepass $$password\nEOF\n" ]
 depends_on = [ "init-secrets" ]
 volumes = [ "redis-data:/data", "secrets-redis:/run/cybedefend-secrets:ro" ]
@@ -94,6 +95,7 @@ PERMIFY_PRESHARED_KEY_FILE = "/run/cybedefend-secrets/permify-preshared-key"
 image = "ghcr.io/cybedefend/cybedefend-global-management:1.0.2"
 depends_on = [ "postgres-roles", "redis", "permify-schema" ]
 volumes = [ "runtime:/run/cybedefend:ro", "cybedefend-files:/opt/cybedefend/runtime:ro", "secrets-global-management:/run/cybedefend-secrets:ro" ]
+health_timeout = 180
 
 [services.global-management.env]
 CYBEDEFEND_EDITION = "community"
@@ -139,6 +141,7 @@ EMAIL_FROM = "${EMAIL_FROM:-}"
 image = "ghcr.io/cybedefend/cybedefend-security-scanning:1.0.2"
 depends_on = [ "global-management" ]
 volumes = [ "runtime:/run/cybedefend:ro", "cybedefend-files:/opt/cybedefend/runtime:ro", "secrets-security-scanning:/run/cybedefend-secrets:ro" ]
+health_timeout = 180
 
 [services.security-scanning.env]
 CYBEDEFEND_EDITION = "community"
@@ -218,6 +221,7 @@ APP_MODE = "cron"
 image = "ghcr.io/cybedefend/cybedefend-analysis-reporting:1.0.2"
 depends_on = [ "global-management" ]
 volumes = [ "runtime:/run/cybedefend:ro", "cybedefend-files:/opt/cybedefend/runtime:ro", "secrets-analysis-reporting:/run/cybedefend-secrets:ro" ]
+health_timeout = 180
 
 [services.analysis-reporting.env]
 CYBEDEFEND_EDITION = "community"
@@ -253,6 +257,7 @@ PERMIFY_SCHEMA_VERSION_FILE = "/run/cybedefend/permify-schema-version"
 image = "ghcr.io/cybedefend/cybedefend-analysis-reporting:1.0.2"
 depends_on = [ "analysis-reporting" ]
 volumes = [ "runtime:/run/cybedefend:ro", "cybedefend-files:/opt/cybedefend/runtime:ro", "secrets-analysis-reporting:/run/cybedefend-secrets:ro" ]
+health_timeout = 120
 
 [services.analysis-reporting-worker.env]
 CYBEDEFEND_EDITION = "community"
@@ -325,6 +330,7 @@ APP_MODE = "worker-reports"
 image = "ghcr.io/cybedefend/cybedefend-file-management:1.0.2"
 depends_on = [ "postgres-roles", "storage-init" ]
 volumes = [ "runtime:/run/cybedefend:ro", "cybedefend-files:/opt/cybedefend/runtime:ro", "secrets-file-management:/run/cybedefend-secrets:ro" ]
+health_timeout = 180
 
 [services.file-management.env]
 CYBEDEFEND_EDITION = "community"
@@ -408,6 +414,7 @@ APP_MODE = "cron"
 image = "ghcr.io/cybedefend/cybedefend-external-integrations:1.0.2"
 depends_on = [ "global-management" ]
 volumes = [ "runtime:/run/cybedefend:ro", "cybedefend-files:/opt/cybedefend/runtime:ro", "secrets-external-integrations:/run/cybedefend-secrets:ro" ]
+health_timeout = 180
 
 [services.external-integrations.env]
 CYBEDEFEND_EDITION = "community"
@@ -462,6 +469,7 @@ SLACK_CLIENT_SECRET = "${SLACK_CLIENT_SECRET:-}"
 image = "ghcr.io/cybedefend/cybedefend-external-integrations:1.0.2"
 depends_on = [ "postgres-roles", "redis", "external-integrations" ]
 volumes = [ "runtime:/run/cybedefend:ro", "cybedefend-files:/opt/cybedefend/runtime:ro", "secrets-external-integrations:/run/cybedefend-secrets:ro" ]
+health_timeout = 120
 
 [services.external-integrations-worker.env]
 CYBEDEFEND_EDITION = "community"
@@ -517,6 +525,7 @@ APP_MODE = "worker"
 image = "ghcr.io/cybedefend/cybedefend-policy-management:1.0.2"
 depends_on = [ "postgres-roles", "redis" ]
 volumes = [ "runtime:/run/cybedefend:ro", "cybedefend-files:/opt/cybedefend/runtime:ro", "secrets-policy-management:/run/cybedefend-secrets:ro" ]
+health_timeout = 180
 
 [services.policy-management.env]
 CYBEDEFEND_EDITION = "community"
@@ -552,6 +561,7 @@ GRPC_URL = "0.0.0.0:50060"
 image = "ghcr.io/cybedefend/cybedefend-policy-management:1.0.2"
 depends_on = [ "policy-management" ]
 volumes = [ "runtime:/run/cybedefend:ro", "cybedefend-files:/opt/cybedefend/runtime:ro", "secrets-policy-management:/run/cybedefend-secrets:ro" ]
+health_timeout = 120
 
 [services.policy-management-worker.env]
 CYBEDEFEND_EDITION = "community"
@@ -588,6 +598,7 @@ APP_MODE = "worker"
 image = "ghcr.io/cybedefend/cybedefend-gateway:1.0.2"
 depends_on = [ "global-management", "security-scanning", "analysis-reporting", "file-management", "external-integrations", "policy-management", "permify-schema" ]
 volumes = [ "runtime:/run/cybedefend:ro", "cybedefend-files:/opt/cybedefend/runtime:ro", "secrets-gateway:/run/cybedefend-secrets:ro" ]
+health_timeout = 120
 
 [services.gateway.env]
 CYBEDEFEND_EDITION = "community"
@@ -747,6 +758,7 @@ TRUST_PROXY_CIDR = "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
 
 [services.mcp-redis]
 image = "redis:7.4.12-alpine3.21@sha256:c5d34a98396a4775e223c74e929162c35c5a2182901ba26b50ade939941ce14b"
+user = "999:1000"
 command = [ "redis-server", "--appendonly", "yes" ]
 volumes = [ "mcp-redis-data:/data" ]
 port = 6379

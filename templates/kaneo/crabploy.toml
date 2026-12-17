@@ -18,6 +18,7 @@ image = "ghcr.io/usekaneo/kaneo:2.35.0"
 depends_on = [ "postgres" ]
 domain = "${DOMAIN}"
 port = 5173
+health_timeout = 120
 health = "/api/health"
 
 [services.kaneo.env]

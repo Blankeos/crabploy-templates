@@ -7,6 +7,7 @@ command = [ "sh", "-c", "case \"$$USE_AUTH\" in\n  [Tt]rue|1|[Yy]es) export PREF
 depends_on = [ "prefect-postgres", "prefect-redis" ]
 domain = "${DOMAIN}"
 port = 4200
+health_timeout = 120
 health = "/api/health"
 
 [services.prefect.env]

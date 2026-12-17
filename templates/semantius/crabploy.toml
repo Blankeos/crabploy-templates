@@ -6,6 +6,7 @@ image = "ghcr.io/semantius/postgres:latest"
 volumes = [ "pgdata:/var/lib/postgresql" ]
 port = 5432
 kind = "database"
+health_timeout = 240
 health = "tcp"
 
 [services.postgres.env]
@@ -30,6 +31,7 @@ IGNORE_STARTUP_PARAMETERS = "extra_float_digits,search_path"
 [services.idp]
 image = "ghcr.io/semantius/semantius-idp:latest"
 depends_on = [ "postgres", "pgbouncer" ]
+health_timeout = 150
 
 [services.idp.env]
 IDP_CONFIG_DIR = "/config"
@@ -46,6 +48,7 @@ RESEND_API_KEY = "${RESEND_API_KEY:-}"
 
 [services.jwks-fetch]
 image = "curlimages/curl:8.24.0"
+user = "0:0"
 entrypoint = [ "sh", "-c", "set -e\nurl=\"$${JWKS_URL}\"\nif [ -z \"$${url}\" ]; then\n  if [ -z \"$${VITE_OAUTH_CONFIG}\" ]; then\n    echo \"ERROR: set JWKS_URL, or VITE_OAUTH_CONFIG (the issuer's ABSOLUTE OIDC discovery URL — this container fetches it directly, so a relative value cannot work here).\" >&2\n    exit 1\n  fi\n  echo \"JWKS_URL empty — discovering jwks_uri from $${VITE_OAUTH_CONFIG} ...\"\n  url=\"$$(curl -fsS --retry 5 --retry-connrefused --retry-all-errors \"$${VITE_OAUTH_CONFIG}\" \\\n          | tr -d '[:space:]' | sed 's/.*\"jwks_uri\":\"//; s/\".*//')\"\n  case \"$${url}\" in\n    http://*|https://*) echo \"Discovered jwks_uri: $${url}\" ;;\n    *) echo \"ERROR: no jwks_uri in the discovery document at $${VITE_OAUTH_CONFIG} — is that an ABSOLUTE URL this container can fetch? (A relative discovery URL only works for the browser.)\" >&2; exit 1 ;;\n  esac\nfi\necho \"Fetching JWKS from $${url} ...\"\n# --retry-all-errors as well as --retry-connrefused: an issuer that is\n# listening but not yet able to serve keys answers 500, and without this\n# curl retries the connection failure but not the HTTP error.\ncurl -fsS --retry 5 --retry-connrefused --retry-all-errors \"$${url}\" -o /jwks/jwks.json\necho \"JWKS written to /jwks/jwks.json:\"\ncat /jwks/jwks.json\n" ]
 depends_on = [ "idp" ]
 volumes = [ "jwks:/jwks" ]

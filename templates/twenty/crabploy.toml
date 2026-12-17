@@ -3,6 +3,7 @@ name = "twenty"
 
 [services.twenty-change-vol-ownership]
 image = "ubuntu"
+user = "root"
 command = [ "bash", "-c", " chown -R 1000:1000 /tmp/server-local-data && chown -R 1000:1000 /tmp/docker-data" ]
 volumes = [ "twenty-server-local-data:/tmp/server-local-data", "twenty-docker-data:/tmp/docker-data" ]
 depends_on = [ "twenty-postgres", "twenty-redis" ]

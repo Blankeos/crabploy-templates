@@ -26,6 +26,7 @@ depends_on = [ "db", "cache", "seeder" ]
 volumes = [ "opdata:/var/openproject/assets" ]
 domain = "${DOMAIN}"
 port = 8080
+health_timeout = 120
 health = "/health_checks/default"
 
 [services.web.env]

@@ -14,6 +14,7 @@ MARBLESEND_SETUP_TOKEN = "${SETUP_TOKEN}"
 
 [services.worker]
 image = "ghcr.io/marblesend/marblesend:1.10.7"
+user = "www-data"
 entrypoint = [ "sh", "-c" ]
 command = [ "while true; do if [ -f /var/www/html/app/config/config.php ]; then php /var/www/html/worker.php; fi; sleep 60; done" ]
 depends_on = [ "marblesend", "db" ]

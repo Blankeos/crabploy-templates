@@ -205,6 +205,7 @@ command = [ "postgres", "-c", "config_file=/etc/postgresql/postgresql.conf", "-c
 volumes = [ "./files/volumes/db/realtime.sql:/docker-entrypoint-initdb.d/migrations/99-realtime.sql", "./files/volumes/db/webhooks.sql:/docker-entrypoint-initdb.d/init-scripts/98-webhooks.sql", "./files/volumes/db/roles.sql:/docker-entrypoint-initdb.d/init-scripts/99-roles.sql", "./files/volumes/db/jwt.sql:/docker-entrypoint-initdb.d/init-scripts/99-jwt.sql", "volumes-db-data:/var/lib/postgresql/data", "./files/volumes/db/_supabase.sql:/docker-entrypoint-initdb.d/migrations/97-_supabase.sql", "./files/volumes/db/logs.sql:/docker-entrypoint-initdb.d/migrations/99-logs.sql", "./files/volumes/db/pooler.sql:/docker-entrypoint-initdb.d/migrations/99-pooler.sql", "db-config:/etc/postgresql-custom" ]
 port = 5432
 kind = "database"
+health_timeout = 120
 health = "tcp"
 
 [services.db.env]

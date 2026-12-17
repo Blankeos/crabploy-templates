@@ -7,6 +7,7 @@ depends_on = [ "postgres" ]
 volumes = [ "systemprompt_web:/app/web", "systemprompt_storage:/app/storage/data", "systemprompt_profiles:/app/services/profiles/docker" ]
 domain = "${DOMAIN}"
 port = 8080
+health_timeout = 360
 health = "/api/v1/health"
 
 [services.systemprompt.env]

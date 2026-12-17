@@ -3,6 +3,7 @@ name = "open-notebook"
 
 [services.surrealdb]
 image = "surrealdb/surrealdb:v2"
+user = "root"
 command = [ "start", "--user", "root", "--pass", "root", "rocksdb:/mydata/mydatabase.db" ]
 volumes = [ "surreal-data:/mydata" ]
 domain = "surrealdb-${DOMAIN}"

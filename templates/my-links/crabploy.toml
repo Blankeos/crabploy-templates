@@ -23,6 +23,7 @@ LOG_LEVEL = "info"
 
 [services.postgres]
 image = "postgres:18-alpine"
+user = "postgres"
 volumes = [ "postgres-data:/var/lib/postgresql" ]
 port = 5432
 kind = "database"

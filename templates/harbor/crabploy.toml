@@ -30,12 +30,14 @@ image = "goharbor/harbor-core:v2.15.4@sha256:7d2ba5304a729887cdec7cb222a82b50027
 entrypoint = [ "/bin/sh", "/etc/core/launch.sh" ]
 depends_on = [ "harbor-init", "postgresql", "redis", "registry" ]
 volumes = [ "config:/etc/core:ro", "control:/run/harbor-control:ro", "config:/harbor_cust_cert:ro", "data:/data" ]
+health_timeout = 120
 
 [services.postgresql]
 image = "goharbor/harbor-db:v2.15.4@sha256:a32d51e636d76303e086a7c5251a2c8415c6f165b2f87bafa914efd866c5403f"
 entrypoint = [ "/bin/sh", "/run/harbor-config/launch.sh" ]
 depends_on = [ "harbor-init" ]
 volumes = [ "config:/run/harbor-config:ro", "control:/run/harbor-control:ro", "config:/harbor_cust_cert:ro", "database:/var/lib/postgresql/data" ]
+health_timeout = 180
 
 [services.postgresql.env]
 POSTGRES_MAX_CONNECTIONS = "${POSTGRES_MAX_CONNECTIONS:-256}"
@@ -45,30 +47,35 @@ image = "goharbor/valkey-photon:v2.15.4@sha256:bb022e8f236f56f53cee7bb1f609595e4
 entrypoint = [ "/bin/sh", "/run/harbor-config/launch.sh" ]
 depends_on = [ "harbor-init" ]
 volumes = [ "config:/run/harbor-config:ro", "control:/run/harbor-control:ro", "config:/harbor_cust_cert:ro", "redis:/var/lib/redis" ]
+health_timeout = 120
 
 [services.registry]
 image = "goharbor/registry-photon:v2.15.4@sha256:dc0cb388a6445c69c8a0c406679290d2991c9698833d9e6e86a23bdfaf2f83c3"
 entrypoint = [ "/bin/sh", "/etc/registry/launch.sh" ]
 depends_on = [ "harbor-init", "redis" ]
 volumes = [ "config:/etc/registry:ro", "control:/run/harbor-control:ro", "config:/harbor_cust_cert:ro", "registry:/storage" ]
+health_timeout = 120
 
 [services.registryctl]
 image = "goharbor/harbor-registryctl:v2.15.4@sha256:30bd1ace4e3bb390d75b84673f98ddb4a69fcc6d116932ea764391df01943fb7"
 entrypoint = [ "/bin/sh", "/etc/registryctl/launch.sh" ]
 depends_on = [ "harbor-init", "registry" ]
 volumes = [ "config:/etc/registryctl:ro", "control:/run/harbor-control:ro", "config:/harbor_cust_cert:ro", "registry:/storage", "config:/etc/registry:ro" ]
+health_timeout = 120
 
 [services.jobservice]
 image = "goharbor/harbor-jobservice:v2.15.4@sha256:f143578ef30e2be5c48873298257ed0fca31545025958c534e536a06765d2b82"
 entrypoint = [ "/bin/sh", "/etc/jobservice/launch.sh" ]
 depends_on = [ "harbor-init", "core", "redis" ]
 volumes = [ "config:/etc/jobservice:ro", "control:/run/harbor-control:ro", "config:/harbor_cust_cert:ro", "jobs:/var/log/jobs" ]
+health_timeout = 120
 
 [services.portal]
 image = "goharbor/harbor-portal:v2.15.4@sha256:01edf478505b21dba23a83c095f6ecac0c1e705690093edbab41e9a4d6754a75"
 entrypoint = [ "/bin/sh", "/run/harbor-config/launch.sh" ]
 depends_on = [ "harbor-init" ]
 volumes = [ "config:/run/harbor-config:ro", "control:/run/harbor-control:ro", "config:/harbor_cust_cert:ro" ]
+health_timeout = 120
 
 [services.proxy]
 image = "goharbor/nginx-photon:v2.15.4@sha256:7eff0287d5ad0f35754e162c8481ced04bbde107153ce586cefb15ee74fa1311"
@@ -77,6 +84,7 @@ depends_on = [ "harbor-init", "core", "portal", "registry", "exporter" ]
 volumes = [ "config:/etc/nginx:ro", "control:/run/harbor-control:ro", "config:/harbor_cust_cert:ro" ]
 domain = "${DOMAIN}"
 port = 8080
+health_timeout = 120
 health = "tcp"
 
 [services.trivy-adapter]
@@ -84,10 +92,12 @@ image = "goharbor/trivy-adapter-photon:v2.15.4@sha256:813ca81b4a4ea0f44f5fa81cca
 entrypoint = [ "/bin/sh", "/run/harbor-config/launch.sh" ]
 depends_on = [ "harbor-init", "redis" ]
 volumes = [ "config:/run/harbor-config:ro", "control:/run/harbor-control:ro", "config:/harbor_cust_cert:ro", "trivy-cache:/home/scanner/.cache/trivy", "trivy-reports:/home/scanner/.cache/reports" ]
+health_timeout = 120
 
 [services.exporter]
 image = "goharbor/harbor-exporter:v2.15.4@sha256:9ffede33dc519b4be035596a72f00f354754a22a3769077731f81ee7d6852f4f"
 entrypoint = [ "/bin/sh", "/run/harbor-config/launch.sh" ]
 depends_on = [ "harbor-init", "core", "postgresql", "redis" ]
 volumes = [ "config:/run/harbor-config:ro", "control:/run/harbor-control:ro", "config:/harbor_cust_cert:ro" ]
+health_timeout = 120
 

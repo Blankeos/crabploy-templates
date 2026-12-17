@@ -3,6 +3,7 @@ name = "mulesoft-esb"
 image = "yogeshmulecraft/mulece-esb:latest"
 domain = "${DOMAIN}"
 port = 8081
+health_timeout = 180
 health = "/"
 
 [env]

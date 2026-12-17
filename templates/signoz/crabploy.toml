@@ -11,6 +11,7 @@ health = "tcp"
 
 [services.zookeeper-1]
 image = "signoz/zookeeper:3.7.1"
+user = "root"
 volumes = [ "zookeeper-1:/bitnami/zookeeper" ]
 depends_on = [ "init-clickhouse" ]
 

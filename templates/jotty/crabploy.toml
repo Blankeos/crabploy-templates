@@ -8,6 +8,7 @@ volumes = [ "jotty-data:/data", "jotty-config:/config", "jotty-cache:/cache" ]
 
 [services.jotty]
 image = "ghcr.io/fccview/jotty:1.31.0"
+user = "1000:1000"
 depends_on = [ "jotty-init" ]
 volumes = [ "jotty-data:/app/data", "jotty-config:/app/config", "jotty-cache:/app/.next/cache" ]
 domain = "${DOMAIN}"

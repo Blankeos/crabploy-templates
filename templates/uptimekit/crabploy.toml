@@ -41,6 +41,7 @@ health = "tcp"
 
 [services.clickhouse]
 image = "clickhouse/clickhouse-server:26.8-alpine"
+user = "root"
 volumes = [ "clickhouse_data:/var/lib/clickhouse" ]
 port = 8123
 kind = "database"

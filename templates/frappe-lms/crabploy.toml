@@ -6,6 +6,7 @@ image = "ghcr.io/frappe/lms:v2.52.0"
 entrypoint = [ "bash", "-c" ]
 command = [ "until [[ -f \"sites/${DOMAIN}/.create-site-done\" ]]; do\n  echo \"Waiting for site ${DOMAIN} to be created (first boot takes a few minutes)\";\n  sleep 5;\ndone; exec /home/frappe/frappe-bench/env/bin/gunicorn --chdir=/home/frappe/frappe-bench/sites --bind=0.0.0.0:8000 --threads=4 --workers=2 --worker-class=gthread --worker-tmp-dir=/dev/shm --timeout=120 --preload frappe.app:application\n" ]
 volumes = [ "sites:/home/frappe/frappe-bench/sites" ]
+health_timeout = 660
 depends_on = [ "db", "redis-cache", "redis-queue", "redis-socketio" ]
 
 [services.frontend]
@@ -99,6 +100,7 @@ command = [ "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicod
 volumes = [ "db-data:/var/lib/mysql" ]
 port = 3306
 kind = "database"
+health_timeout = 180
 health = "tcp"
 
 [services.db.env]

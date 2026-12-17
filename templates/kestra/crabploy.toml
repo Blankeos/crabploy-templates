@@ -15,6 +15,7 @@ POSTGRES_PASSWORD = "k3str4"
 
 [services.kestra]
 image = "kestra/kestra:latest"
+user = "root"
 command = [ "server", "standalone" ]
 depends_on = [ "postgres" ]
 volumes = [ "kestra-data:/app/storage", "tmp-kestra-wd:/tmp/kestra-wd" ]

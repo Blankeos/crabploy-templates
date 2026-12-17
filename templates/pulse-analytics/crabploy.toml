@@ -6,6 +6,7 @@ image = "ghcr.io/ciphera-net/pulse-ce:1.0.0"
 depends_on = [ "postgres", "clickhouse", "redis" ]
 domain = "${DOMAIN}"
 port = 8000
+health_timeout = 180
 health = "/health"
 
 [services.pulse-analytics.env]

@@ -4,6 +4,7 @@ image = "emdash-emdash"
 volumes = [ "emdash-data:/app/data", "emdash-uploads:/app/uploads" ]
 domain = "${DOMAIN}"
 port = 4321
+health_timeout = 120
 health = "/_emdash/api/setup/status"
 
 [env]

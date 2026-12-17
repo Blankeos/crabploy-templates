@@ -7,6 +7,7 @@ entrypoint = [ "/bin/sh" ]
 command = [ "-c", "set -e\n\nexport DEBIAN_FRONTEND=noninteractive\n\necho '📦 Installing required tools...'\n\napt-get update\n\napt-get install -y \\\n  wget \\\n  curl \\\n  python3 \\\n  ca-certificates \\\n  gnupg \\\n  nginx\n\nmkdir -p \\\n  /etc/apt/keyrings \\\n  /workspace \\\n  /workspace/state \\\n  /workspace/download\n\necho '🔑 Configuring NodeSource repository...'\n\ncurl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \\\n  | gpg --batch --yes --dearmor -o /etc/apt/keyrings/nodesource.gpg\n\necho 'deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_20.x nodistro main' \\\n  > /etc/apt/sources.list.d/nodesource.list\n\napt-get update\n\napt-get install -y nodejs\n\necho '📥 Downloading cluster bootstrap...'\n\nwget -O /workspace/run-cluster.sh \\\n  https://raw.githubusercontent.com/anukulpandey/dokploy-templates/d8a82420dad013a3eb7e5d8afc0b9f2700a0045a/blueprints/reef-dev-cluster/run-cluster.sh\n\necho '🔧 Making script executable...'\n\nchmod +x /workspace/run-cluster.sh\n\necho '🚀 Starting self-contained network...'\n\nexec env TEMPLATE_ASSET_REF=d8a82420dad013a3eb7e5d8afc0b9f2700a0045a \\\n  /workspace/run-cluster.sh\n" ]
 volumes = [ "reef-dev-cluster-state:/workspace/state", "reef-dev-cluster-download:/workspace/download" ]
 port = 8001
+health_timeout = 360
 health = "tcp"
 
 [services.reef-dev-cluster.env]

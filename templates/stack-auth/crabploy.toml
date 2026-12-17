@@ -6,6 +6,7 @@ image = "postgres:17"
 volumes = [ "stack-auth-db-data:/var/lib/postgresql/data" ]
 port = 5432
 kind = "database"
+health_timeout = 140
 health = "tcp"
 
 [services.stack-auth-db.env]

@@ -39,6 +39,7 @@ port = 9443
 
 [services.worker]
 image = "ghcr.io/goauthentik/server:2026.8.2"
+user = "root"
 command = [ "worker" ]
 depends_on = [ "postgresql", "server" ]
 volumes = [ "data:/data", "certs:/certs", "custom-templates:/templates" ]

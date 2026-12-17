@@ -3,6 +3,7 @@ name = "hivemq-ce"
 
 [services.hivemq-ce-init]
 image = "curlimages/curl:8.22.0"
+user = "0:0"
 entrypoint = [ "/bin/sh", "/tmp/hivemq-ce-init.sh" ]
 volumes = [ "./files/hivemq-ce-init.sh:/tmp/hivemq-ce-init.sh:ro", "hivemq_extensions:/extensions" ]
 
@@ -17,6 +18,7 @@ depends_on = [ "hivemq-ce-init" ]
 volumes = [ "hivemq_data:/opt/hivemq/data", "hivemq_log:/opt/hivemq/log", "hivemq_extensions:/opt/hivemq/extensions" ]
 domain = "${DOMAIN}"
 port = 8000
+health_timeout = 120
 health = "tcp"
 
 [services.hivemq-ce.env]

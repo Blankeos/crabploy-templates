@@ -7,6 +7,7 @@ depends_on = [ "postgres", "redis" ]
 volumes = [ "folio-data:/app/data" ]
 domain = "${DOMAIN}"
 port = 4870
+health_timeout = 120
 health = "/api/health"
 
 [services.foliowiki.env]

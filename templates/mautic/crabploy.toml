@@ -22,6 +22,7 @@ depends_on = [ "mysql" ]
 volumes = [ "mautic_data:/var/www/html" ]
 domain = "${DOMAIN}"
 port = 80
+health_timeout = 360
 health = "tcp"
 
 [services.mautic.env]

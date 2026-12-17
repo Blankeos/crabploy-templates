@@ -8,6 +8,7 @@ depends_on = [ "mongodb", "opensearch" ]
 volumes = [ "graylog-data:/usr/share/graylog/data" ]
 domain = "${DOMAIN}"
 port = 9000
+health_timeout = 180
 health = "/api/system/lbstatus"
 
 [services.graylog.env]
@@ -33,6 +34,7 @@ image = "opensearchproject/opensearch:2.19.5"
 volumes = [ "opensearch-data:/usr/share/opensearch/data" ]
 port = 9200
 kind = "database"
+health_timeout = 120
 health = "/_cluster/health?wait_for_status=yellow&timeout=5s"
 
 [services.opensearch.env]

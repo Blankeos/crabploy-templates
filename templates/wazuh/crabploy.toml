@@ -25,6 +25,7 @@ image = "wazuh/wazuh-indexer:4.14.8"
 depends_on = [ "wazuh-certs", "wazuh-indexer-init" ]
 volumes = [ "wazuh-indexer-data:/var/lib/wazuh-indexer", "wazuh-certs:/usr/share/wazuh-indexer/config/certs:ro", "wazuh-indexer-security:/usr/share/wazuh-indexer/config/opensearch-security", "./files/wazuh-indexer.yml:/usr/share/wazuh-indexer/config/opensearch.yml" ]
 port = 9200
+health_timeout = 120
 health = "/"
 
 [services."wazuh.indexer".env]

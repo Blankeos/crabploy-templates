@@ -9,6 +9,7 @@ depends_on = [ "trypost-postgres", "trypost-redis" ]
 volumes = [ "trypost-storage:/var/www/html/storage" ]
 domain = "${DOMAIN}"
 port = 80
+health_timeout = 180
 health = "/up"
 
 [services.trypost.env]

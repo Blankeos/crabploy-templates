@@ -4,6 +4,7 @@ image = "kokoro-tts-kokoro-tts"
 volumes = [ "kokoro-models:/app/models" ]
 domain = "${DOMAIN}"
 port = 8880
+health_timeout = 120
 health = "/health"
 
 [env]

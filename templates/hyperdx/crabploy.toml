@@ -6,6 +6,7 @@ image = "hyperdx/hyperdx:2.38.0"
 depends_on = [ "mongodb", "clickhouse" ]
 domain = "${DOMAIN}"
 port = 8080
+health_timeout = 120
 health = "/api/ready"
 
 [services.hyperdx.env]
@@ -36,6 +37,7 @@ image = "clickhouse/clickhouse-server:26.5.7.64-alpine"
 volumes = [ "clickhouse-data:/var/lib/clickhouse", "clickhouse-logs:/var/log/clickhouse-server", "./files/clickhouse-config.xml:/etc/clickhouse-server/config.d/hyperdx.xml:ro" ]
 port = 8123
 kind = "database"
+health_timeout = 120
 health = "/ping"
 
 [services.clickhouse.env]

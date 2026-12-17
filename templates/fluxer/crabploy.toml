@@ -239,6 +239,7 @@ LIVEKIT_KEYS = "fluxer: ${LIVEKIT_API_SECRET}"
 [services.api]
 image = "${FLUXER_REGISTRY:-ghcr.io/fluxerapp}/fluxer-api:${FLUXER_IMAGE_TAG:-v1}"
 depends_on = [ "postgres", "valkey", "nats", "meilisearch", "seaweedfs-init", "snowflakes", "snowflakes-shard", "messages", "messages-shard", "users", "users-shard" ]
+health_timeout = 150
 
 [services.api.env]
 FLUXER_ENV = "production"

@@ -3,6 +3,7 @@ name = "seanime"
 
 [services.seanime-init]
 image = "busybox:1.37.0"
+user = "0:0"
 command = [ "sh", "-c", "chown -R 1000:1000 /mnt/config && find /mnt/config -type d -exec chmod 755 {} + && find /mnt/config -type f -exec chmod 644 {} +" ]
 volumes = [ "seanime-config:/mnt/config", "anime:/mnt/anime", "downloads:/mnt/downloads" ]
 

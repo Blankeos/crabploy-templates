@@ -19,6 +19,7 @@ depends_on = [ "db", "redis" ]
 image = "langgenius/dify-api:1.15.0"
 depends_on = [ "init_permissions", "db", "redis" ]
 volumes = [ "dify-app-storage:/app/api/storage" ]
+health_timeout = 180
 
 [services.api.env]
 LOG_LEVEL = "INFO"

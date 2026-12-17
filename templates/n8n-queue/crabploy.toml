@@ -30,6 +30,7 @@ depends_on = [ "postgres", "redis" ]
 volumes = [ "n8n_data:/home/node/.n8n" ]
 domain = "${DOMAIN}"
 port = 5678
+health_timeout = 120
 health = "/healthz"
 
 [services.n8n.env]
@@ -60,6 +61,7 @@ N8N_SECURE_COOKIE = "false"
 image = "n8nio/n8n:2.30.4"
 command = [ "worker" ]
 depends_on = [ "n8n" ]
+health_timeout = 120
 
 [services.n8n-worker.env]
 DB_TYPE = "postgresdb"
