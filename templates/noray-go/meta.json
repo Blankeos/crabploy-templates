@@ -1,7 +1,7 @@
 {
   "id": "noray-go",
   "name": "noray-go",
-  "description": "A connection orchestrator and UDP relay for online multiplayer games (Godot, Netfox and others).",
+  "description": "Connection orchestrator and UDP relay for online multiplayer games.",
   "tags": ["game-servers", "networking"],
   "category": "Game servers",
   "links": {
