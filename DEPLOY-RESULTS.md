@@ -91,6 +91,30 @@ dependency and nothing more.
 
 **Disk.** One run hit "no space left on device" on a nearly full disk; the affected template (uptime-kuma) was re-run and passed.
 
+## Re-run with the latest engine (2026-12-18)
+
+Same method, with Crabploy `main` at `e06aa91` (after the config cleanup, server envs, Google sign-in, the routing fixes and
+this round's `user` and `health_timeout` keys). The smoke test now fills every required input, not only `DOMAIN` (minio's
+console needs its own hostname), and uses hostnames under `example.com` (directus rejects an admin email ending in `.test`).
+Every template that had passed before was run again to catch regressions, plus the earlier failures and some templates the
+converter fixes changed. Linux containers on an Apple-silicon Mac (arm64).
+
+**41 of 42 passed.**
+
+| Template | Result | Notes |
+|---|---|---|
+| vikunja | 200 (failed before) | needed the compose `user: "0:0"` to write its files volume: the converter now keeps `user`, the engine got the `user` key; its JWT secret is now generated |
+| minio | 200 (not run before) | two hostnames, both filled in |
+| audiobookshelf | 200 (failed before) | the earlier image pull error did not come back |
+| rocketchat | 200 (new) | `bitnami/mongodb:5.0` is no longer published (now `bitnamilegacy/mongodb:5.0`); MongoDB recognised as a database; Rocket.Chat takes over a minute on first start, so `health_timeout = 300` |
+| picsur | 200 (new) | its `jwt_secret` is generated now |
+| directus | 302 | failed once with a `.test` admin email; passes with a real top-level domain |
+| adminer, dashy, excalidraw, filebrowser, freshrss, glance, nginx, plausible, changedetection, grafana, homepage, it-tools, linkding, mealie, memos, n8n, pocketbase (404, no root page), vaultwarden, gotify, jellyfin, kavita, navidrome, searxng, trilium, ghost, umami, wordpress, ntfy, heimdall, bookstack, metabase, nocodb, uptime-kuma, wikijs, rybbit | pass | no regressions |
+| documenso | failed | the app exits with "OpenSSL not found" on this arm64 machine; this looks like the arm64 build of the `documenso/documenso:v1.12.10` image. Not tested on amd64 |
+
+**Totals over all runs.** 42 templates deployed or attempted for real; 41 passed on their latest run (documenso is the one
+failure). Everything else (about 760) has not been deployed.
+
 ## Hand-written templates (not part of the 804)
 
 Templates written by hand for Crabploy rather than converted from Dokploy. Same real binaries (`crabployd` and `crabploy`, built from the Crabploy `main` that has `ports`, ADR 0027) in Linux containers sharing the Docker host's socket and network, a throwaway server (`crabployd init --no-tls`, logged in with its bootstrap key), then `crabploy env init`, `crabploy deploy`, checks on the published ports, `crabploy destroy`. Not run on a real server, with real players, or from a published image.
@@ -103,4 +127,4 @@ The image was not pulled from `ghcr.io/blankeos/noray-go`: it is not published (
 
 ## Not attempted
 
-Everything else (about 765 templates), including GPU or privileged apps and apps that need external services.
+Everything else (about 760 templates), including GPU or privileged apps and apps that need external services.

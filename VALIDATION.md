@@ -2,7 +2,7 @@
 
 All templates are run through the real client with `scripts/validate-engine.sh`: required inputs are filled with test
 hostnames, optional inputs are left out, secrets are generated, nothing is sent to a server. Latest run: 2026-12-18, Crabploy
-`main` at `a4d7f60`.
+`main` at `e06aa91`.
 
 - **805 of 805 pass**: all 804 converted templates and the hand-written `noray-go`.
 - Before this run's converter fixes: 767 passed with required inputs only (797 when every optional input was also filled).
@@ -24,6 +24,9 @@ really deployed.
 | Services behind a compose `profiles:` entry are left out, as `docker compose up` does | nakama, artex, ethora-core, keygen-ce |
 | A folder volume given as a variable default (`${DATA:-./metadata}`) or as `name/sub` becomes a named volume | datalens, backrest |
 | `${username:N}` is mapped like `${username}` | cakephp |
+| A service's compose `user:` is kept (needs Crabploy's `user` key) | 39 templates, for example vikunja |
+| A compose `start_period` of a minute or more, or a known slow image, sets `health_timeout` (needs Crabploy's `health_timeout` key) | 67 templates, for example rocketchat |
+| Versioned `bitnami/*` images, which Docker Hub no longer serves, become `bitnamilegacy/*`; Bitnami's MongoDB is recognised as a database | rocketchat |
 
 ## Still partial or manual after conversion
 
