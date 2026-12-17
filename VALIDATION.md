@@ -10,6 +10,8 @@ hostnames, optional inputs are left out, secrets are generated, nothing is sent 
 Passing a dry run means the file is accepted. It does **not** mean the template works: see DEPLOY-RESULTS.md for what was
 really deployed.
 
+**Crabploy ADR 0033 (2026-12-18: `publish`, no env name lists, `build` shorthand):** `noray-go` moved from `ports` to `publish`; the converter writes none of the deprecated keys (`ports`, `env = [...]`, `env_names_from`, `dockerfile`, `build_args`, `server`, `build_where`). Database services of multi-service templates get their values through their own `env` tables, so the rule that they no longer receive the app's `.env` keys changes nothing for them.
+
 ## What changed in the converter (2026-12-18)
 
 | Fix | Templates it unblocked |

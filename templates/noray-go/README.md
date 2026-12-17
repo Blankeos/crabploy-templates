@@ -57,7 +57,7 @@ The metrics port (8891) is not published. Other apps on the server can reach it 
 - **Crabploy does not proxy these ports.** Traffic goes straight to the container: no HTTPS, no logs, no rate limits.
 - **Preview deployments run without the ports**, because the real service owns them.
 
-More in the Crabploy guide to [game servers and other published ports](https://crabploy-docs.carloantonioct.workers.dev/game-servers).
+More in the Crabploy guide to [game servers and other published ports](https://crabploy.carloantonioct.workers.dev/game-servers).
 
 ## Inputs
 
