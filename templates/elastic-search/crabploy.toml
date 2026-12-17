@@ -1,0 +1,50 @@
+# elastic-search: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "elastic-search"
+
+[services.elasticsearch]
+image = "docker.elastic.co/elasticsearch/elasticsearch:9.5.3"
+volumes = [ "es_data:/usr/share/elasticsearch/data" ]
+domain = "${API_DOMAIN}"
+port = 9200
+health = "/"
+
+[services.elasticsearch.env]
+ELASTIC_PASSWORD = "${ELASTIC_PASSWORD}"
+"discovery.type" = "single-node"
+"xpack.security.enabled" = "true"
+"xpack.security.http.ssl.enabled" = "false"
+"node.store.allow_mmap" = "false"
+"xpack.ml.enabled" = "false"
+ES_JAVA_OPTS = "-Xms512m -Xmx512m"
+
+[services.kibana]
+image = "docker.elastic.co/kibana/kibana:9.5.3"
+depends_on = [ "setup" ]
+volumes = [ "kibana_data:/usr/share/kibana/data" ]
+domain = "${DOMAIN}"
+port = 5601
+health = "/"
+
+[services.kibana.env]
+ELASTICSEARCH_HOSTS = "http://elasticsearch:9200"
+ELASTICSEARCH_USERNAME = "kibana_system"
+ELASTICSEARCH_PASSWORD = "${KIBANA_PASSWORD}"
+ELASTICSEARCH_PUBLICBASEURL = "https://${API_DOMAIN}"
+SERVER_PUBLICBASEURL = "https://${DOMAIN}"
+XPACK_SECURITY_SECURECOOKIES = "true"
+XPACK_SECURITY_ENCRYPTIONKEY = "${KIBANA_SECURITY_ENCRYPTION_KEY}"
+XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY = "${KIBANA_SAVED_OBJECTS_ENCRYPTION_KEY}"
+XPACK_REPORTING_ENCRYPTIONKEY = "${KIBANA_REPORTING_ENCRYPTION_KEY}"
+
+[services.setup]
+image = "docker.elastic.co/elasticsearch/elasticsearch:9.5.3"
+command = [ "bash", "-c", "echo \"Setting kibana_system password\"\n\nescaped_password=\"$$(printf '%s' \"$$KIBANA_PASSWORD\" | sed 's/\\\\/\\\\\\\\/g; s/\"/\\\\\"/g')\"\n\nuntil curl -fsS \\\n  -X POST \\\n  -u \"elastic:$$ELASTIC_PASSWORD\" \\\n  -H \"Content-Type: application/json\" \\\n  http://elasticsearch:9200/_security/user/kibana_system/_password \\\n  --data-binary \"{\\\"password\\\":\\\"$$escaped_password\\\"}\" \\\n  | grep -q \"^{}\"\ndo\n  sleep 5\ndone\n\necho \"kibana_system password configured\"\n" ]
+depends_on = [ "elasticsearch" ]
+port = 9200
+kind = "database"
+health = "tcp"
+
+[services.setup.env]
+ELASTIC_PASSWORD = "${ELASTIC_PASSWORD}"
+KIBANA_PASSWORD = "${KIBANA_PASSWORD}"
+

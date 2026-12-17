@@ -1,0 +1,56 @@
+# cypht: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "cypht"
+
+[services.cypht]
+image = "cypht/cypht:2.13.0"
+depends_on = [ "cypht-db", "cypht-redis" ]
+volumes = [ "cypht-attachments:/var/lib/hm3/attachments" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.cypht.env]
+AUTH_USERNAME = "admin"
+AUTH_PASSWORD = "${ADMIN_PASSWORD}"
+ADMIN_USERS = "admin"
+AUTH_TYPE = "DB"
+USER_CONFIG_TYPE = "DB"
+DB_CONNECTION_TYPE = "host"
+DB_DRIVER = "mysql"
+DB_HOST = "cypht-db"
+DB_PORT = "3306"
+DB_NAME = "cypht"
+DB_USER = "cypht"
+DB_PASS = "${DB_PASSWORD}"
+SESSION_TYPE = "REDIS"
+ENABLE_REDIS = "true"
+REDIS_SERVER = "cypht-redis"
+REDIS_PORT = "6379"
+REDIS_PASS = "${REDIS_PASSWORD}"
+ENABLE_MEMCACHED = "false"
+ENCRYPT_LOCAL_STORAGE = "true"
+
+[services.cypht-db]
+image = "mariadb:10.11"
+volumes = [ "cypht-db:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.cypht-db.env]
+MARIADB_DATABASE = "cypht"
+MARIADB_USER = "cypht"
+MARIADB_PASSWORD = "${DB_PASSWORD}"
+MARIADB_RANDOM_ROOT_PASSWORD = "yes"
+
+[services.cypht-redis]
+image = "redis:7-alpine"
+command = [ "sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --appendonly yes --maxmemory 256mb --maxmemory-policy volatile-lru" ]
+volumes = [ "cypht-redis:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.cypht-redis.env]
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+

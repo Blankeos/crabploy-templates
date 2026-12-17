@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+COOKIE_SECRET = "hash:64"
+CORE_SECRET = "hash:64"
+ASSETS_SECRET = "hash:64"
+

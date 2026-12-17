@@ -1,0 +1,7 @@
+{
+  "id": "life-console",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/life-console"
+  }
+}

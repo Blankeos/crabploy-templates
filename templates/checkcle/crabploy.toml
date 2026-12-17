@@ -1,0 +1,8 @@
+# checkcle: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "checkcle"
+image = "operacle/checkcle:latest"
+volumes = [ "checkcle-data:/mnt/pb_data" ]
+domain = "${DOMAIN}"
+port = 8090
+health = "tcp"
+

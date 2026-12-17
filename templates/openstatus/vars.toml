@@ -1,0 +1,13 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.STATUS_PAGE_DOMAIN]
+description = "Public hostname for status_page_domain (DNS must point at the server)"
+required = true
+
+[generate]
+AUTH_SECRET = "base64:32"
+CRON_SECRET = "password:32"
+SUPER_ADMIN_TOKEN = "password:32"
+

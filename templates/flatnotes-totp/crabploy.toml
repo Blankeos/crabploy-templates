@@ -1,0 +1,18 @@
+# flatnotes-totp: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "flatnotes-totp"
+image = "dullage/flatnotes:latest"
+volumes = [ "flatnotes-data:/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+PUID = "1000"
+PGID = "1000"
+FLATNOTES_AUTH_TYPE = "totp"
+FLATNOTES_USERNAME = "admin"
+FLATNOTES_PASSWORD = "${PASSWORD}"
+FLATNOTES_SECRET_KEY = "${SECRET_KEY}"
+FLATNOTES_TOTP_KEY = "${TOTP_KEY}"
+FLATNOTES_SESSION_EXPIRY_DAYS = "30"
+

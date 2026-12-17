@@ -1,0 +1,7 @@
+{
+  "id": "flower",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/flower"
+  }
+}

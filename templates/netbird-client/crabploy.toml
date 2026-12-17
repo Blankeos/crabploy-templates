@@ -1,0 +1,9 @@
+# netbird-client: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "netbird-client"
+image = "netbirdio/netbird:0.83.2"
+volumes = [ "client_state:/var/lib/netbird" ]
+
+[env]
+NB_HOSTNAME = "netbird-client"
+NB_DISABLE_CUSTOM_ROUTING = "true"
+

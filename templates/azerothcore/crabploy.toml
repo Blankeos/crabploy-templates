@@ -1,0 +1,69 @@
+# azerothcore: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "azerothcore"
+
+[services.azerothcore-database]
+image = "mysql:8.4.11"
+volumes = [ "azerothcore-database:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.azerothcore-database.env]
+MYSQL_ROOT_PASSWORD = "${MYSQL_ROOT_PASSWORD}"
+
+[services.azerothcore-db-import]
+image = "acore/ac-wotlk-db-import:17.0.0-dev"
+depends_on = [ "azerothcore-database" ]
+volumes = [ "azerothcore-config:/azerothcore/env/dist/etc", "azerothcore-logs:/azerothcore/env/dist/logs" ]
+
+[services.azerothcore-db-import.env]
+AC_DATA_DIR = "/azerothcore/env/dist/data"
+AC_LOGS_DIR = "/azerothcore/env/dist/logs"
+AC_LOGIN_DATABASE_INFO = "azerothcore-database;3306;root;${MYSQL_ROOT_PASSWORD};acore_auth"
+AC_WORLD_DATABASE_INFO = "azerothcore-database;3306;root;${MYSQL_ROOT_PASSWORD};acore_world"
+AC_CHARACTER_DATABASE_INFO = "azerothcore-database;3306;root;${MYSQL_ROOT_PASSWORD};acore_characters"
+
+[services.azerothcore-client-data]
+image = "acore/ac-wotlk-client-data:17.0.0-dev"
+volumes = [ "azerothcore-client-data:/azerothcore/env/dist/data" ]
+depends_on = [ "azerothcore-database", "azerothcore-realm-config" ]
+
+[services.azerothcore-realm-config]
+image = "mysql:8.4.11"
+entrypoint = [ "/bin/sh", "-c" ]
+command = [ "mysql --host=azerothcore-database --user=root --execute=\"UPDATE acore_auth.realmlist SET name = 'AzerothCore', address = '$${REALM_ADDRESS}', localAddress = '127.0.0.1', localSubnetMask = '255.255.255.0', port = 8085 WHERE id = 1;\"" ]
+depends_on = [ "azerothcore-database", "azerothcore-db-import" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.azerothcore-realm-config.env]
+MYSQL_PWD = "${MYSQL_ROOT_PASSWORD}"
+REALM_ADDRESS = "${DOMAIN}"
+
+[services.azerothcore-auth]
+image = "acore/ac-wotlk-authserver:17.0.0-dev"
+depends_on = [ "azerothcore-realm-config" ]
+volumes = [ "azerothcore-config:/azerothcore/env/dist/etc", "azerothcore-logs:/azerothcore/env/dist/logs" ]
+port = 3724
+health = "tcp"
+
+[services.azerothcore-auth.env]
+AC_LOGS_DIR = "/azerothcore/env/dist/logs"
+AC_TEMP_DIR = "/azerothcore/env/dist/temp"
+AC_LOGIN_DATABASE_INFO = "azerothcore-database;3306;root;${MYSQL_ROOT_PASSWORD};acore_auth"
+
+[services.azerothcore]
+image = "acore/ac-wotlk-worldserver:17.0.0-dev"
+depends_on = [ "azerothcore-realm-config", "azerothcore-client-data" ]
+volumes = [ "azerothcore-config:/azerothcore/env/dist/etc", "azerothcore-logs:/azerothcore/env/dist/logs", "azerothcore-client-data:/azerothcore/env/dist/data:ro" ]
+port = 8085
+health = "tcp"
+
+[services.azerothcore.env]
+AC_DATA_DIR = "/azerothcore/env/dist/data"
+AC_LOGS_DIR = "/azerothcore/env/dist/logs"
+AC_LOGIN_DATABASE_INFO = "azerothcore-database;3306;root;${MYSQL_ROOT_PASSWORD};acore_auth"
+AC_WORLD_DATABASE_INFO = "azerothcore-database;3306;root;${MYSQL_ROOT_PASSWORD};acore_world"
+AC_CHARACTER_DATABASE_INFO = "azerothcore-database;3306;root;${MYSQL_ROOT_PASSWORD};acore_characters"
+

@@ -1,0 +1,8 @@
+# owncast: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "owncast"
+image = "owncast/owncast:latest"
+volumes = [ "owncast-data:/app/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+

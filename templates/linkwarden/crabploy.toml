@@ -1,0 +1,28 @@
+# linkwarden: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "linkwarden"
+
+[services.linkwarden]
+image = "ghcr.io/linkwarden/linkwarden:v2.9.3"
+depends_on = [ "postgres" ]
+volumes = [ "linkwarden-data:/data/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/"
+
+[services.linkwarden.env]
+NEXTAUTH_SECRET = "${NEXT_SECRET}"
+NEXTAUTH_URL = "https://${DOMAIN}/api/v1/auth"
+DATABASE_URL = "postgresql://linkwarden:${POSTGRES_PASSWORD}@postgres:5432/linkwarden"
+
+[services.postgres]
+image = "postgres:17-alpine"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "linkwarden"
+POSTGRES_DB = "linkwarden"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+

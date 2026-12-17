@@ -1,0 +1,200 @@
+# puppetflow: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "puppetflow"
+
+[services.puppetflow]
+image = "ghcr.io/puppetflow/puppetflow:v2026.11.7"
+depends_on = [ "migrate", "pinokio", "stream-server" ]
+volumes = [ "puppetflow-framework:/app/storage", "puppetflow-execution:/app/data/execution", "puppetflow-uploads:/app/data/storage" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "/up"
+
+[services.puppetflow.env]
+APP_ENV = "production"
+LOG_STACK = "single,stderr"
+LANG = "C.UTF-8"
+LANGUAGE = "en-US"
+CONNECTION_TIMEOUT_MS = "60000000"
+APP_URL = "https://${DOMAIN}"
+APP_KEY = "${APP_KEY}"
+APP_QUEUES_COUNTER = "2"
+DB_CONNECTION = "sqlite"
+DB_DATABASE = "/app/storage/database.sqlite"
+REDIS_HOST = "redis"
+REDIS_PORT = "6379"
+PINOKIO_HOST = "pinokio"
+PINOKIO_PORT = "3000"
+PINOKIO_TOKEN = "${PINOKIO_TOKEN}"
+RUNNER_API_INTERNAL_URL = "http://puppetflow:8000/api/internal/runner"
+BROWSER_STREAM_INTERNAL_URL = "http://stream-server:6080"
+BROWSER_STREAM_PUBLIC_URL = "https://${STREAM_DOMAIN}"
+BROWSER_STREAM_ALLOWED_ORIGINS = "https://${DOMAIN}"
+BROWSER_STREAM_SECRET = "${BROWSER_STREAM_SECRET}"
+
+[services.migrate]
+image = "ghcr.io/puppetflow/puppetflow:v2026.11.7"
+command = [ "php", "artisan", "migrate", "--force" ]
+depends_on = [ "init-volumes" ]
+volumes = [ "puppetflow-framework:/app/storage" ]
+
+[services.migrate.env]
+APP_ENV = "production"
+LOG_STACK = "single,stderr"
+LANG = "C.UTF-8"
+LANGUAGE = "en-US"
+CONNECTION_TIMEOUT_MS = "60000000"
+APP_URL = "https://${DOMAIN}"
+APP_KEY = "${APP_KEY}"
+APP_QUEUES_COUNTER = "2"
+DB_CONNECTION = "sqlite"
+DB_DATABASE = "/app/storage/database.sqlite"
+REDIS_HOST = "redis"
+REDIS_PORT = "6379"
+PINOKIO_HOST = "pinokio"
+PINOKIO_PORT = "3000"
+PINOKIO_TOKEN = "${PINOKIO_TOKEN}"
+RUNNER_API_INTERNAL_URL = "http://puppetflow:8000/api/internal/runner"
+BROWSER_STREAM_INTERNAL_URL = "http://stream-server:6080"
+BROWSER_STREAM_PUBLIC_URL = "https://${STREAM_DOMAIN}"
+BROWSER_STREAM_ALLOWED_ORIGINS = "https://${DOMAIN}"
+BROWSER_STREAM_SECRET = "${BROWSER_STREAM_SECRET}"
+
+[services.queue-1]
+image = "ghcr.io/puppetflow/puppetflow:v2026.11.7"
+command = [ "php", "artisan", "queue:work", "--queue=1", "--tries=1", "--timeout=630", "--sleep=3", "--max-jobs=500", "--max-time=3600" ]
+depends_on = [ "migrate", "stream-server" ]
+volumes = [ "puppetflow-framework:/app/storage", "puppetflow-execution:/app/data/execution", "puppetflow-uploads:/app/data/storage" ]
+
+[services.queue-1.env]
+APP_ENV = "production"
+LOG_STACK = "single,stderr"
+LANG = "C.UTF-8"
+LANGUAGE = "en-US"
+CONNECTION_TIMEOUT_MS = "60000000"
+APP_URL = "https://${DOMAIN}"
+APP_KEY = "${APP_KEY}"
+APP_QUEUES_COUNTER = "2"
+DB_CONNECTION = "sqlite"
+DB_DATABASE = "/app/storage/database.sqlite"
+REDIS_HOST = "redis"
+REDIS_PORT = "6379"
+PINOKIO_HOST = "pinokio"
+PINOKIO_PORT = "3000"
+PINOKIO_TOKEN = "${PINOKIO_TOKEN}"
+RUNNER_API_INTERNAL_URL = "http://puppetflow:8000/api/internal/runner"
+BROWSER_STREAM_INTERNAL_URL = "http://stream-server:6080"
+BROWSER_STREAM_PUBLIC_URL = "https://${STREAM_DOMAIN}"
+BROWSER_STREAM_ALLOWED_ORIGINS = "https://${DOMAIN}"
+BROWSER_STREAM_SECRET = "${BROWSER_STREAM_SECRET}"
+
+[services.queue-2]
+image = "ghcr.io/puppetflow/puppetflow:v2026.11.7"
+command = [ "php", "artisan", "queue:work", "--queue=2", "--tries=1", "--timeout=630", "--sleep=3", "--max-jobs=500", "--max-time=3600" ]
+depends_on = [ "migrate", "stream-server" ]
+volumes = [ "puppetflow-framework:/app/storage", "puppetflow-execution:/app/data/execution", "puppetflow-uploads:/app/data/storage" ]
+
+[services.queue-2.env]
+APP_ENV = "production"
+LOG_STACK = "single,stderr"
+LANG = "C.UTF-8"
+LANGUAGE = "en-US"
+CONNECTION_TIMEOUT_MS = "60000000"
+APP_URL = "https://${DOMAIN}"
+APP_KEY = "${APP_KEY}"
+APP_QUEUES_COUNTER = "2"
+DB_CONNECTION = "sqlite"
+DB_DATABASE = "/app/storage/database.sqlite"
+REDIS_HOST = "redis"
+REDIS_PORT = "6379"
+PINOKIO_HOST = "pinokio"
+PINOKIO_PORT = "3000"
+PINOKIO_TOKEN = "${PINOKIO_TOKEN}"
+RUNNER_API_INTERNAL_URL = "http://puppetflow:8000/api/internal/runner"
+BROWSER_STREAM_INTERNAL_URL = "http://stream-server:6080"
+BROWSER_STREAM_PUBLIC_URL = "https://${STREAM_DOMAIN}"
+BROWSER_STREAM_ALLOWED_ORIGINS = "https://${DOMAIN}"
+BROWSER_STREAM_SECRET = "${BROWSER_STREAM_SECRET}"
+
+[services.scheduler]
+image = "ghcr.io/puppetflow/puppetflow:v2026.11.7"
+command = [ "php", "artisan", "schedule:work" ]
+depends_on = [ "migrate" ]
+volumes = [ "puppetflow-framework:/app/storage", "puppetflow-execution:/app/data/execution", "puppetflow-uploads:/app/data/storage" ]
+
+[services.scheduler.env]
+APP_ENV = "production"
+LOG_STACK = "single,stderr"
+LANG = "C.UTF-8"
+LANGUAGE = "en-US"
+CONNECTION_TIMEOUT_MS = "60000000"
+APP_URL = "https://${DOMAIN}"
+APP_KEY = "${APP_KEY}"
+APP_QUEUES_COUNTER = "2"
+DB_CONNECTION = "sqlite"
+DB_DATABASE = "/app/storage/database.sqlite"
+REDIS_HOST = "redis"
+REDIS_PORT = "6379"
+PINOKIO_HOST = "pinokio"
+PINOKIO_PORT = "3000"
+PINOKIO_TOKEN = "${PINOKIO_TOKEN}"
+RUNNER_API_INTERNAL_URL = "http://puppetflow:8000/api/internal/runner"
+BROWSER_STREAM_INTERNAL_URL = "http://stream-server:6080"
+BROWSER_STREAM_PUBLIC_URL = "https://${STREAM_DOMAIN}"
+BROWSER_STREAM_ALLOWED_ORIGINS = "https://${DOMAIN}"
+BROWSER_STREAM_SECRET = "${BROWSER_STREAM_SECRET}"
+
+[services.stream-server]
+image = "ghcr.io/puppetflow/puppetflow-stream-server:v2026.11.7"
+depends_on = [ "redis" ]
+domain = "${STREAM_DOMAIN}"
+port = 6080
+health = "tcp"
+
+[services.stream-server.env]
+APP_ENV = "production"
+LOG_STACK = "single,stderr"
+LANG = "C.UTF-8"
+LANGUAGE = "en-US"
+CONNECTION_TIMEOUT_MS = "60000000"
+APP_URL = "https://${DOMAIN}"
+APP_KEY = "${APP_KEY}"
+APP_QUEUES_COUNTER = "2"
+DB_CONNECTION = "sqlite"
+DB_DATABASE = "/app/storage/database.sqlite"
+REDIS_HOST = "redis"
+REDIS_PORT = "6379"
+PINOKIO_HOST = "pinokio"
+PINOKIO_PORT = "3000"
+PINOKIO_TOKEN = "${PINOKIO_TOKEN}"
+RUNNER_API_INTERNAL_URL = "http://puppetflow:8000/api/internal/runner"
+BROWSER_STREAM_INTERNAL_URL = "http://stream-server:6080"
+BROWSER_STREAM_PUBLIC_URL = "https://${STREAM_DOMAIN}"
+BROWSER_STREAM_ALLOWED_ORIGINS = "https://${DOMAIN}"
+BROWSER_STREAM_SECRET = "${BROWSER_STREAM_SECRET}"
+
+[services.init-volumes]
+image = "busybox:1.37.0"
+command = [ "sh", "-c", "touch /framework/database.sqlite && chown -R 33:33 /framework /execution /uploads /browsers" ]
+volumes = [ "puppetflow-framework:/framework", "puppetflow-execution:/execution", "puppetflow-uploads:/uploads", "pinokio-downloads:/browsers" ]
+depends_on = [ "redis" ]
+
+[services.pinokio]
+image = "ghcr.io/puppetflow/pinokio:v2026.11.1"
+depends_on = [ "init-volumes" ]
+volumes = [ "puppetflow-execution:/app/data/execution", "pinokio-downloads:/opt/browsers" ]
+
+[services.pinokio.env]
+TOKEN = "${PINOKIO_TOKEN}"
+HOME = "/tmp"
+XDG_CONFIG_HOME = "/tmp/.config"
+XDG_CACHE_HOME = "/tmp/.cache"
+LANG = "C.UTF-8"
+LANGUAGE = "en-US"
+
+[services.redis]
+image = "redis:8.2.1-alpine"
+command = [ "redis-server", "--save", "", "--appendonly", "no" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

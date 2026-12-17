@@ -1,0 +1,7 @@
+{
+  "id": "misaka-danmu-server",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/misaka-danmu-server"
+  }
+}

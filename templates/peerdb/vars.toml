@@ -1,0 +1,18 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.TEMPORAL_CLIENT_CERT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TEMPORAL_CLIENT_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+PEERDB_PASSWORD = "password:32"
+POSTGRES_PASSWORD = "password:32"
+MINIO_ROOT_PASSWORD = "password:32"
+NEXTAUTH_SECRET = "password:32"
+

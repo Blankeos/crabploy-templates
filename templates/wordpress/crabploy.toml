@@ -1,0 +1,31 @@
+# wordpress: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "wordpress"
+
+[services.wordpress]
+image = "wordpress:latest"
+depends_on = [ "wp_db" ]
+volumes = [ "wp_app:/var/www/html", "./files/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.wordpress.env]
+WORDPRESS_DB_HOST = "wp_db"
+WORDPRESS_DB_NAME = "wordpress"
+WORDPRESS_DB_USER = "root"
+WORDPRESS_DB_PASSWORD = "${DB_PASSWORD}"
+WORDPRESS_DEBUG = "0"
+WP_DOMAIN = "${DOMAIN}"
+WORDPRESS_CONFIG_EXTRA = "define('WP_MEMORY_LIMIT', '256M');\ndefine('DISALLOW_FILE_EDIT', true);\n"
+
+[services.wp_db]
+image = "mysql:8.4"
+volumes = [ "wp_data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.wp_db.env]
+MYSQL_ROOT_PASSWORD = "${DB_PASSWORD}"
+MYSQL_DATABASE = "wordpress"
+

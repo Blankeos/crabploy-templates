@@ -1,0 +1,7 @@
+{
+  "id": "emby",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/emby"
+  }
+}

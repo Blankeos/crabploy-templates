@@ -1,0 +1,7 @@
+{
+  "id": "octoprint",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/octoprint"
+  }
+}

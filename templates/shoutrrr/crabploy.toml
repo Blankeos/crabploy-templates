@@ -1,0 +1,33 @@
+# shoutrrr: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "shoutrrr"
+image = "ghcr.io/coollabsio/shoutrrr:1.5.4"
+volumes = [ "shoutrrr-storage:/var/www/html/storage", "shoutrrr-sqlite:/var/www/html/database/sqlite" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "/up"
+
+[env]
+APP_ENV = "production"
+APP_DEBUG = "false"
+APP_KEY = "${APP_KEY}"
+APP_URL = "https://${DOMAIN}"
+SELF_HOSTED = "true"
+TRUSTED_PROXIES = "${TRUSTED_PROXIES:-*}"
+OCTANE_SERVER = "frankenphp"
+OCTANE_HTTPS = "false"
+SESSION_SECURE_COOKIE = "false"
+DB_CONNECTION = "${DB_CONNECTION:-sqlite}"
+DB_DATABASE = "${DB_DATABASE:-/var/www/html/database/sqlite/database.sqlite}"
+CACHE_STORE = "${CACHE_STORE:-database}"
+QUEUE_CONNECTION = "${QUEUE_CONNECTION:-database}"
+SESSION_DRIVER = "${SESSION_DRIVER:-database}"
+FILESYSTEM_DISK = "${FILESYSTEM_DISK:-public}"
+MAIL_MAILER = "log"
+LOG_CHANNEL = "${LOG_CHANNEL:-stderr}"
+LOG_LEVEL = "${LOG_LEVEL:-info}"
+INSTANCE_REGISTRATIONS_ENABLED = "false"
+QUEUE_WORKER_ENABLED = "${QUEUE_WORKER_ENABLED:-true}"
+QUEUE_WORKER_COUNT = "${QUEUE_WORKER_COUNT:-1}"
+SCHEDULER_ENABLED = "${SCHEDULER_ENABLED:-true}"
+INERTIA_SSR_ENABLED = "${INERTIA_SSR_ENABLED:-false}"
+

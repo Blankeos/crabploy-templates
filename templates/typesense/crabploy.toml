@@ -1,0 +1,13 @@
+# typesense: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "typesense"
+image = "typesense/typesense:29.0"
+volumes = [ "typesense-data:/data" ]
+domain = "${DOMAIN}"
+port = 8108
+health = "tcp"
+
+[env]
+TYPESENSE_API_KEY = "${API_KEY}"
+TYPESENSE_ENABLE_CORS = "true"
+TYPESENSE_DATA_DIR = "/data"
+

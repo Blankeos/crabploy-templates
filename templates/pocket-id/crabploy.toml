@@ -1,0 +1,13 @@
+# pocket-id: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "pocket-id"
+image = "pocketid/pocket-id:v2.14.0"
+volumes = [ "pocket-id-data:/app/data" ]
+domain = "${DOMAIN}"
+port = 1411
+health = "tcp"
+
+[env]
+APP_URL = "https://${DOMAIN}"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+TRUST_PROXY = "true"
+

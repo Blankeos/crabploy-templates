@@ -1,0 +1,8 @@
+# grafana: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "grafana"
+image = "grafana/grafana-enterprise:12.4"
+volumes = [ "grafana-storage:/var/lib/grafana" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+

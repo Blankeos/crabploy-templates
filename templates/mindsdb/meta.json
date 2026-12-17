@@ -1,0 +1,7 @@
+{
+  "id": "mindsdb",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/mindsdb"
+  }
+}

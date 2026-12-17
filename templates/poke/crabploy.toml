@@ -1,0 +1,7 @@
+# poke: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "poke"
+image = "codeberg.org/poketube/poke:amd64"
+domain = "${DOMAIN}"
+port = 6003
+health = "tcp"
+

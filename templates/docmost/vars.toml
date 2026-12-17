@@ -1,0 +1,8 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password"
+APP_SECRET = "password"
+

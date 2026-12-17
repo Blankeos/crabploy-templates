@@ -1,0 +1,15 @@
+# weaviate: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "weaviate"
+image = "semitechnologies/weaviate:1.41.0"
+volumes = [ "weaviate-data:/var/lib/weaviate" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+QUERY_DEFAULTS_LIMIT = "25"
+AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED = "true"
+PERSISTENCE_DATA_PATH = "/var/lib/weaviate"
+DEFAULT_VECTORIZER_MODULE = "none"
+CLUSTER_HOSTNAME = "node1"
+

@@ -1,0 +1,7 @@
+{
+  "id": "commento",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/commento"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pocketbase",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/pocketbase"
+  }
+}

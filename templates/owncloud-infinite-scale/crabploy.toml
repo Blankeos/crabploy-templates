@@ -1,0 +1,31 @@
+# owncloud-infinite-scale: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "owncloud-infinite-scale"
+
+[services.gateway]
+image = "nginx:1.27-alpine"
+depends_on = [ "owncloud-infinite-scale" ]
+volumes = [ "./files/etc/nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf:ro" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.owncloud-infinite-scale]
+image = "owncloud/ocis:8.0.3"
+entrypoint = [ "/bin/sh" ]
+command = [ "-c", "ocis init --insecure yes || true; ocis server" ]
+volumes = [ "owncloud-infinite-scale-config:/etc/ocis", "owncloud-infinite-scale-data:/var/lib/ocis", "owncloud-infinite-scale-thumbnails:/var/lib/ocis-thumbnails" ]
+port = 9200
+health = "tcp"
+
+[services.owncloud-infinite-scale.env]
+OCIS_URL = "https://${DOMAIN}"
+OCIS_LOG_LEVEL = "info"
+OCIS_INSECURE = "true"
+PROXY_TLS = "false"
+PROXY_HTTP_ADDR = "0.0.0.0:9200"
+IDM_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+SETTINGS_GRPC_ADDR = "0.0.0.0:9191"
+GATEWAY_GRPC_ADDR = "0.0.0.0:9142"
+STORAGE_USERS_DATA_GATEWAY_URL = "http://owncloud-infinite-scale:9200/data"
+THUMBNAILS_FILESYSTEMSTORAGE_ROOT = "/var/lib/ocis-thumbnails"
+

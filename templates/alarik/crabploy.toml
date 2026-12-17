@@ -1,0 +1,30 @@
+# alarik: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "alarik"
+
+[services.alarik]
+image = "ghcr.io/achtungsoftware/alarik:latest"
+volumes = [ "alarik-storage:/app/Storage" ]
+domain = "${API_DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.alarik.env]
+API_BASE_URL = "https://${API_DOMAIN}"
+CONSOLE_BASE_URL = "https://${DOMAIN}"
+ADMIN_USERNAME = "alarik"
+ADMIN_PASSWORD = "${INLINE_PASSWORD_16}"
+JWT = "${INLINE_BASE64_64}"
+ALLOW_ACCOUNT_CREATION = "false"
+
+[services.console]
+image = "ghcr.io/achtungsoftware/alarik-console:latest"
+depends_on = [ "alarik" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.console.env]
+NUXT_PUBLIC_API_BASE_URL = "https://${API_DOMAIN}"
+NUXT_PUBLIC_CONSOLE_BASE_URL = "https://${DOMAIN}"
+NUXT_PUBLIC_ALLOW_ACCOUNT_CREATION = "false"
+

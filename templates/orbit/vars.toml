@@ -1,0 +1,14 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.STORAGE_DOMAIN]
+description = "Public hostname for storage_domain (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:48"
+MINIO_PASSWORD = "password:48"
+AUTH_SECRET = "password:64"
+CRON_SECRET = "password:64"
+

@@ -1,0 +1,7 @@
+{
+  "id": "uptimy-agent",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/uptimy-agent"
+  }
+}

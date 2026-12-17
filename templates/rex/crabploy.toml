@@ -1,0 +1,12 @@
+# rex: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "rex"
+
+[services.rex]
+image = "ghcr.io/debridmediamanager/rex:0.7.0"
+volumes = [ "rex-config:/config" ]
+
+[services.rex-addons]
+image = "ghcr.io/debridmediamanager/rex-addons:0.12.2"
+depends_on = [ "rex" ]
+volumes = [ "rex-addons-data:/data" ]
+

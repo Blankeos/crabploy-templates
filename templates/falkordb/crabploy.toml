@@ -1,0 +1,24 @@
+# falkordb: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "falkordb"
+image = "falkordb/falkordb:v4.20.4-alpine"
+volumes = [ "falkordb_data:/var/lib/falkordb/data", "falkordb_browser_data:/app/.data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+REDIS_ARGS = "--requirepass ${FALKORDB_PASSWORD} --appendonly yes"
+FALKORDB_ARGS = "MAX_QUEUED_QUERIES 25 TIMEOUT 1000 RESULTSET_SIZE 10000 IMPORT_FOLDER /app/.data/import"
+FALKORDB_PASSWORD = "${FALKORDB_PASSWORD}"
+AUTH_URL = "https://${DOMAIN}"
+AUTH_SECRET = "${AUTH_SECRET}"
+NEXTAUTH_URL = "https://${DOMAIN}"
+NEXTAUTH_SECRET = "${AUTH_SECRET}"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+ALLOWED_ORIGINS = "https://${DOMAIN}"
+TRUST_PROXY_HEADERS = "true"
+CSV_STORAGE = "local"
+CSV_LOCAL_TEMP_DIR = "/app/.data/import"
+CSV_LOCAL_LOAD_URI_MODE = "file"
+API_TOKEN_STORAGE_PATH = "/app/.data/api_tokens.json"
+

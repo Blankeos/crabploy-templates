@@ -1,0 +1,12 @@
+# dbgate: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "dbgate"
+image = "dbgate/dbgate:7.3.6"
+volumes = [ "dbgate_data:/root/.dbgate" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+LOGIN = "admin"
+PASSWORD = "${DBGATE_PASSWORD}"
+

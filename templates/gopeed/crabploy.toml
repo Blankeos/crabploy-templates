@@ -1,0 +1,13 @@
+# gopeed: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "gopeed"
+image = "liwei2633/gopeed:v2.0.0"
+volumes = [ "gopeed-downloads:/app/Downloads", "gopeed-storage:/app/storage" ]
+domain = "${DOMAIN}"
+port = 9999
+health = "tcp"
+
+[env]
+GOPEED_USERNAME = "admin"
+GOPEED_PASSWORD = "${GOPEED_PASSWORD}"
+GOPEED_WHITEDOWNLOADDIRS = "/app/Downloads,/app/Downloads/*"
+

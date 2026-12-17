@@ -1,0 +1,7 @@
+{
+  "id": "wanderer",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/wanderer"
+  }
+}

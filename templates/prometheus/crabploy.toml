@@ -1,0 +1,9 @@
+# prometheus: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "prometheus"
+image = "prom/prometheus:latest"
+command = [ "--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--web.console.libraries=/usr/share/prometheus/console_libraries", "--web.console.templates=/usr/share/prometheus/consoles", "--web.enable-lifecycle" ]
+volumes = [ "./files/prometheus.yml:/etc/prometheus/prometheus.yml", "prometheus-data:/prometheus" ]
+domain = "${DOMAIN}"
+port = 9090
+health = "tcp"
+

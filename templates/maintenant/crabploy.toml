@@ -1,0 +1,26 @@
+# maintenant: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "maintenant"
+
+[services.maintenant]
+image = "nginxinc/nginx-unprivileged:1.29-alpine"
+entrypoint = [ "/bin/sh", "-c", "printf '%s:{PLAIN}%s\\n' \"$$AUTH_USER\" \"$$AUTH_PASSWORD\" > /tmp/htpasswd && exec nginx -g 'daemon off;'" ]
+depends_on = [ "maintenant-app" ]
+volumes = [ "./files/default.conf:/etc/nginx/conf.d/default.conf:ro" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.maintenant.env]
+AUTH_USER = "admin"
+AUTH_PASSWORD = "${AUTH_PASSWORD}"
+
+[services.maintenant-app]
+image = "ghcr.io/kolapsis/maintenant:1.10.1"
+volumes = [ "maintenant-data:/data", "proc:/host/proc:ro", "etc-os-release:/host/etc/os-release:ro" ]
+
+[services.maintenant-app.env]
+MAINTENANT_ADDR = "0.0.0.0:8080"
+MAINTENANT_DB = "/data/maintenant.db"
+MAINTENANT_BASE_URL = "https://${DOMAIN}"
+MAINTENANT_TRUSTED_PROXIES = "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+

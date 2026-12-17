@@ -1,0 +1,38 @@
+# zeqqat: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "zeqqat"
+
+[services.zeqqat]
+image = "ghcr.io/zeqqat/zeqqat:${ZEQQAT_VERSION:-latest}"
+depends_on = [ "postgres" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/api/health"
+
+[services.zeqqat.env]
+ZEQQAT_PUBLIC_URL = "https://${DOMAIN}"
+ZEQQAT_EDITION = "self-hosted"
+DATABASE_URL = "postgresql://zeqqat:${POSTGRES_PASSWORD}@postgres:5432/zeqqat"
+BETTER_AUTH_SECRET = "${AUTH_SECRET}"
+ZEQQAT_ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+ENABLED_AUTH_PROVIDERS = "${ENABLED_AUTH_PROVIDERS:-password}"
+GITHUB_CLIENT_ID = "${GITHUB_CLIENT_ID:-}"
+GITHUB_CLIENT_SECRET = "${GITHUB_CLIENT_SECRET:-}"
+GOOGLE_CLIENT_ID = "${GOOGLE_CLIENT_ID:-}"
+GOOGLE_CLIENT_SECRET = "${GOOGLE_CLIENT_SECRET:-}"
+MAIL_FROM = "${MAIL_FROM:-}"
+RESEND_API_KEY = "${RESEND_API_KEY:-}"
+SMTP_URL = "${SMTP_URL:-}"
+ZEQQAT_TELEMETRY = "${ZEQQAT_TELEMETRY:-1}"
+
+[services.postgres]
+image = "postgres:17-alpine"
+volumes = [ "zeqqat-postgres:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "zeqqat"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "zeqqat"
+

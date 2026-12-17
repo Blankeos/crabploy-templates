@@ -1,0 +1,15 @@
+# openseo: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "openseo"
+image = "ghcr.io/every-app/open-seo:v0.1.6"
+volumes = [ "openseo-data:/app/.wrangler" ]
+domain = "${DOMAIN}"
+port = 3001
+health = "tcp"
+
+[env]
+CLOUDFLARE_INCLUDE_PROCESS_ENV = "true"
+PORT = "3001"
+ALLOWED_HOST = "${DOMAIN}"
+AUTH_MODE = "local_noauth"
+OPENROUTER_MODEL = "openai/gpt-4o-mini"
+

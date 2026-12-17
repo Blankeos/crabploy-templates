@@ -1,0 +1,7 @@
+{
+  "id": "solidping",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/solidping"
+  }
+}

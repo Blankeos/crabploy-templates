@@ -1,0 +1,13 @@
+# docling-serve: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "docling-serve"
+image = "quay.io/docling-project/docling-serve:latest"
+volumes = [ "docling-data:/app/data" ]
+domain = "${DOMAIN}"
+port = 5001
+health = "/health"
+
+[env]
+DOCLING_SERVE_ENABLE_UI = "1"
+DOCLING_SERVE_HOST = "0.0.0.0"
+DOCLING_SERVE_PORT = "5001"
+

@@ -1,0 +1,7 @@
+{
+  "id": "my-links",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/my-links"
+  }
+}

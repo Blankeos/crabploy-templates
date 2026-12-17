@@ -1,0 +1,7 @@
+{
+  "id": "glance",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/glance"
+  }
+}

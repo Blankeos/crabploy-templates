@@ -1,0 +1,30 @@
+# letterfeed: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "letterfeed"
+
+[services.backend]
+image = "ghcr.io/leonmuscoden/letterfeed-backend:latest"
+volumes = [ "letterfeed_data:/data" ]
+
+[services.backend.env]
+LETTERFEED_APP_BASE_URL = "https://${DOMAIN}"
+LETTERFEED_BACKEND_URL = "http://backend:8000"
+LETTERFEED_DATABASE_URL = "sqlite:////data/letterfeed.db"
+LETTERFEED_SEARCH_FOLDER = "INBOX"
+LETTERFEED_MARK_AS_READ = "true"
+LETTERFEED_EMAIL_CHECK_INTERVAL = "15"
+LETTERFEED_AUTO_ADD_NEW_SENDERS = "false"
+LETTERFEED_SECRET_KEY = "${SECRET_KEY}"
+LETTERFEED_AUTH_USERNAME = "admin"
+LETTERFEED_AUTH_PASSWORD = "${AUTH_PASSWORD}"
+
+[services.frontend]
+image = "ghcr.io/leonmuscoden/letterfeed-frontend:latest"
+depends_on = [ "backend" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.frontend.env]
+LETTERFEED_APP_BASE_URL = "https://${DOMAIN}"
+LETTERFEED_BACKEND_URL = "http://backend:8000"
+

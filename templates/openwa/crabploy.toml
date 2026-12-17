@@ -1,0 +1,22 @@
+# openwa: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "openwa"
+image = "ghcr.io/rmyndharis/openwa:0.25.0"
+volumes = [ "openwa-data:/app/data" ]
+domain = "${DOMAIN}"
+port = 2785
+health = "tcp"
+
+[env]
+NODE_ENV = "production"
+PORT = "2785"
+HOME = "/tmp"
+XDG_CONFIG_HOME = "/tmp/.config"
+XDG_CACHE_HOME = "/tmp/.cache"
+ENGINE_TYPE = "whatsapp-web.js"
+AUTO_START_SESSIONS = "true"
+TZ = "UTC"
+CSP_UPGRADE_INSECURE_REQUESTS = "false"
+MCP_ENABLED = "true"
+MCP_READONLY = "true"
+ENABLE_SWAGGER = "true"
+

@@ -1,0 +1,7 @@
+{
+  "id": "homelable",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/homelable"
+  }
+}

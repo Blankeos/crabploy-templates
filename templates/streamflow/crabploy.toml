@@ -1,0 +1,14 @@
+# streamflow: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "streamflow"
+image = "streamflow-streamflow"
+volumes = [ "streamflow-db:/app/db", "streamflow-logs:/app/logs", "streamflow-uploads:/app/public/uploads" ]
+domain = "${DOMAIN}"
+port = 7575
+health = "tcp"
+
+[env]
+PORT = "7575"
+SESSION_SECRET = "${SESSION_SECRET}"
+NODE_ENV = "production"
+TZ = "Asia/Jakarta"
+

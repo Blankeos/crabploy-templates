@@ -1,0 +1,31 @@
+# invoiceplane: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "invoiceplane"
+
+[services.invoiceplane-db]
+image = "mariadb:11.4"
+volumes = [ "invoiceplane-db:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.invoiceplane-db.env]
+MARIADB_DATABASE = "invoiceplane"
+MARIADB_USER = "invoiceplane"
+MARIADB_PASSWORD = "${INLINE_PASSWORD_16}"
+MARIADB_RANDOM_ROOT_PASSWORD = "yes"
+
+[services.invoiceplane]
+image = "mhzawadi/invoiceplane:1.7.2.6"
+depends_on = [ "invoiceplane-db" ]
+volumes = [ "invoiceplane-uploads:/var/www/html/uploads" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.invoiceplane.env]
+IP_URL = "https://${DOMAIN}"
+MYSQL_HOST = "invoiceplane-db"
+MYSQL_USER = "invoiceplane"
+MYSQL_PASSWORD = "${INLINE_PASSWORD_16}"
+MYSQL_DB = "invoiceplane"
+

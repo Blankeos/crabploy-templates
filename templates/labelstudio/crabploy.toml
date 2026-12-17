@@ -1,0 +1,12 @@
+# labelstudio: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "labelstudio"
+image = "heartexlabs/label-studio:1.23.2"
+volumes = [ "labelstudio-data:/label-studio/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+LABEL_STUDIO_HOST = "https://${DOMAIN}"
+CSRF_TRUSTED_ORIGINS = "https://${DOMAIN}"
+

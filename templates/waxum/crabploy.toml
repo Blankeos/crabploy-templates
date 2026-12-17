@@ -1,0 +1,13 @@
+# waxum: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "waxum"
+image = "fdciabdul/waxum:0.13.5"
+volumes = [ "waxum_data:/app/whatsapp_sessions" ]
+domain = "${DOMAIN}"
+port = 3451
+health = "tcp"
+
+[env]
+SUPERADMIN_TOKEN = "${SUPERADMIN_TOKEN}"
+WHATSAPP_STORAGE_PATH = "/app/whatsapp_sessions"
+SQLITE_PATH = "/app/whatsapp_sessions/waxum.db"
+

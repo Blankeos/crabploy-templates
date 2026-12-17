@@ -1,0 +1,12 @@
+# maily: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "maily"
+image = "ghcr.io/stormsia/maily:0.9.1"
+volumes = [ "maily_data:/data" ]
+domain = "${DOMAIN}"
+port = 8477
+health = "tcp"
+
+[env]
+MAILY_PORT = "8477"
+MAILY_API_KEY = "${API_KEY}"
+

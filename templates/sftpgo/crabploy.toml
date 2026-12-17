@@ -1,0 +1,8 @@
+# sftpgo: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "sftpgo"
+image = "drakkan/sftpgo:v2.7.3"
+volumes = [ "sftpgo_data:/srv/sftpgo", "sftpgo_home:/var/lib/sftpgo" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+

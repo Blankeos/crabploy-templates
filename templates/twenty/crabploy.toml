@@ -1,0 +1,63 @@
+# twenty: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "twenty"
+
+[services.twenty-change-vol-ownership]
+image = "ubuntu"
+command = [ "bash", "-c", " chown -R 1000:1000 /tmp/server-local-data && chown -R 1000:1000 /tmp/docker-data" ]
+volumes = [ "twenty-server-local-data:/tmp/server-local-data", "twenty-docker-data:/tmp/docker-data" ]
+depends_on = [ "twenty-postgres", "twenty-redis" ]
+
+[services.twenty-server]
+image = "twentycrm/twenty:latest"
+depends_on = [ "twenty-change-vol-ownership", "twenty-postgres" ]
+volumes = [ "twenty-server-local-data:/app/packages/twenty-server/${STORAGE_LOCAL_PATH:-.local-storage}", "twenty-docker-data:/app/docker-data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/healthz"
+
+[services.twenty-server.env]
+PORT = "3000"
+SERVER_URL = "https://${DOMAIN}"
+FRONT_BASE_URL = "https://${DOMAIN}"
+PG_DATABASE_URL = "postgres://twenty:${DB_PASSWORD}@twenty-postgres:5432/twenty"
+ENABLE_DB_MIGRATIONS = "true"
+REDIS_URL = "redis://twenty-redis:6379"
+IS_SIGN_UP_DISABLED = "false"
+SIGN_IN_PREFILLED = "false"
+IS_CONFIG_VARIABLES_IN_DB_ENABLED = "true"
+STORAGE_TYPE = "local"
+APP_SECRET = "${APP_SECRET}"
+
+[services.twenty-worker]
+image = "twentycrm/twenty:latest"
+command = [ "yarn", "worker:prod" ]
+depends_on = [ "twenty-postgres", "twenty-server" ]
+
+[services.twenty-worker.env]
+PG_DATABASE_URL = "postgres://twenty:${DB_PASSWORD}@twenty-postgres:5432/twenty"
+SERVER_URL = "https://${DOMAIN}"
+FRONT_BASE_URL = "https://${DOMAIN}"
+REDIS_URL = "redis://twenty-redis:6379"
+ENABLE_DB_MIGRATIONS = "false"
+STORAGE_TYPE = "local"
+APP_SECRET = "${APP_SECRET}"
+
+[services.twenty-postgres]
+image = "postgres:17-alpine"
+volumes = [ "twenty-postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.twenty-postgres.env]
+POSTGRES_USER = "twenty"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "twenty"
+
+[services.twenty-redis]
+image = "redis:latest"
+volumes = [ "twenty-redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

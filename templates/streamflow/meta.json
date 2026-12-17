@@ -1,0 +1,7 @@
+{
+  "id": "streamflow",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/streamflow"
+  }
+}

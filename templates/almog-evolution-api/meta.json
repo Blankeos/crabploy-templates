@@ -1,0 +1,7 @@
+{
+  "id": "almog-evolution-api",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/almog-evolution-api"
+  }
+}

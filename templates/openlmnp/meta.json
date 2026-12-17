@@ -1,0 +1,7 @@
+{
+  "id": "openlmnp",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openlmnp"
+  }
+}

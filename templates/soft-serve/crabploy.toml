@@ -1,0 +1,19 @@
+# soft-serve: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "soft-serve"
+image = "charmcli/soft-serve:v0.11.6"
+volumes = [ "soft-serve-data:/soft-serve" ]
+domain = "${DOMAIN}"
+port = 23232
+health = "tcp"
+
+[env]
+SOFT_SERVE_NAME = "Soft Serve"
+SOFT_SERVE_DATA_PATH = "/soft-serve"
+SOFT_SERVE_SSH_LISTEN_ADDR = ":23231"
+SOFT_SERVE_SSH_PUBLIC_URL = "ssh://${DOMAIN}:23231"
+SOFT_SERVE_HTTP_LISTEN_ADDR = ":23232"
+SOFT_SERVE_HTTP_PUBLIC_URL = "https://${DOMAIN}"
+SOFT_SERVE_GIT_LISTEN_ADDR = ":9418"
+SOFT_SERVE_STATS_LISTEN_ADDR = ":23233"
+SOFT_SERVE_LOG_LEVEL = "info"
+

@@ -1,0 +1,7 @@
+{
+  "id": "wakapi",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/wakapi"
+  }
+}

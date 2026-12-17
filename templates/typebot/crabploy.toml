@@ -1,0 +1,55 @@
+# typebot: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "typebot"
+
+[services.typebot-db]
+image = "postgres:14-alpine"
+volumes = [ "db-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.typebot-db.env]
+POSTGRES_USER = "typebot"
+POSTGRES_DB = "typebot"
+POSTGRES_PASSWORD = "typebot"
+
+[services.typebot-builder]
+image = "baptistearno/typebot-builder:2.27"
+depends_on = [ "typebot-db" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.typebot-builder.env]
+ENCRYPTION_SECRET = "${ENCRYPTION_SECRET}"
+DATABASE_URL = "postgresql://typebot:typebot@typebot-db:5432/typebot"
+NEXTAUTH_URL = "https://${DOMAIN}"
+NEXT_PUBLIC_VIEWER_URL = "https://${VIEWER_DOMAIN}"
+ADMIN_EMAIL = "typebot@example.com"
+SMTP_HOST = "'Fill'"
+SMTP_PORT = "25"
+NEXT_PUBLIC_SMTP_FROM = "typebot@example.com"
+SMTP_USERNAME = "'Fill'"
+SMTP_PASSWORD = "'Fill'"
+DEFAULT_WORKSPACE_PLAN = "UNLIMITED"
+
+[services.typebot-viewer]
+image = "baptistearno/typebot-viewer:2.27.0"
+domain = "${VIEWER_DOMAIN}"
+port = 3000
+health = "tcp"
+depends_on = [ "typebot-db" ]
+
+[services.typebot-viewer.env]
+ENCRYPTION_SECRET = "${ENCRYPTION_SECRET}"
+DATABASE_URL = "postgresql://typebot:typebot@typebot-db:5432/typebot"
+NEXTAUTH_URL = "https://${DOMAIN}"
+NEXT_PUBLIC_VIEWER_URL = "https://${VIEWER_DOMAIN}"
+ADMIN_EMAIL = "typebot@example.com"
+SMTP_HOST = "'Fill'"
+SMTP_PORT = "25"
+NEXT_PUBLIC_SMTP_FROM = "typebot@example.com"
+SMTP_USERNAME = "'Fill'"
+SMTP_PASSWORD = "'Fill'"
+DEFAULT_WORKSPACE_PLAN = "UNLIMITED"
+

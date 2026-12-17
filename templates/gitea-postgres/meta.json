@@ -1,0 +1,7 @@
+{
+  "id": "gitea-postgres",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/gitea-postgres"
+  }
+}

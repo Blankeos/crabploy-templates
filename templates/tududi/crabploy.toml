@@ -1,0 +1,35 @@
+# tududi: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "tududi"
+
+[services.tududi-db]
+image = "postgres:16-alpine"
+volumes = [ "tududi-postgres:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.tududi-db.env]
+POSTGRES_DB = "tududi"
+POSTGRES_USER = "tududi"
+POSTGRES_PASSWORD = "${INLINE_PASSWORD_16}"
+
+[services.tududi]
+image = "chrisvel/tududi:2.1.7"
+depends_on = [ "tududi-db" ]
+volumes = [ "tududi-uploads:/app/uploads", "tududi-backups:/app/backups" ]
+domain = "${DOMAIN}"
+port = 3002
+health = "tcp"
+
+[services.tududi.env]
+TUDUDI_USER_EMAIL = "admin@example.com"
+TUDUDI_USER_PASSWORD = "${INLINE_PASSWORD_16}"
+TUDUDI_SESSION_SECRET = "${INLINE_BASE64_64}"
+TUDUDI_ALLOWED_ORIGINS = "https://${DOMAIN}"
+TUDUDI_TRUST_PROXY = "true"
+BASE_URL = "https://${DOMAIN}"
+DB_HOST = "tududi-db"
+DB_NAME = "tududi"
+DB_USER = "tududi"
+DB_PASSWORD = "${INLINE_PASSWORD_16}"
+

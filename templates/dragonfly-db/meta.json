@@ -1,0 +1,7 @@
+{
+  "id": "dragonfly-db",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/dragonfly-db"
+  }
+}

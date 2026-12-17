@@ -1,0 +1,7 @@
+{
+  "id": "windmill",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/windmill"
+  }
+}

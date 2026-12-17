@@ -1,0 +1,16 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.API_DOMAIN]
+description = "Public hostname for api_domain (DNS must point at the server)"
+required = true
+
+[inputs.LINKS_DOMAIN]
+description = "Public hostname for links_domain (DNS must point at the server)"
+required = true
+
+[generate]
+JWT_SECRET = "password:48"
+PAGE_ACCESS_SECRET = "password:48"
+

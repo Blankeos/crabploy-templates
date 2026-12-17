@@ -1,0 +1,11 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:48"
+MINIO_ROOT_PASSWORD = "password:48"
+JWT_SECRET = "base64:48"
+ENCRYPTION_SECRET = "base64:48"
+CRON_SECRET = "base64:48"
+

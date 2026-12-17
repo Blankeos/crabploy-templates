@@ -1,0 +1,7 @@
+{
+  "id": "typesense",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/typesense"
+  }
+}

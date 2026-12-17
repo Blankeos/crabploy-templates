@@ -1,0 +1,35 @@
+# joomla: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "joomla"
+
+[services.joomla]
+image = "joomla:6.1.0-apache"
+depends_on = [ "joomla-db" ]
+volumes = [ "joomla-data:/var/www/html" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.joomla.env]
+JOOMLA_DB_HOST = "joomla-db"
+JOOMLA_DB_USER = "joomla"
+JOOMLA_DB_PASSWORD = "${DB_PASSWORD}"
+JOOMLA_DB_NAME = "joomla"
+JOOMLA_SITE_NAME = "Joomla"
+JOOMLA_ADMIN_USER = "Joomla Administrator"
+JOOMLA_ADMIN_USERNAME = "admin"
+JOOMLA_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+JOOMLA_ADMIN_EMAIL = "admin@${DOMAIN}"
+
+[services.joomla-db]
+image = "mariadb:11.4"
+volumes = [ "joomla-db:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.joomla-db.env]
+MARIADB_DATABASE = "joomla"
+MARIADB_USER = "joomla"
+MARIADB_PASSWORD = "${DB_PASSWORD}"
+MARIADB_RANDOM_ROOT_PASSWORD = "1"
+

@@ -1,0 +1,7 @@
+{
+  "id": "opentodo",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/opentodo"
+  }
+}

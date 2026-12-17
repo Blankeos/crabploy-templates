@@ -1,0 +1,8 @@
+# coinio: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "coinio"
+image = "ghcr.io/getcoinio/coinio:0.4.1"
+volumes = [ "coinio-data:/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+

@@ -1,0 +1,11 @@
+# actualbudget: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "actualbudget"
+image = "docker.io/actualbudget/actual-server:latest"
+volumes = [ "actual-data:/data" ]
+domain = "${DOMAIN}"
+port = 5006
+health = "tcp"
+
+[env]
+ACTUAL_PORT = "5006"
+

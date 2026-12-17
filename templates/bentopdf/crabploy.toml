@@ -1,0 +1,7 @@
+# bentopdf: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "bentopdf"
+image = "ghcr.io/alam00000/bentopdf-simple:sha-72d20bb"
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+

@@ -1,0 +1,9 @@
+# dufs: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "dufs"
+image = "sigoden/dufs:v0.47.0"
+command = [ "/data", "--auth", "admin:${ADMIN_PASSWORD}@/:rw", "--allow-all" ]
+volumes = [ "dufs-data:/data" ]
+domain = "${DOMAIN}"
+port = 5000
+health = "tcp"
+

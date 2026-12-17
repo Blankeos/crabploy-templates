@@ -1,0 +1,7 @@
+{
+  "id": "flarum",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/flarum"
+  }
+}

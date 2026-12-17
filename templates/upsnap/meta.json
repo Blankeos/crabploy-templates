@@ -1,0 +1,7 @@
+{
+  "id": "upsnap",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/upsnap"
+  }
+}

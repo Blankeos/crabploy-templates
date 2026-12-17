@@ -1,0 +1,15 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.VIKUNJA_PUBLIC_PORT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.jwt_secret]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+DB_PASSWORD = "password:32"
+

@@ -1,0 +1,7 @@
+{
+  "id": "postiz",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/postiz"
+  }
+}

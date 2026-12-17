@@ -1,0 +1,12 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.WS_DOMAIN]
+description = "Public hostname for ws_domain (DNS must point at the server)"
+required = true
+
+[generate]
+QUX_JWT_PASSWORD = "password:64"
+QUX_MAIL_PASSWORD = "password:32"
+

@@ -1,0 +1,7 @@
+{
+  "id": "grimoire",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/grimoire"
+  }
+}

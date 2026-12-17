@@ -1,0 +1,7 @@
+{
+  "id": "reef-dev-cluster",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/reef-dev-cluster"
+  }
+}

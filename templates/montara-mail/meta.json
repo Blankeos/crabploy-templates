@@ -1,0 +1,7 @@
+{
+  "id": "montara-mail",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/montara-mail"
+  }
+}

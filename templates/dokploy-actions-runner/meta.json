@@ -1,0 +1,7 @@
+{
+  "id": "dokploy-actions-runner",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/dokploy-actions-runner"
+  }
+}

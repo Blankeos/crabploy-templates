@@ -1,0 +1,24 @@
+# rustfs: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "rustfs"
+image = "rustfs/rustfs:latest"
+command = [ "/data" ]
+volumes = [ "rustfs-data:/data" ]
+health = "/health"
+
+[env]
+RUSTFS_ACCESS_KEY = "rustfsadmin"
+RUSTFS_SECRET_KEY = "${SECRET_KEY}"
+RUSTFS_ADDRESS = "0.0.0.0:9000"
+RUSTFS_CONSOLE_ADDRESS = "0.0.0.0:9001"
+RUSTFS_CONSOLE_ENABLE = "true"
+RUSTFS_CORS_ALLOWED_ORIGINS = "*"
+RUSTFS_CONSOLE_CORS_ALLOWED_ORIGINS = "*"
+
+[[routes]]
+host = "${DOMAIN}"
+port = 9001
+
+[[routes]]
+host = "${API_DOMAIN}"
+port = 9000
+

@@ -1,0 +1,7 @@
+{
+  "id": "instatic",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/instatic"
+  }
+}

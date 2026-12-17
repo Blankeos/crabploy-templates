@@ -1,0 +1,14 @@
+# dexio: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "dexio"
+image = "ghcr.io/dexio-wiki/dexio:1.0.0"
+volumes = [ "dexio-data:/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+DEXIO_PUBLIC_URL = "https://${DOMAIN}"
+DEXIO_SECRET_KEY = "${SECRET_KEY}"
+DEXIO_DB = "/data/dexio.db"
+DEXIO_FILES_DIR = "/data/files"
+

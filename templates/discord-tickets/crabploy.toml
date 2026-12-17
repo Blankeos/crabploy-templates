@@ -1,0 +1,36 @@
+# discord-tickets: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "discord-tickets"
+
+[services.tickets-postgres]
+image = "mysql:8"
+volumes = [ "tickets-mysql-data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.tickets-postgres.env]
+MYSQL_DATABASE = "tickets"
+MYSQL_PASSWORD = "${MYSQL_PASSWORD}"
+MYSQL_ROOT_PASSWORD = "${MYSQL_ROOT_PASSWORD}"
+MYSQL_USER = "tickets"
+
+[services.tickets-app]
+image = "eartharoid/discord-tickets:4.0.21"
+depends_on = [ "tickets-postgres" ]
+volumes = [ "tickets-app-data:/home/container/user", "etc-timezone:/etc/timezone:ro", "etc-localtime:/etc/localtime:ro" ]
+domain = "${DOMAIN}"
+port = 8169
+health = "tcp"
+
+[services.tickets-app.env]
+DB_CONNECTION_URL = "mysql://tickets:${MYSQL_PASSWORD}@tickets-postgres/tickets"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+DB_PROVIDER = "mysql"
+HTTP_EXTERNAL = "https://${DOMAIN}"
+HTTP_HOST = "0.0.0.0"
+HTTP_PORT = "8169"
+HTTP_TRUST_PROXY = "true"
+PUBLIC_BOT = "false"
+PUBLISH_COMMANDS = "true"
+SUPER = "YOUR_DISCORD_USER_ID"
+

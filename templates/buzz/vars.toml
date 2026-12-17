@@ -1,0 +1,12 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+PG_PASSWORD = "password:32"
+REDIS_PASSWORD = "password:32"
+S3_ACCESS_KEY = "password:16"
+S3_SECRET_KEY = "password:32"
+RELAY_PRIVATE_KEY = "hash:64"
+GIT_HOOK_HMAC_SECRET = "hash:64"
+

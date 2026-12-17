@@ -1,0 +1,7 @@
+{
+  "id": "evolutionapi",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/evolutionapi"
+  }
+}

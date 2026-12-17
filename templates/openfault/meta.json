@@ -1,0 +1,7 @@
+{
+  "id": "openfault",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openfault"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "microbin",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/microbin"
+  }
+}

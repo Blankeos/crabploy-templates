@@ -1,0 +1,39 @@
+# mixpost: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mixpost"
+
+[services.mixpost]
+image = "inovector/mixpost:latest"
+depends_on = [ "mysql", "redis" ]
+volumes = [ "storage:/var/www/html/storage/app", "logs:/var/www/html/storage/logs" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.mixpost.env]
+APP_NAME = "Mixpost"
+APP_KEY = "base64:ygtEUxD0fB3vUchihbUYqUzN57rfNi9ER5alJ98dWiA="
+APP_DEBUG = "false"
+APP_DOMAIN = "${DOMAIN}"
+APP_URL = "https://${DOMAIN}"
+DB_DATABASE = "mixpost_db"
+DB_USERNAME = "mixpost_user"
+DB_PASSWORD = "${MX_PASSWORD}"
+
+[services.mysql]
+image = "mysql/mysql-server:8.0"
+volumes = [ "mysql:/var/lib/mysql" ]
+depends_on = [ "redis" ]
+
+[services.mysql.env]
+MYSQL_DATABASE = "mixpost_db"
+MYSQL_USER = "mixpost_user"
+MYSQL_PASSWORD = "${MX_PASSWORD}"
+
+[services.redis]
+image = "redis:latest"
+command = [ "redis-server", "--appendonly", "yes", "--replica-read-only", "no" ]
+volumes = [ "redis:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

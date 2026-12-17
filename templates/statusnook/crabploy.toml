@@ -1,0 +1,11 @@
+# statusnook: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "statusnook"
+image = "goksan/statusnook:latest@sha256:9b2c87213312b1856d52d576d7512aeae71190437b502739f352feba0bcc12e0"
+volumes = [ "statusnook-data:/app/statusnook-data" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[env]
+PORT = "8000"
+

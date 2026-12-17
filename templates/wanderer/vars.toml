@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+MEILI_MASTER_KEY = "password:32"
+POCKETBASE_KEY = "password:32"
+UPLOAD_PASSWORD = "password:16"
+

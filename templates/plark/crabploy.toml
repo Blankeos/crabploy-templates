@@ -1,0 +1,8 @@
+# plark: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "plark"
+image = "plarkinc/plark:latest"
+volumes = [ "plark-data:/var/data" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+

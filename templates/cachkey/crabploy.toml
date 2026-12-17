@@ -1,0 +1,42 @@
+# cachkey: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "cachkey"
+
+[services.cachkey]
+image = "ghcr.io/joyboy-dy/cachkey-web:0.2.0"
+depends_on = [ "cachkey-api" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.cachkey.env]
+APP_URL = "https://${DOMAIN}"
+API_INTERNAL_URL = "http://cachkey-api:3001"
+
+[services.cachkey-api]
+image = "ghcr.io/joyboy-dy/cachkey-api:0.2.0"
+depends_on = [ "postgres" ]
+port = 3001
+health = "tcp"
+
+[services.cachkey-api.env]
+APP_URL = "https://${DOMAIN}"
+DATABASE_URL = "postgresql://cachkey:${POSTGRES_PASSWORD}@postgres:5432/cachkey"
+BETTER_AUTH_SECRET = "${BETTER_AUTH_SECRET}"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+EMAIL_PROVIDER = "smtp"
+EMAIL_FROM = "Cachkey <no-reply@example.com>"
+SMTP_PORT = "587"
+SMTP_SECURE = "false"
+
+[services.postgres]
+image = "postgres:17-alpine"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "cachkey"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "cachkey"
+

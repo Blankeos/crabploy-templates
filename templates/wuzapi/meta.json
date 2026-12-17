@@ -1,0 +1,7 @@
+{
+  "id": "wuzapi",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/wuzapi"
+  }
+}

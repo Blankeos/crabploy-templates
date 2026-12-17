@@ -1,0 +1,58 @@
+# arche: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "arche"
+
+[services.web]
+image = "ghcr.io/peaberry-studio/arche/web:latest"
+depends_on = [ "postgres", "docker-socket-proxy" ]
+volumes = [ "opt-arche-kb-content:/kb-content", "opt-arche-kb-config:/kb-config", "opt-arche-users:/opt/arche/users" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.web.env]
+ARCHE_DOMAIN = "${DOMAIN}"
+DATABASE_URL = "postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/arche?schema=public"
+ARCHE_SESSION_PEPPER = "${SESSION_PEPPER}"
+ARCHE_ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+ARCHE_INTERNAL_TOKEN = "${INTERNAL_TOKEN}"
+ARCHE_GATEWAY_TOKEN_SECRET = "${GATEWAY_TOKEN_SECRET}"
+ARCHE_CONNECTOR_OAUTH_STATE_SECRET = "${CONNECTOR_OAUTH_STATE_SECRET}"
+ARCHE_GATEWAY_TOKEN_TTL_SECONDS = "86400"
+ARCHE_GATEWAY_BASE_URL = "http://web:3000"
+ARCHE_PUBLIC_BASE_URL = "https://${DOMAIN}"
+ARCHE_SESSION_TTL_DAYS = "7"
+ARCHE_COOKIE_SECURE = "true"
+ARCHE_SEED_ADMIN_EMAIL = "admin@${DOMAIN}"
+ARCHE_SEED_ADMIN_PASSWORD = "${SEED_ADMIN_PASSWORD}"
+ARCHE_SEED_ADMIN_SLUG = "admin"
+CONTAINER_PROXY_HOST = "docker-socket-proxy"
+CONTAINER_PROXY_PORT = "2375"
+OPENCODE_IMAGE = "ghcr.io/peaberry-studio/arche/workspace:latest"
+KB_CONTENT_HOST_PATH = "/opt/arche/kb-content"
+KB_CONFIG_HOST_PATH = "/opt/arche/kb-config"
+ARCHE_USERS_PATH = "/opt/arche/users"
+
+[services.postgres]
+image = "postgres:16"
+volumes = [ "postgres_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "arche"
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.docker-socket-proxy]
+image = "ghcr.io/tecnativa/docker-socket-proxy:master"
+depends_on = [ "postgres" ]
+
+[services.docker-socket-proxy.env]
+CONTAINERS = "1"
+NETWORKS = "1"
+IMAGES = "1"
+INFO = "1"
+POST = "1"
+VOLUMES = "1"
+

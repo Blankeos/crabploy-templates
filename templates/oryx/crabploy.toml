@@ -1,0 +1,8 @@
+# oryx: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "oryx"
+image = "ossrs/oryx:5.15.20"
+volumes = [ "oryx-data:/data" ]
+domain = "${DOMAIN}"
+port = 2022
+health = "tcp"
+

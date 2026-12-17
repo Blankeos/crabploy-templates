@@ -1,0 +1,7 @@
+{
+  "id": "cyberchef",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/cyberchef"
+  }
+}

@@ -1,0 +1,37 @@
+# listmonk: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "listmonk"
+
+[services.db]
+image = "postgres:17-alpine"
+volumes = [ "listmonk-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "listmonk"
+POSTGRES_PASSWORD = "listmonk"
+POSTGRES_DB = "listmonk"
+
+[services.app]
+image = "listmonk/listmonk:v5.0.0"
+command = [ "sh", "-c", "./listmonk --install --idempotent --yes --config '' && ./listmonk --upgrade --yes --config '' && ./listmonk --config ''" ]
+depends_on = [ "db" ]
+volumes = [ "./files/config.toml:/listmonk/config.toml", "listmonk-uploads:/listmonk/uploads" ]
+domain = "${DOMAIN}"
+port = 9000
+health = "tcp"
+
+[services.app.env]
+LISTMONK_app__address = "0.0.0.0:9000"
+LISTMONK_db__user = "listmonk"
+LISTMONK_db__password = "listmonk"
+LISTMONK_db__database = "listmonk"
+LISTMONK_db__host = "db"
+LISTMONK_db__port = "5432"
+LISTMONK_db__ssl_mode = "disable"
+LISTMONK_db__max_open = "25"
+LISTMONK_db__max_idle = "25"
+LISTMONK_db__max_lifetime = "300s"
+TZ = "Etc/UTC"
+

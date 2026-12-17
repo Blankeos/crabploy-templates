@@ -1,0 +1,48 @@
+# paymenter: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "paymenter"
+
+[services.database]
+image = "mariadb:lts"
+command = [ "--default-authentication-plugin=mysql_native_password" ]
+volumes = [ "paymenter-database:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.database.env]
+MYSQL_ROOT_PASSWORD = "${MYSQL_ROOT_PASSWORD}"
+MYSQL_DATABASE = "paymenter"
+MYSQL_USER = "paymenter"
+MYSQL_PASSWORD = "${MYSQL_PASSWORD}"
+
+[services.cache]
+image = "redis:alpine"
+volumes = [ "paymenter-redis:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.paymenter]
+image = "ghcr.io/paymenter/paymenter:latest"
+depends_on = [ "database", "cache" ]
+volumes = [ "paymenter-storage:/app/var", "paymenter-logs:/app/storage/logs", "paymenter-public:/app/storage/app/public" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.paymenter.env]
+APP_ENV = "${APP_ENV:-production}"
+APP_DEBUG = "false"
+APP_KEY = "${APP_KEY}"
+APP_URL = "https://${DOMAIN}"
+DB_CONNECTION = "mysql"
+DB_HOST = "database"
+DB_PORT = "3306"
+DB_DATABASE = "paymenter"
+DB_USERNAME = "paymenter"
+DB_PASSWORD = "${MYSQL_PASSWORD}"
+CACHE_STORE = "redis"
+REDIS_HOST = "cache"
+REDIS_PORT = "6379"
+TRUSTED_PROXIES = "*"
+

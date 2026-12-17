@@ -1,0 +1,8 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+SESSION_SECRET = "password:64"
+DB_ENCRYPTION_KEY = "password:64"
+

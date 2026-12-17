@@ -1,0 +1,7 @@
+{
+  "id": "blinko",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/blinko"
+  }
+}

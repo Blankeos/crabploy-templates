@@ -1,0 +1,1266 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.AI_GATEWAY_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ANALYTICS_HOST]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ANALYTICS_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ANALYTICS_PROVIDER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ANALYTICS_PSEUDONYM_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ANTHROPIC_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ANTHROPIC_AUTH_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ANTHROPIC_FEDERATION_RULE_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ANTHROPIC_IDENTITY_TOKEN_FILE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ANTHROPIC_OAUTH_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ANTHROPIC_ORGANIZATION_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ANTHROPIC_SERVICE_ACCOUNT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ANTHROPIC_WORKSPACE_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ANT_LING_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.API_PORT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.APNS_VOIP_BUNDLE_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.APNS_VOIP_ENVIRONMENT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.APNS_VOIP_KEY_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.APNS_VOIP_PRIVATE_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.APNS_VOIP_TEAM_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AUDIT_EVENT_RETENTION_DAYS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AUDIT_LOG_WEBHOOK_AUTHORIZATION]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AUDIT_LOG_WEBHOOK_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AUTH_RATE_LIMIT_ENABLED]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_ACCESS_KEY_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_BEARER_TOKEN_BEDROCK]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_CONTAINER_CREDENTIALS_FULL_URI]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_CONTAINER_CREDENTIALS_RELATIVE_URI]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_DEFAULT_REGION]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_KMS_ACCESS_KEY_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_KMS_KEY_ARN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_KMS_SECRET_ACCESS_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_PROFILE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_REGION]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_ROLE_ARN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_SECRET_ACCESS_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_SESSION_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_WEB_IDENTITY_TOKEN_FILE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AXIOM_DATASET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AXIOM_EDGE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AXIOM_EDGE_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AXIOM_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AZURE_OPENAI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.BASETEN_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.BETTER_AUTH_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.BOAT_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.BOAT_API_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.BOT_EMAIL_SMTP_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.BOXD_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.BOXD_ORG]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.BROWSER_PROVIDER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.CEREBRAS_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.CHAT_HISTORY_RETENTION_DAYS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.CLIENT_IP_HEADER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.CLOUDFLARE_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.COMPOSIO_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.COMPUTER_DEFAULT_MODE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.COMPUTER_MAX_ACTIVE_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.COMPUTER_MAX_ACTIVE_UNBILLED_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.COMPUTER_SETTINGS_ENABLED]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.COPILOT_GITHUB_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.CREATEOS_SANDBOX_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.CREATEOS_SANDBOX_BASE_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.CREATEOS_SANDBOX_ROOTFS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.CREATEOS_SANDBOX_SHAPE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.CRISP_WEBSITE_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DAYTONA_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DAYTONA_API_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DAYTONA_SNAPSHOT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DAYTONA_TARGET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DB_POOL_MAX]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DEEPSEEK_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DEPLOYMENT_VOICE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DUB_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.E2B_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.EMAIL_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.EMAIL_FROM]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.EMAIL_PROVIDER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.EMAIL_REPLY_TO]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ENCRYPTION_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ENCRYPTION_MASTER_KEYS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.EXPERIMENTS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.EXPO_ACCESS_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.FIREWORKS_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.FISH_ASR_MODEL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.FISH_TTS_MODEL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GCLOUD_PROJECT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GEMINI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GOOGLE_APPLICATION_CREDENTIALS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GOOGLE_CLOUD_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GOOGLE_CLOUD_LOCATION]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GOOGLE_CLOUD_PROJECT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GRAPHILE_LOGGER_DEBUG]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GRAPHILE_WORKER_CONCURRENCY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GROQ_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.HF_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INBOUND_EMAIL_DOMAIN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INBOUND_EMAIL_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INCUS_SANDBOX_CLIENT_CERT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INCUS_SANDBOX_CLIENT_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INCUS_SANDBOX_COMPUTER_IMAGE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INCUS_SANDBOX_CPU_LIMIT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INCUS_SANDBOX_MEMORY_LIMIT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INCUS_SANDBOX_PROCESS_LIMIT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INCUS_SANDBOX_PROJECT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INCUS_SANDBOX_SERVER_CERT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INCUS_SANDBOX_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INGRESS_PORT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INGRESS_PROVIDER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INGRESS_PUBLIC_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INSTABOX_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.INTEGRATIONS_CATALOG_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.KEENABLE_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.KIMI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.LARK_APP_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.LARK_APP_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.LARK_DOMAIN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.LARK_ENCRYPT_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.LARK_VERIFICATION_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.LOG_FORMAT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.LOG_LEVEL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MASTER_KEY_PROVIDER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MAX_ATTACHMENTS_PER_MESSAGE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MAX_TOOL_CALLS_PER_TURN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MAX_UPLOAD_SIZE_MB]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MCP_ALLOW_PRIVATE_ENDPOINT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MCP_DISCOVERY_TIMEOUT_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MCP_MAX_PAGES]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MCP_MAX_TOOLS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MCP_PACKAGES_DIR]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MCP_STDIO_ALLOWED_COMMANDS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MCP_STDIO_ENABLED]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MCP_STDIO_IDLE_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MCP_STDIO_INSTALL_TIMEOUT_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MCP_STDIO_STARTUP_TIMEOUT_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEDIA_GENERATION_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEDIA_GENERATION_BASE_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEDIA_GENERATION_IMAGE_MODEL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEDIA_GENERATION_PROVIDER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEDIA_GENERATION_VIDEO_MODEL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEETING_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEETING_CALENDAR_CLIENT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEETING_CALENDAR_CLIENT_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEETING_CALENDAR_WEBHOOK_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEETING_LIVE_VOICE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEETING_PROVIDER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEETING_PUBLIC_ORIGIN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEETING_REGION]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEETING_SIGNING_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEETING_SPACE_IDS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEETING_WEBHOOK_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MEETING_WEBHOOK_SIGNATURE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MESSAGING_OPEN_SIGNUP]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.META_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MINIMAX_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MINIMAX_CN_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MISTRAL_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MODEL_CONNECT_TIMEOUT_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MODEL_CREDIT_OFFERINGS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MODEL_STREAM_IDLE_TIMEOUT_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MODEL_STREAM_MAX_RETRIES]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MODEL_STREAM_TIMEOUT_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MOONSHOT_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.NOVITA_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.NVIDIA_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OBJECT_STORAGE_ACCESS_KEY_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OBJECT_STORAGE_AUTH]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OBJECT_STORAGE_BUCKET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OBJECT_STORAGE_CERTIFICATE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OBJECT_STORAGE_CLIENT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OBJECT_STORAGE_ENDPOINT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OBJECT_STORAGE_FEDERATED_TOKEN_FILE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OBJECT_STORAGE_PATH_STYLE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OBJECT_STORAGE_PREFIX]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OBJECT_STORAGE_PROTOCOL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OBJECT_STORAGE_REGION]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OBJECT_STORAGE_SECRET_ACCESS_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OBJECT_STORAGE_TENANT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OPENAI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OPENCODE_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OPENROUTER_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OTEL_CAPTURE_CONTENT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OTEL_EXPORTER_OTLP_ENDPOINT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OTEL_EXPORTER_OTLP_HEADERS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OTEL_EXPORTER_OTLP_TRACES_HEADERS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OTEL_SERVICE_NAME]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PAID_SERVICES_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PAID_SERVICES_BASE_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PAID_SERVICES_PROVIDER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PASSKEY_ANDROID_CERT_SHA256]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PASSKEY_APPLE_APP_IDS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PHONE_CALLS_ENABLED]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PHONE_CALL_COOLDOWN_MINUTES]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PHONE_CALL_RING_SECONDS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PHOTON_PROJECT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PHOTON_PROJECT_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PHOTON_WEBHOOK_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PIPEDREAM_CLIENT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PIPEDREAM_CLIENT_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PIPEDREAM_ENVIRONMENT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PIPEDREAM_PROJECT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PI_DEFAULT_CREDENTIALS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PI_DEFAULT_MODEL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PI_DEFAULT_PROVIDER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PI_SESSION_RECORDING]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PRIVACY_POLICY_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.QWEN_TOKEN_PLAN_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.QWEN_TOKEN_PLAN_CN_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.QWEN_TOKEN_PLAN_INDIVIDUAL_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.QWEN_TOKEN_PLAN_INDIVIDUAL_CN_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.QWEN_TOKEN_PLAN_TEAM_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.QWEN_TOKEN_PLAN_TEAM_CN_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RADIUS_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAILWAY_API_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAILWAY_ENVIRONMENT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAILWAY_MAX_WORKSPACE_FILE_BYTES]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAILWAY_SANDBOX_REGION]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_ADMIN_EMAILS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_AUTO_REVIEW_MIN_CONFIDENCE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_AUTO_REVIEW_MODEL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_AUTO_REVIEW_PROVIDER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_AUTO_REVIEW_TIMEOUT_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_COMPUTER_PROXY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_EXTRA_AUTH_ORIGINS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_GIT_SHA]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_LIVE_MODEL_CATALOG]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_LOCAL_CONTEXT_WINDOW]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_LOCAL_MAX_TOKENS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_LOCAL_MODELS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_LOCAL_MODELS_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_LOCAL_MODELS_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_LOCAL_PROMPT_CACHE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_LOCAL_REASONING_MODELS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_LOCAL_TOKENS_PER_MINUTE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_LOCAL_VISION_MODELS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_MESSAGE_USER_MAX_CHARS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_MIN_CLIENT_BUILD]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_MODEL_PROVIDER_ALLOWLIST]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_NAV_LINKS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_OPENAI_COMPATIBLE_VISION_MODELS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_OPENAI_COMPAT_PRIVATE_HOSTS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_PROXY_CONNECT_BY_HOSTNAME_HOSTS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_SECRETS_ALLOW_PRIVATE_HTTP]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RAKAZO_UPDATE_RESTART_SUPERVISOR]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.REALTIME_DATABASE_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RELEASE_WATCH_EVAL_MODEL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.RUN_DRAIN_ENABLED]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SANDBOX_COMMAND_TIMEOUT_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SANDBOX_IDLE_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SANDBOX_MAX_COMPUTERS_PER_USER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SANDBOX_TEMPLATE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SECURITY_EVENT_RETENTION_DAYS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SENDBLUE_API_KEY_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SENDBLUE_API_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SENDBLUE_PHONE_NUMBER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SENDBLUE_SIGNING_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SIGNUPS_ENABLED]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SIGNUP_ALLOWLIST]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SLACK_BOT_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SLACK_CLIENT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SLACK_CLIENT_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SLACK_RAKAZO_BOT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SLACK_SIGNING_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SMTP_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SPACE_TEARDOWN_TIMEOUT_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.STRIPE_PRICE_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.STRIPE_SECRET_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.STRIPE_WEBHOOK_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.STUCK_WORK_EXPIRE_AFTER_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.STUCK_WORK_NOTIFY_AFTER_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TAILSCALE_INGRESS_HOSTNAME]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TAILSCALE_INGRESS_SERVE_CONFIG]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TAILSCALE_INGRESS_SOCKET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TAILSCALE_INGRESS_TAILNET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TEACH_RECORDING_TTL_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TEAMS_APP_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TEAMS_APP_PASSWORD]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TEAMS_APP_TENANT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TEAM_CHAT_BOT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TEAM_CHAT_JUDGE_MODEL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TEAM_CHAT_JUDGE_PROVIDER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TELEGRAM_BOT_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TELEGRAM_GROUPS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TELEGRAM_WEBHOOK_SECRET_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TICKET_BOARD_ENABLED]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TOGETHER_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TRUSTED_PROXIES]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TYPESAFE_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.UNATTENDED_APPROVAL_EXPIRE_AFTER_MS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.USER_DEVICES_ENABLED]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.VOICE_SUMMARY_MIN_CHARS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WEB_PROVIDER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WHATSAPP_ACCESS_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WHATSAPP_API_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WHATSAPP_APP_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WHATSAPP_BOT_USERNAME]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WHATSAPP_PHONE_NUMBER_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WHATSAPP_VERIFY_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WORKSPACE_SAVE_MAX_GB]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WUYING_ACCESS_KEY_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WUYING_ACCESS_KEY_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WUYING_DESKTOP_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WUYING_END_USER_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WUYING_MCP_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WUYING_MCP_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WUYING_REGION_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.XAI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.XIAOMI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.XIAOMI_TOKEN_PLAN_AMS_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.XIAOMI_TOKEN_PLAN_CN_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.XIAOMI_TOKEN_PLAN_SGP_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ZAI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ZAI_CODING_CN_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+

@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+APP_ADMIN_PASSWORD = "password:16"
+DB_PASSWORD = "password:20"
+MARIADB_ROOT_PASSWORD = "password:24"
+

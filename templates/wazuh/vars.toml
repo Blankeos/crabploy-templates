@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+INDEXER_PASSWORD = "password:32"
+DASHBOARD_PASSWORD = "password:32"
+API_PASSWORD = "password:24"
+

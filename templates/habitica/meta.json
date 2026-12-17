@@ -1,0 +1,7 @@
+{
+  "id": "habitica",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/habitica"
+  }
+}

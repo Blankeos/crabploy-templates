@@ -1,0 +1,7 @@
+{
+  "id": "jotty",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/jotty"
+  }
+}

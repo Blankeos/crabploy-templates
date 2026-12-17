@@ -1,0 +1,7 @@
+{
+  "id": "gonic",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/gonic"
+  }
+}

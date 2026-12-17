@@ -1,0 +1,7 @@
+{
+  "id": "supertokens-mysql",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/supertokens-mysql"
+  }
+}

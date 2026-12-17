@@ -1,0 +1,13 @@
+# microbin: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "microbin"
+image = "danielszabo99/microbin:2.1.4"
+volumes = [ "microbin-data:/app/microbin_data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+MICROBIN_AUTH_USERNAME = "admin"
+MICROBIN_AUTH_PASSWORD = "<redacted>      - MICROBIN_EDITABLE=true"
+MICROBIN_TITLE = "MicroBin"
+

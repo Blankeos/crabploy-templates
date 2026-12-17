@@ -1,0 +1,11 @@
+# dockge: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "dockge"
+image = "louislam/dockge:1"
+volumes = [ "dockge_data:/app/data", "dockge_stacks:/opt/stacks" ]
+domain = "${DOMAIN}"
+port = 5001
+health = "tcp"
+
+[env]
+DOCKGE_STACKS_DIR = "/opt/stacks"
+

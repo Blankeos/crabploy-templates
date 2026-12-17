@@ -1,0 +1,7 @@
+{
+  "id": "authelia",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/authelia"
+  }
+}

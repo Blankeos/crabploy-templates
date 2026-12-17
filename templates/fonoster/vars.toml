@@ -1,0 +1,15 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+DASHBOARD_SESSION_SECRET = "password:64"
+ARI_SECRET = "password:32"
+ASTERISK_ARI_SECRET = "password:32"
+ASTERISK_SIPPROXY_SECRET = "password:32"
+POSTGRES_PASSWORD = "password:32"
+INFLUXDB_PASSWORD = "password:32"
+INFLUXDB_TOKEN = "password:64"
+CLOAK_ENCRYPTION_KEY = "base64:32"
+API_SERVER_OWNER_PASSWORD = "password:32"
+

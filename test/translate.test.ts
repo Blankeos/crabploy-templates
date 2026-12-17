@@ -7,7 +7,16 @@ import { translate, shlex } from "../src/translate";
 import { validateTemplate } from "../src/validate";
 import { buildEnv } from "../src/secrets";
 
-const cfgOf = (r: ReturnType<typeof translate>) => parseToml(r.files["crabploy.toml"]) as any;
+// A one-service template uses the shorthand (the service fields at the top level); tests read both
+// forms as `services.<name>`.
+const cfgOf = (r: ReturnType<typeof translate>) => {
+  const c = parseToml(r.files["crabploy.toml"]) as any;
+  if (c.services === undefined && typeof c.image === "string") {
+    const { name, ...svc } = c;
+    return { name, services: { [r.services[0]]: svc } };
+  }
+  return c;
+};
 const varsOf = (r: ReturnType<typeof translate>) => parseToml(r.files["vars.toml"]) as any;
 
 function materialize(files: Record<string, string>) {
@@ -172,5 +181,44 @@ describe("gen-env", () => {
     const env = buildEnv(vars, { DOMAIN: "a.example.com" }, () => "xyz");
     expect(env).toBe("S='xyz'\nDOMAIN='a.example.com'\n");
     expect(() => buildEnv(vars, {})).toThrow(/DOMAIN/);
+  });
+
+  test("a host path becomes a named volume and says so", () => {
+    const r = translate({
+      id: "media",
+      compose: `services:\n  media:\n    image: media:1\n    ports:\n      - 80\n    volumes:\n      - /path/to/your/media:/media\n`,
+      templateToml: `[variables]\nmain_domain = "\${domain}"\n[[config.domains]]\nserviceName = "media"\nport = 80\nhost = "\${main_domain}"\n`,
+    });
+    expect(cfgOf(r).services.media.volumes).toEqual(["path-to-your-media:/media"]);
+    expect(r.warnings.some((w) => w.code === "host-path-to-volume")).toBe(true);
+    expect(r.status).toBe("partial");
+  });
+
+  test("the Docker socket mount is dropped and needs a human", () => {
+    const r = translate({
+      id: "agent",
+      compose: `services:\n  agent:\n    image: agent:1\n    ports:\n      - 80\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock\n`,
+      templateToml: `[variables]\nmain_domain = "\${domain}"\n[[config.domains]]\nserviceName = "agent"\nport = 80\nhost = "\${main_domain}"\n`,
+    });
+    expect(cfgOf(r).services.agent.volumes).toBeUndefined();
+    expect(r.status).toBe("manual");
+  });
+
+  test("a template env named DOMAIN keeps its own value (a full URL), not the hostname input", () => {
+    const r = translate({
+      id: "vault",
+      compose: `services:\n  vault:\n    image: vault:1\n    ports:\n      - 80\n    environment:\n      DOMAIN: \${DOMAIN}\n`,
+      templateToml: `[variables]\nmain_domain = "\${domain}"\n[[config.domains]]\nserviceName = "vault"\nport = 80\nhost = "\${main_domain}"\n[config.env]\nDOMAIN = "https://\${main_domain}"\n`,
+    });
+    expect(cfgOf(r).services.vault.env.DOMAIN).toBe("https://${DOMAIN}");
+  });
+
+  test("a domain variable that no route uses follows the primary hostname instead of becoming an input", () => {
+    const r = translate({
+      id: "origins",
+      compose: `services:\n  app:\n    image: app:1\n    ports:\n      - 80\n    environment:\n      ORIGINS: \${origins}\n`,
+      templateToml: `[variables]\nmain_domain = "\${domain}"\norigins = "\${domain}"\n[[config.domains]]\nserviceName = "app"\nport = 80\nhost = "\${main_domain}"\n`,
+    });
+    expect(Object.keys(varsOf(r).inputs)).toEqual(["DOMAIN"]);
   });
 });

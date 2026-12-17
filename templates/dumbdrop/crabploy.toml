@@ -1,0 +1,8 @@
+# dumbdrop: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "dumbdrop"
+image = "dumbwareio/dumbdrop:latest"
+volumes = [ "dumbdrop-uploads:/app/uploads" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+

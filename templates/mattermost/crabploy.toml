@@ -1,0 +1,36 @@
+# mattermost: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mattermost"
+
+[services.postgres]
+image = "postgres:17"
+volumes = [ "mattermostDbData:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+TZ = "UTC"
+POSTGRES_USER = "mmuser"
+POSTGRES_PASSWORD = "${INLINE_PASSWORD_32}"
+POSTGRES_DB = "mattermost"
+
+[services.mattermost]
+image = "mattermost/mattermost-team-edition:10.6.1"
+depends_on = [ "postgres" ]
+volumes = [ "mattermostconf:/mattermost/config", "mattermostdata:/mattermost/data", "mattermostlogs:/mattermost/logs", "mattermostplugsin:/mattermost/plugins", "mattermostclientplugins:/mattermost/client/plugins", "mattermostBleveIndexes:/mattermost/bleve-indexes" ]
+domain = "${DOMAIN}"
+port = 8065
+health = "tcp"
+
+[services.mattermost.env]
+DOMAIN = "${DOMAIN}"
+TZ = "UTC"
+POSTGRES_USER = "mmuser"
+POSTGRES_PASSWORD = "${INLINE_PASSWORD_32}"
+POSTGRES_DB = "mattermost"
+MM_SQLSETTINGS_DRIVERNAME = "postgres"
+MM_SQLSETTINGS_DATASOURCE = "postgres://mmuser:${INLINE_PASSWORD_32}@postgres:5432/mattermost?sslmode=disable&connect_timeout=10"
+MM_BLEVESETTINGS_INDEXDIR = "${MM_BLEVESETTINGS_INDEXDIR}"
+MM_SERVICESETTINGS_SITEURL = "${MM_SERVICESETTINGS_SITEURL}"
+APP_PORT = "8065"
+

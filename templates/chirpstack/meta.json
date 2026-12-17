@@ -1,0 +1,7 @@
+{
+  "id": "chirpstack",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/chirpstack"
+  }
+}

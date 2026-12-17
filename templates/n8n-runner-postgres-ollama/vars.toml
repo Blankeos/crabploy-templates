@@ -1,0 +1,13 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.N8N_USER_MANAGEMENT_JWT_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+POSTGRES_PASSWORD = "password:24"
+N8N_ENCRYPTION_KEY = "base64:64"
+N8N_RUNNER_SECRET = "base64:64"
+

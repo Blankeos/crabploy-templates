@@ -1,0 +1,7 @@
+{
+  "id": "zitadel",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/zitadel"
+  }
+}

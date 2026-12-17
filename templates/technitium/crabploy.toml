@@ -1,0 +1,8 @@
+# technitium: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "technitium"
+image = "technitium/dns-server:15.6.2"
+volumes = [ "technitium-config:/etc/dns-server" ]
+domain = "${DOMAIN}"
+port = 5380
+health = "tcp"
+

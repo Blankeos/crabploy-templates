@@ -1,0 +1,7 @@
+{
+  "id": "dumbassets",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/dumbassets"
+  }
+}

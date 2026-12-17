@@ -1,0 +1,7 @@
+{
+  "id": "kokoro-tts",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/kokoro-tts"
+  }
+}

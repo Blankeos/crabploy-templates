@@ -1,0 +1,7 @@
+{
+  "id": "podfetch",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/podfetch"
+  }
+}

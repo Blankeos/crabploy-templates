@@ -1,0 +1,8 @@
+# grav: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "grav"
+image = "getgrav/grav:php8.4"
+volumes = [ "grav_site:/var/www/html" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+

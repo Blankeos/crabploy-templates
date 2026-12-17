@@ -1,0 +1,15 @@
+# mulesoft-esb: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mulesoft-esb"
+image = "yogeshmulecraft/mulece-esb:latest"
+domain = "${DOMAIN}"
+port = 8081
+health = "/"
+
+[env]
+MULE_VERSION = "4.9.0"
+HTTP_PORT = "8081"
+MULE_HOME = "/opt/mule-standalone"
+MULE_BASE = "/opt/mule-standalone"
+TZ = "UTC"
+MULE_VERBOSE_EXCEPTIONS = "true"
+

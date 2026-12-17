@@ -1,0 +1,7 @@
+{
+  "id": "foliowiki",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/foliowiki"
+  }
+}

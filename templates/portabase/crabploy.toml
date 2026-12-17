@@ -1,0 +1,45 @@
+# portabase: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "portabase"
+
+[services.portabase]
+image = "portabase/portabase:latest"
+depends_on = [ "db" ]
+volumes = [ "portabase-data:/data" ]
+domain = "${DOMAIN}"
+port = 80
+health = "/api/health"
+
+[services.portabase.env]
+PROJECT_URL = "https://${DOMAIN}"
+PROJECT_SECRET = "${PROJECT_SECRET}"
+DATABASE_URL = "postgresql://portabase:${POSTGRES_PASSWORD}@db:5432/portabase?schema=public"
+PROJECT_NAME = "${PROJECT_NAME:-Portabase}"
+TZ = "Europe/Paris"
+LOG_LEVEL = "info"
+RETENTION_CRON = "${RETENTION_CRON:-0 7 * * *}"
+STALE_BACKUP_THRESHOLD_HOURS = "${STALE_BACKUP_THRESHOLD_HOURS:-6}"
+BACKUP_FOLDER_NAME = "${BACKUP_FOLDER_NAME:-backups}"
+TELEMETRY = "${TELEMETRY:-true}"
+SKIP_ONBOARDING = "${SKIP_ONBOARDING:-false}"
+API_ENABLED = "${API_ENABLED:-false}"
+OPENAPI_ENABLED = "${OPENAPI_ENABLED:-false}"
+MCP_ENABLED = "${MCP_ENABLED:-false}"
+SMTP_HOST = "${SMTP_HOST:-}"
+SMTP_PORT = "${SMTP_PORT:-}"
+SMTP_USER = "${SMTP_USER:-}"
+SMTP_PASSWORD = "${SMTP_PASSWORD:-}"
+SMTP_FROM = "${SMTP_FROM:-}"
+SMTP_SECURE = "${SMTP_SECURE:-false}"
+
+[services.db]
+image = "postgres:17-alpine"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_DB = "portabase"
+POSTGRES_USER = "portabase"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+

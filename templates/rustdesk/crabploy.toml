@@ -1,0 +1,18 @@
+# rustdesk: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "rustdesk"
+
+[services.hbbs]
+image = "rustdesk/rustdesk-server:latest"
+command = [ "hbbs" ]
+depends_on = [ "hbbr" ]
+volumes = [ "rustdesk-data:/root" ]
+port = 21115
+health = "tcp"
+
+[services.hbbr]
+image = "rustdesk/rustdesk-server:latest"
+command = [ "hbbr" ]
+volumes = [ "rustdesk-data:/root" ]
+port = 21117
+health = "tcp"
+

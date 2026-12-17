@@ -1,0 +1,7 @@
+{
+  "id": "paymenter",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/paymenter"
+  }
+}

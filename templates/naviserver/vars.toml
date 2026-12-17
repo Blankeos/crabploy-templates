@@ -1,0 +1,8 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+NAVISERVER_SECRET_KEY = "password:64"
+NAVISERVER_CLI_TOKEN = "password:64"
+

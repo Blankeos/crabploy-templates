@@ -1,0 +1,7 @@
+{
+  "id": "dify",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/dify"
+  }
+}

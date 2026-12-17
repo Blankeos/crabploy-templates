@@ -1,0 +1,26 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.anon_key]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.service_role_key]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+DASHBOARD_PASSWORD = "password:32"
+PG_META_CRYPTO_KEY = "password:32"
+S3_PROTOCOL_ACCESS_KEY_ID = "password:24"
+S3_PROTOCOL_ACCESS_KEY_SECRET = "password:48"
+SECRET_KEY_BASE = "password:64"
+VAULT_ENC_KEY = "password:32"
+REALTIME_DB_ENC_KEY = "hash:16"
+JWT_SECRET = "password:32"
+POOLER_TENANT_ID = "uuid"
+INLINE_HASH_22 = "hash:22"
+INLINE_HASH_8 = "hash:8"
+

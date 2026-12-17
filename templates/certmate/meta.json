@@ -1,0 +1,7 @@
+{
+  "id": "certmate",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/certmate"
+  }
+}

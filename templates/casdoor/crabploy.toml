@@ -1,0 +1,26 @@
+# casdoor: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "casdoor"
+
+[services.casdoor]
+image = "casbin/casdoor:latest"
+depends_on = [ "casdoor-db" ]
+volumes = [ "./files/app.conf:/conf/app.conf", "./files/init_data.json:/init_data.json", "casdoor-data:/data" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[services.casdoor.env]
+RUNNING_IN_DOCKER = "true"
+
+[services.casdoor-db]
+image = "postgres:16"
+volumes = [ "casdoor-postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.casdoor-db.env]
+POSTGRES_USER = "casdoor"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "casdoor"
+

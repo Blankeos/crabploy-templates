@@ -1,0 +1,7 @@
+{
+  "id": "onetimesecret",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/onetimesecret"
+  }
+}

@@ -1,0 +1,29 @@
+# rustrak-sqlite: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "rustrak-sqlite"
+
+[services.rustrak-server]
+image = "rustrak/rustrak-server:latest"
+volumes = [ "rustrak_data:/data" ]
+domain = "${API_DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.rustrak-server.env]
+HOST = "0.0.0.0"
+PORT = "8080"
+RUST_LOG = "info"
+SSL_PROXY = "true"
+SESSION_SECRET_KEY = "${SESSION_SECRET_KEY}"
+CREATE_SUPERUSER = "admin@${DOMAIN}:${ADMIN_PASSWORD}"
+
+[services.rustrak-ui]
+image = "rustrak/rustrak-ui:latest"
+depends_on = [ "rustrak-server" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.rustrak-ui.env]
+RUSTRAK_API_URL = "https://${API_DOMAIN}"
+HOSTNAME = "0.0.0.0"
+

@@ -1,0 +1,11 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+DB_PASSWORD = "password:16"
+REDIS_PASSWORD = "password:16"
+ENCRYPTION_KEY = "password:32"
+WEBHOOK_SECRET_KEY = "password:32"
+APP_SECRET_KEY = "password:32"
+

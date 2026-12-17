@@ -1,0 +1,7 @@
+{
+  "id": "zabbix",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/zabbix"
+  }
+}

@@ -1,0 +1,10 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+MAIL_PASSWORD = "password:32"
+MONGO_KEY = "base64:756"
+MONGO_ADMIN_PASSWORD = "password"
+MONGO_HABITICA_PASSWORD = "password"
+

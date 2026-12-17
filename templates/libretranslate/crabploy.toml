@@ -1,0 +1,12 @@
+# libretranslate: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "libretranslate"
+image = "libretranslate/libretranslate:latest"
+volumes = [ "libretranslate_models:/home/libretranslate/.local", "libretranslate_api_keys:/app/db" ]
+domain = "${DOMAIN}"
+port = 5000
+health = "tcp"
+
+[env]
+LT_API_KEYS = "true"
+LT_API_KEYS_DB_PATH = "/app/db/api_keys.db"
+

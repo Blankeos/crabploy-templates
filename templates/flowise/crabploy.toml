@@ -1,0 +1,38 @@
+# flowise: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "flowise"
+
+[services.redis]
+image = "redis:alpine"
+volumes = [ "redis_data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.flowise]
+image = "flowiseai/flowise:latest"
+entrypoint = [ "/bin/sh", "-c", "sleep 3; flowise start" ]
+depends_on = [ "redis" ]
+volumes = [ "flowise_data:/root/.flowise" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/api/v1/ping"
+
+[services.flowise.env]
+PORT = "3000"
+DATABASE_PATH = "/root/.flowise"
+REDIS_URL = "redis://redis:6379"
+JWT_AUTH_TOKEN_SECRET = "${JWT_SECRET}"
+JWT_REFRESH_TOKEN_SECRET = "${JWT_REFRESH_SECRET}"
+EXPRESS_SESSION_SECRET = "${EXPRESS_SECRET}"
+
+[services.flowise-worker]
+image = "flowiseai/flowise-worker:latest"
+entrypoint = [ "/bin/sh", "-c", "node /app/healthcheck/healthcheck.js & sleep 5 && pnpm run start-worker" ]
+depends_on = [ "redis", "flowise" ]
+volumes = [ "flowise_data:/root/.flowise" ]
+
+[services.flowise-worker.env]
+WORKER_PORT = "5566"
+DATABASE_PATH = "/root/.flowise"
+REDIS_URL = "redis://redis:6379"
+

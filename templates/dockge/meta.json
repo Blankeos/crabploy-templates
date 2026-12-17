@@ -1,0 +1,7 @@
+{
+  "id": "dockge",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/dockge"
+  }
+}

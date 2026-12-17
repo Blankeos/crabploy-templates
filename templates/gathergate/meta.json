@@ -1,0 +1,7 @@
+{
+  "id": "gathergate",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/gathergate"
+  }
+}

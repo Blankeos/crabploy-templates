@@ -1,0 +1,15 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.MM_BLEVESETTINGS_INDEXDIR]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MM_SERVICESETTINGS_SITEURL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+INLINE_PASSWORD_32 = "password:32"
+

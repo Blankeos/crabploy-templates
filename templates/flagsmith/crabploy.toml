@@ -1,0 +1,44 @@
+# flagsmith: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "flagsmith"
+
+[services.postgres]
+image = "postgres:15.5-alpine"
+volumes = [ "pgdata:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_PASSWORD = "${DATABASE_PASSWORD}"
+POSTGRES_DB = "flagsmith"
+
+[services.flagsmith]
+image = "docker.flagsmith.com/flagsmith/flagsmith:2.177.1"
+depends_on = [ "postgres" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[services.flagsmith.env]
+DATABASE_URL = "postgresql://postgres:${DATABASE_PASSWORD}@postgres:5432/flagsmith"
+USE_POSTGRES_FOR_ANALYTICS = "true"
+ENVIRONMENT = "production"
+DJANGO_ALLOWED_HOSTS = "*"
+FLAGSMITH_DOMAIN = "${DOMAIN}"
+DJANGO_SECRET_KEY = "${DJANGO_SECRET_KEY}"
+TASK_RUN_METHOD = "TASK_PROCESSOR"
+PROMETHEUS_ENABLED = "true"
+
+[services.flagsmith-task-processor]
+image = "docker.flagsmith.com/flagsmith/flagsmith:2.177.1"
+command = [ "run-task-processor" ]
+depends_on = [ "flagsmith" ]
+port = 8000
+health = "tcp"
+
+[services.flagsmith-task-processor.env]
+DATABASE_URL = "postgresql://postgres:${DATABASE_PASSWORD}@postgres:5432/flagsmith"
+USE_POSTGRES_FOR_ANALYTICS = "true"
+DJANGO_ALLOWED_HOSTS = "*"
+PROMETHEUS_ENABLED = "true"
+

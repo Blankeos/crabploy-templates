@@ -1,0 +1,15 @@
+# enshrouded: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "enshrouded"
+image = "mornedhels/enshrouded-server:latest"
+volumes = [ "enshrouded-persistent-data:/opt/enshrouded" ]
+port = 15637
+health = "tcp"
+
+[env]
+SERVER_NAME = "Enshrouded Dokploy"
+SERVER_PASSWORD = "${SERVER_PASSWORD}"
+SERVER_SLOT_COUNT = "6"
+UPDATE_CRON = "0 3 * * *"
+PUID = "4711"
+PGID = "4711"
+

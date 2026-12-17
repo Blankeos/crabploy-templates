@@ -1,0 +1,17 @@
+# wg-easy: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "wg-easy"
+image = "ghcr.io/wg-easy/wg-easy:15"
+volumes = [ "etc_wireguard:/etc/wireguard", "lib-modules:/lib/modules:ro" ]
+domain = "${DOMAIN}"
+port = 51821
+health = "tcp"
+
+[env]
+INIT_ENABLED = "1"
+INIT_HOST = "${DOMAIN}"
+INIT_PORT = "51820"
+INIT_USERNAME = "admin"
+INIT_PASSWORD = "${WG_PASSWORD}"
+INIT_DNS = "1.1.1.1,8.8.8.8"
+PORT = "51821"
+

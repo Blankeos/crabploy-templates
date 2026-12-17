@@ -1,0 +1,7 @@
+{
+  "id": "joplin-server",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/joplin-server"
+  }
+}

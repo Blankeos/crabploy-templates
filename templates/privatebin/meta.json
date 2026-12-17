@@ -1,0 +1,7 @@
+{
+  "id": "privatebin",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/privatebin"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "budget-board",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/budget-board"
+  }
+}

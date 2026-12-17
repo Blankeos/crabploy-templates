@@ -1,0 +1,7 @@
+{
+  "id": "discord-tickets",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/discord-tickets"
+  }
+}

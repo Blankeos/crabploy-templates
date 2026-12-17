@@ -1,0 +1,19 @@
+# jotty: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "jotty"
+
+[services.jotty-init]
+image = "busybox:1.37"
+command = [ "sh", "-c", "mkdir -p /data/users /data/checklists /data/notes /data/sharing /data/encryption /config /cache && chown -R 1000:1000 /data /config /cache" ]
+volumes = [ "jotty-data:/data", "jotty-config:/config", "jotty-cache:/cache" ]
+
+[services.jotty]
+image = "ghcr.io/fccview/jotty:1.31.0"
+depends_on = [ "jotty-init" ]
+volumes = [ "jotty-data:/app/data", "jotty-config:/app/config", "jotty-cache:/app/.next/cache" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.jotty.env]
+NODE_ENV = "production"
+

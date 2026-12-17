@@ -1,0 +1,13 @@
+# syncthing: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "syncthing"
+image = "lscr.io/linuxserver/syncthing:latest"
+volumes = [ "syncthing_config:/config", "syncthing_data:/var/syncthing/Sync" ]
+domain = "${DOMAIN}"
+port = 8384
+health = "tcp"
+
+[env]
+PUID = "1000"
+PGID = "1000"
+TZ = "America/Sao_Paulo"
+

@@ -1,0 +1,7 @@
+{
+  "id": "moodle",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/moodle"
+  }
+}

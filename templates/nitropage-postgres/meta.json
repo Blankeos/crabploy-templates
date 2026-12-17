@@ -1,0 +1,7 @@
+{
+  "id": "nitropage-postgres",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/nitropage-postgres"
+  }
+}

@@ -1,0 +1,88 @@
+# mautic: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mautic"
+
+[services.mysql]
+image = "mysql:8.0"
+command = [ "--default-authentication-plugin=mysql_native_password" ]
+volumes = [ "mysql_data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.mysql.env]
+MYSQL_ROOT_PASSWORD = "${ROOT_PASSWORD}"
+MYSQL_DATABASE = "mautic"
+MYSQL_USER = "mautic"
+MYSQL_PASSWORD = "${DB_PASSWORD}"
+
+[services.mautic]
+image = "mautic/mautic:5.1.1-apache"
+entrypoint = [ "/bin/sh", "-c", "chown -R www-data:www-data /var/www/html && /entrypoint.sh apache2-foreground" ]
+depends_on = [ "mysql" ]
+volumes = [ "mautic_data:/var/www/html" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.mautic.env]
+DOCKER_MAUTIC_ROLE = "mautic_web"
+DOCKER_MAUTIC_RUN_MIGRATIONS = "true"
+MAUTIC_DB_HOST = "mysql"
+MAUTIC_DB_PORT = "3306"
+MAUTIC_DB_DATABASE = "mautic"
+MAUTIC_DB_USER = "mautic"
+MAUTIC_DB_PASSWORD = "${DB_PASSWORD}"
+MAUTIC_URL = "https://${DOMAIN}"
+MAUTIC_TRUSTED_PROXIES = "[\"0.0.0.0/0\"]"
+MAUTIC_MESSENGER_DSN_EMAIL = "doctrine://default"
+MAUTIC_MESSENGER_DSN_HIT = "doctrine://default"
+PHP_INI_DATE_TIMEZONE = "UTC"
+PHP_MEMORY_LIMIT = "512M"
+
+[services.mautic-cron]
+image = "mautic/mautic:5.1.1-apache"
+depends_on = [ "mautic" ]
+volumes = [ "mautic_data:/var/www/html" ]
+
+[services.mautic-cron.env]
+DOCKER_MAUTIC_ROLE = "mautic_cron"
+MAUTIC_DB_HOST = "mysql"
+MAUTIC_DB_PORT = "3306"
+MAUTIC_DB_DATABASE = "mautic"
+MAUTIC_DB_USER = "mautic"
+MAUTIC_DB_PASSWORD = "${DB_PASSWORD}"
+MAUTIC_URL = "https://${DOMAIN}"
+PHP_INI_DATE_TIMEZONE = "UTC"
+
+[services.mautic-worker]
+image = "mautic/mautic:5.1.1-apache"
+depends_on = [ "mautic" ]
+volumes = [ "mautic_data:/var/www/html" ]
+
+[services.mautic-worker.env]
+DOCKER_MAUTIC_ROLE = "mautic_worker"
+DOCKER_MAUTIC_WORKERS_CONSUME_EMAIL = "2"
+DOCKER_MAUTIC_WORKERS_CONSUME_HIT = "2"
+DOCKER_MAUTIC_WORKERS_CONSUME_FAILED = "2"
+MAUTIC_DB_HOST = "mysql"
+MAUTIC_DB_PORT = "3306"
+MAUTIC_DB_DATABASE = "mautic"
+MAUTIC_DB_USER = "mautic"
+MAUTIC_DB_PASSWORD = "${DB_PASSWORD}"
+MAUTIC_URL = "https://${DOMAIN}"
+MAUTIC_MESSENGER_DSN_EMAIL = "doctrine://default"
+MAUTIC_MESSENGER_DSN_HIT = "doctrine://default"
+PHP_INI_DATE_TIMEZONE = "UTC"
+
+[services.phpmyadmin]
+image = "phpmyadmin/phpmyadmin"
+depends_on = [ "mysql" ]
+domain = "${PMA_DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.phpmyadmin.env]
+PMA_HOST = "mysql"
+PMA_PORT = "3306"
+UPLOAD_LIMIT = "64M"
+

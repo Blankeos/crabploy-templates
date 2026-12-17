@@ -1,0 +1,72 @@
+# chirpstack: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "chirpstack"
+
+[services.chirpstack]
+image = "chirpstack/chirpstack:4"
+command = [ "-c", "/etc/chirpstack" ]
+depends_on = [ "postgres", "mosquitto", "redis" ]
+volumes = [ "./files/chirpstack:/etc/chirpstack" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.chirpstack.env]
+MQTT_BROKER_HOST = "mosquitto"
+REDIS_HOST = "redis"
+POSTGRESQL_HOST = "postgres"
+
+[services.chirpstack-gateway-bridge]
+image = "chirpstack/chirpstack-gateway-bridge:4"
+depends_on = [ "mosquitto" ]
+volumes = [ "./files/chirpstack-gateway-bridge:/etc/chirpstack-gateway-bridge" ]
+port = 1700
+health = "tcp"
+
+[services.chirpstack-gateway-bridge.env]
+INTEGRATION__MQTT__EVENT_TOPIC_TEMPLATE = "eu868/gateway/{{ .GatewayID }}/event/{{ .EventType }}"
+INTEGRATION__MQTT__STATE_TOPIC_TEMPLATE = "eu868/gateway/{{ .GatewayID }}/state/{{ .StateType }}"
+INTEGRATION__MQTT__COMMAND_TOPIC_TEMPLATE = "eu868/gateway/{{ .GatewayID }}/command/#"
+
+[services.chirpstack-gateway-bridge-basicstation]
+image = "chirpstack/chirpstack-gateway-bridge:4"
+command = [ "-c", "/etc/chirpstack-gateway-bridge/chirpstack-gateway-bridge-basicstation-eu868.toml" ]
+depends_on = [ "mosquitto" ]
+volumes = [ "./files/chirpstack-gateway-bridge:/etc/chirpstack-gateway-bridge" ]
+port = 3001
+health = "tcp"
+
+[services.chirpstack-rest-api]
+image = "chirpstack/chirpstack-rest-api:4"
+command = [ "--server", "chirpstack:8080", "--bind", "0.0.0.0:8090", "--insecure" ]
+depends_on = [ "chirpstack" ]
+domain = "api-${DOMAIN}"
+port = 8090
+health = "tcp"
+
+[services.postgres]
+image = "postgres:14-alpine"
+volumes = [ "postgresqldata:/var/lib/postgresql/data", "./files/postgresql/initdb:/docker-entrypoint-initdb.d" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "chirpstack"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "chirpstack"
+
+[services.redis]
+image = "redis:7-alpine"
+command = [ "redis-server", "--save", "300", "1", "--save", "60", "100", "--appendonly", "no" ]
+volumes = [ "redisdata:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.mosquitto]
+image = "eclipse-mosquitto:2"
+volumes = [ "./files/mosquitto/config:/mosquitto/config/" ]
+port = 1883
+health = "tcp"
+depends_on = [ "postgres", "redis" ]
+

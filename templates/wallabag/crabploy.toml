@@ -1,0 +1,45 @@
+# wallabag: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "wallabag"
+
+[services.wallabag]
+image = "wallabag/wallabag:2.6.14"
+depends_on = [ "wallabag-db", "wallabag-redis" ]
+volumes = [ "wallabag-images:/var/www/wallabag/web/assets/images" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.wallabag.env]
+MYSQL_ROOT_PASSWORD = "${DB_ROOT_PASSWORD}"
+SYMFONY__ENV__DATABASE_DRIVER = "pdo_mysql"
+SYMFONY__ENV__DATABASE_HOST = "wallabag-db"
+SYMFONY__ENV__DATABASE_PORT = "3306"
+SYMFONY__ENV__DATABASE_NAME = "wallabag"
+SYMFONY__ENV__DATABASE_USER = "wallabag"
+SYMFONY__ENV__DATABASE_PASSWORD = "${DB_PASSWORD}"
+SYMFONY__ENV__DATABASE_CHARSET = "utf8mb4"
+SYMFONY__ENV__DATABASE_TABLE_PREFIX = "wallabag_"
+SYMFONY__ENV__MAILER_DSN = "smtp://127.0.0.1"
+SYMFONY__ENV__FROM_EMAIL = "wallabag@example.com"
+SYMFONY__ENV__DOMAIN_NAME = "https://${DOMAIN}"
+SYMFONY__ENV__SERVER_NAME = "wallabag"
+SYMFONY__ENV__SECRET = "${APP_SECRET}"
+SYMFONY__ENV__REDIS_HOST = "wallabag-redis"
+
+[services.wallabag-db]
+image = "mariadb:11.4"
+volumes = [ "wallabag-db-data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.wallabag-db.env]
+MARIADB_ROOT_PASSWORD = "${DB_ROOT_PASSWORD}"
+
+[services.wallabag-redis]
+image = "redis:7-alpine"
+volumes = [ "wallabag-redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

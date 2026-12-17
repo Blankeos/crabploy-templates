@@ -1,0 +1,74 @@
+# feedbacks: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "feedbacks"
+
+[services.feedbacks]
+image = "softinator/feedbacks@sha256:f7d759e671b48906a4aa5deff92b4644a73a6a4239f32b4cebba5cfcef8cc97b"
+depends_on = [ "postgres", "s3-bucket" ]
+volumes = [ "feedbacks-s3-config:/s3-config:ro" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.feedbacks.env]
+NODE_ENV = "production"
+PORT = "3000"
+APP_ORIGIN = "https://${DOMAIN}"
+DATABASE_URL = "postgresql://feedbacks:${POSTGRES_PASSWORD}@postgres:5432/feedbacks"
+DATABASE_POOL_MAX = "${DATABASE_POOL_MAX:-10}"
+TRUST_PROXY_HOPS = "1"
+ASSET_DRIVER = "s3"
+ORGANIZATION_ID = "${ORGANIZATION_ID}"
+S3_ENDPOINT = "${S3_ENDPOINT:-https://s3:8333}"
+S3_REGION = "${S3_REGION:-us-east-1}"
+S3_BUCKET = "${S3_BUCKET:-feedbacks}"
+S3_ACCESS_KEY_ID = "${S3_ACCESS_KEY}"
+S3_SECRET_ACCESS_KEY = "${S3_SECRET_KEY}"
+NODE_EXTRA_CA_CERTS = "/s3-config/public.crt"
+TURNSTILE_SITE_KEY = "${TURNSTILE_SITE_KEY:-}"
+TURNSTILE_SECRET_KEY = "${TURNSTILE_SECRET_KEY:-}"
+GITHUB_APPS_JSON = "${GITHUB_APPS_JSON:-}"
+GITHUB_APP_ID = "${GITHUB_APP_ID:-}"
+GITHUB_APP_SLUG = "${GITHUB_APP_SLUG:-}"
+GITHUB_APP_PRIVATE_KEY_BASE64 = "${GITHUB_APP_PRIVATE_KEY_BASE64:-}"
+
+[services.postgres]
+image = "postgres:17-bookworm"
+volumes = [ "feedbacks-postgres:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "feedbacks"
+POSTGRES_DB = "feedbacks"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.s3-init]
+image = "alpine:3.22"
+entrypoint = [ "/bin/sh", "-c" ]
+command = [ "set -e\nif [ ! -s /config/public.crt ]; then\n  apk add --no-cache openssl >/dev/null\n  openssl req -x509 -newkey rsa:2048 -nodes -days 3650 \\\n    -subj \"/CN=s3\" -addext \"subjectAltName=DNS:s3\" \\\n    -addext \"basicConstraints=critical,CA:TRUE\" \\\n    -keyout /config/private.key -out /config/public.crt\nfi\nprintf '{\"identities\":[{\"name\":\"feedbacks\",\"credentials\":[{\"accessKey\":\"%s\",\"secretKey\":\"%s\"}],\"actions\":[\"Admin\",\"Read\",\"Write\",\"List\",\"Tagging\"]}]}' \\\n  \"$$S3_ACCESS_KEY_ID\" \"$$S3_SECRET_ACCESS_KEY\" > /config/s3.json\nchmod 644 /config/*\n" ]
+volumes = [ "feedbacks-s3-config:/config" ]
+depends_on = [ "postgres" ]
+
+[services.s3-init.env]
+S3_ACCESS_KEY_ID = "${S3_ACCESS_KEY}"
+S3_SECRET_ACCESS_KEY = "${S3_SECRET_KEY}"
+
+[services.s3]
+image = "chrislusf/seaweedfs:4.48"
+command = [ "server", "-dir=/data", "-s3", "-s3.port=8333", "-s3.config=/config/s3.json", "-s3.cert.file=/config/public.crt", "-s3.key.file=/config/private.key" ]
+depends_on = [ "s3-init" ]
+volumes = [ "feedbacks-s3:/data", "feedbacks-s3-config:/config:ro" ]
+
+[services.s3-bucket]
+image = "alpine:3.22"
+entrypoint = [ "/bin/sh", "-c" ]
+command = [ "set -e\napk add --no-cache curl >/dev/null\nfor i in $$(seq 1 60); do\n  code=$$(curl -s -o /dev/null -w '%{http_code}' --cacert /config/public.crt \\\n    --aws-sigv4 \"aws:amz:us-east-1:s3\" --user \"$$S3_ACCESS_KEY_ID:$$S3_SECRET_ACCESS_KEY\" \\\n    -X PUT \"https://s3:8333/$$S3_BUCKET\") || code=000\n  case \"$$code\" in 200|409) echo \"bucket ready ($$code)\"; exit 0;; esac\n  sleep 2\ndone\necho \"could not create bucket (last HTTP $$code)\"; exit 1\n" ]
+depends_on = [ "s3" ]
+volumes = [ "feedbacks-s3-config:/config:ro" ]
+
+[services.s3-bucket.env]
+S3_BUCKET = "${S3_BUCKET:-feedbacks}"
+S3_ACCESS_KEY_ID = "${S3_ACCESS_KEY}"
+S3_SECRET_ACCESS_KEY = "${S3_SECRET_KEY}"
+

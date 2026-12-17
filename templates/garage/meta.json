@@ -1,0 +1,7 @@
+{
+  "id": "garage",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/garage"
+  }
+}

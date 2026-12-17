@@ -1,0 +1,31 @@
+# metabase: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "metabase"
+
+[services.metabase]
+image = "metabase/metabase:v0.63.18"
+depends_on = [ "postgres" ]
+volumes = [ "dev-urandom:/dev/random:ro" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/api/health"
+
+[services.metabase.env]
+MB_DB_TYPE = "postgres"
+MB_DB_DBNAME = "metabaseappdb"
+MB_DB_PORT = "5432"
+MB_DB_USER = "metabase"
+MB_DB_PASS = "${POSTGRES_PASSWORD}"
+MB_DB_HOST = "postgres"
+
+[services.postgres]
+image = "postgres:16"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "metabase"
+POSTGRES_DB = "metabaseappdb"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+

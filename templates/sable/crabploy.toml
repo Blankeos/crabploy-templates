@@ -1,0 +1,12 @@
+# sable: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "sable"
+image = "ghcr.io/drudge/sable:1.6.1"
+volumes = [ "sable-data:/data" ]
+domain = "${DOMAIN}"
+port = 5380
+health = "tcp"
+
+[env]
+TZ = "UTC"
+SABLE_WEB_UPDATES = "true"
+

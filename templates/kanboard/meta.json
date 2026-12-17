@@ -1,0 +1,7 @@
+{
+  "id": "kanboard",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/kanboard"
+  }
+}

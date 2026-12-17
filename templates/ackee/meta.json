@@ -1,0 +1,7 @@
+{
+  "id": "ackee",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/ackee"
+  }
+}

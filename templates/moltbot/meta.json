@@ -1,0 +1,7 @@
+{
+  "id": "moltbot",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/moltbot"
+  }
+}

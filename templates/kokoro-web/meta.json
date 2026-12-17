@@ -1,0 +1,7 @@
+{
+  "id": "kokoro-web",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/kokoro-web"
+  }
+}

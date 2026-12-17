@@ -1,0 +1,8 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+LEAKA_PASSWORD = "password:24"
+INLINE_PASSWORD_43 = "password:43"
+

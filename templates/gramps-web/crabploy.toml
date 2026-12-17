@@ -1,0 +1,40 @@
+# gramps-web: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "gramps-web"
+
+[services.gramps-web]
+image = "ghcr.io/gramps-project/grampsweb:26.11.3"
+depends_on = [ "gramps-web-redis" ]
+volumes = [ "gramps_users:/app/users", "gramps_index:/app/indexdir", "gramps_thumb_cache:/app/thumbnail_cache", "gramps_cache:/app/cache", "gramps_secret:/app/secret", "gramps_db:/root/.gramps/grampsdb", "gramps_media:/app/media", "gramps_tmp:/tmp" ]
+domain = "${DOMAIN}"
+port = 5000
+health = "tcp"
+
+[services.gramps-web.env]
+GRAMPSWEB_TREE = "Gramps Web"
+GRAMPSWEB_BASE_URL = "https://${DOMAIN}"
+GRAMPSWEB_SECRET_KEY = "${SECRET_KEY}"
+GRAMPSWEB_CELERY_CONFIG__broker_url = "redis://gramps-web-redis:6379/0"
+GRAMPSWEB_CELERY_CONFIG__result_backend = "redis://gramps-web-redis:6379/0"
+GRAMPSWEB_RATELIMIT_STORAGE_URI = "redis://gramps-web-redis:6379/1"
+
+[services.gramps-web-celery]
+image = "ghcr.io/gramps-project/grampsweb:26.11.3"
+command = [ "celery", "-A", "gramps_webapi.celery", "worker", "--loglevel=INFO", "--concurrency=2" ]
+depends_on = [ "gramps-web", "gramps-web-redis" ]
+volumes = [ "gramps_users:/app/users", "gramps_index:/app/indexdir", "gramps_thumb_cache:/app/thumbnail_cache", "gramps_cache:/app/cache", "gramps_secret:/app/secret", "gramps_db:/root/.gramps/grampsdb", "gramps_media:/app/media", "gramps_tmp:/tmp" ]
+
+[services.gramps-web-celery.env]
+GRAMPSWEB_TREE = "Gramps Web"
+GRAMPSWEB_BASE_URL = "https://${DOMAIN}"
+GRAMPSWEB_SECRET_KEY = "${SECRET_KEY}"
+GRAMPSWEB_CELERY_CONFIG__broker_url = "redis://gramps-web-redis:6379/0"
+GRAMPSWEB_CELERY_CONFIG__result_backend = "redis://gramps-web-redis:6379/0"
+GRAMPSWEB_RATELIMIT_STORAGE_URI = "redis://gramps-web-redis:6379/1"
+
+[services.gramps-web-redis]
+image = "redis:7-alpine"
+volumes = [ "gramps_redis:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

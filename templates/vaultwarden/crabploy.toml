@@ -1,0 +1,12 @@
+# vaultwarden: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "vaultwarden"
+image = "vaultwarden/server:1.37.5"
+volumes = [ "vaultwarden:/data" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[env]
+DOMAIN = "https://${DOMAIN}"
+SIGNUPS_ALLOWED = "true"
+

@@ -1,0 +1,23 @@
+# cap-captcha: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "cap-captcha"
+
+[services.cap-captcha]
+image = "tiago2/cap:4.0.22"
+depends_on = [ "valkey" ]
+volumes = [ "cap-data:/usr/src/app/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.cap-captcha.env]
+ADMIN_KEY = "${ADMIN_KEY}"
+REDIS_URL = "redis://valkey:6379"
+
+[services.valkey]
+image = "valkey/valkey:9.2.1-alpine3.24"
+command = [ "valkey-server", "--save", "60", "1", "--loglevel", "warning", "--maxmemory-policy", "noeviction" ]
+volumes = [ "valkey-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

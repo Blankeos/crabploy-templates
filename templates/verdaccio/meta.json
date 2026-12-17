@@ -1,0 +1,7 @@
+{
+  "id": "verdaccio",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/verdaccio"
+  }
+}

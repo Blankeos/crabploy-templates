@@ -1,0 +1,26 @@
+# nocodb: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "nocodb"
+
+[services.nocodb]
+image = "nocodb/nocodb:latest"
+depends_on = [ "root_db" ]
+volumes = [ "nc_data:/usr/app/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.nocodb.env]
+NC_DB = "pg://root_db:5432?u=postgres&p=${POSTGRES_PASSWORD}&d=root_db"
+
+[services.root_db]
+image = "postgres:16.6"
+volumes = [ "db_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.root_db.env]
+POSTGRES_DB = "root_db"
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+

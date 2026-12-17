@@ -1,0 +1,12 @@
+# clickhouse: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "clickhouse"
+image = "clickhouse/clickhouse-server:latest"
+volumes = [ "clickhouse-data:/var/lib/clickhouse", "clickhouse-logs:/var/log/clickhouse-server" ]
+domain = "${DOMAIN}"
+port = 8123
+health = "tcp"
+
+[env]
+CLICKHOUSE_USER = "default"
+CLICKHOUSE_PASSWORD = "${CLICKHOUSE_PASSWORD}"
+

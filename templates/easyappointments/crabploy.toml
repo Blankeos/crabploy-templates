@@ -1,0 +1,29 @@
+# easyappointments: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "easyappointments"
+
+[services.easyappointments]
+image = "alextselegidis/easyappointments:1.5.0"
+depends_on = [ "mysql" ]
+volumes = [ "easyappointments:/var/www/html" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.easyappointments.env]
+BASE_URL = "https://${DOMAIN}"
+DB_HOST = "mysql"
+DB_NAME = "easyappointments"
+DB_USERNAME = "root"
+DB_PASSWORD = "${DB_PASSWORD}"
+
+[services.mysql]
+image = "mysql:8.0"
+volumes = [ "mysql:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.mysql.env]
+MYSQL_ROOT_PASSWORD = "${DB_PASSWORD}"
+MYSQL_DATABASE = "easyappointments"
+

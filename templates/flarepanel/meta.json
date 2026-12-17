@@ -1,0 +1,7 @@
+{
+  "id": "flarepanel",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/flarepanel"
+  }
+}

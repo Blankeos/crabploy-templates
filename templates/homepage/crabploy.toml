@@ -1,0 +1,8 @@
+# homepage: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "homepage"
+image = "ghcr.io/gethomepage/homepage:v1.13.1"
+volumes = [ "homepage-config:/app/config" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+

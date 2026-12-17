@@ -1,0 +1,13 @@
+# alist: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "alist"
+image = "xhofe/alist:v3.55.0"
+volumes = [ "alist-data:/opt/alist/data" ]
+domain = "${DOMAIN}"
+port = 5244
+health = "tcp"
+
+[env]
+PUID = "0"
+PGID = "0"
+UMASK = "022"
+

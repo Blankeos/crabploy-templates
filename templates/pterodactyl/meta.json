@@ -1,0 +1,7 @@
+{
+  "id": "pterodactyl",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/pterodactyl"
+  }
+}

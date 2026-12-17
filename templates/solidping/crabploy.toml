@@ -1,0 +1,8 @@
+# solidping: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "solidping"
+image = "ghcr.io/fclairamb/solidping:0.41.0"
+volumes = [ "solidping-data:/data" ]
+domain = "${DOMAIN}"
+port = 4000
+health = "tcp"
+

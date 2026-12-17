@@ -1,0 +1,15 @@
+# legejo: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "legejo"
+image = "slurvdjur/legejo:1.33.0"
+volumes = [ "legejo-data:/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+LEGEJO_ADMIN_USER = "admin"
+LEGEJO_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+LEGEJO_PUBLIC_URL = "https://${DOMAIN}"
+LEGEJO_SMTP_PORT = "587"
+LEGEJO_MCP = "false"
+

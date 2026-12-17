@@ -1,0 +1,118 @@
+# oneuptime: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "oneuptime"
+
+[services.oneuptime]
+image = "oneuptime/app:11.5.6"
+depends_on = [ "postgres", "redis", "clickhouse" ]
+
+[services.oneuptime.env]
+PORT = "3002"
+NODE_ENV = "production"
+BILLING_ENABLED = "false"
+IS_ENTERPRISE_EDITION = "false"
+LOG_LEVEL = "ERROR"
+DISABLE_TELEMETRY = "true"
+HOST = "${DOMAIN}"
+HTTP_PROTOCOL = "http"
+ONEUPTIME_SECRET = "${ONEUPTIME_SECRET}"
+ENCRYPTION_SECRET = "${ENCRYPTION_SECRET}"
+REGISTER_PROBE_KEY = "${REGISTER_PROBE_KEY}"
+DATABASE_HOST = "postgres"
+DATABASE_PORT = "5432"
+DATABASE_USERNAME = "postgres"
+DATABASE_PASSWORD = "${DB_PASSWORD}"
+DATABASE_NAME = "oneuptimedb"
+REDIS_HOST = "redis"
+REDIS_PORT = "6379"
+REDIS_USERNAME = "default"
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+REDIS_DB = "0"
+CLICKHOUSE_HOST = "clickhouse"
+CLICKHOUSE_PORT = "8123"
+CLICKHOUSE_USER = "default"
+CLICKHOUSE_PASSWORD = "${CLICKHOUSE_PASSWORD}"
+CLICKHOUSE_DATABASE = "oneuptime"
+
+[services.ingress]
+image = "oneuptime/nginx:11.5.6"
+depends_on = [ "postgres", "oneuptime" ]
+domain = "${DOMAIN}"
+port = 7849
+health = "tcp"
+
+[services.ingress.env]
+NODE_ENV = "production"
+BILLING_ENABLED = "false"
+LOG_LEVEL = "ERROR"
+DISABLE_TELEMETRY = "true"
+HOST = "${DOMAIN}"
+SERVER_NAMES_HASH_BUCKET_SIZE = "128"
+SERVER_APP_HOSTNAME = "oneuptime"
+APP_PORT = "3002"
+SERVER_HOME_HOSTNAME = "home"
+HOME_PORT = "1444"
+ONEUPTIME_SECRET = "${ONEUPTIME_SECRET}"
+ENCRYPTION_SECRET = "${ENCRYPTION_SECRET}"
+DATABASE_HOST = "postgres"
+DATABASE_PORT = "5432"
+DATABASE_USERNAME = "postgres"
+DATABASE_PASSWORD = "${DB_PASSWORD}"
+DATABASE_NAME = "oneuptimedb"
+REDIS_HOST = "redis"
+REDIS_PORT = "6379"
+REDIS_USERNAME = "default"
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+REDIS_DB = "0"
+
+[services.probe]
+image = "oneuptime/probe:11.5.6"
+depends_on = [ "ingress" ]
+
+[services.probe.env]
+PORT = "3874"
+NODE_ENV = "production"
+LOG_LEVEL = "ERROR"
+DISABLE_TELEMETRY = "true"
+ONEUPTIME_URL = "http://ingress:7849"
+PROBE_NAME = "Probe-1"
+PROBE_DESCRIPTION = "Default probe for monitors"
+PROBE_MONITORING_WORKERS = "3"
+PROBE_MONITOR_FETCH_LIMIT = "10"
+PROBE_KEY = "${PROBE_KEY}"
+REGISTER_PROBE_KEY = "${REGISTER_PROBE_KEY}"
+
+[services.postgres]
+image = "postgres:15"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "oneuptimedb"
+
+[services.redis]
+image = "redis:7.0.12"
+command = [ "redis-server", "--requirepass", "${REDIS_PASSWORD}", "--save", "", "--appendonly", "no" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.redis.env]
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+
+[services.clickhouse]
+image = "clickhouse/clickhouse-server:25.7"
+volumes = [ "clickhouse-data:/var/lib/clickhouse", "./files/clickhouse/cluster.xml:/etc/clickhouse-server/config.d/cluster.xml", "./files/clickhouse/distributed-insert-tuning.xml:/etc/clickhouse-server/users.d/distributed-insert-tuning.xml" ]
+port = 8123
+kind = "database"
+health = "tcp"
+
+[services.clickhouse.env]
+CLICKHOUSE_USER = "default"
+CLICKHOUSE_PASSWORD = "${CLICKHOUSE_PASSWORD}"
+CLICKHOUSE_DB = "oneuptime"
+CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT = "1"
+

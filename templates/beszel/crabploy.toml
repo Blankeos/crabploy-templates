@@ -1,0 +1,8 @@
+# beszel: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "beszel"
+image = "henrygd/beszel:0.10.2"
+volumes = [ "beszel_data:/beszel_data" ]
+domain = "${DOMAIN}"
+port = 8090
+health = "tcp"
+

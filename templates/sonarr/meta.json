@@ -1,0 +1,7 @@
+{
+  "id": "sonarr",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/sonarr"
+  }
+}

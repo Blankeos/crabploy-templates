@@ -1,0 +1,17 @@
+# doublezero: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "doublezero"
+image = "liltechnomancer/double-zero:0.2.1"
+volumes = [ "db-data:/var/lib/doublezero/data" ]
+domain = "${DOMAIN}"
+port = 4000
+health = "tcp"
+
+[env]
+AWS_ACCESS_KEY_ID = "your-aws-access-key"
+AWS_SECRET_ACCESS_KEY = "your-aws-secret-key"
+AWS_REGION = "your-aws-region"
+SQS_URL = "your-aws-sqs-url"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+PHX_HOST = "${DOMAIN}"
+DATABASE_PATH = "./00.db"
+

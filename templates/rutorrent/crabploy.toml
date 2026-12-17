@@ -1,0 +1,16 @@
+# rutorrent: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "rutorrent"
+image = "crazymax/rtorrent-rutorrent:latest"
+volumes = [ "rutorrent-data:/data", "rutorrent-downloads:/downloads", "rutorrent-passwd:/passwd" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+PUID = "${PUID:-1000}"
+PGID = "${PGID:-1000}"
+RUTORRENT_PORT = "8080"
+XMLRPC_PORT = "8000"
+RT_DHT_PORT = "${DHT_PORT:-6881}"
+RT_INC_PORT = "${INCOMING_PORT:-50000}"
+

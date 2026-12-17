@@ -1,0 +1,15 @@
+# zurg: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "zurg"
+image = "ghcr.io/debridmediamanager/zurg-public:v1.0.2"
+entrypoint = [ "/bin/sh", "-c" ]
+command = [ "if [ ! -f config.yml ]; then\n  printf 'zurg: v1\\ntoken: %s\\ndirectories:\\n  shows:\\n    group: media\\n    group_order: 10\\n    filters:\\n      - has_episodes: true\\n  movies:\\n    group: media\\n    group_order: 20\\n    only_show_the_biggest_file: true\\n' \"$${TOKEN:-YOUR_RD_API_TOKEN_HERE}\" > config.yml\nfi\nif [ -n \"$$(tail -c 1 config.yml)\" ]; then echo >> config.yml; fi\nif [ -n \"$$TOKEN\" ]; then\n  sed -i -E \"/^[\\\"']?token[\\\"']?[[:space:]]*:/d\" config.yml\n  printf \"token: '%s'\\n\" \"$$TOKEN\" >> config.yml\nfi\nsed -i -E \"/^[\\\"']?(username|password)[\\\"']?[[:space:]]*:/d\" config.yml\nif [ -n \"$$ZURG_USERNAME\" ]; then\n  u=$$(printf %s \"$$ZURG_USERNAME\" | sed \"s/'/''/g\")\n  p=$$(printf %s \"$$ZURG_PASSWORD\" | sed \"s/'/''/g\")\n  printf \"username: '%s'\\npassword: '%s'\\n\" \"$$u\" \"$$p\" >> config.yml\nfi\nexec /app/zurg\n" ]
+volumes = [ "zurg-config:/config" ]
+domain = "${DOMAIN}"
+port = 9999
+health = "tcp"
+
+[env]
+ZURG_USERNAME = "admin"
+ZURG_PASSWORD = "${PASSWORD}"
+LOG_LEVEL = "INFO"
+

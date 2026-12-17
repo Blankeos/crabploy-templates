@@ -1,0 +1,26 @@
+# open-notebook: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "open-notebook"
+
+[services.surrealdb]
+image = "surrealdb/surrealdb:v2"
+command = [ "start", "--user", "root", "--pass", "root", "rocksdb:/mydata/mydatabase.db" ]
+volumes = [ "surreal-data:/mydata" ]
+domain = "surrealdb-${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[services.open_notebook]
+image = "lfnovo/open_notebook:latest"
+depends_on = [ "surrealdb" ]
+volumes = [ "notebook-data:/app/data" ]
+domain = "${DOMAIN}"
+port = 8502
+health = "tcp"
+
+[services.open_notebook.env]
+SURREAL_URL = "ws://surrealdb:8000/rpc"
+SURREAL_USER = "root"
+SURREAL_PASSWORD = "root"
+SURREAL_NAMESPACE = "open_notebook"
+SURREAL_DATABASE = "staging"
+

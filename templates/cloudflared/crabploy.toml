@@ -1,0 +1,5 @@
+# cloudflared: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "cloudflared"
+image = "cloudflare/cloudflared:latest"
+command = [ "tunnel", "--no-autoupdate", "run" ]
+

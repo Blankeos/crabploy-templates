@@ -1,0 +1,7 @@
+{
+  "id": "artex",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/artex"
+  }
+}

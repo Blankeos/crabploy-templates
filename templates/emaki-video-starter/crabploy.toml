@@ -1,0 +1,12 @@
+# emaki-video-starter: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "emaki-video-starter"
+image = "san8888/emaki-video-starter:1.0.0"
+domain = "${DOMAIN}"
+port = 3000
+health = "/health"
+
+[env]
+PORT = "3000"
+ACCESS_PASSWORD = "${ACCESS_PASSWORD}"
+EMAKI_MODEL = "seedance_2_5"
+

@@ -1,0 +1,7 @@
+{
+  "id": "gatus",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/gatus"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ampache",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/ampache"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "bdr",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/bdr"
+  }
+}

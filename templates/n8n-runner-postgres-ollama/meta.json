@@ -1,0 +1,7 @@
+{
+  "id": "n8n-runner-postgres-ollama",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/n8n-runner-postgres-ollama"
+  }
+}

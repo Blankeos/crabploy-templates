@@ -1,0 +1,11 @@
+# lfsx: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "lfsx"
+image = "ghcr.io/ferrlabs/lfsx:1.14.1"
+volumes = [ "lfsx-data:/var/lib/lfsx" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+LFSX_AUTH = "github"
+

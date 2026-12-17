@@ -1,0 +1,57 @@
+# swetrix: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "swetrix"
+
+[services.swetrix]
+image = "swetrix/swetrix-fe:v5.5.4"
+depends_on = [ "swetrix-api" ]
+
+[services.swetrix.env]
+BASE_URL = "https://${DOMAIN}"
+
+[services.swetrix-api]
+image = "swetrix/swetrix-api:v5.5.4"
+depends_on = [ "redis", "clickhouse" ]
+
+[services.swetrix-api.env]
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+DISABLE_REGISTRATION = "false"
+SMTP_PORT = "587"
+SMTP_MOCK = "false"
+REDIS_HOST = "redis"
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+CLICKHOUSE_HOST = "http://clickhouse"
+CLICKHOUSE_USER = "default"
+CLICKHOUSE_PORT = "8123"
+CLICKHOUSE_DATABASE = "analytics"
+CLICKHOUSE_PASSWORD = "${CLICKHOUSE_PASSWORD}"
+
+[services.redis]
+image = "redis:8.10.3-alpine"
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.redis.env]
+REDIS_PORT = "6379"
+REDIS_USER = "default"
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+
+[services.clickhouse]
+image = "clickhouse/clickhouse-server:26.8.36.3-alpine"
+volumes = [ "swetrix-events-data:/var/lib/clickhouse" ]
+port = 8123
+kind = "database"
+health = "/ping"
+
+[services.clickhouse.env]
+CLICKHOUSE_DB = "analytics"
+CLICKHOUSE_USER = "default"
+CLICKHOUSE_PASSWORD = "${CLICKHOUSE_PASSWORD}"
+
+[services.nginx-proxy]
+image = "nginx:1.31.8-alpine"
+depends_on = [ "swetrix", "swetrix-api" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+

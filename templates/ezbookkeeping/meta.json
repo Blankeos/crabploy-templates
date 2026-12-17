@@ -1,0 +1,7 @@
+{
+  "id": "ezbookkeeping",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/ezbookkeeping"
+  }
+}

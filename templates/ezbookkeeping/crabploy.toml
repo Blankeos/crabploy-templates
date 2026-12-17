@@ -1,0 +1,35 @@
+# ezbookkeeping: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "ezbookkeeping"
+
+[services.mysql]
+image = "mysql:8.0"
+volumes = [ "mysql-data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.mysql.env]
+MYSQL_ROOT_PASSWORD = "${ROOT_PASS}"
+MYSQL_DATABASE = "ezbookkeeping"
+MYSQL_USER = "ezbookkeeping"
+MYSQL_PASSWORD = "${DB_PASS}"
+
+[services.ezbookkeeping]
+image = "mayswind/ezbookkeeping"
+depends_on = [ "mysql" ]
+volumes = [ "etc-localtime:/etc/localtime:ro", "storage:/ezbookkeeping/storage", "logs:/ezbookkeeping/log" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.ezbookkeeping.env]
+EBK_SERVER_DOMAIN = "${DOMAIN}"
+EBK_SERVER_ENABLE_GZIP = "true"
+EBK_DATABASE_TYPE = "mysql"
+EBK_DATABASE_HOST = "mysql:3306"
+EBK_DATABASE_NAME = "ezbookkeeping"
+EBK_DATABASE_USER = "ezbookkeeping"
+EBK_DATABASE_PASSWD = "${DB_PASS}"
+EBK_LOG_MODE = "file"
+EBK_SECURITY_SECRET_KEY = "${SECRET_KEY}"
+

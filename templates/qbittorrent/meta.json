@@ -1,0 +1,7 @@
+{
+  "id": "qbittorrent",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/qbittorrent"
+  }
+}

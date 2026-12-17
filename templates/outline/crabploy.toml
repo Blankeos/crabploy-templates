@@ -1,0 +1,66 @@
+# outline: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "outline"
+
+[services.outline]
+image = "outlinewiki/outline:0.82.0"
+depends_on = [ "postgres", "redis", "dex" ]
+volumes = [ "outline_data-test-outline-khufpx:/var/lib/outline/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.outline.env]
+NODE_ENV = "production"
+URL = "https://${DOMAIN}"
+FORCE_HTTPS = "false"
+PROXY_HEADERS_TRUSTED = "true"
+SECRET_KEY = "${SECRET_KEY}"
+UTILS_SECRET = "${UTILS_SECRET}"
+DATABASE_URL = "postgres://outline:${POSTGRES_PASSWORD}@postgres:5432/outline"
+PGSSLMODE = "disable"
+REDIS_URL = "redis://redis:6379"
+FILE_STORAGE = "local"
+FILE_STORAGE_LOCAL_ROOT_DIR = "/var/lib/outline/data"
+OIDC_CLIENT_ID = "outline"
+OIDC_CLIENT_SECRET = "${CLIENT_SECRET}"
+OIDC_AUTH_URI = "https://dex-${DOMAIN}/auth"
+OIDC_TOKEN_URI = "https://dex-${DOMAIN}/token"
+OIDC_USERINFO_URI = "https://dex-${DOMAIN}/userinfo"
+OIDC_USERNAME_CLAIM = "preferred_username"
+OIDC_DISPLAY_NAME = "OpenID Connect"
+OIDC_SCOPES = "openid profile email"
+
+[services.dex]
+image = "nginx:1.27-alpine"
+depends_on = [ "dex-server" ]
+volumes = [ "./files/etc/nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf" ]
+domain = "dex-${DOMAIN}"
+port = 5556
+health = "tcp"
+
+[services.dex-server]
+image = "ghcr.io/dexidp/dex:v2.37.0"
+command = [ "dex", "serve", "/etc/dex/config.yaml" ]
+volumes = [ "./files/etc/dex/config.yaml:/etc/dex/config.yaml" ]
+depends_on = [ "postgres", "redis" ]
+
+[services.postgres]
+image = "postgres:15"
+volumes = [ "postgres_data-test-outline-khufpx:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "outline"
+POSTGRES_USER = "outline"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.redis]
+image = "redis:latest"
+command = [ "redis-server", "--appendonly", "yes" ]
+volumes = [ "redis_data-test-outline-khufpx:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

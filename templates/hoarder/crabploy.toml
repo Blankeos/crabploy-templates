@@ -1,0 +1,31 @@
+# hoarder: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "hoarder"
+
+[services.web]
+image = "ghcr.io/hoarder-app/hoarder:0.22.0"
+volumes = [ "hoarder-data:/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.web.env]
+DISABLE_SIGNUPS = "${DISABLE_SIGNUPS}"
+NEXTAUTH_URL = "https://${DOMAIN}"
+NEXTAUTH_SECRET = "${NEXT_SECRET}"
+MEILI_ADDR = "http://meilisearch:7700"
+BROWSER_WEB_URL = "http://chrome:9222"
+DATA_DIR = "/data"
+MEILI_MASTER_KEY = "${MEILI_MASTER_KEY}"
+
+[services.chrome]
+image = "gcr.io/zenika-hub/alpine-chrome:124"
+command = [ "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--remote-debugging-address=0.0.0.0", "--remote-debugging-port=9222", "--hide-scrollbars" ]
+
+[services.meilisearch]
+image = "getmeili/meilisearch:v1.6"
+volumes = [ "meilisearch-data:/meili_data" ]
+
+[services.meilisearch.env]
+MEILI_MASTER_KEY = "${MEILI_MASTER_KEY}"
+MEILI_NO_ANALYTICS = "true"
+

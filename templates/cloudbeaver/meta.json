@@ -1,0 +1,7 @@
+{
+  "id": "cloudbeaver",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/cloudbeaver"
+  }
+}

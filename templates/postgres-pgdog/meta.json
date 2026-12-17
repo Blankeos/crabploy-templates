@@ -1,0 +1,7 @@
+{
+  "id": "postgres-pgdog",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/postgres-pgdog"
+  }
+}

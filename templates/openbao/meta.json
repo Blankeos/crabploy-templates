@@ -1,0 +1,7 @@
+{
+  "id": "openbao",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openbao"
+  }
+}

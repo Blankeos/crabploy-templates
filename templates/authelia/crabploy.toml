@@ -1,0 +1,40 @@
+# authelia: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "authelia"
+
+[services.authelia]
+image = "authelia/authelia:latest"
+depends_on = [ "redis", "postgres" ]
+volumes = [ "authelia_config:/config", "./files/configuration.yml:/config/configuration.yml:ro", "./files/users_database.yml:/config/users_database.yml" ]
+domain = "${DOMAIN}"
+port = 9091
+health = "tcp"
+
+[services.authelia.env]
+AUTHELIA_JWT_SECRET = "${JWT_SECRET}"
+AUTHELIA_SESSION_SECRET = "${SESSION_SECRET}"
+AUTHELIA_STORAGE_ENCRYPTION_KEY = "${STORAGE_ENCRYPTION_KEY}"
+AUTHELIA_STORAGE_POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.redis]
+image = "redis:7-alpine"
+command = [ "redis-server", "--save", "60", "1", "--loglevel", "warning", "--requirepass", "${REDIS_PASSWORD}" ]
+volumes = [ "redis_data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.redis.env]
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "postgres_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "authelia"
+POSTGRES_USER = "authelia"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+

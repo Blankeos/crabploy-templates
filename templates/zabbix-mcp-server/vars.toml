@@ -1,0 +1,11 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.ADMIN_DOMAIN]
+description = "Public hostname for admin_domain (DNS must point at the server)"
+required = true
+
+[generate]
+INLINE_PASSWORD_48 = "password:48"
+

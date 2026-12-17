@@ -1,0 +1,37 @@
+# ghostfolio: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "ghostfolio"
+
+[services.ghostfolio]
+image = "ghostfolio/ghostfolio:3.100.0"
+depends_on = [ "ghostfolio-db", "ghostfolio-redis" ]
+domain = "${DOMAIN}"
+port = 3333
+health = "tcp"
+
+[services.ghostfolio.env]
+DATABASE_URL = "postgresql://ghostfolio:${DB_PASSWORD}@ghostfolio-db:5432/ghostfolio?sslmode=disable"
+REDIS_HOST = "ghostfolio-redis"
+REDIS_PORT = "6379"
+ACCESS_TOKEN_SALT = "${ACCESS_TOKEN_SALT}"
+JWT_SECRET_KEY = "${JWT_SECRET_KEY}"
+
+[services.ghostfolio-db]
+image = "postgres:15-alpine"
+volumes = [ "db_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.ghostfolio-db.env]
+POSTGRES_DB = "ghostfolio"
+POSTGRES_USER = "ghostfolio"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+
+[services.ghostfolio-redis]
+image = "redis:7-alpine"
+command = [ "redis-server", "--appendonly", "yes" ]
+volumes = [ "redis_data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

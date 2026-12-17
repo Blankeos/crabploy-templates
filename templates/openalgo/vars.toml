@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+APP_KEY = "password:32"
+API_KEY_PEPPER = "password:32"
+FERNET_SALT = "password:32"
+

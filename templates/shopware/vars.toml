@@ -1,0 +1,12 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+APP_SECRET = "hash:64"
+INSTANCE_ID = "hash:32"
+DATABASE_PASSWORD = "hash:32"
+MYSQL_ROOT_PASSWORD = "hash:32"
+REDIS_PASSWORD = "hash:32"
+INSTALL_ADMIN_PASSWORD = "password:20"
+

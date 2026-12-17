@@ -1,0 +1,15 @@
+# mailpit: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mailpit"
+image = "axllent/mailpit:v1.22.3"
+volumes = [ "mailpit-data:/data" ]
+domain = "${DOMAIN}"
+port = 8025
+health = "tcp"
+
+[env]
+MP_SMTP_AUTH_ALLOW_INSECURE = "true"
+MP_MAX_MESSAGES = "5000"
+MP_DATABASE = "/data/mailpit.db"
+MP_UI_AUTH = "${MP_UI_AUTH}"
+MP_SMTP_AUTH = "${MP_SMTP_AUTH}"
+

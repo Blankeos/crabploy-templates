@@ -1,0 +1,7 @@
+{
+  "id": "poste-io",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/poste.io"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "silex",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/silex"
+  }
+}

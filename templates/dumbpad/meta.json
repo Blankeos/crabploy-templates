@@ -1,0 +1,7 @@
+{
+  "id": "dumbpad",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/dumbpad"
+  }
+}

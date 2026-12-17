@@ -1,0 +1,9 @@
+# denokv: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "denokv"
+image = "ghcr.io/denoland/denokv:0.14.0"
+command = [ "--sqlite-path", "/data/denokv.sqlite", "serve", "--access-token", "${ACCESS_TOKEN}" ]
+volumes = [ "denokv-data:/data" ]
+domain = "${DOMAIN}"
+port = 4512
+health = "tcp"
+

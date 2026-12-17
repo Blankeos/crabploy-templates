@@ -1,0 +1,7 @@
+{
+  "id": "linedesk",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/linedesk"
+  }
+}

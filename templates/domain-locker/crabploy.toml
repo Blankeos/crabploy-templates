@@ -1,0 +1,36 @@
+# domain-locker: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "domain-locker"
+
+[services.postgres]
+image = "postgres:15-alpine"
+volumes = [ "postgres_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "domain_locker"
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${PG_PASSWORD}"
+
+[services.app]
+image = "lissy93/domain-locker:latest"
+depends_on = [ "postgres" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.app.env]
+NODE_ENV = "production"
+DL_ENV_TYPE = "selfHosted"
+DL_PG_HOST = "postgres"
+DL_PG_PORT = "5432"
+DL_PG_USER = "postgres"
+DL_PG_PASSWORD = "${PG_PASSWORD}"
+DL_PG_NAME = "domain_locker"
+
+[services.updater]
+image = "alpine:3.20"
+command = [ "/bin/sh", "-c", "\n  apk add --no-cache curl &&\n  echo '0 3 * * * /usr/bin/curl -s -X POST http://app:3000/api/domain-updater' > /etc/crontabs/root &&\n  echo '0 4 * * * /usr/bin/curl -s -X POST http://app:3000/api/expiration-reminders' >> /etc/crontabs/root &&\n  crond -f -L /dev/stdout\n" ]
+depends_on = [ "app" ]
+

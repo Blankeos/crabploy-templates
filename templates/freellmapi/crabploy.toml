@@ -1,0 +1,13 @@
+# freellmapi: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "freellmapi"
+image = "ghcr.io/tashfeenahmed/freellmapi:v0.8.4"
+volumes = [ "freellmapi-data:/app/server/data" ]
+domain = "${DOMAIN}"
+port = 3001
+health = "/api/ping"
+
+[env]
+NODE_ENV = "production"
+PORT = "3001"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+

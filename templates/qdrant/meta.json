@@ -1,0 +1,7 @@
+{
+  "id": "qdrant",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/qdrant"
+  }
+}

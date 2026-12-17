@@ -1,0 +1,7 @@
+{
+  "id": "rustrak-sqlite",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/rustrak-sqlite"
+  }
+}

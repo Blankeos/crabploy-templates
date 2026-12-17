@@ -1,0 +1,7 @@
+{
+  "id": "automatisch",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/automatisch"
+  }
+}

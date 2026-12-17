@@ -1,0 +1,7 @@
+{
+  "id": "healthchecks",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/healthchecks"
+  }
+}

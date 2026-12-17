@@ -1,0 +1,31 @@
+# matomo: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "matomo"
+
+[services.matomo]
+image = "matomo:5.1-apache"
+depends_on = [ "db" ]
+volumes = [ "matomo:/var/www/html" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.matomo.env]
+MATOMO_DATABASE_HOST = "db"
+MATOMO_DATABASE_DB = "matomo"
+MATOMO_DATABASE_USER = "matomo"
+MATOMO_DATABASE_PASSWORD = "${MATOMO_DATABASE_PASSWORD}"
+
+[services.db]
+image = "mariadb:10.11"
+command = [ "--max-allowed-packet=64MB" ]
+volumes = [ "db:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+MYSQL_ROOT_PASSWORD = "${MYSQL_ROOT_PASSWORD}"
+MYSQL_DATABASE = "matomo"
+MYSQL_USER = "matomo"
+MYSQL_PASSWORD = "${MATOMO_DATABASE_PASSWORD}"
+

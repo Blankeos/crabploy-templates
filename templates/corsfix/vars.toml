@@ -1,0 +1,14 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.PROXY_DOMAIN]
+description = "Public hostname for proxy_domain (DNS must point at the server)"
+required = true
+
+[generate]
+MONGODB_PASSWORD = "hash:64"
+REDIS_PASSWORD = "hash:64"
+KEK_VERSION_1 = "base64:32"
+AUTH_SECRET = "base64:32"
+

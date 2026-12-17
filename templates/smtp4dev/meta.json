@@ -1,0 +1,7 @@
+{
+  "id": "smtp4dev",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/smtp4dev"
+  }
+}

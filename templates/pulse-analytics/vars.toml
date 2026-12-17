@@ -1,0 +1,13 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+SECRET_KEY = "password:64"
+SETUP_CODE = "password:32"
+POSTGRES_PASSWORD = "password:32"
+CLICKHOUSE_PASSWORD = "password:32"
+VALKEY_PASSWORD = "password:32"
+LIGHTHOUSE_TOKEN = "password:64"
+PICTURE_TOKEN = "password:64"
+

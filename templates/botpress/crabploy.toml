@@ -1,0 +1,33 @@
+# botpress: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "botpress"
+
+[services.botpress]
+image = "botpress/server:12.31.9"
+depends_on = [ "botpress-db" ]
+volumes = [ "data:/botpress/data" ]
+domain = "${DOMAIN}"
+port = 81
+health = "tcp"
+
+[services.botpress.env]
+BP_HOST = "0.0.0.0"
+NODE_ENV = "production"
+PG_HOST = "botpress-db"
+PG_PORT = "5432"
+PG_USER = "postgres"
+PG_PASSWORD = "${DB_PASSWORD}"
+PG_SSL = "false"
+PORT = "80"
+
+[services.botpress-db]
+image = "postgres:15-alpine"
+volumes = [ "db_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.botpress-db.env]
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "botpress"
+

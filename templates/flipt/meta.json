@@ -1,0 +1,7 @@
+{
+  "id": "flipt",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/flipt"
+  }
+}

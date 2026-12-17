@@ -1,0 +1,7 @@
+{
+  "id": "fluxer",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/fluxer"
+  }
+}

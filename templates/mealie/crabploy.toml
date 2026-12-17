@@ -1,0 +1,24 @@
+# mealie: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mealie"
+image = "ghcr.io/mealie-recipes/mealie:latest"
+volumes = [ "mealie-data:/app/data/" ]
+domain = "${DOMAIN}"
+port = 9000
+health = "tcp"
+
+[env]
+PUID = "1000"
+PGID = "1000"
+BASE_URL = "https://${DOMAIN}"
+API_DOCS = "False"
+ALLOW_SIGNUP = "false"
+DEFAULT_GROUP = "Home"
+DEFAULT_HOUSEHOLD = "Family"
+TZ = "Europe/London"
+SECURITY_MAX_LOGIN_ATTEMPTS = "10"
+SECURITY_USER_LOCKOUT_TIME = "24"
+DAILY_SCHEDULE_TIME = "01:00"
+SMTP_PORT = "587"
+SMTP_AUTH_STRATEGY = "TLS"
+SMTP_FROM_NAME = "Mealie"
+

@@ -1,0 +1,7 @@
+{
+  "id": "mealie",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/mealie"
+  }
+}

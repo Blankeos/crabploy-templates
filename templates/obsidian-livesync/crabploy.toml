@@ -1,0 +1,12 @@
+# obsidian-livesync: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "obsidian-livesync"
+image = "couchdb:latest"
+volumes = [ "couchdb-data:/opt/couchdb/data", "./files/local.ini:/opt/couchdb/etc/local.ini" ]
+domain = "${DOMAIN}"
+port = 5984
+health = "tcp"
+
+[env]
+COUCHDB_USER = "admin"
+COUCHDB_PASSWORD = "${COUCHDB_PASSWORD}"
+

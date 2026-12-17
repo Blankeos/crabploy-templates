@@ -1,0 +1,12 @@
+# mikrotik: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mikrotik"
+image = "ghcr.io/ramezhany/mikrotik-chr-containerized:7.20.4"
+volumes = [ "mikrotik_data:/routeros/data" ]
+port = 8291
+health = "tcp"
+
+[env]
+QEMU_RAM = "4096"
+QEMU_CPUS = "4"
+DISK_SIZE = "1G"
+

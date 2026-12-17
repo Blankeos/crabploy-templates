@@ -1,0 +1,15 @@
+# playmat: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "playmat"
+image = "ghcr.io/arcanite24/playmat:v0.4.0"
+volumes = [ "playmat_data:/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+XMAGE_MEMORY = "2g"
+XMAGE_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+XMAGE_SERVER_NAME = "Playmat"
+XMAGE_PUBLIC_URL = "https://${DOMAIN}"
+XMAGE_ALLOWED_ORIGINS = "https://${DOMAIN}"
+

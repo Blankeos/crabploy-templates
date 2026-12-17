@@ -1,0 +1,7 @@
+{
+  "id": "dockroute",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/dockroute"
+  }
+}

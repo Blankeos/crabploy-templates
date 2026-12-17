@@ -1,0 +1,46 @@
+# shopnex: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "shopnex"
+
+[services.db]
+image = "postgres:17"
+volumes = [ "db:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "shopnex"
+POSTGRES_PASSWORD = "shopnex"
+POSTGRES_DB = "shopnex"
+
+[services.shopnex]
+image = "ghcr.io/shopnex-ai/shopnex:v0.13.1"
+depends_on = [ "db" ]
+volumes = [ "shopnex_data:/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.shopnex.env]
+DATABASE_URL = "postgres://shopnex:shopnex@db:5432/shopnex"
+APP_URL = "https://${DOMAIN}"
+BETTER_AUTH_URL = "https://${DOMAIN}"
+BETTER_AUTH_SECRET = "${AUTH_SECRET}"
+SHOPNEX_SECRET = "${SHOPNEX_SECRET}"
+TENANCY_MODE = "single"
+DEFAULT_SHOP_NAME = "${DEFAULT_SHOP_NAME:-My Shop}"
+SHOPNEX_BUNDLED_APPS = "docker"
+
+[services.stripe]
+image = "ghcr.io/shopnex-ai/shopnex-stripe:v0.13.1"
+volumes = [ "stripe_data:/data" ]
+domain = "${STRIPE_DOMAIN}"
+port = 4600
+health = "tcp"
+depends_on = [ "db" ]
+
+[services.stripe.env]
+STRIPE_APP_URL = "https://${STRIPE_DOMAIN}"
+SHOPNEX_INTERNAL_URL = "http://shopnex:3000"
+DATA_DIR = "/data"
+

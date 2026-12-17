@@ -1,0 +1,7 @@
+{
+  "id": "reef-keygen",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/reef-keygen"
+  }
+}

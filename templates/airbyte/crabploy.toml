@@ -1,0 +1,357 @@
+# airbyte: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "airbyte"
+
+[services.db]
+image = "airbyte/db:2.2.0"
+volumes = [ "db-data:/var/lib/postgresql/data" ]
+
+[services.db.env]
+POSTGRES_DB = "db-airbyte"
+POSTGRES_USER = "airbyte"
+POSTGRES_PASSWORD = "${DATABASE_PASSWORD}"
+PGDATA = "/var/lib/postgresql/data/pgdata"
+
+[services.minio]
+image = "chrislusf/seaweedfs:4.48"
+entrypoint = [ "/bin/sh", "-ec" ]
+command = [ "mkdir -p /etc/seaweedfs\nprintf '{\"identities\":[{\"name\":\"airbyte\",\"credentials\":[{\"accessKey\":\"%s\",\"secretKey\":\"%s\"}],\"actions\":[\"Admin\",\"Read\",\"Write\",\"List\",\"Tagging\"]}]}' \\\n  \"$${MINIO_ROOT_USER}\" \"$${MINIO_ROOT_PASSWORD}\" > /etc/seaweedfs/s3.json\nexec weed server -dir=/storage -ip.bind=0.0.0.0 \\\n  -master.volumeSizeLimitMB=1024 -volume.max=0 \\\n  -s3 -s3.port=9000 -s3.config=/etc/seaweedfs/s3.json\n" ]
+volumes = [ "minio-data:/storage" ]
+
+[services.minio.env]
+MINIO_ROOT_USER = "minio"
+MINIO_ROOT_PASSWORD = "${MINIO_ROOT_PASSWORD}"
+
+[services.minio-init]
+image = "chrislusf/seaweedfs:4.48"
+entrypoint = [ "/bin/sh", "/scripts/init-minio.sh" ]
+depends_on = [ "minio" ]
+volumes = [ "./files/scripts/init-minio.sh:/scripts/init-minio.sh:ro" ]
+
+[services.minio-init.env]
+SEAWEEDFS_MASTER = "minio:9333"
+
+[services.temporal]
+image = "temporalio/auto-setup:1.27.2"
+depends_on = [ "db" ]
+volumes = [ "./files/config/temporal-dynamicconfig.yaml:/etc/temporal/config/dynamicconfig/development.yaml:ro" ]
+
+[services.temporal.env]
+AUTO_SETUP = "true"
+DB = "postgres12"
+DB_PORT = "5432"
+POSTGRES_SEEDS = "db"
+POSTGRES_USER = "airbyte"
+POSTGRES_PWD = "${DATABASE_PASSWORD}"
+POSTGRES_TLS_ENABLED = "false"
+POSTGRES_TLS_DISABLE_HOST_VERIFICATION = "false"
+SQL_TLS_ENABLED = "false"
+SQL_TLS_DISABLE_HOST_VERIFICATION = "false"
+DYNAMIC_CONFIG_FILE_PATH = "config/dynamicconfig/development.yaml"
+PROMETHEUS_ENDPOINT = "0.0.0.0:9090"
+BIND_ON_IP = "0.0.0.0"
+TEMPORAL_BROADCAST_ADDRESS = "0.0.0.0"
+
+[services.k3s]
+image = "rancher/k3s:v1.36.3-k3s1"
+command = [ "server", "--node-name=airbyte-k3s", "--disable=traefik", "--disable=servicelb", "--disable=metrics-server", "--disable=coredns", "--tls-san=k3s" ]
+volumes = [ "k3s-data:/var/lib/rancher/k3s", "k3s-kubeconfig:/output" ]
+
+[services.k3s.env]
+K3S_KUBECONFIG_OUTPUT = "/output/kubeconfig.yaml"
+K3S_KUBECONFIG_MODE = "0644"
+
+[services.docker-dns]
+image = "rancher/mirrored-coredns-coredns:1.14.7"
+command = [ "-conf", "/etc/coredns/Corefile" ]
+depends_on = [ "k3s" ]
+volumes = [ "./files/config/docker-dns.Corefile:/etc/coredns/Corefile:ro" ]
+
+[services.k3s-bootstrap]
+image = "rancher/k3s:v1.36.3-k3s1"
+entrypoint = [ "/bin/sh", "/scripts/bootstrap-k3s.sh" ]
+depends_on = [ "k3s", "docker-dns" ]
+volumes = [ "k3s-kubeconfig:/kube", "./files/config/k3s-resources.yaml:/config/k3s-resources.yaml:ro", "./files/scripts/bootstrap-k3s.sh:/scripts/bootstrap-k3s.sh:ro" ]
+
+[services.k3s-bootstrap.env]
+AIRBYTE_ADMIN_PASSWORD = "${AIRBYTE_ADMIN_PASSWORD}"
+AIRBYTE_ADMIN_CLIENT_ID = "${AIRBYTE_ADMIN_CLIENT_ID}"
+AIRBYTE_ADMIN_CLIENT_SECRET = "${AIRBYTE_ADMIN_CLIENT_SECRET}"
+AIRBYTE_JWT_SIGNATURE_SECRET = "${AIRBYTE_JWT_SIGNATURE_SECRET}"
+DATABASE_USER = "airbyte"
+DATABASE_PASSWORD = "${DATABASE_PASSWORD}"
+MINIO_ROOT_USER = "minio"
+MINIO_ROOT_PASSWORD = "${MINIO_ROOT_PASSWORD}"
+
+[services.dataplane-credentials]
+image = "rancher/k3s:v1.36.3-k3s1"
+entrypoint = [ "/bin/sh", "/scripts/export-dataplane-credentials.sh" ]
+depends_on = [ "bootloader" ]
+volumes = [ "k3s-kubeconfig:/kube:ro", "dataplane-credentials:/credentials", "./files/scripts/export-dataplane-credentials.sh:/scripts/export-dataplane-credentials.sh:ro" ]
+
+[services.bootloader]
+image = "airbyte/bootloader:2.2.0"
+depends_on = [ "db", "k3s-bootstrap" ]
+volumes = [ "k3s-kubeconfig:/kube:ro" ]
+
+[services.bootloader.env]
+AIRBYTE_VERSION = "2.2.0"
+AIRBYTE_URL = "https://${DOMAIN}"
+AIRBYTE_API_HOST = "https://${DOMAIN}/api/public"
+AIRBYTE_SERVER_HOST = "server:8001"
+INTERNAL_API_HOST = "http://server:8001"
+MANIFEST_SERVER_API_HOST = "http://manifest-server:8080"
+CONTROL_PLANE_TOKEN_ENDPOINT = "http://server:8001/api/v1/dataplanes/token"
+WORKLOAD_API_HOST = "http://workload-api-server:8007"
+TEMPORAL_HOST = "temporal:7233"
+MINIO_ENDPOINT = "http://minio:9000"
+DATABASE_HOST = "db"
+DATABASE_DB = "db-airbyte"
+DATABASE_USER = "airbyte"
+DATABASE_PASSWORD = "${DATABASE_PASSWORD}"
+DATABASE_URL = "jdbc:postgresql://db:5432/db-airbyte"
+CONFIG_DATABASE_REPLICA_URL = "jdbc:postgresql://db:5432/db-airbyte"
+CONFIG_DATABASE_REPLICA_USER = "airbyte"
+CONFIG_DATABASE_REPLICA_PASSWORD = "${DATABASE_PASSWORD}"
+AWS_ACCESS_KEY_ID = "minio"
+AWS_SECRET_ACCESS_KEY = "${MINIO_ROOT_PASSWORD}"
+AB_INSTANCE_ADMIN_PASSWORD = "${AIRBYTE_ADMIN_PASSWORD}"
+AB_INSTANCE_ADMIN_CLIENT_ID = "${AIRBYTE_ADMIN_CLIENT_ID}"
+AB_INSTANCE_ADMIN_CLIENT_SECRET = "${AIRBYTE_ADMIN_CLIENT_SECRET}"
+AB_JWT_SIGNATURE_SECRET = "${AIRBYTE_JWT_SIGNATURE_SECRET}"
+CONNECTOR_PROFILER_IMAGE = "airbyte/async-profiler:2.2.0"
+CONNECTOR_SIDECAR_IMAGE = "airbyte/connector-sidecar:2.2.0"
+CONTAINER_ORCHESTRATOR_IMAGE = "airbyte/container-orchestrator:2.2.0"
+WORKLOAD_INIT_IMAGE = "airbyte/workload-init-container:2.2.0"
+JAVA_OPTS = "-XX:+ExitOnOutOfMemoryError -XX:MaxRAMPercentage=75.0 -XX:FlightRecorderOptions=stackdepth=256"
+KUBECONFIG = "/kube/config.yaml"
+MICRONAUT_ENVIRONMENTS = "k8s,control-plane,edition-community"
+JOB_KUBE_NAMESPACE = "default"
+DD_SERVICE = "airbyte-bootloader"
+
+[services.server]
+image = "airbyte/server:2.2.0"
+depends_on = [ "bootloader", "minio-init", "temporal" ]
+domain = "${DOMAIN}"
+port = 8001
+health = "tcp"
+
+[services.server.env]
+AIRBYTE_VERSION = "2.2.0"
+AIRBYTE_URL = "https://${DOMAIN}"
+AIRBYTE_API_HOST = "https://${DOMAIN}/api/public"
+AIRBYTE_SERVER_HOST = "server:8001"
+INTERNAL_API_HOST = "http://server:8001"
+MANIFEST_SERVER_API_HOST = "http://manifest-server:8080"
+CONTROL_PLANE_TOKEN_ENDPOINT = "http://server:8001/api/v1/dataplanes/token"
+WORKLOAD_API_HOST = "http://workload-api-server:8007"
+TEMPORAL_HOST = "temporal:7233"
+MINIO_ENDPOINT = "http://minio:9000"
+DATABASE_HOST = "db"
+DATABASE_DB = "db-airbyte"
+DATABASE_USER = "airbyte"
+DATABASE_PASSWORD = "${DATABASE_PASSWORD}"
+DATABASE_URL = "jdbc:postgresql://db:5432/db-airbyte"
+CONFIG_DATABASE_REPLICA_URL = "jdbc:postgresql://db:5432/db-airbyte"
+CONFIG_DATABASE_REPLICA_USER = "airbyte"
+CONFIG_DATABASE_REPLICA_PASSWORD = "${DATABASE_PASSWORD}"
+AWS_ACCESS_KEY_ID = "minio"
+AWS_SECRET_ACCESS_KEY = "${MINIO_ROOT_PASSWORD}"
+AB_INSTANCE_ADMIN_PASSWORD = "${AIRBYTE_ADMIN_PASSWORD}"
+AB_INSTANCE_ADMIN_CLIENT_ID = "${AIRBYTE_ADMIN_CLIENT_ID}"
+AB_INSTANCE_ADMIN_CLIENT_SECRET = "${AIRBYTE_ADMIN_CLIENT_SECRET}"
+AB_JWT_SIGNATURE_SECRET = "${AIRBYTE_JWT_SIGNATURE_SECRET}"
+CONNECTOR_PROFILER_IMAGE = "airbyte/async-profiler:2.2.0"
+CONNECTOR_SIDECAR_IMAGE = "airbyte/connector-sidecar:2.2.0"
+CONTAINER_ORCHESTRATOR_IMAGE = "airbyte/container-orchestrator:2.2.0"
+WORKLOAD_INIT_IMAGE = "airbyte/workload-init-container:2.2.0"
+JAVA_OPTS = "-XX:+ExitOnOutOfMemoryError -XX:MaxRAMPercentage=75.0 -XX:FlightRecorderOptions=stackdepth=256"
+DD_SERVICE = "airbyte-server"
+
+[services.manifest-server]
+image = "airbyte/manifest-server:7.23.7"
+depends_on = [ "bootloader", "minio-init" ]
+
+[services.manifest-server.env]
+AIRBYTE_VERSION = "2.2.0"
+AIRBYTE_URL = "https://${DOMAIN}"
+AIRBYTE_API_HOST = "https://${DOMAIN}/api/public"
+AIRBYTE_SERVER_HOST = "server:8001"
+INTERNAL_API_HOST = "http://server:8001"
+MANIFEST_SERVER_API_HOST = "http://manifest-server:8080"
+CONTROL_PLANE_TOKEN_ENDPOINT = "http://server:8001/api/v1/dataplanes/token"
+WORKLOAD_API_HOST = "http://workload-api-server:8007"
+TEMPORAL_HOST = "temporal:7233"
+MINIO_ENDPOINT = "http://minio:9000"
+DATABASE_HOST = "db"
+DATABASE_DB = "db-airbyte"
+DATABASE_USER = "airbyte"
+DATABASE_PASSWORD = "${DATABASE_PASSWORD}"
+DATABASE_URL = "jdbc:postgresql://db:5432/db-airbyte"
+CONFIG_DATABASE_REPLICA_URL = "jdbc:postgresql://db:5432/db-airbyte"
+CONFIG_DATABASE_REPLICA_USER = "airbyte"
+CONFIG_DATABASE_REPLICA_PASSWORD = "${DATABASE_PASSWORD}"
+AWS_ACCESS_KEY_ID = "minio"
+AWS_SECRET_ACCESS_KEY = "${MINIO_ROOT_PASSWORD}"
+AB_INSTANCE_ADMIN_PASSWORD = "${AIRBYTE_ADMIN_PASSWORD}"
+AB_INSTANCE_ADMIN_CLIENT_ID = "${AIRBYTE_ADMIN_CLIENT_ID}"
+AB_INSTANCE_ADMIN_CLIENT_SECRET = "${AIRBYTE_ADMIN_CLIENT_SECRET}"
+AB_JWT_SIGNATURE_SECRET = "${AIRBYTE_JWT_SIGNATURE_SECRET}"
+CONNECTOR_PROFILER_IMAGE = "airbyte/async-profiler:2.2.0"
+CONNECTOR_SIDECAR_IMAGE = "airbyte/connector-sidecar:2.2.0"
+CONTAINER_ORCHESTRATOR_IMAGE = "airbyte/container-orchestrator:2.2.0"
+WORKLOAD_INIT_IMAGE = "airbyte/workload-init-container:2.2.0"
+JAVA_OPTS = "-XX:+ExitOnOutOfMemoryError -XX:MaxRAMPercentage=75.0 -XX:FlightRecorderOptions=stackdepth=256"
+DD_SERVICE = "airbyte-manifest-server"
+AIRBYTE_ENABLE_UNSAFE_CODE = "false"
+
+[services.workload-api-server]
+image = "airbyte/workload-api-server:2.2.0"
+depends_on = [ "bootloader", "minio-init", "temporal" ]
+
+[services.workload-api-server.env]
+AIRBYTE_VERSION = "2.2.0"
+AIRBYTE_URL = "https://${DOMAIN}"
+AIRBYTE_API_HOST = "https://${DOMAIN}/api/public"
+AIRBYTE_SERVER_HOST = "server:8001"
+INTERNAL_API_HOST = "http://server:8001"
+MANIFEST_SERVER_API_HOST = "http://manifest-server:8080"
+CONTROL_PLANE_TOKEN_ENDPOINT = "http://server:8001/api/v1/dataplanes/token"
+WORKLOAD_API_HOST = "http://workload-api-server:8007"
+TEMPORAL_HOST = "temporal:7233"
+MINIO_ENDPOINT = "http://minio:9000"
+DATABASE_HOST = "db"
+DATABASE_DB = "db-airbyte"
+DATABASE_USER = "airbyte"
+DATABASE_PASSWORD = "${DATABASE_PASSWORD}"
+DATABASE_URL = "jdbc:postgresql://db:5432/db-airbyte"
+CONFIG_DATABASE_REPLICA_URL = "jdbc:postgresql://db:5432/db-airbyte"
+CONFIG_DATABASE_REPLICA_USER = "airbyte"
+CONFIG_DATABASE_REPLICA_PASSWORD = "${DATABASE_PASSWORD}"
+AWS_ACCESS_KEY_ID = "minio"
+AWS_SECRET_ACCESS_KEY = "${MINIO_ROOT_PASSWORD}"
+AB_INSTANCE_ADMIN_PASSWORD = "${AIRBYTE_ADMIN_PASSWORD}"
+AB_INSTANCE_ADMIN_CLIENT_ID = "${AIRBYTE_ADMIN_CLIENT_ID}"
+AB_INSTANCE_ADMIN_CLIENT_SECRET = "${AIRBYTE_ADMIN_CLIENT_SECRET}"
+AB_JWT_SIGNATURE_SECRET = "${AIRBYTE_JWT_SIGNATURE_SECRET}"
+CONNECTOR_PROFILER_IMAGE = "airbyte/async-profiler:2.2.0"
+CONNECTOR_SIDECAR_IMAGE = "airbyte/connector-sidecar:2.2.0"
+CONTAINER_ORCHESTRATOR_IMAGE = "airbyte/container-orchestrator:2.2.0"
+WORKLOAD_INIT_IMAGE = "airbyte/workload-init-container:2.2.0"
+JAVA_OPTS = "-XX:+ExitOnOutOfMemoryError -XX:MaxRAMPercentage=75.0 -XX:FlightRecorderOptions=stackdepth=256"
+DD_SERVICE = "airbyte-workload-api"
+
+[services.worker]
+image = "airbyte/worker:2.2.0"
+depends_on = [ "bootloader", "temporal", "workload-api-server" ]
+
+[services.worker.env]
+AIRBYTE_VERSION = "2.2.0"
+AIRBYTE_URL = "https://${DOMAIN}"
+AIRBYTE_API_HOST = "https://${DOMAIN}/api/public"
+AIRBYTE_SERVER_HOST = "server:8001"
+INTERNAL_API_HOST = "http://server:8001"
+MANIFEST_SERVER_API_HOST = "http://manifest-server:8080"
+CONTROL_PLANE_TOKEN_ENDPOINT = "http://server:8001/api/v1/dataplanes/token"
+WORKLOAD_API_HOST = "http://workload-api-server:8007"
+TEMPORAL_HOST = "temporal:7233"
+MINIO_ENDPOINT = "http://minio:9000"
+DATABASE_HOST = "db"
+DATABASE_DB = "db-airbyte"
+DATABASE_USER = "airbyte"
+DATABASE_PASSWORD = "${DATABASE_PASSWORD}"
+DATABASE_URL = "jdbc:postgresql://db:5432/db-airbyte"
+CONFIG_DATABASE_REPLICA_URL = "jdbc:postgresql://db:5432/db-airbyte"
+CONFIG_DATABASE_REPLICA_USER = "airbyte"
+CONFIG_DATABASE_REPLICA_PASSWORD = "${DATABASE_PASSWORD}"
+AWS_ACCESS_KEY_ID = "minio"
+AWS_SECRET_ACCESS_KEY = "${MINIO_ROOT_PASSWORD}"
+AB_INSTANCE_ADMIN_PASSWORD = "${AIRBYTE_ADMIN_PASSWORD}"
+AB_INSTANCE_ADMIN_CLIENT_ID = "${AIRBYTE_ADMIN_CLIENT_ID}"
+AB_INSTANCE_ADMIN_CLIENT_SECRET = "${AIRBYTE_ADMIN_CLIENT_SECRET}"
+AB_JWT_SIGNATURE_SECRET = "${AIRBYTE_JWT_SIGNATURE_SECRET}"
+CONNECTOR_PROFILER_IMAGE = "airbyte/async-profiler:2.2.0"
+CONNECTOR_SIDECAR_IMAGE = "airbyte/connector-sidecar:2.2.0"
+CONTAINER_ORCHESTRATOR_IMAGE = "airbyte/container-orchestrator:2.2.0"
+WORKLOAD_INIT_IMAGE = "airbyte/workload-init-container:2.2.0"
+JAVA_OPTS = "-XX:+ExitOnOutOfMemoryError -XX:MaxRAMPercentage=75.0 -XX:FlightRecorderOptions=stackdepth=256"
+DD_SERVICE = "airbyte-worker"
+
+[services.cron]
+image = "airbyte/cron:2.2.0"
+depends_on = [ "bootloader", "temporal", "workload-api-server" ]
+
+[services.cron.env]
+AIRBYTE_VERSION = "2.2.0"
+AIRBYTE_URL = "https://${DOMAIN}"
+AIRBYTE_API_HOST = "https://${DOMAIN}/api/public"
+AIRBYTE_SERVER_HOST = "server:8001"
+INTERNAL_API_HOST = "http://server:8001"
+MANIFEST_SERVER_API_HOST = "http://manifest-server:8080"
+CONTROL_PLANE_TOKEN_ENDPOINT = "http://server:8001/api/v1/dataplanes/token"
+WORKLOAD_API_HOST = "http://workload-api-server:8007"
+TEMPORAL_HOST = "temporal:7233"
+MINIO_ENDPOINT = "http://minio:9000"
+DATABASE_HOST = "db"
+DATABASE_DB = "db-airbyte"
+DATABASE_USER = "airbyte"
+DATABASE_PASSWORD = "${DATABASE_PASSWORD}"
+DATABASE_URL = "jdbc:postgresql://db:5432/db-airbyte"
+CONFIG_DATABASE_REPLICA_URL = "jdbc:postgresql://db:5432/db-airbyte"
+CONFIG_DATABASE_REPLICA_USER = "airbyte"
+CONFIG_DATABASE_REPLICA_PASSWORD = "${DATABASE_PASSWORD}"
+AWS_ACCESS_KEY_ID = "minio"
+AWS_SECRET_ACCESS_KEY = "${MINIO_ROOT_PASSWORD}"
+AB_INSTANCE_ADMIN_PASSWORD = "${AIRBYTE_ADMIN_PASSWORD}"
+AB_INSTANCE_ADMIN_CLIENT_ID = "${AIRBYTE_ADMIN_CLIENT_ID}"
+AB_INSTANCE_ADMIN_CLIENT_SECRET = "${AIRBYTE_ADMIN_CLIENT_SECRET}"
+AB_JWT_SIGNATURE_SECRET = "${AIRBYTE_JWT_SIGNATURE_SECRET}"
+CONNECTOR_PROFILER_IMAGE = "airbyte/async-profiler:2.2.0"
+CONNECTOR_SIDECAR_IMAGE = "airbyte/connector-sidecar:2.2.0"
+CONTAINER_ORCHESTRATOR_IMAGE = "airbyte/container-orchestrator:2.2.0"
+WORKLOAD_INIT_IMAGE = "airbyte/workload-init-container:2.2.0"
+JAVA_OPTS = "-XX:+ExitOnOutOfMemoryError -XX:MaxRAMPercentage=75.0 -XX:FlightRecorderOptions=stackdepth=256"
+DD_SERVICE = "airbyte-cron"
+
+[services.workload-launcher]
+image = "airbyte/workload-launcher:2.2.0"
+entrypoint = [ "/bin/sh", "/scripts/start-workload-launcher.sh" ]
+command = [ "/bin/bash", "-c", "airbyte-app/bin/$${APPLICATION}" ]
+depends_on = [ "dataplane-credentials", "k3s-bootstrap", "server", "workload-api-server", "temporal" ]
+volumes = [ "k3s-kubeconfig:/kube:ro", "dataplane-credentials:/credentials:ro", "./files/scripts/start-workload-launcher.sh:/scripts/start-workload-launcher.sh:ro" ]
+
+[services.workload-launcher.env]
+AIRBYTE_VERSION = "2.2.0"
+AIRBYTE_URL = "https://${DOMAIN}"
+AIRBYTE_API_HOST = "https://${DOMAIN}/api/public"
+AIRBYTE_SERVER_HOST = "server:8001"
+INTERNAL_API_HOST = "http://server:8001"
+MANIFEST_SERVER_API_HOST = "http://manifest-server:8080"
+CONTROL_PLANE_TOKEN_ENDPOINT = "http://server:8001/api/v1/dataplanes/token"
+WORKLOAD_API_HOST = "http://workload-api-server:8007"
+TEMPORAL_HOST = "temporal:7233"
+MINIO_ENDPOINT = "http://minio:9000"
+DATABASE_HOST = "db"
+DATABASE_DB = "db-airbyte"
+DATABASE_USER = "airbyte"
+DATABASE_PASSWORD = "${DATABASE_PASSWORD}"
+DATABASE_URL = "jdbc:postgresql://db:5432/db-airbyte"
+CONFIG_DATABASE_REPLICA_URL = "jdbc:postgresql://db:5432/db-airbyte"
+CONFIG_DATABASE_REPLICA_USER = "airbyte"
+CONFIG_DATABASE_REPLICA_PASSWORD = "${DATABASE_PASSWORD}"
+AWS_ACCESS_KEY_ID = "minio"
+AWS_SECRET_ACCESS_KEY = "${MINIO_ROOT_PASSWORD}"
+AB_INSTANCE_ADMIN_PASSWORD = "${AIRBYTE_ADMIN_PASSWORD}"
+AB_INSTANCE_ADMIN_CLIENT_ID = "${AIRBYTE_ADMIN_CLIENT_ID}"
+AB_INSTANCE_ADMIN_CLIENT_SECRET = "${AIRBYTE_ADMIN_CLIENT_SECRET}"
+AB_JWT_SIGNATURE_SECRET = "${AIRBYTE_JWT_SIGNATURE_SECRET}"
+CONNECTOR_PROFILER_IMAGE = "airbyte/async-profiler:2.2.0"
+CONNECTOR_SIDECAR_IMAGE = "airbyte/connector-sidecar:2.2.0"
+CONTAINER_ORCHESTRATOR_IMAGE = "airbyte/container-orchestrator:2.2.0"
+WORKLOAD_INIT_IMAGE = "airbyte/workload-init-container:2.2.0"
+JAVA_OPTS = "-XX:+ExitOnOutOfMemoryError -XX:MaxRAMPercentage=75.0 -XX:FlightRecorderOptions=stackdepth=256"
+KUBECONFIG = "/kube/config.yaml"
+MICRONAUT_ENVIRONMENTS = "k8s,control-plane,edition-community"
+JOB_KUBE_NAMESPACE = "default"
+DD_SERVICE = "airbyte-workload-launcher"
+AIRBYTE_ENABLE_UNSAFE_CODE = "false"
+

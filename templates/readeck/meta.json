@@ -1,0 +1,7 @@
+{
+  "id": "readeck",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/readeck"
+  }
+}

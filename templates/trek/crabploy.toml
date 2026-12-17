@@ -1,0 +1,19 @@
+# trek: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "trek"
+image = "mauriceboe/trek:3.3.0"
+volumes = [ "trek-data:/app/data", "trek-uploads:/app/uploads" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/api/health"
+
+[env]
+NODE_ENV = "production"
+PORT = "3000"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+TZ = "UTC"
+LOG_LEVEL = "info"
+APP_URL = "https://${DOMAIN}"
+ALLOWED_ORIGINS = "https://${DOMAIN}"
+ADMIN_EMAIL = "admin@${DOMAIN}"
+ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+

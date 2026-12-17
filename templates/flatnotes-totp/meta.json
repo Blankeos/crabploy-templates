@@ -1,0 +1,7 @@
+{
+  "id": "flatnotes-totp",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/flatnotes-totp"
+  }
+}

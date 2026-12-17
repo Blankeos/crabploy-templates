@@ -1,0 +1,7 @@
+{
+  "id": "nightingale",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/nightingale"
+  }
+}

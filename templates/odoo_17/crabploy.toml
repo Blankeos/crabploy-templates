@@ -1,0 +1,28 @@
+# odoo-17: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "odoo-17"
+
+[services.web]
+image = "odoo:17.0"
+depends_on = [ "db" ]
+volumes = [ "odoo-web-data:/var/lib/odoo", "./files/config:/etc/odoo", "addons:/mnt/extra-addons" ]
+domain = "${DOMAIN}"
+port = 8069
+health = "tcp"
+
+[services.web.env]
+HOST = "db"
+USER = "odoo"
+PASSWORD = "odoo"
+
+[services.db]
+image = "postgres:15"
+volumes = [ "odoo-db-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_DB = "postgres"
+POSTGRES_USER = "odoo"
+POSTGRES_PASSWORD = "odoo"
+

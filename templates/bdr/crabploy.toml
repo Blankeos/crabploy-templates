@@ -1,0 +1,42 @@
+# bdr: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "bdr"
+
+[services.bdr]
+image = "ghcr.io/juansoler/bdr-control:v0.16.59"
+entrypoint = [ "/bin/sh", "-c" ]
+command = [ "set -e\n[ -n \"$$BDR_ADMIN_TOKEN\" ] && [ -n \"$$BDR_SECRET_KEY\" ] && [ -n \"$$BDR_KOPIA_PASSWORD\" ] && [ -n \"$$BDR_KOPIA_CONTROL_PASSWORD\" ] && [ -n \"$$BDR_PUBLIC_HOST\" ] && [ -n \"$$BDR_PUBLIC_URL\" ] || {\n  echo \"bdr: BDR_ADMIN_TOKEN, BDR_SECRET_KEY, BDR_KOPIA_PASSWORD, BDR_KOPIA_CONTROL_PASSWORD, BDR_PUBLIC_HOST and BDR_PUBLIC_URL are required\" >&2\n  exit 1\n}\nset -a\n. /data/krs.env\nset +a\nexport BDR_KOPIA_KIND=server \\\n  BDR_KOPIA_SERVER_URL=\"https://$$BDR_PUBLIC_HOST:$$BDR_KOPIA_PORT\" \\\n  BDR_KOPIA_SERVER_CONTROL_USER=bdr-control \\\n  BDR_KOPIA_SERVER_CONTROL_PASSWORD=\"$$BDR_KOPIA_CONTROL_PASSWORD\"\nexec /opt/bdr/bin/bdr-control \\\n  --addr 0.0.0.0:8080 \\\n  --agent-addr 0.0.0.0:8443 \\\n  --public-url \"$$BDR_PUBLIC_URL\" \\\n  --agent-url \"https://$$BDR_PUBLIC_HOST:$$BDR_AGENT_PORT\" \\\n  --agent-tls-names \"$$BDR_PUBLIC_HOST,localhost\" \\\n  --data-dir /data \\\n  --downloads-dir /opt/bdr/agents \\\n  --kopia-binary /opt/bdr/bin/kopia\n" ]
+depends_on = [ "kopia-server" ]
+volumes = [ "bdr-data:/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "/healthz"
+
+[services.bdr.env]
+BDR_ADMIN_TOKEN = "${INLINE_HASH_32}"
+BDR_SECRET_KEY = "${INLINE_BASE64_32}"
+BDR_KOPIA_PASSWORD = "${INLINE_HASH_32}"
+BDR_KOPIA_CONTROL_PASSWORD = "${INLINE_HASH_32}"
+BDR_PUBLIC_HOST = "${DOMAIN}"
+BDR_PUBLIC_URL = "https://${DOMAIN}"
+BDR_AGENT_PORT = "8443"
+BDR_KOPIA_PORT = "51515"
+
+[services.kopia-server]
+image = "ghcr.io/juansoler/bdr-control:v0.16.59"
+entrypoint = [ "/bin/sh", "-c" ]
+command = [ "set -e\nmkdir -p /data/repo\n# The control plane never creates its primary repository: without\n# kopia.config it starts without a direct connection and backups fail.\nif [ ! -f /data/kopia.config ]; then\n  echo \"kopia-server: creating the Kopia repository\"\n  KOPIA_CHECK_FOR_UPDATES=false KOPIA_PASSWORD=\"$$BDR_KOPIA_PASSWORD\" /opt/bdr/bin/kopia \\\n    --no-persist-credentials --config-file=/data/kopia.config repository create filesystem \\\n    --path=/data/repo --cache-directory=/data/kcache\nfi\nexport KOPIA_PASSWORD=\"$$BDR_KOPIA_PASSWORD\" KOPIA_CHECK_FOR_UPDATES=false\nexec /opt/bdr/bin/kopia server start \\\n  --config-file=/data/kopia.config \\\n  --address=0.0.0.0:51515 \\\n  --tls-cert-file=/data/krs.crt \\\n  --tls-key-file=/data/krs.key \\\n  --server-control-username=bdr-control \\\n  --server-control-password=\"$$BDR_KOPIA_CONTROL_PASSWORD\" \\\n  --refresh-interval=15s \\\n  --cache-directory=/data/krs-cache \\\n  --no-persistent-logs\n" ]
+depends_on = [ "kopia-certs" ]
+volumes = [ "bdr-data:/data" ]
+port = 51515
+health = "/api/v1/control/status"
+
+[services.kopia-server.env]
+BDR_KOPIA_PASSWORD = "${INLINE_HASH_32}"
+BDR_KOPIA_CONTROL_PASSWORD = "${INLINE_HASH_32}"
+
+[services.kopia-certs]
+image = "alpine:3.20"
+entrypoint = [ "/bin/sh", "-c" ]
+command = [ "set -e\nmkdir -p /data\nif [ ! -s /data/krs.crt ] || [ ! -s /data/krs.key ]; then\n  apk add --no-cache openssl >/dev/null\n  openssl genrsa -out /data/krs.key 2048 >/dev/null 2>&1 || { echo \"kopia-certs: could not generate the key\" >&2; exit 1; }\n  openssl req -x509 -new -key /data/krs.key -out /data/krs.crt -days 3650 \\\n    -subj \"/CN=kopia\" -addext \"subjectAltName=DNS:kopia-server,DNS:localhost,IP:127.0.0.1\"\n  echo \"kopia-certs: repository server certificate generated\"\nfi\nfp=\"$$(sed -n '/^-----BEGIN CERTIFICATE-----$$/,/^-----END CERTIFICATE-----$$/p' /data/krs.crt | sed '1d;$$d' | base64 -d | sha256sum | cut -d' ' -f1)\"\nprintf 'BDR_KOPIA_SERVER_FP=sha256:%s\\n' \"$$fp\" > /data/krs.env\nchown 10001:10001 /data /data/krs.crt /data/krs.key /data/krs.env\nchmod 600 /data/krs.key\n" ]
+volumes = [ "bdr-data:/data" ]
+

@@ -1,0 +1,7 @@
+{
+  "id": "navidrome",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/navidrome"
+  }
+}

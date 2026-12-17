@@ -1,0 +1,13 @@
+# wise-mcp: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "wise-mcp"
+image = "ghcr.io/blanketbyte/wise-mcp:1.1.1"
+volumes = [ "wise-mcp-data:/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+PUBLIC_URL = "https://${DOMAIN}"
+TOKEN_ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+WRITES_ENABLED = "true"
+

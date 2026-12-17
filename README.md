@@ -2,9 +2,9 @@
 
 Dokploy templates, converted into native [Crabploy](https://github.com/Blankeos/crabploy) templates.
 
-> **Status: conversion only.** Nothing here has been deployed. The target format is a *draft* that the
-> Crabploy engine does not read yet (see [GAPS.md](GAPS.md)). There is no `crabploy validate` command
-> yet either, so this repo ships a stand-in validator.
+> **Status.** All 804 upstream Dokploy templates are converted. The Crabploy engine's dry run accepts 747 of them
+> ([VALIDATION.md](VALIDATION.md)). **25 were deployed for real and answered HTTP**; the rest have not been deployed
+> ([DEPLOY-RESULTS.md](DEPLOY-RESULTS.md)). What the engine still needs is in [ENGINE-NOTES.md](ENGINE-NOTES.md).
 
 ## What is here
 
@@ -14,7 +14,12 @@ Dokploy templates, converted into native [Crabploy](https://github.com/Blankeos/
 | `src/validate.ts` | Offline validator for the draft format. Checks structure, references and files without a server. |
 | `src/secrets.ts` | Stand-in for first-deploy secret generation (`gen-env`). |
 | `src/cli.ts` | `convert`, `validate`, `gen-env`. |
-| `templates/` | Five converted examples (below). |
+| `templates/` | All 804 converted upstream templates, one folder each. |
+| `scripts/validate-engine.sh` | Runs the real client's `deploy --dry-run` on every template. |
+| `UPSTREAM` | The upstream commit the templates were converted from. |
+| `VALIDATION.md` | Engine dry-run results, with the reason for each failure. |
+| `DEPLOY-RESULTS.md` | What was deployed for real, how, and what failed. |
+| `ENGINE-NOTES.md` | What the engine still needs, found while converting and deploying. |
 | `GAPS.md` | What the engine and the `crabploy.toml` spec still need. **Start here.** |
 | `COVERAGE.md` | Result of converting every template in the local Dokploy mirror. |
 
@@ -44,37 +49,33 @@ bun run src/cli.ts gen-env out/directus --domain cms.example.com > out/directus/
 bun test
 ```
 
-## The five examples
+## How to convert, validate and deploy
 
-| Template | Shape | Result |
-|---|---|---|
-| `adminer` | one container, one domain | converts, validates |
-| `directus` | app + Postgres + Redis, generated secrets, `depends_on` | converts, validates |
-| `nginx` | static site, named volumes for config and content | converts, validates |
-| `plausible` | app + Postgres + ClickHouse, shipped config files, shell `command`, `env_file` | converts, validates (drops ClickHouse `ulimits`, noted) |
-| `rybbit` | 4 services, path routing (`/api`), shipped ClickHouse config | converts, validates |
+```sh
+bun install
+git clone --depth 1 https://github.com/Dokploy/templates /path/to/fresh/empty/dir/templates   # a fresh empty directory
+bun run src/cli.ts convert /path/to/fresh/empty/dir/templates/blueprints templates --coverage COVERAGE.md
+bun test
+bun run src/cli.ts validate templates                                  # offline structure check
+scripts/validate-engine.sh templates /path/to/crabploy VALIDATION.tsv   # the real client's dry run
+```
 
-All five convert with status `ok` and pass the validator. **That is not the same as working**: none has
-been deployed, and `REPORT.md` for each says so. Notes such as `health-unknown` mean the image gives no
-HTTP health path, so the draft uses a TCP check.
+To add or fix one template, change the converter (`src/translate.ts`) and add a test in `test/`; do not edit generated
+files by hand, as the next conversion overwrites them. Deploying is done with the smoke test from the Crabploy repo
+(see [DEPLOY-RESULTS.md](DEPLOY-RESULTS.md)). A template is only called working after a deploy that answered requests;
+conversion and a dry run are never enough.
 
-## Bulk conversion plan
+## Publishing as a separate repository (proposal, not done)
 
-1. **Source.** Use upstream `Dokploy/templates` (about 804 blueprint folders at the time of writing), pinned by
-   commit hash and recorded in a generated `UPSTREAM` file. The `Blankeos/dokploy-templates` fork is stale
-   (387 templates, March 2026).
-2. **Convert.** `bun run src/cli.ts convert <blueprints> templates --coverage COVERAGE.md`. On the local mirror this
-   gives 294 `ok`, 69 `partial`, 22 `manual`, and 2 sources that do not parse (see COVERAGE.md); all 385 that
-   convert pass the validator.
-3. **Review the diff.** New warning codes or fewer `ok` templates need a look, as in `haloy-templates`.
-4. **Validate.** Today: `bun run src/cli.ts validate templates`. When the engine ships a validation command
-   (for example `crabploy validate <dir>`), run that too and keep the two in agreement. The validator here is
-   the executable form of the draft schema, so it should be replaced by, or tested against, the real one.
-5. **Earn badges only by deploying.** A template is `tested` only after it has been deployed on a real server,
-   is healthy, and answers requests, with the notes recording what was checked. Never claim it from
-   conversion alone.
-6. **Automate.** A scheduled workflow re-runs the conversion and opens a PR with the diff, once this lives in
-   its own GitHub repo (not created yet).
+If these should live on GitHub, as `crabploy-templates`:
+
+1. Create the repo (public, MIT, with `NOTICE` kept) and push this history.
+2. Record the upstream commit in `UPSTREAM`. A weekly scheduled workflow clones `Dokploy/templates` into a clean directory, runs the
+   converter, and opens a pull request with the diff and the new coverage numbers. A human reviews new warning codes and any
+   template that moves out of `ok`.
+3. CI runs `bun test`, the offline validator, and the engine dry run against the latest Crabploy release.
+4. A template gets a `tested` badge only through a recorded deploy (as in DEPLOY-RESULTS.md); the badge never comes from conversion.
+5. `crabploy` can fetch a template by name from the repo once the CLI has a `templates` command; that is a separate engine task.
 
 ## Limits
 

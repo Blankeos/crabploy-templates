@@ -1,0 +1,12 @@
+# pulse: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "pulse"
+image = "rcourtman/pulse:5.1"
+volumes = [ "pulse_data:/data" ]
+domain = "${DOMAIN}"
+port = 7655
+health = "/api/health"
+
+[env]
+PULSE_AUTH_USER = "admin"
+PULSE_AUTH_PASS = "${PULSE_AUTH_PASS}"
+

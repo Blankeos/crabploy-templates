@@ -1,0 +1,7 @@
+{
+  "id": "embroidery-converter",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/embroidery-converter"
+  }
+}

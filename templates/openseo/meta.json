@@ -1,0 +1,7 @@
+{
+  "id": "openseo",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openseo"
+  }
+}

@@ -1,0 +1,17 @@
+# anubis: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "anubis"
+image = "ghcr.io/techarohq/anubis:latest"
+domain = "${DOMAIN}"
+port = 8923
+health = "tcp"
+
+[env]
+TARGET = "YOURLOCALHOST:PORT"
+BIND = ":8923"
+COOKIE_DOMAIN = "${DOMAIN}"
+DIFFICULTY = "5"
+OG_PASSTHROUGH = "true"
+OG_EXPIRY_TIME = "1h"
+OG_CACHE_CONSIDER_HOST = "true"
+SERVE_ROBOTS_TXT = "false"
+

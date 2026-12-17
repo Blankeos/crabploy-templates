@@ -1,0 +1,7 @@
+{
+  "id": "owncast",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/owncast"
+  }
+}

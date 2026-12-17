@@ -1,0 +1,7 @@
+{
+  "id": "libretranslate",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/libretranslate"
+  }
+}

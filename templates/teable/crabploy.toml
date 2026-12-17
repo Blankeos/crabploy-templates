@@ -1,0 +1,46 @@
+# teable: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "teable"
+
+[services.teable]
+image = "ghcr.io/teableio/teable:latest"
+depends_on = [ "teable-db-migrate" ]
+volumes = [ "teable-data:/app/.assets" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.teable.env]
+TZ = "UTC"
+NEXT_ENV_IMAGES_ALL_REMOTE = "true"
+PUBLIC_ORIGIN = "https://${DOMAIN}"
+PRISMA_DATABASE_URL = "postgresql://teable:${DB_PASSWORD}@teable-db:5432/teable"
+PUBLIC_DATABASE_PROXY = "${DOMAIN}:8080"
+BACKEND_MAIL_HOST = "${BACKEND_MAIL_HOST}"
+BACKEND_MAIL_PORT = "${BACKEND_MAIL_PORT}"
+BACKEND_MAIL_SECURE = "${BACKEND_MAIL_SECURE}"
+BACKEND_MAIL_SENDER = "${BACKEND_MAIL_SENDER}"
+BACKEND_MAIL_SENDER_NAME = "${BACKEND_MAIL_SENDER_NAME}"
+BACKEND_MAIL_AUTH_USER = "${BACKEND_MAIL_AUTH_USER}"
+BACKEND_MAIL_AUTH_PASS = "${BACKEND_MAIL_AUTH_PASS}"
+
+[services.teable-db]
+image = "postgres:15.4"
+volumes = [ "teable-db:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.teable-db.env]
+TZ = "UTC"
+POSTGRES_DB = "teable"
+POSTGRES_USER = "teable"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+
+[services.teable-db-migrate]
+image = "ghcr.io/teableio/teable-db-migrate:latest"
+depends_on = [ "teable-db" ]
+
+[services.teable-db-migrate.env]
+TZ = "UTC"
+PRISMA_DATABASE_URL = "postgresql://teable:${DB_PASSWORD}@teable-db:5432/teable"
+

@@ -1,0 +1,11 @@
+# homarr: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "homarr"
+image = "ghcr.io/homarr-labs/homarr:latest"
+volumes = [ "homarr_appdata:/appdata" ]
+domain = "${DOMAIN}"
+port = 7575
+health = "tcp"
+
+[env]
+SECRET_ENCRYPTION_KEY = "${SECRET_KEY}"
+

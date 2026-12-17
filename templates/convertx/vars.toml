@@ -1,0 +1,10 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.jwt_secret]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+

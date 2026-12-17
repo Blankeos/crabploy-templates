@@ -1,0 +1,8 @@
+# metube: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "metube"
+image = "ghcr.io/alexta69/metube"
+volumes = [ "downloads:/downloads" ]
+domain = "${DOMAIN}"
+port = 8081
+health = "tcp"
+

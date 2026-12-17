@@ -1,0 +1,7 @@
+{
+  "id": "steedos",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/steedos"
+  }
+}

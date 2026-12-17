@@ -1,0 +1,16 @@
+# pocketpress: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "pocketpress"
+image = "pocketpress-pocketpress"
+volumes = [ "pocketpress_data:/app/data" ]
+domain = "${DOMAIN}"
+port = 8090
+health = "tcp"
+
+[env]
+PP_ENV = "production"
+PP_PUBLIC_URL = "https://${DOMAIN}"
+PP_APP_SECRET = "${APP_SECRET}"
+PP_ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+PP_SETUP_TOKEN = "${SETUP_TOKEN}"
+PP_BACKUP_AUTO = "true"
+

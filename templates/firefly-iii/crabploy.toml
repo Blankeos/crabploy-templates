@@ -1,0 +1,49 @@
+# firefly-iii: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "firefly-iii"
+
+[services.firefly-iii]
+image = "fireflyiii/core:version-6.6.3"
+depends_on = [ "firefly-iii-db" ]
+volumes = [ "firefly-iii-upload:/var/www/html/storage/upload" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.firefly-iii.env]
+APP_KEY = "${APP_KEY}"
+APP_URL = "https://${DOMAIN}"
+TRUSTED_PROXIES = "**"
+TZ = "UTC"
+SITE_OWNER = "admin@${DOMAIN}"
+DEFAULT_LANGUAGE = "en_US"
+DEFAULT_LOCALE = "equal"
+DB_CONNECTION = "mysql"
+DB_HOST = "firefly-iii-db"
+DB_PORT = "3306"
+DB_DATABASE = "firefly"
+DB_USERNAME = "firefly"
+DB_PASSWORD = "${DB_PASSWORD}"
+STATIC_CRON_TOKEN = "${CRON_TOKEN}"
+
+[services.firefly-iii-db]
+image = "mariadb:11.8"
+volumes = [ "firefly-iii-db:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.firefly-iii-db.env]
+MYSQL_DATABASE = "firefly"
+MYSQL_USER = "firefly"
+MYSQL_PASSWORD = "${DB_PASSWORD}"
+MYSQL_RANDOM_ROOT_PASSWORD = "yes"
+
+[services.firefly-iii-cron]
+image = "alpine:3.22"
+command = [ "sh", "-c", "apk add --no-cache tzdata wget && \\\n(ln -snf /usr/share/zoneinfo/$$TZ /etc/localtime || true) && \\\necho \"0 3 * * * wget -qO- http://firefly-iii:8080/api/v1/cron/$$STATIC_CRON_TOKEN; echo\" | crontab - && \\\ncrond -f -L /dev/stdout\n" ]
+depends_on = [ "firefly-iii" ]
+
+[services.firefly-iii-cron.env]
+TZ = "UTC"
+STATIC_CRON_TOKEN = "${CRON_TOKEN}"
+

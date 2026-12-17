@@ -1,0 +1,8 @@
+# appsmith: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "appsmith"
+image = "appsmith/appsmith-ee:v1.94"
+volumes = [ "appsmith-data:/appsmith-stacks" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+

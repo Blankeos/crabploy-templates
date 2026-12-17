@@ -1,0 +1,38 @@
+# espocrm: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "espocrm"
+
+[services.espocrm]
+image = "espocrm:10.1.4-apache"
+depends_on = [ "db" ]
+volumes = [ "espocrm_data:/var/www/html/data", "espocrm_custom:/var/www/html/custom", "espocrm_custom_client:/var/www/html/client/custom" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.espocrm.env]
+ESPOCRM_DATABASE_HOST = "db"
+ESPOCRM_DATABASE_NAME = "espocrm"
+ESPOCRM_DATABASE_USER = "espocrm"
+ESPOCRM_DATABASE_PASSWORD = "${DB_PASSWORD}"
+ESPOCRM_ADMIN_USERNAME = "admin"
+ESPOCRM_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+ESPOCRM_SITE_URL = "https://${DOMAIN}"
+
+[services.espocrm-daemon]
+image = "espocrm:10.1.4-apache"
+entrypoint = [ "docker-daemon.sh" ]
+depends_on = [ "espocrm" ]
+
+[services.db]
+image = "mariadb:11"
+volumes = [ "espocrm_db:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+MARIADB_DATABASE = "espocrm"
+MARIADB_USER = "espocrm"
+MARIADB_PASSWORD = "${DB_PASSWORD}"
+MARIADB_ROOT_PASSWORD = "${DB_ROOT_PASSWORD}"
+

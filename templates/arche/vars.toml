@@ -1,0 +1,13 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+SESSION_PEPPER = "base64:32"
+ENCRYPTION_KEY = "base64:32"
+INTERNAL_TOKEN = "base64:32"
+GATEWAY_TOKEN_SECRET = "base64:32"
+CONNECTOR_OAUTH_STATE_SECRET = "base64:32"
+SEED_ADMIN_PASSWORD = "password:16"
+

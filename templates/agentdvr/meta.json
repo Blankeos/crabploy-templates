@@ -1,0 +1,7 @@
+{
+  "id": "agentdvr",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/agentdvr"
+  }
+}

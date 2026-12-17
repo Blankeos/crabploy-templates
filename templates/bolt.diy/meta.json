@@ -1,0 +1,7 @@
+{
+  "id": "bolt-diy",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/bolt.diy"
+  }
+}

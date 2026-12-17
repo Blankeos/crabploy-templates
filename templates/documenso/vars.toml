@@ -1,0 +1,13 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.NEXT_PRIVATE_SIGNING_LOCAL_FILE_PASSPHRASE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+NEXTAUTH_SECRET = "base64:32"
+ENCRYPTION_KEY = "password:32"
+SECONDARY_ENCRYPTION_KEY = "password:64"
+

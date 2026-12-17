@@ -1,0 +1,17 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.PORTAL_DOMAIN]
+description = "Public hostname for portal_domain (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "hash:16"
+AUTH_SECRET = "hash:64"
+PORTAL_JWT_SECRET = "hash:64"
+PAYMENT_LINK_SECRET = "hash:64"
+WEBHOOK_ENCRYPTION_KEY = "hash:64"
+EINVOICE_KEY = "hash:64"
+SIGNING_PASSPHRASE = "hash:16"
+

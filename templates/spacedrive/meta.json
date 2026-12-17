@@ -1,0 +1,7 @@
+{
+  "id": "spacedrive",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/spacedrive"
+  }
+}

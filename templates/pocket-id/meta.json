@@ -1,0 +1,7 @@
+{
+  "id": "pocket-id",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/pocket-id"
+  }
+}

@@ -1,0 +1,12 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.STACK_EMAIL_HOST]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+INLINE_PASSWORD_64 = "password:64"
+

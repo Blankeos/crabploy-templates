@@ -1,0 +1,18 @@
+# nodelink: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "nodelink"
+image = "performanc/nodelink:3.8.0"
+volumes = [ "nodelink-cache:/app/.cache", "nodelink-local-music:/app/local-music", "nodelink-logs:/app/logs" ]
+domain = "${DOMAIN}"
+port = 2333
+health = "/version"
+
+[env]
+NODELINK_SERVER_HOST = "0.0.0.0"
+NODELINK_SERVER_PORT = "2333"
+NODELINK_SERVER_PASSWORD = "${SERVER_PASSWORD}"
+NODELINK_LOGGING_LEVEL = "info"
+NODELINK_LOGGING_FILE_ENABLED = "false"
+NODELINK_SOURCES_LOCAL_ENABLED = "false"
+NODELINK_SOURCES_LOCAL_BASEPATH = "/app/local-music/"
+NODELINK_METRICS_ENABLED = "false"
+

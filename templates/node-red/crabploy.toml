@@ -1,0 +1,11 @@
+# node-red: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "node-red"
+image = "nodered/node-red:5.0.10"
+volumes = [ "node_red_data:/data" ]
+domain = "${DOMAIN}"
+port = 1880
+health = "tcp"
+
+[env]
+TZ = "UTC"
+

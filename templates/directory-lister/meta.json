@@ -1,0 +1,7 @@
+{
+  "id": "directory-lister",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/directory-lister"
+  }
+}

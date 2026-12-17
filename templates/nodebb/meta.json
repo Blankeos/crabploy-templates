@@ -1,0 +1,7 @@
+{
+  "id": "nodebb",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/nodebb"
+  }
+}

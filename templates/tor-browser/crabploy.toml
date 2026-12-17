@@ -1,0 +1,13 @@
+# tor-browser: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "tor-browser"
+image = "domistyle/tor-browser"
+domain = "${DOMAIN}"
+port = 5800
+health = "tcp"
+
+[env]
+DISPLAY_WIDTH = "1920"
+DISPLAY_HEIGHT = "1080"
+KEEP_APP_RUNNING = "1"
+TZ = "Europe/Vienna"
+

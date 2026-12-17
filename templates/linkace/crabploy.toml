@@ -1,0 +1,36 @@
+# linkace: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "linkace"
+
+[services.linkace-db]
+image = "mariadb:11.4"
+volumes = [ "linkace-db:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.linkace-db.env]
+MARIADB_DATABASE = "linkace"
+MARIADB_USER = "linkace"
+MARIADB_PASSWORD = "${INLINE_PASSWORD_32}"
+MARIADB_RANDOM_ROOT_PASSWORD = "yes"
+
+[services.linkace]
+image = "linkace/linkace:v2.6.5"
+depends_on = [ "linkace-db" ]
+volumes = [ "linkace-data:/app/storage" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.linkace.env]
+APP_URL = "https://${DOMAIN}"
+TRUSTED_PROXIES = "*"
+TRUSTED_HOSTS = "${DOMAIN}"
+APP_KEY = "base64:${INLINE_BASE64_32}"
+DB_CONNECTION = "mysql"
+DB_HOST = "linkace-db"
+DB_PORT = "3306"
+DB_DATABASE = "linkace"
+DB_USERNAME = "linkace"
+DB_PASSWORD = "${INLINE_PASSWORD_32}"
+

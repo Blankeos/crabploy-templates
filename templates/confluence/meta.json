@@ -1,0 +1,7 @@
+{
+  "id": "confluence",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/confluence"
+  }
+}

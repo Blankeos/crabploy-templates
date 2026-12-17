@@ -1,0 +1,11 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.SERVICE_FQDN_QDRANT_6333]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+INLINE_PASSWORD_32 = "password:32"
+

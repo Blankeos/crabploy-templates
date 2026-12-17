@@ -1,0 +1,8 @@
+# influxdb: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "influxdb"
+image = "influxdb:2.7.10"
+volumes = [ "influxdb2-data:/var/lib/influxdb2", "influxdb2-config:/etc/influxdb2" ]
+domain = "${DOMAIN}"
+port = 8086
+health = "tcp"
+

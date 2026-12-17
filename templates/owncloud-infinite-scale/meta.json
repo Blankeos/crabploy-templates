@@ -1,0 +1,7 @@
+{
+  "id": "owncloud-infinite-scale",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/owncloud-infinite-scale"
+  }
+}

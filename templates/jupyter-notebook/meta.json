@@ -1,0 +1,7 @@
+{
+  "id": "jupyter-notebook",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/jupyter-notebook"
+  }
+}

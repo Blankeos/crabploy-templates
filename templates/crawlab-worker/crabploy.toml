@@ -1,0 +1,10 @@
+# crawlab-worker: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "crawlab-worker"
+image = "crawlabteam/crawlab:latest"
+volumes = [ "crawlab-worker-data:/root/.crawlab", "crawlab-worker-app:/data" ]
+
+[env]
+CRAWLAB_NODE_MASTER = "N"
+CRAWLAB_GRPC_ADDRESS = "<master_node_ip>:9666"
+CRAWLAB_FS_FILER_URL = "http://<master_node_ip>:8080/api/filer"
+

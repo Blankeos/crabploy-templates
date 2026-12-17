@@ -1,0 +1,7 @@
+{
+  "id": "lodestone",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/lodestone"
+  }
+}

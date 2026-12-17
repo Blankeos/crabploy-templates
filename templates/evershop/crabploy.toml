@@ -1,0 +1,29 @@
+# evershop: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "evershop"
+
+[services.evershop-app]
+image = "evershop/evershop:latest"
+depends_on = [ "database" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.evershop-app.env]
+DB_HOST = "database"
+DB_PORT = "5432"
+DB_PASSWORD = "postgres"
+DB_USER = "postgres"
+DB_NAME = "evershop"
+
+[services.database]
+image = "postgres:16"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.database.env]
+POSTGRES_PASSWORD = "postgres"
+POSTGRES_USER = "postgres"
+POSTGRES_DB = "evershop"
+

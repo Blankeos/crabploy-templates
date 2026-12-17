@@ -3,7 +3,8 @@ description = "Public hostname the app is served on (DNS must point at the serve
 required = true
 
 [generate]
-BETTER_AUTH_SECRET = "password:32"
+BETTER_AUTH_SECRET = "base64:32"
 CLICKHOUSE_PASSWORD = "password:32"
 POSTGRES_PASSWORD = "password:32"
+REDIS_PASSWORD = "password:32"
 

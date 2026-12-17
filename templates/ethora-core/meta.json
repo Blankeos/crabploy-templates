@@ -1,0 +1,7 @@
+{
+  "id": "ethora-core",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/ethora-core"
+  }
+}

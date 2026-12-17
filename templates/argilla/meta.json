@@ -1,0 +1,7 @@
+{
+  "id": "argilla",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/argilla"
+  }
+}

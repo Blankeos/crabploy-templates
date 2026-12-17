@@ -1,0 +1,7 @@
+{
+  "id": "i18n-blog",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/i18n-blog"
+  }
+}

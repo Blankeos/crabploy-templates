@@ -1,0 +1,80 @@
+# bigcapital: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "bigcapital"
+
+[services.webapp]
+image = "bigcapitalhq/webapp:latest"
+depends_on = [ "server" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.server]
+image = "bigcapitalhq/server:latest"
+depends_on = [ "mysql", "mongo", "redis" ]
+port = 3000
+health = "tcp"
+
+[services.server.env]
+MAIL_PORT = "587"
+MAIL_SECURE = "false"
+MAIL_FROM_NAME = "BigCapital"
+MAIL_FROM_ADDRESS = "noreply@${DOMAIN}"
+DB_HOST = "mysql"
+DB_USER = "bigcapital"
+DB_PASSWORD = "${DB_PASSWORD}"
+DB_CHARSET = "utf8mb4"
+SYSTEM_DB_NAME = "bigcapital"
+TENANT_DB_NAME_PERFIX = "bigcapital_tenant_"
+JWT_SECRET = "${JWT_SECRET}"
+MONGODB_DATABASE_URL = "mongodb://mongo/bigcapital"
+BASE_URL = "https://${DOMAIN}"
+AGENDASH_AUTH_USER = "admin"
+AGENDASH_AUTH_PASSWORD = "${AGENDASH_AUTH_PASSWORD}"
+SIGNUP_DISABLED = "false"
+SIGNUP_EMAIL_CONFIRMATION = "false"
+GOTENBERG_URL = "http://gotenberg:9000"
+GOTENBERG_DOCS_URL = "http://gotenberg:9000"
+EXCHANGE_RATE_SERVICE = "openexchangerates"
+BANKING_CONNECT = "false"
+PLAID_ENV = "sandbox"
+HOSTED_ON_BIGCAPITAL_CLOUD = "false"
+NEW_RELIC_DISTRIBUTED_TRACING_ENABLED = "false"
+NEW_RELIC_LOG = "false"
+NEW_RELIC_AI_MONITORING_ENABLED = "false"
+NEW_RELIC_CUSTOM_INSIGHTS_EVENTS_MAX_SAMPLES_STORED = "10000"
+NEW_RELIC_SPAN_EVENTS_MAX_SAMPLES_STORED = "10000"
+NEW_RELIC_APP_NAME = "BigCapital"
+
+[services.mysql]
+image = "mariadb:10.11"
+volumes = [ "mysql:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.mysql.env]
+MYSQL_DATABASE = "bigcapital"
+MYSQL_USER = "bigcapital"
+MYSQL_PASSWORD = "${DB_PASSWORD}"
+MYSQL_ROOT_PASSWORD = "${DB_ROOT_PASSWORD}"
+
+[services.mongo]
+image = "mongo:7"
+volumes = [ "mongo:/data/db" ]
+port = 27017
+kind = "database"
+health = "tcp"
+
+[services.redis]
+image = "redis:7-alpine"
+volumes = [ "redis:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.gotenberg]
+image = "gotenberg/gotenberg:7"
+port = 9000
+health = "tcp"
+depends_on = [ "mysql", "mongo", "redis" ]
+

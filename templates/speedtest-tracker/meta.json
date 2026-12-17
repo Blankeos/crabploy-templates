@@ -1,0 +1,7 @@
+{
+  "id": "speedtest-tracker",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/speedtest-tracker"
+  }
+}

@@ -1,0 +1,8 @@
+# otterwiki: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "otterwiki"
+image = "redimp/otterwiki:2"
+volumes = [ "otterwiki-data:/app-data" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+

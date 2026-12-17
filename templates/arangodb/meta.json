@@ -1,0 +1,7 @@
+{
+  "id": "arangodb",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/arangodb"
+  }
+}

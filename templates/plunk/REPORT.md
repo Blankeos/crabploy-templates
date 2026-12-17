@@ -1,0 +1,9 @@
+# plunk
+
+Status: **partial**
+
+- [partial] `plunk` host-path-to-volume: host path /etc/dokploy/traefik/dynamic/acme.json is replaced by the named volume etc-dokploy-traefik-dynamic-acme-json; Crabploy does not mount host paths, so the data starts empty
+- [partial] unset-vars: 1 variables have no value in template.toml and become optional inputs: SES_CONFIGURATION_SET_NO_TRACKING
+- [note] `minio` inferred-depends-on: no depends_on in the source; postgres, redis added so the database starts first
+
+Not deployed: this template has only been converted and validated. It has no deployment evidence.

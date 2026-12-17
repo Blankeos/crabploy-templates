@@ -1,0 +1,7 @@
+{
+  "id": "litellm",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/litellm"
+  }
+}

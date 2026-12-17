@@ -1,0 +1,9 @@
+# orca-server: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "orca-server"
+image = "orca-server-orca-server"
+command = [ "serve", "--port", "6768", "--pairing-address", "http://${DOMAIN}", "" ]
+volumes = [ "orca-home:/home/orca" ]
+domain = "${DOMAIN}"
+port = 6768
+health = "tcp"
+

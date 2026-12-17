@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+ADMIN_PASSWORD = "password:16"
+JWT_SECRET = "password:64"
+

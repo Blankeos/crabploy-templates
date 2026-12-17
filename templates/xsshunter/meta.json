@@ -1,0 +1,7 @@
+{
+  "id": "xsshunter",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/xsshunter"
+  }
+}

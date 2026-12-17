@@ -1,0 +1,18 @@
+# gathergate: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "gathergate"
+image = "ghcr.io/faas19/gathergate:1.4.0"
+volumes = [ "gathergate_data:/data" ]
+domain = "${DOMAIN}"
+port = 3080
+health = "/healthz"
+
+[env]
+NODE_ENV = "production"
+HOST = "0.0.0.0"
+PORT = "3080"
+DATA_DIR = "/data"
+TRUST_PROXY = "true"
+BASE_URL = "https://${DOMAIN}"
+MASTER_KEY = "${MASTER_KEY}"
+TZ = "UTC"
+

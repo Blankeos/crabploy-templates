@@ -1,0 +1,7 @@
+{
+  "id": "container-monitoring",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/container-monitoring"
+  }
+}

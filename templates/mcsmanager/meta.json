@@ -1,0 +1,7 @@
+{
+  "id": "mcsmanager",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/mcsmanager"
+  }
+}

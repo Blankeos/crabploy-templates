@@ -1,0 +1,7 @@
+{
+  "id": "electricsql",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/electricsql"
+  }
+}

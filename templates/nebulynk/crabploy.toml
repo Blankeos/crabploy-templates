@@ -1,0 +1,146 @@
+# nebulynk: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "nebulynk"
+
+[services.frontend]
+image = "nebulynk-frontend"
+depends_on = [ "backend" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.postgres]
+image = "${NEBULYNK_POSTGRES_IMAGE:-postgres:17-alpine3.24@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193}"
+volumes = [ "nebulynk_postgres_data:/var/lib/postgresql/data" ]
+
+[services.postgres.env]
+POSTGRES_DB = "nebulynk"
+POSTGRES_USER = "nebulynk"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.redis]
+image = "${NEBULYNK_REDIS_IMAGE:-redis:7.4.7-alpine3.21}"
+volumes = [ "nebulynk_redis_data:/data" ]
+
+[services.garage-volume-init]
+image = "alpine:3.21.5"
+command = [ "sh", "-ec", "chown -R 65532:65532 /var/lib/garage/meta /var/lib/garage/data" ]
+volumes = [ "nebulynk_garage_meta:/var/lib/garage/meta", "nebulynk_garage_data:/var/lib/garage/data" ]
+
+[services.garage]
+image = "${NEBULYNK_GARAGE_IMAGE:-dxflrs/garage:v2.3.0}"
+command = [ "/garage", "server", "--single-node", "--default-bucket" ]
+depends_on = [ "garage-volume-init" ]
+volumes = [ "nebulynk_garage_meta:/var/lib/garage/meta", "nebulynk_garage_data:/var/lib/garage/data" ]
+domain = "${GARAGE_DOMAIN}"
+port = 3900
+health = "tcp"
+
+[services.garage.env]
+GARAGE_RPC_SECRET = "${GARAGE_RPC_SECRET}"
+GARAGE_DEFAULT_ACCESS_KEY = "${STORAGE_S3_ACCESS_KEY}"
+GARAGE_DEFAULT_SECRET_KEY = "${STORAGE_S3_SECRET_KEY}"
+GARAGE_DEFAULT_BUCKET = "nebulynk-files"
+
+[services.livekit]
+image = "${NEBULYNK_LIVEKIT_SERVER_IMAGE:-livekit/livekit-server:v1.13.4}"
+command = [ "--config", "/livekit.yaml" ]
+depends_on = [ "redis" ]
+domain = "${LIVEKIT_DOMAIN}"
+port = 7880
+health = "tcp"
+
+[services.livekit.env]
+LIVEKIT_KEYS = "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+
+[services.livekit-egress]
+image = "${NEBULYNK_LIVEKIT_EGRESS_IMAGE:-livekit/egress:v1.13.0}"
+command = [ "--config", "/livekit-egress.yaml" ]
+depends_on = [ "livekit", "redis", "garage" ]
+
+[services.livekit-egress.env]
+EGRESS_CONFIG_FILE = "/livekit-egress.yaml"
+LIVEKIT_API_KEY = "${LIVEKIT_API_KEY}"
+LIVEKIT_API_SECRET = "${LIVEKIT_API_SECRET}"
+LIVEKIT_WS_URL = "ws://livekit:7880"
+AWS_ACCESS_KEY_ID = "${STORAGE_S3_ACCESS_KEY}"
+AWS_SECRET_ACCESS_KEY = "${STORAGE_S3_SECRET_KEY}"
+AWS_DEFAULT_REGION = "us-east-1}"
+
+[services.backend]
+image = "nebulynk-backend"
+depends_on = [ "postgres", "redis", "garage", "livekit", "livekit-egress" ]
+domain = "${BACKEND_DOMAIN}"
+port = 3030
+health = "/"
+
+[services.backend.env]
+NODE_ENV = "development"
+JWT_SECRET = "${JWT_SECRET}"
+AI_SECRET_KEY = "${AI_SECRET_KEY}"
+AUTH_2FA_SECRET_KEY = "${AUTH_2FA_SECRET_KEY}"
+BACKEND_PORT = "${BACKEND_PORT:-3030}"
+LOG_LEVEL = "info"
+MAX_FILE_SIZE = "26214400"
+AUTH_BROWSER_ACCESS_TOKEN_TTL = "15m"
+AUTH_REFRESH_TOKEN_TTL = "1d"
+AUTH_REMEMBER_REFRESH_TOKEN_TTL = "30d"
+AUTH_REFRESH_COOKIE_NAME = "nebulynk_refresh_session"
+AUTH_CSRF_COOKIE_NAME = "nebulynk_csrf_token"
+RATE_LIMIT_DRIVER = "redis"
+PASSKEY_RP_ID = "${DOMAIN}"
+POSTGRES_HOST = "postgres"
+POSTGRES_PORT = "5432"
+POSTGRES_DB = "nebulynk"
+POSTGRES_USER = "nebulynk"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+REDIS_HOST = "redis"
+REDIS_PORT = "6379"
+STORAGE_S3_ENDPOINT = "http://garage:3900"
+STORAGE_S3_PUBLIC_ENDPOINT = "https://${GARAGE_DOMAIN}"
+STORAGE_S3_ACCESS_KEY = "${STORAGE_S3_ACCESS_KEY}"
+STORAGE_S3_SECRET_KEY = "${STORAGE_S3_SECRET_KEY}"
+STORAGE_S3_BUCKET = "nebulynk-files"
+STORAGE_S3_REGION = "us-east-1}"
+MEETING_RECORDINGS_PREFIX = "meeting-recordings"
+MEETING_RECORDINGS_BUCKET = "nebulynk-files"
+MEETING_RECORDINGS_S3_ENDPOINT = "http://garage:3900"
+MEETING_RECORDINGS_EGRESS_S3_ENDPOINT = "http://garage:3900"
+MEETING_RECORDINGS_S3_REGION = "${MEETING_RECORDINGS_S3_REGION:-${STORAGE_S3_REGION:-us-east-1}}"
+MEETING_TRANSCRIPT_WAIT_TIMEOUT_MS = "1800000"
+LIVEKIT_HOST = "http://livekit:7880"
+LIVEKIT_PUBLIC_URL = "https://${LIVEKIT_DOMAIN}"
+LIVEKIT_API_KEY = "${LIVEKIT_API_KEY}"
+LIVEKIT_API_SECRET = "${LIVEKIT_API_SECRET}"
+SMTP_PORT = "587"
+SMTP_SECURE = "false"
+SMTP_IGNORE_TLS = "false"
+SMTP_FROM_NAME = "Nebulynk"
+FRONTEND_URL = "https://${DOMAIN}"
+TRUST_PROXY = "true"
+
+[services.transcription-worker]
+image = "nebulynk-transcription-worker"
+command = [ "node", "src/transcription-worker.js" ]
+depends_on = [ "backend" ]
+
+[services.transcription-worker.env]
+NODE_ENV = "development"
+JWT_SECRET = "${JWT_SECRET}"
+AI_SECRET_KEY = "${AI_SECRET_KEY}"
+LOG_LEVEL = "info"
+POSTGRES_HOST = "postgres"
+POSTGRES_PORT = "5432"
+POSTGRES_DB = "nebulynk"
+POSTGRES_USER = "nebulynk"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+STORAGE_S3_ENDPOINT = "http://garage:3900"
+STORAGE_S3_ACCESS_KEY = "${STORAGE_S3_ACCESS_KEY}"
+STORAGE_S3_SECRET_KEY = "${STORAGE_S3_SECRET_KEY}"
+STORAGE_S3_BUCKET = "nebulynk-files"
+STORAGE_S3_REGION = "us-east-1}"
+MEETING_RECORDINGS_BUCKET = "nebulynk-files"
+MEETING_RECORDINGS_S3_ENDPOINT = "http://garage:3900"
+MEETING_RECORDINGS_S3_REGION = "${MEETING_RECORDINGS_S3_REGION:-${STORAGE_S3_REGION:-us-east-1}}"
+MEETING_TRANSCRIPT_WAIT_TIMEOUT_MS = "1800000"
+TRANSCRIPTION_MAX_TEMP_BYTES = "${TRANSCRIPTION_MAX_TEMP_BYTES:-2147483648}"
+

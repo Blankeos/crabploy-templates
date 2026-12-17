@@ -1,0 +1,24 @@
+# kutt: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "kutt"
+image = "kutt/kutt:main"
+volumes = [ "kutt_db_data:/var/lib/kutt", "kutt-custom:/kutt/custom" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+DB_FILENAME = "/var/lib/kutt/data.sqlite"
+JWT_SECRET = "${JWT_SECRET}"
+DEFAULT_DOMAIN = "${DOMAIN}"
+TRUST_PROXY = "false"
+DISALLOW_ANONYMOUS_LINKS = "true"
+CUSTOM_DOMAIN_USE_HTTPS = "true"
+MAIL_ENABLED = "false"
+MAIL_HOST = "''"
+MAIL_PORT = "'22'"
+MAIL_SECURE = "true"
+MAIL_USER = "''"
+MAIL_FROM = "''"
+MAIL_PASSWORD = "''"
+CONTACT_EMAIL = "''"
+

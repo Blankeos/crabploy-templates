@@ -1,0 +1,7 @@
+{
+  "id": "dokploy-prom-monitoring-extension",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/dokploy-prom-monitoring-extension"
+  }
+}

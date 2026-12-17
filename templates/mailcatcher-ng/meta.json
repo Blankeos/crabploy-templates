@@ -1,0 +1,7 @@
+{
+  "id": "mailcatcher-ng",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/mailcatcher-ng"
+  }
+}

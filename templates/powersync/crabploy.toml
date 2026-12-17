@@ -1,0 +1,32 @@
+# powersync: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "powersync"
+
+[services.postgres]
+image = "postgres:17-alpine"
+command = [ "postgres", "-c", "wal_level=logical" ]
+volumes = [ "postgres-data:/var/lib/postgresql/data", "./files/init-powersync.sql:/docker-entrypoint-initdb.d/init-powersync.sql:ro" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "powersync"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "powersync"
+
+[services.powersync]
+image = "journeyapps/powersync-service:1.21.0"
+command = [ "start", "-r", "unified" ]
+depends_on = [ "postgres" ]
+volumes = [ "./files/powersync.yaml:/config/powersync.yaml:ro" ]
+health = "tcp"
+
+[services.powersync.env]
+POWERSYNC_CONFIG_PATH = "/config/powersync.yaml"
+NODE_OPTIONS = "--max-old-space-size=1000"
+
+[[services.powersync.routes]]
+host = "${DOMAIN}"
+path = "/probes/liveness"
+port = 8080
+

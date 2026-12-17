@@ -1,0 +1,10 @@
+# swagger-ui: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "swagger-ui"
+image = "swaggerapi/swagger-ui:v5.36.0"
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+SWAGGER_JSON_URL = "https://petstore3.swagger.io/api/v3/openapi.json"
+

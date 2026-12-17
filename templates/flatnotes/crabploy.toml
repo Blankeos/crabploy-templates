@@ -1,0 +1,22 @@
+# flatnotes: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "flatnotes"
+image = "dullage/flatnotes:latest"
+volumes = [ "flatnotes-data:/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+PUID = "1000"
+PGID = "1000"
+FLATNOTES_AUTH_TYPE = "password"
+FLATNOTES_USERNAME = "admin"
+FLATNOTES_PASSWORD = "${PASSWORD}"
+FLATNOTES_SECRET_KEY = "${SECRET_KEY}"
+FLATNOTES_SESSION_EXPIRY_DAYS = "30"
+FLATNOTES_QUICK_ACCESS_HIDE = "false"
+FLATNOTES_QUICK_ACCESS_TITLE = "RECENTLY MODIFIED"
+FLATNOTES_QUICK_ACCESS_TERM = "*"
+FLATNOTES_QUICK_ACCESS_SORT = "lastModified"
+FLATNOTES_QUICK_ACCESS_LIMIT = "4"
+

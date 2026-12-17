@@ -1,0 +1,7 @@
+{
+  "id": "snapp",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/snapp"
+  }
+}

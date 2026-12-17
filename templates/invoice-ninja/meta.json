@@ -1,0 +1,7 @@
+{
+  "id": "invoice-ninja",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/invoice-ninja"
+  }
+}

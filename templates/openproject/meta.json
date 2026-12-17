@@ -1,0 +1,7 @@
+{
+  "id": "openproject",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openproject"
+  }
+}

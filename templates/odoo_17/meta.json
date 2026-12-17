@@ -1,0 +1,7 @@
+{
+  "id": "odoo-17",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/odoo_17"
+  }
+}

@@ -1,0 +1,9 @@
+# jupyter-notebook: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "jupyter-notebook"
+image = "jupyter/base-notebook:notebook-7.0.6"
+command = [ "start-notebook.py", "--IdentityProvider.token=${JUPYTER_TOKEN}" ]
+volumes = [ "jupyter-work:/home/jovyan/work" ]
+domain = "${DOMAIN}"
+port = 8888
+health = "tcp"
+

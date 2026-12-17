@@ -1,0 +1,7 @@
+{
+  "id": "stirling",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/stirling"
+  }
+}

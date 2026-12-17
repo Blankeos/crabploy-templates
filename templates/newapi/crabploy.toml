@@ -1,0 +1,37 @@
+# newapi: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "newapi"
+
+[services.newapi]
+image = "calciumion/new-api:v0.9.3.0"
+depends_on = [ "postgresql", "redis" ]
+volumes = [ "newapi-data:/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.newapi.env]
+SQL_DSN = "postgres://newapi:${DB_PASSWORD}@postgresql:5432/newapi?sslmode=disable&TimeZone=UTC"
+REDIS_CONN_STRING = "redis://redis:6379"
+SESSION_SECRET = "${SESSION_SECRET}"
+TZ = "UTC"
+ERROR_LOG_ENABLED = "true"
+
+[services.postgresql]
+image = "postgres:16-alpine"
+volumes = [ "pg-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgresql.env]
+POSTGRES_USER = "newapi"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "newapi"
+
+[services.redis]
+image = "redis:8-alpine"
+volumes = [ "redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

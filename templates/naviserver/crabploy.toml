@@ -1,0 +1,14 @@
+# naviserver: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "naviserver"
+image = "ghcr.io/andre-carbajal/naviserver:2.4.5"
+volumes = [ "naviserver-data:/data" ]
+domain = "${DOMAIN}"
+port = 23008
+health = "tcp"
+
+[env]
+NAVISERVER_HOST = "0.0.0.0"
+NAVISERVER_PORT = "23008"
+NAVISERVER_SECRET_KEY = "${NAVISERVER_SECRET_KEY}"
+NAVISERVER_CLI_TOKEN = "${NAVISERVER_CLI_TOKEN}"
+

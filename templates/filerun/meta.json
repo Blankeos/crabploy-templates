@@ -1,0 +1,7 @@
+{
+  "id": "filerun",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/filerun"
+  }
+}

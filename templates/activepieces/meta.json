@@ -1,0 +1,7 @@
+{
+  "id": "activepieces",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/activepieces"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "netbird-client",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/netbird-client"
+  }
+}

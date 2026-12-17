@@ -1,0 +1,30 @@
+# miniflux: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "miniflux"
+
+[services.miniflux]
+image = "miniflux/miniflux:2.2.19"
+depends_on = [ "db" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.miniflux.env]
+DATABASE_URL = "user=miniflux password=${POSTGRES_PASSWORD} dbname=miniflux host=db sslmode=disable"
+RUN_MIGRATIONS = "1"
+CREATE_ADMIN = "1"
+ADMIN_USERNAME = "admin"
+ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+BASE_URL = "https://${DOMAIN}"
+
+[services.db]
+image = "postgres:18-alpine"
+volumes = [ "miniflux-db:/var/lib/postgresql" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "miniflux"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "miniflux"
+

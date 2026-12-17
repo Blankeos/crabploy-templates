@@ -1,0 +1,14 @@
+# grist: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "grist"
+image = "gristlabs/grist:latest"
+volumes = [ "grist_data:/persist" ]
+domain = "${DOMAIN}"
+port = 8484
+health = "tcp"
+
+[env]
+GRIST_DEFAULT_EMAIL = "admin@${DOMAIN}"
+GRIST_SESSION_SECRET = "${GRIST_SESSION_SECRET:-}"
+GRIST_SINGLE_ORG = "${GRIST_SINGLE_ORG:-}"
+GRIST_HOME_INSTANCE = "${GRIST_HOME_INSTANCE:-}"
+

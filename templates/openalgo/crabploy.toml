@@ -1,0 +1,38 @@
+# openalgo: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "openalgo"
+image = "marketcalls/openalgo:ee12327"
+volumes = [ "openalgo_db:/app/db", "openalgo_log:/app/log", "openalgo_strategies:/app/strategies", "openalgo_keys:/app/keys", "openalgo_tmp:/app/tmp" ]
+domain = "${DOMAIN}"
+port = 5000
+health = "tcp"
+
+[env]
+ENV_CONFIG_VERSION = "1.0.7"
+FLASK_ENV = "production"
+FLASK_DEBUG = "False"
+FLASK_HOST_IP = "0.0.0.0"
+FLASK_PORT = "5000"
+TZ = "Asia/Kolkata"
+HOST_SERVER = "https://${DOMAIN}"
+REDIRECT_URL = "https://${DOMAIN}/<broker>/callback"
+VALID_BROKERS = "fivepaisa,fivepaisaxts,aliceblue,angel,arrow,compositedge,dhan,dhan_sandbox,definedge,deltaexchange,firstock,flattrade,fyers,groww,hdfcsecurities,hdfcsky,ibulls,iifl,iiflcapital,indmoney,jainamxts,kotak,motilal,mstock,nubra,nuvama,paytm,pocketful,rmoney,rupeezy,sahi,samco,shoonya,tradejini,tradesmart,upstox,wisdom,zebu,zerodha"
+APP_KEY = "${APP_KEY}"
+API_KEY_PEPPER = "${API_KEY_PEPPER}"
+FERNET_SALT = "${FERNET_SALT}"
+DATABASE_URL = "sqlite:////app/db/openalgo.db"
+LATENCY_DATABASE_URL = "sqlite:////app/db/latency.db"
+LOGS_DATABASE_URL = "sqlite:////app/db/logs.db"
+HEALTH_DATABASE_URL = "sqlite:////app/db/health.db"
+SANDBOX_DATABASE_URL = "sqlite:////app/db/sandbox.db"
+HISTORIFY_DATABASE_URL = "sqlite:////app/db/historify.db"
+NGROK_ALLOW = "FALSE"
+WEBSOCKET_HOST = "0.0.0.0"
+WEBSOCKET_PORT = "8765"
+WEBSOCKET_URL = "wss://${DOMAIN}"
+OPENBLAS_NUM_THREADS = "2"
+OMP_NUM_THREADS = "2"
+MKL_NUM_THREADS = "2"
+NUMEXPR_NUM_THREADS = "2"
+NUMBA_NUM_THREADS = "2"
+STRATEGY_MEMORY_LIMIT_MB = "1024"
+

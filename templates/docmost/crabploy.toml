@@ -1,0 +1,36 @@
+# docmost: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "docmost"
+
+[services.docmost]
+image = "docmost/docmost:0.4.1"
+depends_on = [ "db", "redis" ]
+volumes = [ "docmost:/app/data/storage" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.docmost.env]
+APP_URL = "https://${DOMAIN}:3000"
+APP_SECRET = "${APP_SECRET}"
+DATABASE_URL = "postgresql://docmost:${POSTGRES_PASSWORD}@db:5432/docmost?schema=public"
+REDIS_URL = "redis://redis:6379"
+
+[services.db]
+image = "postgres:16-alpine"
+volumes = [ "db_docmost_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_DB = "docmost"
+POSTGRES_USER = "docmost"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.redis]
+image = "redis:7.2-alpine"
+volumes = [ "redis_docmost_data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

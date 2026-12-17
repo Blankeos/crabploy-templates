@@ -1,0 +1,7 @@
+{
+  "id": "shlink",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/shlink"
+  }
+}

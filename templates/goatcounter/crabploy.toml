@@ -1,0 +1,27 @@
+# goatcounter: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "goatcounter"
+
+[services.postgres]
+image = "postgres:18-alpine"
+volumes = [ "postgres_data:/var/lib/postgresql" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "goatcounter"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "goatcounter"
+
+[services.goatcounter]
+image = "arp242/goatcounter:2.7"
+command = [ "serve", "-automigrate" ]
+depends_on = [ "postgres" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.goatcounter.env]
+GOATCOUNTER_DB = "postgresql+postgresql://goatcounter:${DB_PASSWORD}@postgres:5432/goatcounter?sslmode=disable"
+GOATCOUNTER_LISTEN = "0.0.0.0:8080"
+

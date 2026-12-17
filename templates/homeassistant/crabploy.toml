@@ -1,0 +1,8 @@
+# homeassistant: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "homeassistant"
+image = "ghcr.io/home-assistant/home-assistant:stable"
+volumes = [ "./files/configuration.yaml:/config/configuration.yaml", "./files/automations.yaml:/config/automations.yaml", "./files/scripts.yaml:/config/scripts.yaml", "./files/scenes.yaml:/config/scenes.yaml", "opt-homeassistant:/config", "etc-localtime:/etc/localtime:ro", "run-dbus:/run/dbus:ro" ]
+domain = "${DOMAIN}"
+port = 8123
+health = "tcp"
+

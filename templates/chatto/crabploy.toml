@@ -1,0 +1,25 @@
+# chatto: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "chatto"
+image = "ghcr.io/chattocorp/chatto:0.4"
+volumes = [ "chatto-data:/data" ]
+domain = "${DOMAIN}"
+port = 4000
+health = "tcp"
+
+[env]
+CHATTO_WEBSERVER_URL = "https://${DOMAIN}"
+CHATTO_WEBSERVER_PORT = "4000"
+CHATTO_WEBSERVER_COOKIE_SIGNING_SECRET = "${COOKIE_SECRET}"
+CHATTO_CORE_SECRET_KEY = "${CORE_SECRET}"
+CHATTO_CORE_ASSETS_SIGNING_SECRET = "${ASSETS_SECRET}"
+CHATTO_NATS_EMBEDDED_ENABLED = "true"
+CHATTO_NATS_EMBEDDED_DATA_DIR = "/data"
+CHATTO_OWNERS_EMAILS = "admin@${DOMAIN}"
+CHATTO_SMTP_ENABLED = "${CHATTO_SMTP_ENABLED:-false}"
+CHATTO_SMTP_HOST = "${CHATTO_SMTP_HOST:-}"
+CHATTO_SMTP_PORT = "${CHATTO_SMTP_PORT:-587}"
+CHATTO_SMTP_TLS = "${CHATTO_SMTP_TLS:-mandatory}"
+CHATTO_SMTP_USERNAME = "${CHATTO_SMTP_USERNAME:-}"
+CHATTO_SMTP_PASSWORD = "${CHATTO_SMTP_PASSWORD:-}"
+CHATTO_SMTP_FROM = "${CHATTO_SMTP_FROM:-}"
+

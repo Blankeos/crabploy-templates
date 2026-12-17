@@ -1,0 +1,19 @@
+# mc-controller: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mc-controller"
+image = "tomhorrorza/mc-controller:1.0.2"
+volumes = [ "mc-controller-data:/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/api/setup/status"
+
+[env]
+NODE_ENV = "production"
+NUXT_MC_RUNTIME = "docker"
+NUXT_DATABASE_PATH = "/data/mc-controller.db"
+NUXT_MC_DATA_PATH = "/data/servers"
+NUXT_DOCKER_SOCKET = "/var/run/docker.sock"
+NUXT_JWT_SECRET = "${JWT_SECRET}"
+NUXT_MC_BIND_IP = "0.0.0.0"
+NUXT_PORT_RANGE_START = "25565"
+NUXT_PORT_RANGE_END = "25600"
+

@@ -1,0 +1,9 @@
+# crowdsec: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "crowdsec"
+image = "crowdsecurity/crowdsec:latest"
+volumes = [ "crowdsec-db:/var/lib/crowdsec/data/", "crowdsec-config:/etc/crowdsec/", "etc-dokploy-traefik-dynamic-access-log:/var/log/traefik/access.log:ro", "var-log-auth-log:/var/log/ssh/auth.log:ro" ]
+
+[env]
+GID = "${GID-1000}"
+COLLECTIONS = "crowdsecurity/linux crowdsecurity/traefik crowdsecurity/http-cve"
+

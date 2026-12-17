@@ -1,0 +1,10 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+JWT_SECRET = "password:64"
+INITIAL_PASSWORD = "password:32"
+API_KEY_SECRET = "password:64"
+MACHINE_ID_SALT = "password:32"
+

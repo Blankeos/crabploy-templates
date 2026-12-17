@@ -1,0 +1,12 @@
+# valkey: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "valkey"
+image = "valkey/valkey:8.1.4"
+command = [ "valkey-server", "/etc/valkey/valkey.conf" ]
+volumes = [ "./files/valkey.conf:/etc/valkey/valkey.conf", "valkey-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[env]
+VALKEY_PASSWORD = "${VALKEY_PASSWORD}"
+

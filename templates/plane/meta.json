@@ -1,0 +1,7 @@
+{
+  "id": "plane",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/plane"
+  }
+}

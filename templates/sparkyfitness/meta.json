@@ -1,0 +1,7 @@
+{
+  "id": "sparkyfitness",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/sparkyfitness"
+  }
+}

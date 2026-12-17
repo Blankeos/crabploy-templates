@@ -1,0 +1,7 @@
+{
+  "id": "navi-music",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/navi-music"
+  }
+}

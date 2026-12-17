@@ -1,0 +1,7 @@
+{
+  "id": "pinchflat",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/pinchflat"
+  }
+}

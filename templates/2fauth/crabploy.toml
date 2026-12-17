@@ -1,0 +1,12 @@
+# 2fauth: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "2fauth"
+image = "2fauth/2fauth:9.0.1"
+volumes = [ "2fauth_data:/2fauth" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[env]
+APP_URL = "https://${DOMAIN}"
+APP_KEY = "${APP_KEY}"
+

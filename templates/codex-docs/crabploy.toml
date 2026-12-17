@@ -1,0 +1,28 @@
+# codex-docs: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "codex-docs"
+
+[services.codex]
+image = "ghcr.io/codex-team/codex.docs:v2.2"
+depends_on = [ "mongo" ]
+volumes = [ "uploads:/usr/src/app/uploads", "db:/usr/src/app/db", "./files/docs-config.yaml:/usr/src/app/docs-config.yaml" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.codex.env]
+APP_CONFIG_database_driver = "mongodb"
+APP_CONFIG_database_mongodb_uri = "mongodb://mongo:${MONGO_PASSWORD}@mongo:27017"
+APP_CONFIG_auth_password = "${AUTH_PASSWORD}"
+APP_CONFIG_auth_secret = "${AUTH_SECRET}"
+
+[services.mongo]
+image = "mongo:4"
+volumes = [ "mongo-data:/data/db" ]
+port = 27017
+kind = "database"
+health = "tcp"
+
+[services.mongo.env]
+MONGO_INITDB_ROOT_PASSWORD = "${MONGO_PASSWORD}"
+MONGO_INITDB_ROOT_USERNAME = "mongo"
+

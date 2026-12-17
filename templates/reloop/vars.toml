@@ -1,0 +1,15 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.LINKS_DOMAIN]
+description = "Public hostname for links_domain (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+REDIS_PASSWORD = "password:32"
+INLINE_PASSWORD_64 = "password:64"
+INLINE_HASH_64 = "hash:64"
+INLINE_PASSWORD_32 = "password:32"
+

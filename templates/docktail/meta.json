@@ -1,0 +1,7 @@
+{
+  "id": "docktail",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/docktail"
+  }
+}

@@ -1,0 +1,54 @@
+# uptimekit: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "uptimekit"
+
+[services.dash]
+image = "ghcr.io/uptimekit/dash:5.2.1"
+depends_on = [ "db", "redis" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.dash.env]
+BETTER_AUTH_SECRET = "${SECRET_BASE}"
+BETTER_AUTH_URL = "https://${DOMAIN}"
+NEXT_PUBLIC_URL = "https://${DOMAIN}"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+CLICKHOUSE_PASSWORD = "${CLICKHOUSE_PASSWORD}"
+DATABASE_URL = "postgresql://postgres:${DB_PASSWORD}@db:5432/uptimekit"
+TIMESERIES_BACKEND = "clickhouse"
+CLICKHOUSE_URL = "http://clickhouse:8123"
+CLICKHOUSE_USER = "default"
+REDIS_URL = "redis://redis:6379"
+
+[services.db]
+image = "postgres:18-alpine"
+volumes = [ "db_data:/var/lib/postgresql" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "uptimekit"
+
+[services.redis]
+image = "redis:8.0-alpine"
+volumes = [ "redis_data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.clickhouse]
+image = "clickhouse/clickhouse-server:26.8-alpine"
+volumes = [ "clickhouse_data:/var/lib/clickhouse" ]
+port = 8123
+kind = "database"
+health = "tcp"
+
+[services.clickhouse.env]
+CLICKHOUSE_DB = "uptimekit"
+CLICKHOUSE_USER = "default"
+CLICKHOUSE_PASSWORD = "${CLICKHOUSE_PASSWORD}"
+CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT = "1"
+

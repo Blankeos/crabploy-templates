@@ -1,0 +1,7 @@
+{
+  "id": "tessera",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/tessera"
+  }
+}

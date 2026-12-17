@@ -1,0 +1,31 @@
+# crawlab-master: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "crawlab-master"
+
+[services.crawlab-master]
+image = "crawlabteam/crawlab:latest"
+depends_on = [ "mongo" ]
+volumes = [ "crawlab-master-data:/root/.crawlab", "crawlab-app-data:/data", "crawlab-logs:/var/log/crawlab" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.crawlab-master.env]
+CRAWLAB_NODE_MASTER = "Y"
+CRAWLAB_MONGO_HOST = "mongo"
+CRAWLAB_MONGO_PORT = "27017"
+CRAWLAB_MONGO_DB = "crawlab"
+CRAWLAB_MONGO_USERNAME = "crawlab"
+CRAWLAB_MONGO_PASSWORD = "${MONGO_PASSWORD}"
+CRAWLAB_MONGO_AUTHSOURCE = "admin"
+
+[services.mongo]
+image = "mongo:4.2"
+volumes = [ "mongo-data:/data/db" ]
+port = 27017
+kind = "database"
+health = "tcp"
+
+[services.mongo.env]
+MONGO_INITDB_ROOT_USERNAME = "crawlab"
+MONGO_INITDB_ROOT_PASSWORD = "${MONGO_PASSWORD}"
+

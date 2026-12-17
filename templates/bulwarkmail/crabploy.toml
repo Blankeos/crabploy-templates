@@ -1,0 +1,12 @@
+# bulwarkmail: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "bulwarkmail"
+image = "ghcr.io/bulwarkmail/webmail:1.21.2"
+volumes = [ "bulwarkmail_data:/app/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+HOSTNAME = "0.0.0.0"
+PORT = "3000"
+

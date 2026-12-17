@@ -1,0 +1,7 @@
+# drawnix: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "drawnix"
+image = "pubuzhixing/drawnix:latest"
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+

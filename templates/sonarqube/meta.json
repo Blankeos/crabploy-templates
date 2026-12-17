@@ -1,0 +1,7 @@
+{
+  "id": "sonarqube",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/sonarqube"
+  }
+}

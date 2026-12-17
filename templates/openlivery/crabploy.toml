@@ -1,0 +1,60 @@
+# openlivery: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "openlivery"
+
+[services.openlivery]
+image = "caddy:2.10.2-alpine"
+depends_on = [ "api", "web" ]
+volumes = [ "./files/Caddyfile:/etc/caddy/Caddyfile:ro" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.db]
+image = "postgres:17.6-alpine"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_DB = "openlivery"
+POSTGRES_USER = "openlivery"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.api]
+image = "ghcr.io/sarrazola/openlivery-api:v0.4.0"
+depends_on = [ "db" ]
+volumes = [ "backend-storage:/app/backend/storage" ]
+
+[services.api.env]
+DATABASE_URL = "postgresql+psycopg://openlivery:${POSTGRES_PASSWORD}@db:5432/openlivery"
+SECRET_KEY = "${SECRET_KEY}"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+WHATSAPP_BRIDGE_TOKEN = "${BRIDGE_TOKEN}"
+FRONTEND_URL = "https://${DOMAIN}"
+COOKIE_SECURE = "false"
+COOKIE_SAMESITE = "lax"
+BACKEND_URL = "http://api:8000"
+WHATSAPP_BRIDGE_URL = "http://whatsapp:3101"
+STORAGE_DIR = "/app/backend/storage"
+ALLOW_MULTI_AGENCY = "false"
+
+[services.web]
+image = "ghcr.io/sarrazola/openlivery-web:v0.4.0"
+depends_on = [ "api" ]
+
+[services.web.env]
+BACKEND_INTERNAL_URL = "http://api:8000"
+
+[services.whatsapp]
+image = "ghcr.io/sarrazola/openlivery-whatsapp:v0.4.0"
+depends_on = [ "api" ]
+
+[services.whatsapp.env]
+BACKEND_URL = "http://api:8000"
+WHATSAPP_BRIDGE_HOST = "0.0.0.0"
+WHATSAPP_BRIDGE_PORT = "3101"
+WHATSAPP_BRIDGE_TOKEN = "${BRIDGE_TOKEN}"
+WHATSAPP_STORE_URL = "postgres://openlivery:${POSTGRES_PASSWORD}@db:5432/openlivery?sslmode=disable&search_path=whatsmeow"
+WHATSAPP_LOG_LEVEL = "silent"
+

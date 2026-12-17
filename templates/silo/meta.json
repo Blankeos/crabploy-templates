@@ -1,0 +1,7 @@
+{
+  "id": "silo",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/silo"
+  }
+}

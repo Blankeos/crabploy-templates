@@ -1,0 +1,7 @@
+{
+  "id": "grav",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/grav"
+  }
+}

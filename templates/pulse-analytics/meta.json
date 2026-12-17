@@ -1,0 +1,7 @@
+{
+  "id": "pulse-analytics",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/pulse-analytics"
+  }
+}

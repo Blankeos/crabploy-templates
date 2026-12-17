@@ -1,0 +1,10 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+REGISTRATION_SHARED_SECRET = "password:32"
+MACAROON_SECRET_KEY = "password:32"
+FORM_SECRET = "password:32"
+

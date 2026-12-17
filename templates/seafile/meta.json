@@ -1,0 +1,7 @@
+{
+  "id": "seafile",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/seafile"
+  }
+}

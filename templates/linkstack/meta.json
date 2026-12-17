@@ -1,0 +1,7 @@
+{
+  "id": "linkstack",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/linkstack"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "statusnook",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/statusnook"
+  }
+}

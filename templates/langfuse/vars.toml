@@ -1,0 +1,17 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.MINIO_DOMAIN]
+description = "Public hostname for minio_domain (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+CLICKHOUSE_PASSWORD = "password:32"
+MINIO_ROOT_PASSWORD = "password:32"
+REDIS_AUTH = "password:32"
+NEXTAUTH_SECRET = "password:32"
+SALT = "password:32"
+ENCRYPTION_KEY = "hash:64"
+

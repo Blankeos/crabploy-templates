@@ -1,0 +1,45 @@
+# graylog: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "graylog"
+
+[services.graylog]
+image = "graylog/graylog:7.1.9"
+entrypoint = [ "/usr/bin/tini", "--", "/bin/bash", "-ec", "export GRAYLOG_ROOT_PASSWORD_SHA2=\"$$(printf '%s' \"$$GRAYLOG_ADMIN_PASSWORD\" | sha256sum | cut -d ' ' -f 1)\"\nunset GRAYLOG_ADMIN_PASSWORD\nexec /docker-entrypoint.sh\n" ]
+depends_on = [ "mongodb", "opensearch" ]
+volumes = [ "graylog-data:/usr/share/graylog/data" ]
+domain = "${DOMAIN}"
+port = 9000
+health = "/api/system/lbstatus"
+
+[services.graylog.env]
+GRAYLOG_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+GRAYLOG_PASSWORD_SECRET = "${PASSWORD_SECRET}"
+GRAYLOG_HTTP_BIND_ADDRESS = "0.0.0.0:9000"
+GRAYLOG_HTTP_EXTERNAL_URI = "https://${DOMAIN}/"
+GRAYLOG_MONGODB_URI = "mongodb://mongodb:27017/graylog"
+GRAYLOG_ELASTICSEARCH_HOSTS = "http://opensearch:9200"
+GRAYLOG_NODE_ID_FILE = "/usr/share/graylog/data/data/node-id"
+GRAYLOG_SERVER_JAVA_OPTS = "-Xms512m -Xmx512m"
+
+[services.mongodb]
+image = "mongo:8.0.29"
+command = [ "mongod", "--wiredTigerCacheSizeGB", "0.25" ]
+volumes = [ "mongodb-data:/data/db", "mongodb-config:/data/configdb" ]
+port = 27017
+kind = "database"
+health = "tcp"
+
+[services.opensearch]
+image = "opensearchproject/opensearch:2.19.5"
+volumes = [ "opensearch-data:/usr/share/opensearch/data" ]
+port = 9200
+kind = "database"
+health = "/_cluster/health?wait_for_status=yellow&timeout=5s"
+
+[services.opensearch.env]
+"discovery.type" = "single-node"
+"action.auto_create_index" = "false"
+"bootstrap.memory_lock" = "true"
+OPENSEARCH_JAVA_OPTS = "-Xms512m -Xmx512m"
+DISABLE_INSTALL_DEMO_CONFIG = "true"
+DISABLE_SECURITY_PLUGIN = "true"
+

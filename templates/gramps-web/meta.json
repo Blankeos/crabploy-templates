@@ -1,0 +1,7 @@
+{
+  "id": "gramps-web",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/gramps-web"
+  }
+}

@@ -1,0 +1,32 @@
+# homelable: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "homelable"
+
+[services.homelable-backend]
+image = "ghcr.io/pouzor/homelable-backend:3.6.0"
+entrypoint = [ "/bin/sh", "-c", "export AUTH_PASSWORD_HASH=\"$$(python -c 'import bcrypt, os; print(bcrypt.hashpw(os.environ[\"INITIAL_ADMIN_PASSWORD\"].encode(), bcrypt.gensalt()).decode())')\"\nunset INITIAL_ADMIN_PASSWORD\nexec \"$$@\"\n", "--" ]
+command = [ "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000" ]
+volumes = [ "homelable-data:/app/data" ]
+port = 8000
+health = "/api/v1/health"
+
+[services.homelable-backend.env]
+SECRET_KEY = "${SECRET_KEY}"
+SQLITE_PATH = "/app/data/homelab.db"
+CORS_ORIGINS = "[\"https://${DOMAIN}\", \"https://${DOMAIN}\"]"
+AUTH_MODE = "local"
+AUTH_USERNAME = "admin"
+INITIAL_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+SCANNER_RANGES = "[\"192.168.1.0/24\"]"
+STATUS_CHECKER_INTERVAL = "60"
+STATUS_CHECKER_ENABLED = "true"
+
+[services.homelable]
+image = "ghcr.io/pouzor/homelable-frontend:3.6.0"
+depends_on = [ "homelable-backend" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.homelable.env]
+BACKEND_UPSTREAM = "homelable-backend:8000"
+

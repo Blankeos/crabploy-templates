@@ -1,0 +1,7 @@
+{
+  "id": "miniflux",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/miniflux"
+  }
+}

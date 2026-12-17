@@ -1,0 +1,23 @@
+# chibisafe: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "chibisafe"
+
+[services.chibisafe]
+image = "chibisafe/chibisafe:latest"
+
+[services.chibisafe.env]
+BASE_API_URL = "http://chibisafe_server:8000"
+
+[services.chibisafe_server]
+image = "chibisafe/chibisafe-server:latest"
+volumes = [ "database:/app/database", "uploads:/app/uploads", "logs:/app/logs" ]
+
+[services.caddy]
+image = "caddy:2-alpine"
+volumes = [ "./files/Caddyfile:/etc/caddy/Caddyfile:ro", "uploads:/app/uploads:ro" ]
+domain = "${DOMAIN}"
+port = 80
+health = "/"
+
+[services.caddy.env]
+BASE_URL = "\":80\""
+

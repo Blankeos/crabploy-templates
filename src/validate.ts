@@ -27,6 +27,11 @@ export function validateTemplate(dir: string): Issue[] {
   if (!cfg) return issues;
 
   if (typeof cfg.name !== "string" || !NAME.test(cfg.name)) err("crabploy.toml", "`name` must be lowercase letters, digits and dashes");
+  // one-service shorthand: the service fields sit at the top level, next to `name`
+  if (cfg.services === undefined && typeof cfg.image === "string") {
+    const { name, ...svc } = cfg;
+    cfg.services = { [name]: svc };
+  }
   const services = cfg.services;
   if (!services || typeof services !== "object" || Object.keys(services).length === 0) {
     err("crabploy.toml", "at least one [services.<name>] table is required");

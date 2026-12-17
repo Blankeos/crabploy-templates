@@ -1,0 +1,38 @@
+# spliit: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "spliit"
+
+[services.spliit]
+image = "ghcr.io/spliit-app/spliit:1.19.0"
+depends_on = [ "spliit-db" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.spliit.env]
+DB_USERNAME = "spliit-admin"
+DB_PASSWORD = "${SECRET_KEY}"
+DB_DATA_LOCATION = "/data/spliit/database"
+DB_DATABASE = "spliit"
+POSTGRES_PRISMA_URL = "postgresql://spliit-admin:${SECRET_KEY}@spliit-db:5432/spliit"
+POSTGRES_URL_NON_POOLING = "postgresql://spliit-admin:${SECRET_KEY}@spliit-db:5432/spliit"
+
+[services.spliit-db]
+image = "pgvector/pgvector:pg16"
+volumes = [ "data-spliit-database:/var/lib/DBql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.spliit-db.env]
+DB_USERNAME = "spliit-admin"
+DB_PASSWORD = "${SECRET_KEY}"
+DB_DATA_LOCATION = "/data/spliit/database"
+DB_DATABASE = "spliit"
+POSTGRES_PRISMA_URL = "postgresql://spliit-admin:${SECRET_KEY}@spliit-db:5432/spliit"
+POSTGRES_URL_NON_POOLING = "postgresql://spliit-admin:${SECRET_KEY}@spliit-db:5432/spliit"
+POSTGRES_USER = "spliit-admin"
+POSTGRES_PASSWORD = "${SECRET_KEY}"
+POSTGRES_DB = "spliit"
+POSTGRES_INITDB_ARGS = "--data-checksums"
+POSTGRES_HOST_AUTH_METHOD = "trust"
+

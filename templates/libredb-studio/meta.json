@@ -1,0 +1,7 @@
+{
+  "id": "libredb-studio",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/libredb-studio"
+  }
+}

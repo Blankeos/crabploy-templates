@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:24"
+REDIS_PASSWORD = "password:24"
+N8N_ENCRYPTION_KEY = "base64:32"
+

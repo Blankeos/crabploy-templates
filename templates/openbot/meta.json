@@ -1,0 +1,7 @@
+{
+  "id": "openbot",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openbot"
+  }
+}

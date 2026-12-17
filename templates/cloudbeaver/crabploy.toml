@@ -1,0 +1,8 @@
+# cloudbeaver: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "cloudbeaver"
+image = "dbeaver/cloudbeaver:26.2.5"
+volumes = [ "cloudbeaver-data:/opt/cloudbeaver/workspace" ]
+domain = "${DOMAIN}"
+port = 8978
+health = "tcp"
+

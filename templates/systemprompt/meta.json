@@ -1,0 +1,7 @@
+{
+  "id": "systemprompt",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/systemprompt"
+  }
+}

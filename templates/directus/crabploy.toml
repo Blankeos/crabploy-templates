@@ -1,6 +1,34 @@
 # directus: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
 name = "directus"
 
+[services.directus]
+image = "directus/directus:12.1.1"
+depends_on = [ "database", "cache" ]
+volumes = [ "directus_uploads:/directus/uploads", "directus_extensions:/directus/extensions" ]
+domain = "${DOMAIN}"
+port = 8055
+health = "/server/ping"
+
+[services.directus.env]
+SECRET = "${DIRECTUS_SECRET}"
+DB_CLIENT = "pg"
+DB_HOST = "database"
+DB_PORT = "5432"
+DB_DATABASE = "directus"
+DB_USER = "directus"
+DB_PASSWORD = "${DB_PASSWORD}"
+CACHE_ENABLED = "true"
+CACHE_AUTO_PURGE = "true"
+CACHE_STORE = "redis"
+REDIS = "redis://cache:6379"
+WEBSOCKETS_ENABLED = "true"
+PUBLIC_URL = "https://${DOMAIN}"
+ADMIN_EMAIL = "admin@${DOMAIN}"
+ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+STORAGE_LOCATIONS = "local"
+STORAGE_LOCAL_DRIVER = "local"
+STORAGE_LOCAL_ROOT = "/directus/uploads"
+
 [services.database]
 image = "postgis/postgis:13-master"
 volumes = [ "directus_database:/var/lib/postgresql/data" ]
@@ -10,7 +38,7 @@ health = "tcp"
 
 [services.database.env]
 POSTGRES_USER = "directus"
-POSTGRES_PASSWORD = "${DATABASE_PASSWORD}"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
 POSTGRES_DB = "directus"
 
 [services.cache]
@@ -18,27 +46,4 @@ image = "redis:6"
 port = 6379
 kind = "database"
 health = "tcp"
-
-[services.directus]
-image = "directus/directus:11.12.0"
-depends_on = [ "database", "cache" ]
-volumes = [ "directus_uploads:/directus/uploads", "directus_extensions:/directus/extensions" ]
-domain = "${DOMAIN}"
-port = 8055
-health = "tcp"
-
-[services.directus.env]
-SECRET = "${DIRECTUS_SECRET}"
-DB_CLIENT = "pg"
-DB_HOST = "database"
-DB_PORT = "5432"
-DB_DATABASE = "directus"
-DB_USER = "directus"
-DB_PASSWORD = "${DATABASE_PASSWORD}"
-CACHE_ENABLED = "true"
-CACHE_AUTO_PURGE = "true"
-CACHE_STORE = "redis"
-REDIS = "redis://cache:6379"
-ADMIN_EMAIL = "admin@example.com"
-ADMIN_PASSWORD = "d1r3ctu5"
 

@@ -1,0 +1,8 @@
+# bludit: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "bludit"
+image = "bludit/docker:3.20.0"
+volumes = [ "bludit-content:/var/www/html/bl-content" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+

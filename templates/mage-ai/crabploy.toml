@@ -1,0 +1,13 @@
+# mage-ai: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mage-ai"
+image = "mageai/mageai:0.9.78"
+command = [ "mage", "start", "mage-ai" ]
+volumes = [ "mageai_data:/home/src/" ]
+domain = "${DOMAIN}"
+port = 6789
+health = "/"
+
+[env]
+USER_CODE_PATH = "/home/src/mage-ai"
+ENV = "production"
+

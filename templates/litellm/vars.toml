@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+UI_PASSWORD = "password:32"
+LITELLM_MASTER_KEY = "password:64"
+

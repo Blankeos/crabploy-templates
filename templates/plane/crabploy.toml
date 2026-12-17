@@ -1,0 +1,250 @@
+# plane: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "plane"
+
+[services.plane-web]
+image = "makeplane/plane-frontend:v1.3.1"
+depends_on = [ "plane-api", "plane-worker" ]
+
+[services.plane-space]
+image = "makeplane/plane-space:v1.3.1"
+depends_on = [ "plane-api", "plane-worker", "plane-web" ]
+
+[services.plane-admin]
+image = "makeplane/plane-admin:v1.3.1"
+depends_on = [ "plane-api", "plane-web" ]
+
+[services.plane-live]
+image = "makeplane/plane-live:v1.3.1"
+depends_on = [ "plane-api", "plane-web" ]
+
+[services.plane-live.env]
+API_BASE_URL = "http://plane-api:8000"
+LIVE_SERVER_SECRET_KEY = "${LIVE_SECRET_KEY}"
+REDIS_HOST = "plane-redis"
+REDIS_PORT = "6379"
+REDIS_URL = "redis://plane-redis:6379/"
+
+[services.plane-api]
+image = "makeplane/plane-backend:v1.3.1"
+command = [ "./bin/docker-entrypoint-api.sh" ]
+depends_on = [ "plane-db", "plane-redis", "plane-mq", "plane-migrator" ]
+volumes = [ "logs_api:/code/plane/logs" ]
+
+[services.plane-api.env]
+WEB_URL = "https://${DOMAIN}"
+DEBUG = "0"
+CORS_ALLOWED_ORIGINS = "https://${DOMAIN}"
+GUNICORN_WORKERS = "1"
+USE_MINIO = "1"
+DATABASE_URL = "postgresql://plane:${POSTGRES_PASSWORD}@plane-db:5432/plane"
+SECRET_KEY = "${SECRET_KEY}"
+AMQP_URL = "amqp://plane:${RABBITMQ_PASSWORD}@plane-mq:5672/plane"
+API_KEY_RATE_LIMIT = "60/minute"
+MINIO_ENDPOINT_SSL = "0"
+LIVE_SERVER_SECRET_KEY = "${LIVE_SECRET_KEY}"
+PGHOST = "plane-db"
+PGDATABASE = "plane"
+POSTGRES_USER = "plane"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "plane"
+POSTGRES_PORT = "5432"
+PGDATA = "/var/lib/postgresql/data"
+REDIS_HOST = "plane-redis"
+REDIS_PORT = "6379"
+REDIS_URL = "redis://plane-redis:6379/"
+MINIO_ROOT_USER = "access-key"
+MINIO_ROOT_PASSWORD = "${MINIO_PASSWORD}"
+AWS_ACCESS_KEY_ID = "access-key"
+AWS_SECRET_ACCESS_KEY = "${MINIO_PASSWORD}"
+AWS_S3_ENDPOINT_URL = "http://plane-minio:9000"
+AWS_S3_BUCKET_NAME = "uploads"
+APP_DOMAIN = "${DOMAIN}"
+FILE_SIZE_LIMIT = "5242880"
+BUCKET_NAME = "uploads"
+SITE_ADDRESS = ":80"
+TRUSTED_PROXIES = "private_ranges"
+
+[services.plane-worker]
+image = "makeplane/plane-backend:v1.3.1"
+command = [ "./bin/docker-entrypoint-worker.sh" ]
+depends_on = [ "plane-db", "plane-redis", "plane-mq", "plane-migrator" ]
+volumes = [ "logs_worker:/code/plane/logs" ]
+
+[services.plane-worker.env]
+WEB_URL = "https://${DOMAIN}"
+DEBUG = "0"
+CORS_ALLOWED_ORIGINS = "https://${DOMAIN}"
+GUNICORN_WORKERS = "1"
+USE_MINIO = "1"
+DATABASE_URL = "postgresql://plane:${POSTGRES_PASSWORD}@plane-db:5432/plane"
+SECRET_KEY = "${SECRET_KEY}"
+AMQP_URL = "amqp://plane:${RABBITMQ_PASSWORD}@plane-mq:5672/plane"
+API_KEY_RATE_LIMIT = "60/minute"
+MINIO_ENDPOINT_SSL = "0"
+LIVE_SERVER_SECRET_KEY = "${LIVE_SECRET_KEY}"
+PGHOST = "plane-db"
+PGDATABASE = "plane"
+POSTGRES_USER = "plane"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "plane"
+POSTGRES_PORT = "5432"
+PGDATA = "/var/lib/postgresql/data"
+REDIS_HOST = "plane-redis"
+REDIS_PORT = "6379"
+REDIS_URL = "redis://plane-redis:6379/"
+MINIO_ROOT_USER = "access-key"
+MINIO_ROOT_PASSWORD = "${MINIO_PASSWORD}"
+AWS_ACCESS_KEY_ID = "access-key"
+AWS_SECRET_ACCESS_KEY = "${MINIO_PASSWORD}"
+AWS_S3_ENDPOINT_URL = "http://plane-minio:9000"
+AWS_S3_BUCKET_NAME = "uploads"
+APP_DOMAIN = "${DOMAIN}"
+FILE_SIZE_LIMIT = "5242880"
+BUCKET_NAME = "uploads"
+SITE_ADDRESS = ":80"
+TRUSTED_PROXIES = "private_ranges"
+
+[services.plane-beat-worker]
+image = "makeplane/plane-backend:v1.3.1"
+command = [ "./bin/docker-entrypoint-beat.sh" ]
+depends_on = [ "plane-db", "plane-redis", "plane-mq", "plane-migrator" ]
+volumes = [ "logs_beat-worker:/code/plane/logs" ]
+
+[services.plane-beat-worker.env]
+WEB_URL = "https://${DOMAIN}"
+DEBUG = "0"
+CORS_ALLOWED_ORIGINS = "https://${DOMAIN}"
+GUNICORN_WORKERS = "1"
+USE_MINIO = "1"
+DATABASE_URL = "postgresql://plane:${POSTGRES_PASSWORD}@plane-db:5432/plane"
+SECRET_KEY = "${SECRET_KEY}"
+AMQP_URL = "amqp://plane:${RABBITMQ_PASSWORD}@plane-mq:5672/plane"
+API_KEY_RATE_LIMIT = "60/minute"
+MINIO_ENDPOINT_SSL = "0"
+LIVE_SERVER_SECRET_KEY = "${LIVE_SECRET_KEY}"
+PGHOST = "plane-db"
+PGDATABASE = "plane"
+POSTGRES_USER = "plane"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "plane"
+POSTGRES_PORT = "5432"
+PGDATA = "/var/lib/postgresql/data"
+REDIS_HOST = "plane-redis"
+REDIS_PORT = "6379"
+REDIS_URL = "redis://plane-redis:6379/"
+MINIO_ROOT_USER = "access-key"
+MINIO_ROOT_PASSWORD = "${MINIO_PASSWORD}"
+AWS_ACCESS_KEY_ID = "access-key"
+AWS_SECRET_ACCESS_KEY = "${MINIO_PASSWORD}"
+AWS_S3_ENDPOINT_URL = "http://plane-minio:9000"
+AWS_S3_BUCKET_NAME = "uploads"
+APP_DOMAIN = "${DOMAIN}"
+FILE_SIZE_LIMIT = "5242880"
+BUCKET_NAME = "uploads"
+SITE_ADDRESS = ":80"
+TRUSTED_PROXIES = "private_ranges"
+
+[services.plane-migrator]
+image = "makeplane/plane-backend:v1.3.1"
+command = [ "./bin/docker-entrypoint-migrator.sh" ]
+depends_on = [ "plane-db", "plane-redis" ]
+volumes = [ "logs_migrator:/code/plane/logs" ]
+
+[services.plane-migrator.env]
+WEB_URL = "https://${DOMAIN}"
+DEBUG = "0"
+CORS_ALLOWED_ORIGINS = "https://${DOMAIN}"
+GUNICORN_WORKERS = "1"
+USE_MINIO = "1"
+DATABASE_URL = "postgresql://plane:${POSTGRES_PASSWORD}@plane-db:5432/plane"
+SECRET_KEY = "${SECRET_KEY}"
+AMQP_URL = "amqp://plane:${RABBITMQ_PASSWORD}@plane-mq:5672/plane"
+API_KEY_RATE_LIMIT = "60/minute"
+MINIO_ENDPOINT_SSL = "0"
+LIVE_SERVER_SECRET_KEY = "${LIVE_SECRET_KEY}"
+PGHOST = "plane-db"
+PGDATABASE = "plane"
+POSTGRES_USER = "plane"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "plane"
+POSTGRES_PORT = "5432"
+PGDATA = "/var/lib/postgresql/data"
+REDIS_HOST = "plane-redis"
+REDIS_PORT = "6379"
+REDIS_URL = "redis://plane-redis:6379/"
+MINIO_ROOT_USER = "access-key"
+MINIO_ROOT_PASSWORD = "${MINIO_PASSWORD}"
+AWS_ACCESS_KEY_ID = "access-key"
+AWS_SECRET_ACCESS_KEY = "${MINIO_PASSWORD}"
+AWS_S3_ENDPOINT_URL = "http://plane-minio:9000"
+AWS_S3_BUCKET_NAME = "uploads"
+APP_DOMAIN = "${DOMAIN}"
+FILE_SIZE_LIMIT = "5242880"
+BUCKET_NAME = "uploads"
+SITE_ADDRESS = ":80"
+TRUSTED_PROXIES = "private_ranges"
+
+[services.plane-db]
+image = "postgres:17-alpine"
+command = [ "postgres", "-c", "max_connections=1000" ]
+volumes = [ "pgdata:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.plane-db.env]
+PGHOST = "plane-db"
+PGDATABASE = "plane"
+POSTGRES_USER = "plane"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "plane"
+POSTGRES_PORT = "5432"
+PGDATA = "/var/lib/postgresql/data"
+
+[services.plane-redis]
+image = "valkey/valkey:7.2.11-alpine"
+volumes = [ "redisdata:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.plane-mq]
+image = "rabbitmq:3.13.6-management-alpine"
+volumes = [ "rabbitmq_data:/var/lib/rabbitmq" ]
+port = 5672
+kind = "database"
+health = "tcp"
+
+[services.plane-mq.env]
+RABBITMQ_HOST = "plane-mq"
+RABBITMQ_PORT = "5672"
+RABBITMQ_DEFAULT_USER = "plane"
+RABBITMQ_DEFAULT_PASS = "${RABBITMQ_PASSWORD}"
+RABBITMQ_DEFAULT_VHOST = "plane"
+RABBITMQ_VHOST = "plane"
+
+[services.plane-minio]
+image = "minio/minio:RELEASE.2025-04-22T22-12-26Z"
+command = [ "server", "/export", "--console-address", ":9090" ]
+volumes = [ "uploads:/export" ]
+depends_on = [ "plane-db", "plane-redis", "plane-mq" ]
+
+[services.plane-minio.env]
+MINIO_ROOT_USER = "access-key"
+MINIO_ROOT_PASSWORD = "${MINIO_PASSWORD}"
+
+[services.proxy]
+image = "makeplane/plane-proxy:v1.3.1"
+depends_on = [ "plane-web", "plane-api", "plane-space", "plane-admin", "plane-live" ]
+volumes = [ "proxy_config:/config", "proxy_data:/data" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.proxy.env]
+APP_DOMAIN = "${DOMAIN}"
+FILE_SIZE_LIMIT = "5242880"
+BUCKET_NAME = "uploads"
+SITE_ADDRESS = ":80"
+TRUSTED_PROXIES = "private_ranges"
+

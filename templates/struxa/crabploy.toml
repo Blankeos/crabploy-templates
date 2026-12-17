@@ -1,0 +1,62 @@
+# struxa: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "struxa"
+
+[services.mysql]
+image = "mysql:8.4"
+volumes = [ "struxa-mysql:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.mysql.env]
+MYSQL_ROOT_PASSWORD = "${MYSQL_ROOT_PASSWORD}"
+MYSQL_DATABASE = "struxa"
+MYSQL_USER = "struxa"
+MYSQL_PASSWORD = "${MYSQL_PASSWORD}"
+
+[services.minio]
+image = "minio/minio:RELEASE.2025-04-22T22-12-26Z"
+command = [ "server", "/data", "--console-address", ":9001" ]
+volumes = [ "struxa-minio:/data" ]
+depends_on = [ "mysql" ]
+
+[services.minio.env]
+MINIO_ROOT_USER = "admin"
+MINIO_ROOT_PASSWORD = "${MINIO_SECRET_KEY}"
+
+[services.migrate]
+image = "ghcr.io/struxadotcloud/migrate:latest"
+depends_on = [ "mysql" ]
+
+[services.migrate.env]
+DATABASE_URL = "mysql://struxa:${MYSQL_PASSWORD}@mysql:3306/struxa"
+
+[services.struxa]
+image = "ghcr.io/struxadotcloud/dashboard:latest"
+entrypoint = [ "/bin/sh", "-c", "eval \"$$(node -e '\n  const {generateKeyPairSync}=require(\"crypto\");\n  const {publicKey,privateKey}=generateKeyPairSync(\"rsa\",{modulusLength:2048,\n    publicKeyEncoding:{type:\"spki\",format:\"pem\"},\n    privateKeyEncoding:{type:\"pkcs8\",format:\"pem\"}});\n  console.log(\"export JWT_PRIVATE_KEY=\"+JSON.stringify(privateKey.replace(/\\n/g,\"\\\\n\")));\n  console.log(\"export JWT_PUBLIC_KEY=\"+JSON.stringify(publicKey.replace(/\\n/g,\"\\\\n\")));\n')\"\nexec node apps/web/server.js\n" ]
+depends_on = [ "migrate", "minio" ]
+domain = "${DOMAIN}"
+port = 3001
+health = "tcp"
+
+[services.struxa.env]
+DATABASE_URL = "mysql://struxa:${MYSQL_PASSWORD}@mysql:3306/struxa"
+BETTER_AUTH_SECRET = "${BETTER_AUTH_SECRET}"
+BETTER_AUTH_URL = "https://${DOMAIN}"
+CORS_ORIGIN = "https://${DOMAIN}"
+APP_URL = "https://${DOMAIN}"
+DATABASE_ENCRYPTION_KEY = "${DB_ENCRYPTION_KEY}"
+MINIO_ENDPOINT = "http://minio:9000"
+MINIO_ACCESS_KEY = "admin"
+MINIO_SECRET_KEY = "${MINIO_SECRET_KEY}"
+MINIO_BUCKET = "struxa"
+NODE_ENV = "production"
+
+[services.watchkeeper]
+image = "ghcr.io/struxadotcloud/watchkeeper:latest"
+depends_on = [ "migrate" ]
+
+[services.watchkeeper.env]
+DATABASE_URL = "mysql://struxa:${MYSQL_PASSWORD}@mysql:3306/struxa"
+DATABASE_ENCRYPTION_KEY = "${DB_ENCRYPTION_KEY}"
+

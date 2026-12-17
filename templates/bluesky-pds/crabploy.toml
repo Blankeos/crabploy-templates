@@ -1,0 +1,26 @@
+# bluesky-pds: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "bluesky-pds"
+image = "ghcr.io/bluesky-social/pds:0.4.182"
+command = [ "sh", "-c", "\n  set -euo pipefail\n  echo \"Installing required packages and pdsadmin...\"\n  apk add --no-cache openssl curl bash jq coreutils gnupg util-linux-misc >/dev/null\n  curl -o /usr/local/bin/pdsadmin.sh https://raw.githubusercontent.com/bluesky-social/pds/main/pdsadmin.sh\n  chmod 700 /usr/local/bin/pdsadmin.sh\n  ln -sf /usr/local/bin/pdsadmin.sh /usr/local/bin/pdsadmin\n  echo \"Creating an empty pds.env file so pdsadmin works...\"\n  touch /pds/pds.env\n  echo \"Launching PDS, enjoy!...\"\n  exec node --enable-source-maps index.js\n" ]
+volumes = [ "pds-data:/pds" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/xrpc/_health"
+
+[env]
+SERVICE_URL_PDS_3000 = "${SERVICE_URL_PDS_3000}"
+PDS_HOSTNAME = "${DOMAIN}"
+PDS_JWT_SECRET = "${jwt_secret}"
+PDS_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX = "${rotation_key}"
+PDS_DATA_DIRECTORY = "/pds"
+PDS_BLOBSTORE_DISK_LOCATION = "/pds/blocks"
+PDS_BLOB_UPLOAD_LIMIT = "104857600"
+PDS_DID_PLC_URL = "https://plc.directory"
+PDS_BSKY_APP_VIEW_URL = "https://api.bsky.app"
+PDS_BSKY_APP_VIEW_DID = "did:web:api.bsky.app"
+PDS_REPORT_SERVICE_URL = "https://mod.bsky.app/xrpc/com.atproto.moderation.createReport"
+PDS_REPORT_SERVICE_DID = "did:plc:ar7c4by46qjdydhdevvrndac"
+PDS_CRAWLERS = "https://bsky.network"
+LOG_ENABLED = "true"
+

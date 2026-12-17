@@ -1,0 +1,7 @@
+{
+  "id": "seaweedfs",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/seaweedfs"
+  }
+}

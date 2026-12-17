@@ -1,0 +1,4 @@
+[[users]]
+name = "admin"
+database = "postgres"
+password = "${POSTGRES_PASSWORD}"

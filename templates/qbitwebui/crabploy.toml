@@ -1,0 +1,14 @@
+# qbitwebui: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "qbitwebui"
+image = "ghcr.io/maciejonos/qbitwebui:latest"
+volumes = [ "qbitwebui_data:/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/"
+
+[env]
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+PORT = "3000"
+DATABASE_PATH = "/data/qbitwebui.db"
+SALT_PATH = "/data/.salt"
+

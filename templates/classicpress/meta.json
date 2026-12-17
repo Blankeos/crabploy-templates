@@ -1,0 +1,7 @@
+{
+  "id": "classicpress",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/classicpress"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "openpromoter",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openpromoter"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ai-relay",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/ai-relay"
+  }
+}

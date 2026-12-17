@@ -1,0 +1,7 @@
+{
+  "id": "wg-easy",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/wg-easy"
+  }
+}

@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+JWT_SECRET = "password:64"
+ENCRYPTION_KEY = "password:32"
+WEBHOOK_VERIFY_TOKEN = "password:32"
+

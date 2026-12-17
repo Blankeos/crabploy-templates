@@ -1,0 +1,60 @@
+# snipe-it: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "snipe-it"
+
+[services.snipe-it]
+image = "snipe/snipe-it:v8.5.0"
+depends_on = [ "snipe-it-db" ]
+volumes = [ "snipe-it-storage:/var/lib/snipeit" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.snipe-it.env]
+APP_ENV = "production"
+APP_DEBUG = "false"
+APP_KEY = "${APP_KEY}"
+APP_URL = "https://${DOMAIN}"
+APP_TIMEZONE = "UTC"
+APP_LOCALE = "en-US"
+APP_TRUSTED_PROXIES = "172.0.0.0/8"
+APP_FORCE_TLS = "true"
+SECURE_COOKIES = "true"
+PRIVATE_FILESYSTEM_DISK = "local"
+PUBLIC_FILESYSTEM_DISK = "local_public"
+DB_CONNECTION = "mysql"
+DB_HOST = "snipe-it-db"
+DB_PORT = "3306"
+DB_DATABASE = "snipeit"
+DB_USERNAME = "snipeit"
+DB_PASSWORD = "${DB_PASSWORD}"
+DB_PREFIX = "null"
+DB_DUMP_PATH = "/usr/bin"
+DB_DUMP_SKIP_SSL = "true"
+DB_CHARSET = "utf8mb4"
+DB_COLLATION = "utf8mb4_unicode_ci"
+MAIL_MAILER = "log"
+MAIL_FROM_ADDR = "snipe-it@${DOMAIN}"
+MAIL_FROM_NAME = "Snipe-IT"
+MAIL_REPLYTO_ADDR = "snipe-it@${DOMAIN}"
+MAIL_REPLYTO_NAME = "Snipe-IT"
+ALLOW_BACKUP_DELETE = "false"
+ALLOW_DATA_PURGE = "false"
+IMAGE_LIB = "gd"
+LOG_CHANNEL = "stderr"
+CACHE_DRIVER = "file"
+SESSION_DRIVER = "file"
+QUEUE_DRIVER = "sync"
+
+[services.snipe-it-db]
+image = "mariadb:11.4.7"
+volumes = [ "snipe-it-db-data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.snipe-it-db.env]
+MYSQL_DATABASE = "snipeit"
+MYSQL_USER = "snipeit"
+MYSQL_PASSWORD = "${DB_PASSWORD}"
+MYSQL_ROOT_PASSWORD = "${MYSQL_ROOT_PASSWORD}"
+

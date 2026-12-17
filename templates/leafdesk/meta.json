@@ -1,0 +1,7 @@
+{
+  "id": "leafdesk",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/leafdesk"
+  }
+}

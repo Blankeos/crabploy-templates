@@ -1,0 +1,35 @@
+# hortusfox: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "hortusfox"
+
+[services.app]
+image = "ghcr.io/danielbrendel/hortusfox-web:latest"
+depends_on = [ "db" ]
+volumes = [ "app_images:/var/www/html/public/img", "app_logs:/var/www/html/app/logs", "app_backup:/var/www/html/public/backup", "app_themes:/var/www/html/public/themes", "app_migrate:/var/www/html/app/migrations" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.app.env]
+APP_ADMIN_EMAIL = "admin@${DOMAIN}"
+APP_ADMIN_PASSWORD = "${APP_ADMIN_PASSWORD}"
+APP_TIMEZONE = "UTC"
+DB_HOST = "db"
+DB_PORT = "3306"
+DB_DATABASE = "hortusfox"
+DB_USERNAME = "hortususer"
+DB_PASSWORD = "${DB_PASSWORD}"
+DB_CHARSET = "utf8mb4"
+
+[services.db]
+image = "mariadb:11"
+volumes = [ "db_data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+MARIADB_ROOT_PASSWORD = "${MARIADB_ROOT_PASSWORD}"
+MARIADB_DATABASE = "hortusfox"
+MARIADB_USER = "hortususer"
+MARIADB_PASSWORD = "${DB_PASSWORD}"
+

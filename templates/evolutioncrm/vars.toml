@@ -1,0 +1,30 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.FRONT_DOMAIN]
+description = "Public hostname for front_domain (DNS must point at the server)"
+required = true
+
+[inputs.API_DOMAIN]
+description = "Public hostname for api_domain (DNS must point at the server)"
+required = true
+
+[inputs.PROCESSOR_DOMAIN]
+description = "Public hostname for processor_domain (DNS must point at the server)"
+required = true
+
+[inputs.REDIS_PASSWORD]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+POSTGRES_PASSWORD = "password"
+SECRET_KEY_BASE = "base64:64"
+JWT_SECRET_KEY = "base64:64"
+API_TOKEN = "base64:64"
+DOORKEEPER_JWT_SECRET_KEY = "base64:64"
+BOT_RUNTIME_SECRET = "base64:64"
+ENCRYPTION_KEY = "base64:32"
+GLOBAL_API_KEY = "base64:64"
+

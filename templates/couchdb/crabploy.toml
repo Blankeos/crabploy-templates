@@ -1,0 +1,12 @@
+# couchdb: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "couchdb"
+image = "couchdb:latest"
+volumes = [ "couchdb-data:/opt/couchdb/data" ]
+domain = "${DOMAIN}"
+port = 5984
+health = "tcp"
+
+[env]
+COUCHDB_USER = "admin"
+COUCHDB_PASSWORD = "${PASSWORD}"
+

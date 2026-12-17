@@ -1,0 +1,7 @@
+{
+  "id": "cup",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/cup"
+  }
+}

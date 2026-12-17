@@ -1,0 +1,17 @@
+# ipfs: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "ipfs"
+image = "ipfs/kubo:latest"
+volumes = [ "ipfs_data:/data/ipfs", "ipfs_staging:/export" ]
+health = "tcp"
+
+[env]
+IPFS_PROFILE = "server"
+
+[[routes]]
+host = "${DOMAIN}"
+port = 8080
+
+[[routes]]
+host = "${API_DOMAIN}"
+port = 5001
+

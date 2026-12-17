@@ -1,0 +1,36 @@
+# heyform: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "heyform"
+
+[services.heyform]
+image = "heyform/community-edition:v0.1.0"
+depends_on = [ "mongo", "keydb" ]
+volumes = [ "heyform-data:/app/static/upload" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[services.heyform.env]
+APP_HOMEPAGE_URL = "https://${DOMAIN}"
+SESSION_KEY = "${SESSION_KEY}"
+FORM_ENCRYPTION_KEY = "${FORM_ENCRYPTION_KEY}"
+SMTP_FROM = "HeyForm <noreply@${DOMAIN}>"
+SMTP_PORT = "587"
+SMTP_SECURE = "false"
+SMTP_IGNORE_CERT = "false"
+MONGO_URI = "mongodb://mongo:27017/heyform"
+REDIS_HOST = "keydb"
+REDIS_PORT = "6379"
+
+[services.mongo]
+image = "percona/percona-server-mongodb:4.4"
+volumes = [ "mongo-data:/data/db" ]
+depends_on = [ "keydb" ]
+
+[services.keydb]
+image = "eqalpha/keydb:alpine"
+command = [ "keydb-server", "--appendonly", "yes", "--protected-mode", "no" ]
+volumes = [ "keydb-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

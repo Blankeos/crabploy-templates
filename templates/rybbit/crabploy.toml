@@ -25,9 +25,17 @@ POSTGRES_DB = "analytics"
 POSTGRES_USER = "frog"
 POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 
+[services.rybbit_redis]
+image = "redis:7-alpine"
+command = [ "redis-server", "--requirepass", "${REDIS_PASSWORD}", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory-policy", "noeviction" ]
+volumes = [ "redis_data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
 [services.rybbit_backend]
-image = "ghcr.io/rybbit-io/rybbit-backend:v1.5.1"
-depends_on = [ "rybbit_clickhouse", "rybbit_postgres" ]
+image = "ghcr.io/rybbit-io/rybbit-backend:v2.7.0"
+depends_on = [ "rybbit_clickhouse", "rybbit_postgres", "rybbit_redis" ]
 health = "/api/health"
 
 [services.rybbit_backend.env]
@@ -41,10 +49,13 @@ POSTGRES_PORT = "5432"
 POSTGRES_DB = "analytics"
 POSTGRES_USER = "frog"
 POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+REDIS_HOST = "rybbit_redis"
+REDIS_PORT = "6379"
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
 BETTER_AUTH_SECRET = "${BETTER_AUTH_SECRET}"
 BASE_URL = "https://${DOMAIN}"
-DOMAIN_NAME = "${DOMAIN}"
 DISABLE_SIGNUP = "false"
+DISABLE_TELEMETRY = "false"
 
 [[services.rybbit_backend.routes]]
 host = "${DOMAIN}"
@@ -52,7 +63,7 @@ path = "/api"
 port = 3001
 
 [services.rybbit_client]
-image = "ghcr.io/rybbit-io/rybbit-client:v1.5.1"
+image = "ghcr.io/rybbit-io/rybbit-client:v2.7.0"
 depends_on = [ "rybbit_backend" ]
 domain = "${DOMAIN}"
 port = 3002
@@ -61,6 +72,5 @@ health = "tcp"
 [services.rybbit_client.env]
 NODE_ENV = "production"
 NEXT_PUBLIC_BACKEND_URL = "https://${DOMAIN}"
-DOMAIN_NAME = "${DOMAIN}"
 NEXT_PUBLIC_DISABLE_SIGNUP = "false"
 

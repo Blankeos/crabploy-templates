@@ -1,0 +1,8 @@
+# grimoire: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "grimoire"
+image = "goniszewski/grimoire:latest"
+volumes = [ "grimoire_data:/app/data" ]
+domain = "${DOMAIN}"
+port = 5173
+health = "tcp"
+

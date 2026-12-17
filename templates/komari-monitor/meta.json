@@ -1,0 +1,7 @@
+{
+  "id": "komari-monitor",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/komari-monitor"
+  }
+}

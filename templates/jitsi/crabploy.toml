@@ -1,0 +1,84 @@
+# jitsi: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "jitsi"
+
+[services.web]
+image = "jitsi/web:unstable"
+depends_on = [ "prosody" ]
+volumes = [ "jitsiWebConfig:/config", "jitsiWebTranscripts:/usr/share/jitsi-meet/transcripts" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[services.web.env]
+PUBLIC_URL = "https://${DOMAIN}"
+TZ = "UTC"
+XMPP_DOMAIN = "meet.jitsi"
+XMPP_AUTH_DOMAIN = "auth.meet.jitsi"
+XMPP_BOSH_URL_BASE = "http://prosody:5280"
+XMPP_MUC_DOMAIN = "muc.meet.jitsi"
+XMPP_GUEST_DOMAIN = "guest.meet.jitsi"
+XMPP_RECORDER_DOMAIN = "recorder.meet.jitsi"
+ENABLE_AUTH = "0"
+ENABLE_GUESTS = "1"
+ENABLE_LETSENCRYPT = "0"
+ENABLE_HTTP_REDIRECT = "0"
+ENABLE_XMPP_WEBSOCKET = "1"
+ENABLE_COLIBRI_WEBSOCKET = "1"
+DISABLE_HTTPS = "1"
+JICOFO_AUTH_USER = "focus"
+JVB_AUTH_USER = "jvb"
+JICOFO_AUTH_PASSWORD = "${JICOFO_AUTH_PASSWORD}"
+JVB_AUTH_PASSWORD = "${JVB_AUTH_PASSWORD}"
+
+[services.prosody]
+image = "jitsi/prosody:unstable"
+volumes = [ "jitsiProsodyConfig:/config", "jitsiProsodyPlugins:/prosody-plugins-custom" ]
+
+[services.prosody.env]
+TZ = "UTC"
+XMPP_DOMAIN = "meet.jitsi"
+XMPP_AUTH_DOMAIN = "auth.meet.jitsi"
+XMPP_MUC_DOMAIN = "muc.meet.jitsi"
+XMPP_GUEST_DOMAIN = "guest.meet.jitsi"
+XMPP_RECORDER_DOMAIN = "recorder.meet.jitsi"
+JICOFO_AUTH_USER = "focus"
+JVB_AUTH_USER = "jvb"
+JICOFO_AUTH_PASSWORD = "${JICOFO_AUTH_PASSWORD}"
+JVB_AUTH_PASSWORD = "${JVB_AUTH_PASSWORD}"
+JICOFO_COMPONENT_SECRET = "${JICOFO_COMPONENT_SECRET}"
+ENABLE_AUTH = "0"
+ENABLE_GUESTS = "1"
+
+[services.jicofo]
+image = "jitsi/jicofo:unstable"
+depends_on = [ "prosody" ]
+volumes = [ "jitsiJicofoConfig:/config" ]
+
+[services.jicofo.env]
+TZ = "UTC"
+XMPP_DOMAIN = "meet.jitsi"
+XMPP_AUTH_DOMAIN = "auth.meet.jitsi"
+XMPP_MUC_DOMAIN = "muc.meet.jitsi"
+XMPP_INTERNAL_MUC_DOMAIN = "internal-muc.meet.jitsi"
+JICOFO_AUTH_USER = "focus"
+JICOFO_AUTH_PASSWORD = "${JICOFO_AUTH_PASSWORD}"
+JICOFO_COMPONENT_SECRET = "${JICOFO_COMPONENT_SECRET}"
+JVB_BREWERY_MUC = "jvbbrewery"
+
+[services.jvb]
+image = "jitsi/jvb:unstable"
+depends_on = [ "prosody" ]
+volumes = [ "jitsiJvbConfig:/config" ]
+port = 10000
+health = "tcp"
+
+[services.jvb.env]
+TZ = "UTC"
+XMPP_AUTH_DOMAIN = "auth.meet.jitsi"
+XMPP_INTERNAL_MUC_DOMAIN = "internal-muc.meet.jitsi"
+JVB_AUTH_USER = "jvb"
+JVB_AUTH_PASSWORD = "${JVB_AUTH_PASSWORD}"
+JVB_BREWERY_MUC = "jvbbrewery"
+JVB_PORT = "10000"
+PUBLIC_URL = "https://${DOMAIN}"
+

@@ -1,0 +1,8 @@
+# readeck: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "readeck"
+image = "codeberg.org/readeck/readeck:0.23.6"
+volumes = [ "readeck_data:/readeck" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+

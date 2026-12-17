@@ -1,0 +1,7 @@
+{
+  "id": "invoiceshelf",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/invoiceshelf"
+  }
+}

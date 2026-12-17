@@ -1,0 +1,28 @@
+# synapse: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "synapse"
+
+[services.synapse]
+image = "matrixdotorg/synapse:v1.156.0"
+entrypoint = [ "/bin/sh", "-c", "python -m synapse.app.homeserver --config-path /config/homeserver.yaml --keys-directory /data --generate-keys\nchown -R 991:991 /data\nexec /start.py\n" ]
+depends_on = [ "postgres" ]
+volumes = [ "synapse-data:/data", "./files/homeserver.yaml:/config/homeserver.yaml:ro", "./files/log.config:/config/log.config:ro" ]
+domain = "${DOMAIN}"
+port = 8008
+health = "/health"
+
+[services.synapse.env]
+SYNAPSE_CONFIG_PATH = "/config/homeserver.yaml"
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "synapse"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "synapse"
+POSTGRES_INITDB_ARGS = "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
+

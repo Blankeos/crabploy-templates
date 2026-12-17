@@ -1,0 +1,37 @@
+# frameleaf: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "frameleaf"
+
+[services.frameleaf]
+image = "ghcr.io/frameleaf/frameleaf-server:frameleaf-v1.2.3"
+depends_on = [ "frameleaf-database" ]
+volumes = [ "frameleaf-library:/data", "frameleaf-studio-worker:/run/frameleaf/studio-worker" ]
+domain = "${DOMAIN}"
+port = 2283
+health = "tcp"
+
+[services.frameleaf.env]
+DB_HOSTNAME = "frameleaf-database"
+DB_USERNAME = "frameleaf"
+DB_PASSWORD = "${DB_PASSWORD}"
+DB_DATABASE_NAME = "frameleaf"
+FRAMELEAF_MACHINE_LEARNING_URL = "http://frameleaf-machine-learning:3003"
+TZ = "Etc/UTC"
+
+[services.frameleaf-machine-learning]
+image = "ghcr.io/frameleaf/frameleaf-machine-learning:frameleaf-v1.2.3"
+volumes = [ "frameleaf-model-cache:/cache", "frameleaf-studio-worker:/run/frameleaf/studio-worker:ro" ]
+
+[services.frameleaf-machine-learning.env]
+FRAMELEAF_STUDIO_WORKER_SERVER_URL = "http://frameleaf:2283"
+TZ = "Etc/UTC"
+
+[services.frameleaf-database]
+image = "ghcr.io/frameleaf/frameleaf-postgres:19beta4-pgvector0.8.7@sha256:7b155ed85302ab66c1022309f1f70f0b79f98f70bd52af8d7d3611a0cbf08cf0"
+volumes = [ "frameleaf-postgres:/var/lib/postgresql" ]
+
+[services.frameleaf-database.env]
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_USER = "frameleaf"
+POSTGRES_DB = "frameleaf"
+POSTGRES_INITDB_ARGS = "--data-checksums"
+

@@ -1,0 +1,192 @@
+# freeframe: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "freeframe"
+
+[services.freeframe-postgres]
+image = "postgres:15-alpine"
+volumes = [ "freeframe-postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.freeframe-postgres.env]
+POSTGRES_USER = "freeframe"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "freeframe"
+
+[services.freeframe-redis]
+image = "redis:7-alpine"
+command = [ "sh", "-c", "redis-server --requirepass \"$$REDIS_PASSWORD\" --appendonly yes" ]
+volumes = [ "freeframe-redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.freeframe-redis.env]
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+
+[services.freeframe-silo]
+image = "pgsty/silo:RELEASE.2026-09-16T00-00-00Z"
+command = [ "server", "/data", "--console-address", ":9001" ]
+volumes = [ "freeframe-silo-data:/data" ]
+domain = "${STORAGE_DOMAIN}"
+port = 9000
+health = "/minio/health/live"
+depends_on = [ "freeframe-postgres", "freeframe-redis" ]
+
+[services.freeframe-silo.env]
+MINIO_ROOT_USER = "freeframe"
+MINIO_ROOT_PASSWORD = "${S3_SECRET_KEY}"
+
+[services.freeframe-api]
+image = "ghcr.io/techiebutler/freeframe-api:1.22.0"
+command = [ "sh", "-c", "cd /workspace/apps/api && alembic upgrade head && cd /workspace && gunicorn apps.api.main:app -w $${API_WORKERS:-4} -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 120 --graceful-timeout 30 --access-logfile -" ]
+depends_on = [ "freeframe-postgres", "freeframe-redis", "freeframe-silo" ]
+health = "/health"
+
+[services.freeframe-api.env]
+DATABASE_URL = "postgresql://freeframe:${POSTGRES_PASSWORD}@freeframe-postgres:5432/freeframe"
+REDIS_URL = "redis://:${REDIS_PASSWORD}@freeframe-redis:6379/0"
+JWT_SECRET = "${JWT_SECRET}"
+FRONTEND_URL = "https://${DOMAIN}"
+S3_STORAGE = "minio"
+S3_ENDPOINT = "http://freeframe-silo:9000"
+S3_PUBLIC_ENDPOINT = "https://${STORAGE_DOMAIN}"
+S3_ACCESS_KEY = "freeframe"
+S3_SECRET_KEY = "${S3_SECRET_KEY}"
+S3_BUCKET = "freeframe"
+S3_REGION = "us-east-1"
+MAIL_PROVIDER = "smtp"
+MAIL_FROM_ADDRESS = "noreply@${DOMAIN}"
+MAIL_FROM_NAME = "FreeFrame"
+SMTP_PORT = "587"
+SMTP_USE_TLS = "true"
+API_WORKERS = "4"
+TRANSCODING_CONCURRENCY = "2"
+TRANSCODER_QUALITIES = "1080p,720p,360p"
+TRANSCODER_SOURCE_COPY = "false"
+DISABLE_DOCS = "true"
+
+[[services.freeframe-api.routes]]
+host = "${DOMAIN}"
+path = "/api"
+port = 8000
+
+[services.freeframe-worker]
+image = "ghcr.io/techiebutler/freeframe-api:1.22.0"
+command = [ "sh", "-c", "celery -A apps.api.tasks.celery_app worker -Q transcoding -c $${TRANSCODING_CONCURRENCY:-2} --loglevel=INFO" ]
+depends_on = [ "freeframe-postgres", "freeframe-redis", "freeframe-silo" ]
+
+[services.freeframe-worker.env]
+DATABASE_URL = "postgresql://freeframe:${POSTGRES_PASSWORD}@freeframe-postgres:5432/freeframe"
+REDIS_URL = "redis://:${REDIS_PASSWORD}@freeframe-redis:6379/0"
+JWT_SECRET = "${JWT_SECRET}"
+FRONTEND_URL = "https://${DOMAIN}"
+S3_STORAGE = "minio"
+S3_ENDPOINT = "http://freeframe-silo:9000"
+S3_PUBLIC_ENDPOINT = "https://${STORAGE_DOMAIN}"
+S3_ACCESS_KEY = "freeframe"
+S3_SECRET_KEY = "${S3_SECRET_KEY}"
+S3_BUCKET = "freeframe"
+S3_REGION = "us-east-1"
+MAIL_PROVIDER = "smtp"
+MAIL_FROM_ADDRESS = "noreply@${DOMAIN}"
+MAIL_FROM_NAME = "FreeFrame"
+SMTP_PORT = "587"
+SMTP_USE_TLS = "true"
+API_WORKERS = "4"
+TRANSCODING_CONCURRENCY = "2"
+TRANSCODER_QUALITIES = "1080p,720p,360p"
+TRANSCODER_SOURCE_COPY = "false"
+
+[services.freeframe-email-worker]
+image = "ghcr.io/techiebutler/freeframe-api:1.22.0"
+command = [ "sh", "-c", "celery -A apps.api.tasks.celery_app worker -Q email_high,email_low -c 2 --loglevel=INFO" ]
+depends_on = [ "freeframe-redis" ]
+
+[services.freeframe-email-worker.env]
+DATABASE_URL = "postgresql://freeframe:${POSTGRES_PASSWORD}@freeframe-postgres:5432/freeframe"
+REDIS_URL = "redis://:${REDIS_PASSWORD}@freeframe-redis:6379/0"
+JWT_SECRET = "${JWT_SECRET}"
+FRONTEND_URL = "https://${DOMAIN}"
+S3_STORAGE = "minio"
+S3_ENDPOINT = "http://freeframe-silo:9000"
+S3_PUBLIC_ENDPOINT = "https://${STORAGE_DOMAIN}"
+S3_ACCESS_KEY = "freeframe"
+S3_SECRET_KEY = "${S3_SECRET_KEY}"
+S3_BUCKET = "freeframe"
+S3_REGION = "us-east-1"
+MAIL_PROVIDER = "smtp"
+MAIL_FROM_ADDRESS = "noreply@${DOMAIN}"
+MAIL_FROM_NAME = "FreeFrame"
+SMTP_PORT = "587"
+SMTP_USE_TLS = "true"
+API_WORKERS = "4"
+TRANSCODING_CONCURRENCY = "2"
+TRANSCODER_QUALITIES = "1080p,720p,360p"
+TRANSCODER_SOURCE_COPY = "false"
+
+[services.freeframe-maintenance-worker]
+image = "ghcr.io/techiebutler/freeframe-api:1.22.0"
+command = [ "sh", "-c", "celery -A apps.api.tasks.celery_app worker -Q maintenance -c 1 --loglevel=INFO" ]
+depends_on = [ "freeframe-postgres", "freeframe-redis", "freeframe-silo" ]
+
+[services.freeframe-maintenance-worker.env]
+DATABASE_URL = "postgresql://freeframe:${POSTGRES_PASSWORD}@freeframe-postgres:5432/freeframe"
+REDIS_URL = "redis://:${REDIS_PASSWORD}@freeframe-redis:6379/0"
+JWT_SECRET = "${JWT_SECRET}"
+FRONTEND_URL = "https://${DOMAIN}"
+S3_STORAGE = "minio"
+S3_ENDPOINT = "http://freeframe-silo:9000"
+S3_PUBLIC_ENDPOINT = "https://${STORAGE_DOMAIN}"
+S3_ACCESS_KEY = "freeframe"
+S3_SECRET_KEY = "${S3_SECRET_KEY}"
+S3_BUCKET = "freeframe"
+S3_REGION = "us-east-1"
+MAIL_PROVIDER = "smtp"
+MAIL_FROM_ADDRESS = "noreply@${DOMAIN}"
+MAIL_FROM_NAME = "FreeFrame"
+SMTP_PORT = "587"
+SMTP_USE_TLS = "true"
+API_WORKERS = "4"
+TRANSCODING_CONCURRENCY = "2"
+TRANSCODER_QUALITIES = "1080p,720p,360p"
+TRANSCODER_SOURCE_COPY = "false"
+
+[services.freeframe-beat]
+image = "ghcr.io/techiebutler/freeframe-api:1.22.0"
+command = [ "sh", "-c", "celery -A apps.api.tasks.celery_app beat --loglevel=INFO -s /tmp/celerybeat-schedule" ]
+depends_on = [ "freeframe-redis" ]
+
+[services.freeframe-beat.env]
+DATABASE_URL = "postgresql://freeframe:${POSTGRES_PASSWORD}@freeframe-postgres:5432/freeframe"
+REDIS_URL = "redis://:${REDIS_PASSWORD}@freeframe-redis:6379/0"
+JWT_SECRET = "${JWT_SECRET}"
+FRONTEND_URL = "https://${DOMAIN}"
+S3_STORAGE = "minio"
+S3_ENDPOINT = "http://freeframe-silo:9000"
+S3_PUBLIC_ENDPOINT = "https://${STORAGE_DOMAIN}"
+S3_ACCESS_KEY = "freeframe"
+S3_SECRET_KEY = "${S3_SECRET_KEY}"
+S3_BUCKET = "freeframe"
+S3_REGION = "us-east-1"
+MAIL_PROVIDER = "smtp"
+MAIL_FROM_ADDRESS = "noreply@${DOMAIN}"
+MAIL_FROM_NAME = "FreeFrame"
+SMTP_PORT = "587"
+SMTP_USE_TLS = "true"
+API_WORKERS = "4"
+TRANSCODING_CONCURRENCY = "2"
+TRANSCODER_QUALITIES = "1080p,720p,360p"
+TRANSCODER_SOURCE_COPY = "false"
+
+[services.freeframe]
+image = "ghcr.io/techiebutler/freeframe-web:1.22.0"
+depends_on = [ "freeframe-api" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/login"
+
+[services.freeframe.env]
+API_INTERNAL_URL = "http://freeframe-api:8000"
+UPLOAD_CONCURRENCY = "5"
+

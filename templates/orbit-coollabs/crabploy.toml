@@ -1,0 +1,14 @@
+# orbit-coollabs: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "orbit-coollabs"
+image = "ghcr.io/coollabsio/orbit:0.3.0"
+volumes = [ "orbit-data:/var/lib/orbit", "orbit-backups:/var/backups/orbit" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+ORBIT_ENV = "production"
+ORBIT_PUBLIC_ORIGIN = "https://${DOMAIN}"
+ORBIT_TRUSTED_PROXIES = "127.0.0.1/32,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+ORBIT_APP_KEY = "${APP_KEY}"
+

@@ -1,0 +1,11 @@
+# papra: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "papra"
+image = "ghcr.io/papra-hq/papra:26.7.1-rootless"
+volumes = [ "papra-data:/app/data" ]
+domain = "${DOMAIN}"
+port = 1221
+health = "tcp"
+
+[env]
+AUTH_SECRET = "<redacted>      - SERVER_BASE_URL=https://${DOMAIN}"
+

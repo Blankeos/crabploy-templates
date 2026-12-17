@@ -1,0 +1,7 @@
+{
+  "id": "kitchenowl",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/kitchenowl"
+  }
+}

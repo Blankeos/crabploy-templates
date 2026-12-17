@@ -1,0 +1,160 @@
+# openproject: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "openproject"
+
+[services.db]
+image = "postgres:17-alpine"
+volumes = [ "pgdata:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_DB = "openproject"
+POSTGRES_USER = "openproject"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.cache]
+image = "memcached:1.6-alpine"
+port = 11211
+kind = "database"
+health = "tcp"
+
+[services.web]
+image = "openproject/openproject:17-slim"
+command = [ "./docker/prod/web" ]
+depends_on = [ "db", "cache", "seeder" ]
+volumes = [ "opdata:/var/openproject/assets" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "/health_checks/default"
+
+[services.web.env]
+OPENPROJECT_HOST__NAME = "${DOMAIN}"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+OPENPROJECT_RAILS__CACHE__STORE = "memcache"
+OPENPROJECT_CACHE__EXPIRES__IN__SECONDS = "3600"
+OPENPROJECT_CACHE__MEMCACHE__SERVER = "cache:11211"
+DATABASE_URL = "postgres://openproject:${POSTGRES_PASSWORD}@db:5432/openproject?pool=20&encoding=unicode&reconnect=true"
+RAILS_MIN_THREADS = "${RAILS_MIN_THREADS:-4}"
+RAILS_MAX_THREADS = "${RAILS_MAX_THREADS:-16}"
+OPENPROJECT_HTTPS = "true"
+IMAP_ENABLED = "false"
+IMAP_PORT = "993"
+IMAP_SSL = "${IMAP_SSL:-true}"
+IMAP_FOLDER = "${IMAP_FOLDER:-INBOX}"
+IMAP_SSL_VERIFICATION = "true"
+IMAP_CHECK_INTERVAL = "600"
+IMAP_ALLOW_OVERRIDE = "type,project,priority,status,responsible,assigned_to,estimated_hours,remaining_hours"
+OPENPROJECT_EMAIL__DELIVERY__METHOD = "smtp"
+OPENPROJECT_SMTP__PORT = "587"
+OPENPROJECT_SMTP__AUTHENTICATION = "login"
+OPENPROJECT_SMTP__ENABLE__STARTTLS__AUTO = "true"
+OPENPROJECT_SMTP__OPENSSL__VERIFY__MODE = "peer"
+OPENPROJECT_ATTACHMENTS__STORAGE = "file"
+OPENPROJECT_FOG_CREDENTIALS_PROVIDER = "AWS"
+OPENPROJECT_FOG_CREDENTIALS_PATH__STYLE = "true"
+OPENPROJECT_FOG__DOWNLOAD__URL__EXPIRES__IN = "300"
+OPENPROJECT_DIRECT__UPLOADS = "true"
+
+[services.seeder]
+image = "openproject/openproject:17-slim"
+command = [ "./docker/prod/seeder" ]
+depends_on = [ "db", "cache" ]
+volumes = [ "opdata:/var/openproject/assets" ]
+
+[services.seeder.env]
+OPENPROJECT_HOST__NAME = "${DOMAIN}"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+OPENPROJECT_RAILS__CACHE__STORE = "memcache"
+OPENPROJECT_CACHE__EXPIRES__IN__SECONDS = "3600"
+OPENPROJECT_CACHE__MEMCACHE__SERVER = "cache:11211"
+DATABASE_URL = "postgres://openproject:${POSTGRES_PASSWORD}@db:5432/openproject?pool=20&encoding=unicode&reconnect=true"
+RAILS_MIN_THREADS = "${RAILS_MIN_THREADS:-4}"
+RAILS_MAX_THREADS = "${RAILS_MAX_THREADS:-16}"
+OPENPROJECT_HTTPS = "true"
+IMAP_ENABLED = "false"
+IMAP_PORT = "993"
+IMAP_SSL = "${IMAP_SSL:-true}"
+IMAP_FOLDER = "${IMAP_FOLDER:-INBOX}"
+IMAP_SSL_VERIFICATION = "true"
+IMAP_CHECK_INTERVAL = "600"
+IMAP_ALLOW_OVERRIDE = "type,project,priority,status,responsible,assigned_to,estimated_hours,remaining_hours"
+OPENPROJECT_EMAIL__DELIVERY__METHOD = "smtp"
+OPENPROJECT_SMTP__PORT = "587"
+OPENPROJECT_SMTP__AUTHENTICATION = "login"
+OPENPROJECT_SMTP__ENABLE__STARTTLS__AUTO = "true"
+OPENPROJECT_SMTP__OPENSSL__VERIFY__MODE = "peer"
+OPENPROJECT_ATTACHMENTS__STORAGE = "file"
+OPENPROJECT_FOG_CREDENTIALS_PROVIDER = "AWS"
+OPENPROJECT_FOG_CREDENTIALS_PATH__STYLE = "true"
+OPENPROJECT_FOG__DOWNLOAD__URL__EXPIRES__IN = "300"
+OPENPROJECT_DIRECT__UPLOADS = "true"
+
+[services.worker]
+image = "openproject/openproject:17-slim"
+command = [ "./docker/prod/worker" ]
+depends_on = [ "db", "cache", "seeder" ]
+volumes = [ "opdata:/var/openproject/assets" ]
+
+[services.worker.env]
+OPENPROJECT_HOST__NAME = "${DOMAIN}"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+OPENPROJECT_RAILS__CACHE__STORE = "memcache"
+OPENPROJECT_CACHE__EXPIRES__IN__SECONDS = "3600"
+OPENPROJECT_CACHE__MEMCACHE__SERVER = "cache:11211"
+DATABASE_URL = "postgres://openproject:${POSTGRES_PASSWORD}@db:5432/openproject?pool=20&encoding=unicode&reconnect=true"
+RAILS_MIN_THREADS = "${RAILS_MIN_THREADS:-4}"
+RAILS_MAX_THREADS = "${RAILS_MAX_THREADS:-16}"
+OPENPROJECT_HTTPS = "true"
+IMAP_ENABLED = "false"
+IMAP_PORT = "993"
+IMAP_SSL = "${IMAP_SSL:-true}"
+IMAP_FOLDER = "${IMAP_FOLDER:-INBOX}"
+IMAP_SSL_VERIFICATION = "true"
+IMAP_CHECK_INTERVAL = "600"
+IMAP_ALLOW_OVERRIDE = "type,project,priority,status,responsible,assigned_to,estimated_hours,remaining_hours"
+OPENPROJECT_EMAIL__DELIVERY__METHOD = "smtp"
+OPENPROJECT_SMTP__PORT = "587"
+OPENPROJECT_SMTP__AUTHENTICATION = "login"
+OPENPROJECT_SMTP__ENABLE__STARTTLS__AUTO = "true"
+OPENPROJECT_SMTP__OPENSSL__VERIFY__MODE = "peer"
+OPENPROJECT_ATTACHMENTS__STORAGE = "file"
+OPENPROJECT_FOG_CREDENTIALS_PROVIDER = "AWS"
+OPENPROJECT_FOG_CREDENTIALS_PATH__STYLE = "true"
+OPENPROJECT_FOG__DOWNLOAD__URL__EXPIRES__IN = "300"
+OPENPROJECT_DIRECT__UPLOADS = "true"
+
+[services.cron]
+image = "openproject/openproject:17-slim"
+command = [ "./docker/prod/cron" ]
+depends_on = [ "db", "cache", "seeder" ]
+volumes = [ "opdata:/var/openproject/assets" ]
+
+[services.cron.env]
+OPENPROJECT_HOST__NAME = "${DOMAIN}"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+OPENPROJECT_RAILS__CACHE__STORE = "memcache"
+OPENPROJECT_CACHE__EXPIRES__IN__SECONDS = "3600"
+OPENPROJECT_CACHE__MEMCACHE__SERVER = "cache:11211"
+DATABASE_URL = "postgres://openproject:${POSTGRES_PASSWORD}@db:5432/openproject?pool=20&encoding=unicode&reconnect=true"
+RAILS_MIN_THREADS = "${RAILS_MIN_THREADS:-4}"
+RAILS_MAX_THREADS = "${RAILS_MAX_THREADS:-16}"
+OPENPROJECT_HTTPS = "true"
+IMAP_ENABLED = "false"
+IMAP_PORT = "993"
+IMAP_SSL = "${IMAP_SSL:-true}"
+IMAP_FOLDER = "${IMAP_FOLDER:-INBOX}"
+IMAP_SSL_VERIFICATION = "true"
+IMAP_CHECK_INTERVAL = "600"
+IMAP_ALLOW_OVERRIDE = "type,project,priority,status,responsible,assigned_to,estimated_hours,remaining_hours"
+OPENPROJECT_EMAIL__DELIVERY__METHOD = "smtp"
+OPENPROJECT_SMTP__PORT = "587"
+OPENPROJECT_SMTP__AUTHENTICATION = "login"
+OPENPROJECT_SMTP__ENABLE__STARTTLS__AUTO = "true"
+OPENPROJECT_SMTP__OPENSSL__VERIFY__MODE = "peer"
+OPENPROJECT_ATTACHMENTS__STORAGE = "file"
+OPENPROJECT_FOG_CREDENTIALS_PROVIDER = "AWS"
+OPENPROJECT_FOG_CREDENTIALS_PATH__STYLE = "true"
+OPENPROJECT_FOG__DOWNLOAD__URL__EXPIRES__IN = "300"
+OPENPROJECT_DIRECT__UPLOADS = "true"
+

@@ -1,0 +1,7 @@
+{
+  "id": "libreoffice",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/libreoffice"
+  }
+}

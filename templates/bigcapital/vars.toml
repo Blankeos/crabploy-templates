@@ -1,0 +1,10 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+DB_PASSWORD = "password:32"
+DB_ROOT_PASSWORD = "password:32"
+JWT_SECRET = "hash:64"
+AGENDASH_AUTH_PASSWORD = "password:24"
+

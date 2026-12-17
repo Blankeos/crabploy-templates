@@ -1,0 +1,7 @@
+{
+  "id": "browserless",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/browserless"
+  }
+}

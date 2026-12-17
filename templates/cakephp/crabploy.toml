@@ -1,0 +1,28 @@
+# cakephp: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "cakephp"
+
+[services.cakephp]
+image = "ghcr.io/themusicdev/cakephp-hello:1.0.0"
+depends_on = [ "mariadb" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.cakephp.env]
+DEBUG = "false"
+SECURITY_SALT = "${SECURITY_SALT}"
+DATABASE_URL = "mysql://${username:8}:${DATABASE_PASSWORD}@mariadb:3306/cakephp?encoding=utf8mb4"
+
+[services.mariadb]
+image = "mariadb:11"
+volumes = [ "mariadb-data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.mariadb.env]
+MARIADB_ROOT_PASSWORD = "${ROOT_PASSWORD}"
+MARIADB_DATABASE = "cakephp"
+MARIADB_USER = "${username:8}"
+MARIADB_PASSWORD = "${DATABASE_PASSWORD}"
+

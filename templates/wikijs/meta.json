@@ -1,0 +1,7 @@
+{
+  "id": "wikijs",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/wikijs"
+  }
+}

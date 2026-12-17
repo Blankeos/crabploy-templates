@@ -1,0 +1,7 @@
+{
+  "id": "letterfeed",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/letterfeed"
+  }
+}

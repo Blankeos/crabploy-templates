@@ -1,0 +1,54 @@
+# pretix: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "pretix"
+
+[services.pretix]
+image = "pretix/standalone:2026.8.0"
+command = [ "all" ]
+depends_on = [ "postgres", "redis" ]
+volumes = [ "pretix-data:/data", "pretix-config:/etc/pretix" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.pretix.env]
+PRETIX_PRETIX_INSTANCE_NAME = "pretix"
+PRETIX_PRETIX_URL = "https://${DOMAIN}"
+PRETIX_PRETIX_CURRENCY = "EUR"
+PRETIX_PRETIX_DATADIR = "/data"
+PRETIX_PRETIX_TRUST_X_FORWARDED_FOR = "on"
+PRETIX_PRETIX_TRUST_X_FORWARDED_PROTO = "on"
+PRETIX_DJANGO_SECRET = "${SECRET_KEY}"
+PRETIX_DATABASE_BACKEND = "postgresql"
+PRETIX_DATABASE_NAME = "pretix"
+PRETIX_DATABASE_USER = "pretix"
+PRETIX_DATABASE_PASSWORD = "${POSTGRES_PASSWORD}"
+PRETIX_DATABASE_HOST = "postgres"
+PRETIX_DATABASE_PORT = "5432"
+PRETIX_REDIS_LOCATION = "redis://redis:6379/0"
+PRETIX_REDIS_SESSIONS = "true"
+PRETIX_CELERY_BACKEND = "redis://redis:6379/1"
+PRETIX_CELERY_BROKER = "redis://redis:6379/2"
+PRETIX_MAIL_FROM = "tickets@example.com"
+PRETIX_MAIL_HOST = "localhost"
+PRETIX_MAIL_PORT = "25"
+PRETIX_MAIL_TLS = "false"
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "pretix-postgres:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "pretix"
+POSTGRES_DB = "pretix"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.redis]
+image = "redis:7-alpine"
+volumes = [ "pretix-redis:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

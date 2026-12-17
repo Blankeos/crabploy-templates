@@ -1,0 +1,35 @@
+# engram: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "engram"
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "engram-postgres:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "engram"
+POSTGRES_PASSWORD = "engram"
+POSTGRES_DB = "engram_cloud"
+
+[services.engram]
+image = "ghcr.io/gentleman-programming/engram:1.16.3"
+command = [ "cloud", "serve" ]
+depends_on = [ "postgres" ]
+health = "tcp"
+
+[services.engram.env]
+ENGRAM_DATABASE_URL = "postgres://engram:engram@postgres:5432/engram_cloud?sslmode=disable"
+ENGRAM_JWT_SECRET = "${JWT_SECRET}"
+ENGRAM_CLOUD_TOKEN = "${CLOUD_TOKEN}"
+ENGRAM_CLOUD_ADMIN = "${ADMIN_TOKEN}"
+ENGRAM_CLOUD_ALLOWED_PROJECTS = "*"
+ENGRAM_CLOUD_HOST = "0.0.0.0"
+ENGRAM_PORT = "8080"
+
+[[services.engram.routes]]
+host = "${DOMAIN}"
+path = "/dashboard"
+port = 8080
+

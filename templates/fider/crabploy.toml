@@ -1,0 +1,36 @@
+# fider: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "fider"
+
+[services.db]
+image = "postgres:17"
+volumes = [ "fiderPostgresData:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "fider"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "fider"
+
+[services.fider]
+image = "getfider/fider:0.21.1"
+depends_on = [ "db", "mailhog" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.fider.env]
+BASE_URL = "https://${DOMAIN}"
+DATABASE_URL = "postgres://fider:${POSTGRES_PASSWORD}@db:5432/fider?sslmode=disable"
+JWT_SECRET = "${JWT_SECRET}"
+EMAIL = "smtp"
+EMAIL_NOREPLY = "noreply@${DOMAIN}"
+EMAIL_SMTP_HOST = "mailhog"
+EMAIL_SMTP_PORT = "1025"
+EMAIL_SMTP_ENABLE_STARTTLS = "true"
+
+[services.mailhog]
+image = "mailhog/mailhog:v1.0.1"
+depends_on = [ "db" ]
+

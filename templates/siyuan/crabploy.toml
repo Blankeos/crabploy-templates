@@ -1,0 +1,13 @@
+# siyuan: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "siyuan"
+image = "b3log/siyuan:v3.8.12"
+command = [ "serve", "--workspace=/siyuan/workspace/", "--accessAuthCode=${ACCESS_AUTH_CODE}" ]
+volumes = [ "siyuan_workspace:/siyuan/workspace" ]
+domain = "${DOMAIN}"
+port = 6806
+health = "tcp"
+
+[env]
+PUID = "1000"
+PGID = "1000"
+

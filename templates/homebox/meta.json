@@ -1,0 +1,7 @@
+{
+  "id": "homebox",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/homebox"
+  }
+}

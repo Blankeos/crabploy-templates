@@ -1,0 +1,42 @@
+# freescout: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "freescout"
+
+[services.freescout-db]
+image = "mariadb:10.6"
+volumes = [ "freescout-db-data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.freescout-db.env]
+MYSQL_ROOT_PASSWORD = "${MYSQL_ROOT_PASSWORD}"
+MYSQL_DATABASE = "freescout"
+MYSQL_USER = "freescout_user"
+MYSQL_PASSWORD = "${DB_PASS}"
+
+[services.freescout]
+image = "tiredofit/freescout:latest"
+depends_on = [ "freescout-db" ]
+volumes = [ "freescout-data:/data", "freescout-html:/www/html", "freescout-logs:/www/logs" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.freescout.env]
+ADMIN_EMAIL = "admin@${DOMAIN}"
+ADMIN_PASS = "${ADMIN_PASSWORD}"
+ADMIN_FIRST_NAME = "Admin"
+ADMIN_LAST_NAME = "User"
+SITE_URL = "https://${DOMAIN}"
+DB_HOST = "freescout-db"
+DB_PORT = "3306"
+DB_TYPE = "mysql"
+DB_NAME = "freescout"
+DB_USER = "freescout_user"
+DB_PASS = "${DB_PASS}"
+APPLICATION_NAME = "Customer Support"
+SETUP_TYPE = "AUTO"
+ENABLE_AUTO_UPDATE = "TRUE"
+DISPLAY_ERRORS = "FALSE"
+APP_TRUSTED_PROXIES = "172.16.0.0/12,192.168.0.0/16,10.0.0.0/8"
+

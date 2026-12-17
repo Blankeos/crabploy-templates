@@ -1,0 +1,12 @@
+# nightingale: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "nightingale"
+image = "flashcatcloud/nightingale:9.4.0"
+command = [ "python", "/app/start.py" ]
+volumes = [ "nightingale-data:/app/data", "./files/start.py:/app/start.py:ro" ]
+domain = "${DOMAIN}"
+port = 17000
+health = "tcp"
+
+[env]
+N9E_INITIAL_PASSWORD = "${INITIAL_PASSWORD}"
+

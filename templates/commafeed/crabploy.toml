@@ -1,0 +1,8 @@
+# commafeed: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "commafeed"
+image = "athou/commafeed:latest-h2"
+volumes = [ "commafeed-data:/commafeed/data" ]
+domain = "${DOMAIN}"
+port = 8082
+health = "tcp"
+

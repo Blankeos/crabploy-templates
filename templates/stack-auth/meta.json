@@ -1,0 +1,7 @@
+{
+  "id": "stack-auth",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/stack-auth"
+  }
+}

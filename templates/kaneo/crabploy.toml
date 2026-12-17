@@ -1,0 +1,27 @@
+# kaneo: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "kaneo"
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "postgres_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "kaneo"
+POSTGRES_USER = "kaneo"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.kaneo]
+image = "ghcr.io/usekaneo/kaneo:2.35.0"
+depends_on = [ "postgres" ]
+domain = "${DOMAIN}"
+port = 5173
+health = "/api/health"
+
+[services.kaneo.env]
+KANEO_CLIENT_URL = "https://${DOMAIN}"
+AUTH_SECRET = "${AUTH_SECRET}"
+DATABASE_URL = "postgresql://kaneo:${POSTGRES_PASSWORD}@postgres:5432/kaneo"
+

@@ -1,0 +1,7 @@
+{
+  "id": "tandoor-recipes",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/tandoor-recipes"
+  }
+}

@@ -1,0 +1,47 @@
+# mcpspan: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mcpspan"
+
+[services.db]
+image = "timescale/timescaledb:2.30.3-pg17"
+volumes = [ "db-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "mcpspan"
+POSTGRES_PASSWORD = "${INLINE_PASSWORD_32}"
+POSTGRES_DB = "mcpspan"
+
+[services.migrate]
+image = "ghcr.io/mcpspan/core-api:0.17.0"
+command = [ "./node_modules/.bin/node-pg-migrate", "up" ]
+depends_on = [ "db" ]
+
+[services.migrate.env]
+DATABASE_URL = "postgres://mcpspan:${INLINE_PASSWORD_32}@db:5432/mcpspan"
+
+[services.api]
+image = "ghcr.io/mcpspan/core-api:0.17.0"
+depends_on = [ "migrate" ]
+domain = "${API_DOMAIN}"
+port = 6271
+health = "/health"
+
+[services.api.env]
+DATABASE_URL = "postgres://mcpspan:${INLINE_PASSWORD_32}@db:5432/mcpspan"
+PORT = "6271"
+API_KEY_SECRET = "${INLINE_BASE64_48}"
+MCPSPAN_DASHBOARD_URL = "https://${DOMAIN}"
+
+[services.dashboard]
+image = "ghcr.io/mcpspan/core-dashboard:0.17.0"
+depends_on = [ "api" ]
+domain = "${DOMAIN}"
+port = 6270
+health = "tcp"
+
+[services.dashboard.env]
+CORE_API_URL = "http://api:6271"
+MCPSPAN_INGEST_URL = "https://${API_DOMAIN}"
+

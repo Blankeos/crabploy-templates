@@ -1,0 +1,7 @@
+{
+  "id": "commafeed",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/commafeed"
+  }
+}

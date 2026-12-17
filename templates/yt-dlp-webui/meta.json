@@ -1,0 +1,7 @@
+{
+  "id": "yt-dlp-webui",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/yt-dlp-webui"
+  }
+}

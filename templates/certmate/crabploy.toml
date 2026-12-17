@@ -1,0 +1,15 @@
+# certmate: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "certmate"
+image = "fabriziosalmi/certmate:2.60.0"
+volumes = [ "certmate_certificates:/app/certificates", "certmate_data:/app/data", "certmate_logs:/app/logs", "certmate_backups:/app/backups" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "/health"
+
+[env]
+FLASK_ENV = "production"
+SECRET_KEY = "${SECRET_KEY}"
+API_BEARER_TOKEN = "${API_BEARER_TOKEN}"
+BEHIND_PROXY = "true"
+LOG_LEVEL = "INFO"
+

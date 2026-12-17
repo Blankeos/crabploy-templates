@@ -1,0 +1,7 @@
+{
+  "id": "supabase",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/supabase"
+  }
+}

@@ -1,0 +1,37 @@
+# excaliself: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "excaliself"
+
+[services.excaliself]
+image = "ghcr.io/maciekzygmunt/excaliself:0.15.1"
+depends_on = [ "db" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.excaliself.env]
+DATABASE_URL = "postgresql://excaliself:${POSTGRES_PASSWORD}@db:5432/excaliself"
+BETTER_AUTH_SECRET = "${AUTH_SECRET}"
+BASE_URL = "https://${DOMAIN}"
+GOOGLE_CLIENT_ID = "${GOOGLE_CLIENT_ID:-}"
+GOOGLE_CLIENT_SECRET = "${GOOGLE_CLIENT_SECRET:-}"
+MICROSOFT_CLIENT_ID = "${MICROSOFT_CLIENT_ID:-}"
+MICROSOFT_CLIENT_SECRET = "${MICROSOFT_CLIENT_SECRET:-}"
+MICROSOFT_TENANT_ID = "${MICROSOFT_TENANT_ID:-}"
+OIDC_ISSUER = "${OIDC_ISSUER:-}"
+OIDC_CLIENT_ID = "${OIDC_CLIENT_ID:-}"
+OIDC_CLIENT_SECRET = "${OIDC_CLIENT_SECRET:-}"
+OIDC_NAME = "${OIDC_NAME:-}"
+SSO_ALLOWED_DOMAINS = "${SSO_ALLOWED_DOMAINS:-}"
+
+[services.db]
+image = "postgres:17-alpine"
+volumes = [ "excaliself-db:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "excaliself"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "excaliself"
+

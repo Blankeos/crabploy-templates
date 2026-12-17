@@ -1,0 +1,12 @@
+# homebox: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "homebox"
+image = "ghcr.io/sysadminsmedia/homebox:latest"
+volumes = [ "homebox-data:/data" ]
+domain = "${DOMAIN}"
+port = 7745
+health = "tcp"
+
+[env]
+TZ = "Etc/UTC"
+HBOX_AUTH_API_KEY_PEPPER = "${API_KEY_PEPPER}"
+

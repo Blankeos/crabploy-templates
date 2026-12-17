@@ -1,0 +1,7 @@
+{
+  "id": "rocketchat",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/rocketchat"
+  }
+}

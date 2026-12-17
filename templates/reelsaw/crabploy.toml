@@ -1,0 +1,37 @@
+# reelsaw: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "reelsaw"
+
+[services.reelsaw]
+image = "ghcr.io/osbytes/reelsaw:0.18.2"
+depends_on = [ "db" ]
+volumes = [ "data:/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/api/health"
+
+[services.reelsaw.env]
+PORT = "3000"
+DATA_DIR = "/data"
+LOG_FILE = "/data/logs/reelsaw.log"
+RUN_HTTP = "true"
+RUN_WORKERS = "true"
+TRUST_PROXY = "true"
+DATABASE_URL = "postgres://reelsaw:${INLINE_PASSWORD_32}@db:5432/reelsaw"
+BETTER_AUTH_SECRET = "${INLINE_BASE64_48}"
+APP_URL = "https://${DOMAIN}"
+SIGNUP_MODE = "open"
+AI_MODEL = "openai:gpt-4o-mini"
+TRANSCRIPTION_MODEL = "openai:whisper-1"
+
+[services.db]
+image = "postgres:17-alpine"
+volumes = [ "pgdata:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "reelsaw"
+POSTGRES_PASSWORD = "${INLINE_PASSWORD_32}"
+POSTGRES_DB = "reelsaw"
+

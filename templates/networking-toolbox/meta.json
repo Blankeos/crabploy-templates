@@ -1,0 +1,7 @@
+{
+  "id": "networking-toolbox",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/networking-toolbox"
+  }
+}

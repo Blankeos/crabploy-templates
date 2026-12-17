@@ -1,0 +1,24 @@
+# hivemq-ce: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "hivemq-ce"
+
+[services.hivemq-ce-init]
+image = "curlimages/curl:8.22.0"
+entrypoint = [ "/bin/sh", "/tmp/hivemq-ce-init.sh" ]
+volumes = [ "./files/hivemq-ce-init.sh:/tmp/hivemq-ce-init.sh:ro", "hivemq_extensions:/extensions" ]
+
+[services.hivemq-ce-init.env]
+MQTT_USERNAME = "mqtt"
+MQTT_PASSWORD = "${MQTT_PASSWORD}"
+
+[services.hivemq-ce]
+image = "hivemq/hivemq-ce:2026.5"
+entrypoint = [ "/bin/bash", "-ec", "test -f /opt/hivemq/extensions/hivemq-file-rbac-extension/hivemq-extension.xml\ntest -f /opt/hivemq/extensions/hivemq-file-rbac-extension/hivemq-file-rbac-extension-4.6.17.jar\ntest -f /opt/hivemq/extensions/hivemq-file-rbac-extension/conf/credentials.xml\ntest ! -e /opt/hivemq/extensions/hivemq-allow-all-extension\nexec /opt/docker-entrypoint.sh /opt/hivemq/bin/run.sh\n" ]
+depends_on = [ "hivemq-ce-init" ]
+volumes = [ "hivemq_data:/opt/hivemq/data", "hivemq_log:/opt/hivemq/log", "hivemq_extensions:/opt/hivemq/extensions" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[services.hivemq-ce.env]
+HIVEMQ_ALLOW_ALL_CLIENTS = "false"
+

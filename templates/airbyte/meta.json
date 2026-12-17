@@ -1,0 +1,7 @@
+{
+  "id": "airbyte",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/airbyte"
+  }
+}

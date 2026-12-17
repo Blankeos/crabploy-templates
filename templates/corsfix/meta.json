@@ -1,0 +1,7 @@
+{
+  "id": "corsfix",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/corsfix"
+  }
+}

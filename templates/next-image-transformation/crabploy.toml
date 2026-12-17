@@ -1,0 +1,23 @@
+# next-image-transformation: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "next-image-transformation"
+
+[services.next-image-transformation]
+image = "ghcr.io/coollabsio/next-image-transformation:0.0.3"
+depends_on = [ "imgproxy" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.next-image-transformation.env]
+NODE_ENV = "production"
+ALLOWED_REMOTE_DOMAINS = "*"
+IMGPROXY_URL = "http://imgproxy:8080"
+
+[services.imgproxy]
+image = "darthsim/imgproxy:v3.31.4"
+
+[services.imgproxy.env]
+IMGPROXY_AUTO_WEBP = "true"
+IMGPROXY_JPEG_PROGRESSIVE = "true"
+IMGPROXY_USE_ETAG = "true"
+

@@ -1,0 +1,7 @@
+{
+  "id": "trek",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/trek"
+  }
+}

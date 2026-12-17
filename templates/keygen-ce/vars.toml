@@ -1,0 +1,13 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.PORTAL_HOST]
+description = "Public hostname for portal_host (DNS must point at the server)"
+required = true
+
+[generate]
+INLINE_UUID = "uuid"
+INLINE_HASH_64 = "hash:64"
+INLINE_HASH_128 = "hash:128"
+

@@ -1,0 +1,7 @@
+{
+  "id": "signoz",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/signoz"
+  }
+}

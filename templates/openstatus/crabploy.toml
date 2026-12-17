@@ -1,0 +1,107 @@
+# openstatus: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "openstatus"
+
+[services.libsql]
+image = "ghcr.io/tursodatabase/libsql-server:v0.24.33"
+volumes = [ "libsql-data:/var/lib/sqld" ]
+port = 8080
+health = "tcp"
+
+[services.libsql.env]
+SQLD_NODE = "primary"
+SQLD_MAX_CONCURRENT_CONNECTIONS = "512"
+SQLD_MAX_CONCURRENT_REQUESTS = "1024"
+
+[services.db-migrate]
+image = "openstatus-db-migrate"
+depends_on = [ "libsql" ]
+
+[services.db-migrate.env]
+DATABASE_URL = "http://libsql:8080"
+
+[services.workflows]
+image = "ghcr.io/openstatushq/openstatus-workflows:e1a9825"
+depends_on = [ "db-migrate", "libsql" ]
+volumes = [ "workflows-data:/app/data" ]
+port = 3000
+health = "/ping"
+
+[services.workflows.env]
+NODE_ENV = "production"
+PORT = "3000"
+DATABASE_URL = "http://libsql:8080"
+CRON_SECRET = "${CRON_SECRET}"
+SITE_URL = "https://${DOMAIN}"
+TINYBIRD_NOOP = "true"
+
+[services.server]
+image = "ghcr.io/openstatushq/openstatus-server:e1a9825"
+depends_on = [ "db-migrate", "workflows", "libsql" ]
+port = 3000
+health = "/ping"
+
+[services.server.env]
+NODE_ENV = "production"
+PORT = "3000"
+DATABASE_URL = "http://libsql:8080"
+CRON_SECRET = "${CRON_SECRET}"
+SUPER_ADMIN_TOKEN = "${SUPER_ADMIN_TOKEN}"
+SELF_HOST = "true"
+FLY_REGION = "self-hosted"
+TINYBIRD_NOOP = "true"
+UPSTASH_REDIS_REST_URL = "http://localhost:6379"
+UPSTASH_REDIS_REST_TOKEN = "placeholder"
+
+[services.dashboard]
+image = "ghcr.io/openstatushq/openstatus-dashboard:e1a9825"
+depends_on = [ "db-migrate", "workflows", "libsql", "server" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/"
+
+[services.dashboard.env]
+NODE_ENV = "production"
+PORT = "3000"
+HOSTNAME = "0.0.0.0"
+AUTH_TRUST_HOST = "true"
+DATABASE_URL = "http://libsql:8080"
+AUTH_SECRET = "${AUTH_SECRET}"
+SELF_HOST = "true"
+NEXT_PUBLIC_URL = "https://${DOMAIN}"
+CRON_SECRET = "${CRON_SECRET}"
+TINYBIRD_NOOP = "true"
+UPSTASH_REDIS_REST_URL = "http://localhost:6379"
+UPSTASH_REDIS_REST_TOKEN = "placeholder"
+
+[services.status-page]
+image = "ghcr.io/openstatushq/openstatus-status-page:e1a9825"
+depends_on = [ "db-migrate", "workflows", "libsql", "server" ]
+domain = "${STATUS_PAGE_DOMAIN}"
+port = 3000
+health = "/"
+
+[services.status-page.env]
+NODE_ENV = "production"
+PORT = "3000"
+HOSTNAME = "0.0.0.0"
+AUTH_TRUST_HOST = "true"
+DATABASE_URL = "http://libsql:8080"
+AUTH_SECRET = "${AUTH_SECRET}"
+SELF_HOST = "true"
+NEXT_PUBLIC_URL = "https://${DOMAIN}"
+CRON_SECRET = "${CRON_SECRET}"
+TINYBIRD_NOOP = "true"
+
+[services.private-location]
+image = "ghcr.io/openstatushq/openstatus-private-location:e1a9825"
+depends_on = [ "server" ]
+port = 8080
+health = "/health"
+
+[services.private-location.env]
+PORT = "8080"
+GIN_MODE = "release"
+DB_URL = "http://libsql:8080"
+WORKFLOWS_URL = "http://workflows:3000"
+CRON_SECRET = "${CRON_SECRET}"
+

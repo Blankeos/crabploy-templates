@@ -1,0 +1,55 @@
+# zabbix: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "zabbix"
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "zabbix-postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "zabbix"
+POSTGRES_USER = "zabbix"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.zabbix-java-gateway]
+image = "zabbix/zabbix-java-gateway:alpine-7.4-latest"
+depends_on = [ "postgres" ]
+
+[services.zabbix-snmptraps]
+image = "zabbix/zabbix-snmptraps:alpine-7.4-latest"
+volumes = [ "zabbix-snmptraps:/var/lib/zabbix/snmptraps", "zabbix-mibs:/var/lib/zabbix/mibs" ]
+depends_on = [ "postgres" ]
+
+[services.zabbix-server-pgsql]
+image = "zabbix/zabbix-server-pgsql:alpine-7.4-latest"
+depends_on = [ "postgres", "zabbix-java-gateway", "zabbix-snmptraps" ]
+volumes = [ "zabbix-server-data:/var/lib/zabbix", "zabbix-snmptraps:/var/lib/zabbix/snmptraps", "zabbix-mibs:/var/lib/zabbix/mibs" ]
+port = 10051
+health = "tcp"
+
+[services.zabbix-server-pgsql.env]
+DB_SERVER_HOST = "postgres"
+POSTGRES_USER = "zabbix"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "zabbix"
+ZBX_ENABLE_SNMP_TRAPS = "true"
+ZBX_JAVAGATEWAY = "zabbix-java-gateway"
+
+[services.zabbix-web-nginx-pgsql]
+image = "zabbix/zabbix-web-nginx-pgsql:alpine-7.4-latest"
+depends_on = [ "zabbix-server-pgsql" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "/"
+
+[services.zabbix-web-nginx-pgsql.env]
+DB_SERVER_HOST = "postgres"
+POSTGRES_USER = "zabbix"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "zabbix"
+ZBX_SERVER_HOST = "zabbix-server-pgsql"
+PHP_TZ = "UTC"
+ZBX_SERVER_NAME = "Dokploy Zabbix Monitoring"
+

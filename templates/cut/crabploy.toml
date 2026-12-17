@@ -1,0 +1,22 @@
+# cut: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "cut"
+
+[services.cut]
+image = "ghcr.io/mendylanda/cut:latest"
+depends_on = [ "redis" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/"
+
+[services.cut.env]
+ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+REDIS_URL = "redis://redis:6379"
+
+[services.redis]
+image = "redis:7-alpine"
+command = [ "redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction" ]
+volumes = [ "redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

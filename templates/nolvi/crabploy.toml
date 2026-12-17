@@ -1,0 +1,82 @@
+# nolvi: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "nolvi"
+
+[services.postgres]
+image = "postgres:16"
+volumes = [ "pgdata:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "nolvi"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "nolvi"
+
+[services.signing-init]
+image = "alpine/openssl:3.5.4"
+entrypoint = [ "sh", "-c" ]
+command = [ "test -f /signing/nolvi-signing.p12 || (openssl req -x509 -newkey rsa:2048 -keyout /tmp/key.pem -out /tmp/cert.pem -days 3650 -nodes -subj \"/CN=Nolvi Self-Host\" && openssl pkcs12 -export -out /signing/nolvi-signing.p12 -inkey /tmp/key.pem -in /tmp/cert.pem -passout env:SIGNING_P12_PASSPHRASE && chmod 644 /signing/nolvi-signing.p12)" ]
+volumes = [ "signing:/signing" ]
+depends_on = [ "postgres" ]
+
+[services.signing-init.env]
+SIGNING_P12_PASSPHRASE = "${SIGNING_PASSPHRASE}"
+
+[services.api]
+image = "ghcr.io/nolvihq/nolvi-api:1.4.0"
+depends_on = [ "postgres", "signing-init" ]
+volumes = [ "storage:/var/lib/nolvi/storage", "signing:/run/secrets:ro" ]
+
+[services.api.env]
+PORT = "3000"
+DATABASE_URL = "postgresql://nolvi:${POSTGRES_PASSWORD}@postgres:5432/nolvi?schema=public"
+BETTER_AUTH_SECRET = "${AUTH_SECRET}"
+BETTER_AUTH_URL = "https://${DOMAIN}"
+APP_ORIGIN = "https://${DOMAIN}"
+PORTAL_APP_URL = "https://${PORTAL_DOMAIN}"
+PORTAL_JWT_SECRET = "${PORTAL_JWT_SECRET}"
+PAYMENT_LINK_SECRET = "${PAYMENT_LINK_SECRET}"
+WEBHOOK_ENCRYPTION_KEY = "${WEBHOOK_ENCRYPTION_KEY}"
+EINVOICE_CREDENTIALS_KEYS = "k1:${EINVOICE_KEY}"
+STRIPE_SECRET_KEY = "sk_test_xxx"
+STRIPE_WEBHOOK_SECRET = "${STRIPE_WEBHOOK_SECRET:-}"
+SIGNING_P12_PATH = "/run/secrets/nolvi-signing.p12"
+SIGNING_P12_PASSPHRASE = "${SIGNING_PASSPHRASE}"
+FACTURX_URL = "http://facturx:8000"
+STORAGE_DRIVER = "local"
+STORAGE_LOCAL_DIR = "/var/lib/nolvi/storage"
+SIGNUP_MODE = "closed"
+SMTP_HOST = "${SMTP_HOST:-}"
+SMTP_PORT = "${SMTP_PORT:-587}"
+SMTP_SECURE = "${SMTP_SECURE:-false}"
+SMTP_USER = "${SMTP_USER:-}"
+SMTP_PASSWORD = "${SMTP_PASSWORD:-}"
+MAIL_FROM = "${MAIL_FROM:-}"
+
+[services.facturx]
+image = "ghcr.io/nolvihq/nolvi-facturx:1.4.0"
+depends_on = [ "postgres" ]
+
+[services.web]
+image = "ghcr.io/nolvihq/nolvi-web:1.4.0"
+depends_on = [ "postgres" ]
+
+[services.portal]
+image = "ghcr.io/nolvihq/nolvi-portal:1.4.0"
+depends_on = [ "postgres" ]
+
+[services.caddy]
+image = "caddy:2.10"
+depends_on = [ "api", "web", "portal" ]
+volumes = [ "./files/Caddyfile:/etc/caddy/Caddyfile:ro" ]
+health = "tcp"
+
+[[services.caddy.routes]]
+host = "${DOMAIN}"
+port = 80
+
+[[services.caddy.routes]]
+host = "${PORTAL_DOMAIN}"
+port = 5174
+

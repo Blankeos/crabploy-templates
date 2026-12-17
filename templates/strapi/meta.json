@@ -1,0 +1,7 @@
+{
+  "id": "strapi",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/strapi"
+  }
+}

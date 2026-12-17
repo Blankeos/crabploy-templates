@@ -1,0 +1,7 @@
+{
+  "id": "easyappointments",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/easyappointments"
+  }
+}

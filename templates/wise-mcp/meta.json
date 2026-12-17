@@ -1,0 +1,7 @@
+{
+  "id": "wise-mcp",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/wise-mcp"
+  }
+}

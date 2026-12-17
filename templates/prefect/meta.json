@@ -1,0 +1,7 @@
+{
+  "id": "prefect",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/prefect"
+  }
+}

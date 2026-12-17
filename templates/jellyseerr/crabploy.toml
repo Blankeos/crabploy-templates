@@ -1,0 +1,11 @@
+# jellyseerr: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "jellyseerr"
+image = "fallenbagel/jellyseerr:2.7.3"
+volumes = [ "jellyseerr_config:/app/config" ]
+domain = "${DOMAIN}"
+port = 5055
+health = "tcp"
+
+[env]
+LOG_LEVEL = "info"
+

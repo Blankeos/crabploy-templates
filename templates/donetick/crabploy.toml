@@ -1,0 +1,15 @@
+# donetick: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "donetick"
+image = "donetick/donetick:v0.1.79"
+volumes = [ "donetick-data:/donetick-data", "donetick-config:/config" ]
+domain = "${DOMAIN}"
+port = 2021
+health = "tcp"
+
+[env]
+DT_ENV = "selfhosted"
+DT_SQLITE_PATH = "/donetick-data/donetick.db"
+DT_JWT_SECRET = "${INLINE_BASE64_64}"
+DT_SERVER_PUBLIC_HOST = "https://${DOMAIN}"
+TZ = "Africa/Cairo"
+

@@ -1,0 +1,7 @@
+{
+  "id": "kuzzle",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/kuzzle"
+  }
+}

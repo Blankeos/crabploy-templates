@@ -1,0 +1,7 @@
+{
+  "id": "n8n-with-postgres",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/n8n-with-postgres"
+  }
+}

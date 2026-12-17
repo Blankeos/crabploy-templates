@@ -1,0 +1,43 @@
+# peertube: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "peertube"
+
+[services.peertube]
+image = "chocobozzz/peertube:v8.3.2"
+depends_on = [ "postgres", "redis" ]
+volumes = [ "pt-data:/data", "pt-config:/config" ]
+domain = "${DOMAIN}"
+port = 9000
+health = "tcp"
+
+[services.peertube.env]
+PEERTUBE_DB_HOSTNAME = "postgres"
+PEERTUBE_DB_USERNAME = "peertube"
+PEERTUBE_DB_PASSWORD = "${DB_PASSWORD}"
+PEERTUBE_DB_SSL = "false"
+PEERTUBE_WEBSERVER_HOSTNAME = "${DOMAIN}"
+PEERTUBE_WEBSERVER_HTTPS = "true"
+PEERTUBE_WEBSERVER_PORT = "443"
+PEERTUBE_REDIS_HOSTNAME = "redis"
+PEERTUBE_ADMIN_EMAIL = "admin@${DOMAIN}"
+PEERTUBE_SIGNUP_ENABLED = "false"
+PEERTUBE_SECRET = "${PEERTUBE_SECRET}"
+
+[services.postgres]
+image = "postgres:15-alpine"
+volumes = [ "pg-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "peertube"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "peertube"
+
+[services.redis]
+image = "redis:7-alpine"
+volumes = [ "redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

@@ -1,0 +1,7 @@
+{
+  "id": "fmd-server",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/fmd-server"
+  }
+}

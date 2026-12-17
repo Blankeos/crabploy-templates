@@ -1,0 +1,10 @@
+# cloudflare-ddns: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "cloudflare-ddns"
+image = "favonia/cloudflare-ddns:1"
+
+[env]
+CLOUDFLARE_API_TOKEN = "<INSERT YOUR TOKEN>"
+DOMAINS = "example.org,www.example.org,example.io"
+PROXIED = "false"
+IP6_PROVIDER = "none"
+

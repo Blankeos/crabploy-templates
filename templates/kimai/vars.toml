@@ -1,0 +1,10 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+ADMIN_PASSWORD = "password:32"
+MYSQL_PASSWORD = "password:32"
+MYSQL_ROOT_PASSWORD = "password:32"
+APP_SECRET = "password:32"
+

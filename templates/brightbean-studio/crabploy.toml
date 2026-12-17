@@ -1,0 +1,68 @@
+# brightbean-studio: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "brightbean-studio"
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "postgres_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "brightbean"
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.migrate]
+image = "brightbean-studio-migrate"
+command = [ "python", "manage.py", "migrate", "--noinput" ]
+depends_on = [ "postgres" ]
+
+[services.migrate.env]
+DJANGO_SETTINGS_MODULE = "config.settings.production"
+SECRET_KEY = "${SECRET_KEY}"
+ENCRYPTION_KEY_SALT = "${ENCRYPTION_KEY_SALT}"
+DATABASE_URL = "postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/brightbean"
+ALLOWED_HOSTS = "${DOMAIN}"
+APP_URL = "https://${DOMAIN}"
+STORAGE_BACKEND = "local"
+MEDIA_ROOT = "/app/media"
+SERVE_MEDIA = "true"
+
+[services.app]
+image = "brightbean-studio-app"
+command = [ "gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "2", "--threads", "4" ]
+depends_on = [ "migrate" ]
+volumes = [ "media_data:/app/media" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[services.app.env]
+DJANGO_SETTINGS_MODULE = "config.settings.production"
+SECRET_KEY = "${SECRET_KEY}"
+ENCRYPTION_KEY_SALT = "${ENCRYPTION_KEY_SALT}"
+DATABASE_URL = "postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/brightbean"
+ALLOWED_HOSTS = "${DOMAIN}"
+APP_URL = "https://${DOMAIN}"
+STORAGE_BACKEND = "local"
+MEDIA_ROOT = "/app/media"
+SERVE_MEDIA = "true"
+
+[services.worker]
+image = "brightbean-studio-worker"
+command = [ "python", "manage.py", "process_tasks" ]
+depends_on = [ "migrate" ]
+volumes = [ "media_data:/app/media" ]
+
+[services.worker.env]
+DJANGO_SETTINGS_MODULE = "config.settings.production"
+SECRET_KEY = "${SECRET_KEY}"
+ENCRYPTION_KEY_SALT = "${ENCRYPTION_KEY_SALT}"
+DATABASE_URL = "postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/brightbean"
+ALLOWED_HOSTS = "${DOMAIN}"
+APP_URL = "https://${DOMAIN}"
+STORAGE_BACKEND = "local"
+MEDIA_ROOT = "/app/media"
+SERVE_MEDIA = "true"
+

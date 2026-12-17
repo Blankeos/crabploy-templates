@@ -1,0 +1,7 @@
+{
+  "id": "uptime-kuma",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/uptime-kuma"
+  }
+}

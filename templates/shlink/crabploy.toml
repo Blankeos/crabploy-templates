@@ -1,0 +1,25 @@
+# shlink: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "shlink"
+
+[services.shlink]
+image = "shlinkio/shlink:stable"
+volumes = [ "shlink-data:/etc/shlink/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "/rest/v3/health"
+
+[services.shlink.env]
+INITIAL_API_KEY = "${INITIAL_API_KEY}"
+DEFAULT_DOMAIN = "${DOMAIN}"
+IS_HTTPS_ENABLED = "false"
+
+[services.shlink-web]
+image = "shlinkio/shlink-web-client"
+domain = "web-${DOMAIN}"
+port = 8080
+health = "/"
+
+[services.shlink-web.env]
+SHLINK_SERVER_API_KEY = "${INITIAL_API_KEY}"
+SHLINK_SERVER_URL = "https://${DOMAIN}"
+

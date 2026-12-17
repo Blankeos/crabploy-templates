@@ -1,0 +1,7 @@
+{
+  "id": "java",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/java"
+  }
+}

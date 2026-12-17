@@ -1,0 +1,8 @@
+# yt-dlp-webui: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "yt-dlp-webui"
+image = "marcobaobao/yt-dlp-webui"
+volumes = [ "downloads:/downloads", "config:/config" ]
+domain = "${DOMAIN}"
+port = 3033
+health = "/"
+

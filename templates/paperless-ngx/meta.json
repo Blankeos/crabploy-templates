@@ -1,0 +1,7 @@
+{
+  "id": "paperless-ngx",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/paperless-ngx"
+  }
+}

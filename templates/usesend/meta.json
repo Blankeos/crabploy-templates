@@ -1,0 +1,7 @@
+{
+  "id": "usesend",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/usesend"
+  }
+}

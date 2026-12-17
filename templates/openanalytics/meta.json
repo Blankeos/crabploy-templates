@@ -1,0 +1,7 @@
+{
+  "id": "openanalytics",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openanalytics"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "wupnext",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/wupnext"
+  }
+}

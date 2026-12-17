@@ -1,0 +1,13 @@
+# bazarr: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "bazarr"
+image = "lscr.io/linuxserver/bazarr:1.5.1"
+volumes = [ "config:/config", "path-to-movies:/movies", "path-to-tv:/tv" ]
+domain = "${DOMAIN}"
+port = 6767
+health = "tcp"
+
+[env]
+PUID = "1000"
+PGID = "1000"
+TZ = "UTC"
+

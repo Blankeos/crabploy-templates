@@ -1,0 +1,15 @@
+# lodestone: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "lodestone"
+
+[services.lodestone]
+image = "ghcr.io/lodestone-team/lodestone_core"
+volumes = [ "lodestone:/home/user/.lodestone" ]
+port = 16662
+health = "tcp"
+
+[services.lodestone_dashboard]
+image = "ghcr.io/lodestone-team/lodestone_dashboard:v0.5.1"
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+

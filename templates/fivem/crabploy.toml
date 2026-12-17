@@ -1,0 +1,13 @@
+# fivem: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "fivem"
+image = "spritsail/fivem:latest"
+volumes = [ "fivem_config:/config", "fivem_txdata:/txData" ]
+domain = "${DOMAIN}"
+port = 40120
+health = "tcp"
+
+[env]
+LICENSE_KEY = "${LICENSE_KEY}"
+RCON_PASSWORD = "${RCON_PASSWORD}"
+NO_DEFAULT_CONFIG = "${NO_DEFAULT_CONFIG:-}"
+

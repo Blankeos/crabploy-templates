@@ -1,0 +1,7 @@
+{
+  "id": "calcom",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/calcom"
+  }
+}

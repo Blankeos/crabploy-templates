@@ -1,0 +1,31 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs._APP_MQTT_WS_PORT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs._APP_QUEUE_NAME]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs._APP_REALTIME_TAIL_RATE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs._APP_REGION]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+OPENSSL_KEY = "password:32"
+NOTIFICATIONS_TRACKING_SECRET = "password:32"
+DB_PW = "password:32"
+DB_ROOT_PW = "password:32"
+DB_USER_PW = "password:32"
+USAGE_PW = "password:32"
+EXECUTOR_SECRET = "password:32"
+JOBS_SECRET = "password:32"
+GEO_SECRET = "password:32"
+

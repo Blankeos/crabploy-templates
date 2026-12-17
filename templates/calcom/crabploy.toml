@@ -1,0 +1,73 @@
+# calcom: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "calcom"
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "calcom-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "calcom"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "calendso"
+
+[services.calcom]
+image = "calcom/cal.com:v6.2.0"
+depends_on = [ "postgres" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.calcom.env]
+DATABASE_URL = "postgresql://calcom:${POSTGRES_PASSWORD}@postgres:5432/calendso"
+DATABASE_DIRECT_URL = "postgresql://calcom:${POSTGRES_PASSWORD}@postgres:5432/calendso"
+NEXT_PUBLIC_WEBAPP_URL = "https://${DOMAIN}"
+NEXT_PUBLIC_WEBSITE_URL = "https://${DOMAIN}"
+NEXT_PUBLIC_EMBED_LIB_URL = "https://${DOMAIN}/embed/embed.js"
+ALLOWED_HOSTNAMES = "\"${DOMAIN}\""
+RESERVED_SUBDOMAINS = "\"app\",\"auth\",\"docs\",\"design\",\"console\",\"go\",\"status\",\"api\",\"saml\",\"www\",\"matrix\",\"developer\",\"cal\",\"my\",\"team\",\"support\",\"security\",\"blog\",\"learn\",\"admin\""
+NEXTAUTH_URL = "https://${DOMAIN}"
+NEXTAUTH_SECRET = "${NEXTAUTH_SECRET}"
+CALCOM_TELEMETRY_DISABLED = "1"
+CRON_API_KEY = "${CRON_API_KEY}"
+CRON_ENABLE_APP_SYNC = "false"
+CALENDSO_ENCRYPTION_KEY = "${CALENDSO_ENCRYPTION_KEY}"
+OUTLOOK_LOGIN_ENABLED = "false"
+GOOGLE_LOGIN_ENABLED = "false"
+NEXT_PUBLIC_FORMBRICKS_HOST_URL = "https://app.formbricks.com"
+NEXT_PUBLIC_IS_PREMIUM_NEW_PLAN = "0"
+API_KEY_PREFIX = "cal_"
+EMAIL_FROM = "notifications@${DOMAIN}"
+EMAIL_FROM_NAME = "Cal.com"
+EMAIL_SERVER_PORT = "587"
+NEXT_PUBLIC_VERCEL_USE_BOTID_IN_BOOKER = "0"
+NEXT_PUBLIC_APP_NAME = "Cal.com"
+NEXT_PUBLIC_SUPPORT_MAIL_ADDRESS = "help@cal.com"
+NEXT_PUBLIC_COMPANY_NAME = "Cal.com, Inc."
+NEXT_PUBLIC_DISABLE_SIGNUP = "false"
+NEXT_PUBLIC_MINUTES_TO_BOOK = "5"
+NEXT_PUBLIC_BOOKER_NUMBER_OF_DAYS_TO_LOAD = "0"
+NEXT_PUBLIC_INVALIDATE_AVAILABLE_SLOTS_ON_BOOKING_FORM = "0"
+NEXT_PUBLIC_QUICK_AVAILABILITY_ROLLOUT = "10"
+NEXT_PUBLIC_ORGANIZATIONS_MIN_SELF_SERVE_SEATS = "30"
+NEXT_PUBLIC_ORGANIZATIONS_SELF_SERVE_PRICE_NEW = "37"
+CALCOM_CREDENTIAL_SYNC_SECRET = "${CALCOM_CREDENTIAL_SYNC_SECRET}"
+CALCOM_CREDENTIAL_SYNC_HEADER_NAME = "calcom-credential-sync-secret"
+CALCOM_APP_CREDENTIAL_ENCRYPTION_KEY = "${CALCOM_APP_CREDENTIAL_ENCRYPTION_KEY}"
+CALCOM_SERVICE_ACCOUNT_ENCRYPTION_KEY = "${CALCOM_SERVICE_ACCOUNT_ENCRYPTION_KEY}"
+TASKER_ENABLE_WEBHOOKS = "0"
+TASKER_ENABLE_EMAILS = "0"
+ENABLE_ASYNC_TASKER = "false"
+TRIGGER_API_URL = "https://api.trigger.dev"
+RETELL_AI_TEST_MODE = "false"
+CAL_AI_CALL_RATE_PER_MINUTE = "0.29"
+CAL_VIDEO_RECORDING_TOKEN_SECRET = "${CAL_VIDEO_RECORDING_TOKEN_SECRET}"
+SALESFORCE_GRAPHQL_DELAY_MS = "500"
+SALESFORCE_GRAPHQL_MAX_DELAY_MS = "2000"
+SALESFORCE_GRAPHQL_MAX_RETRIES = "3"
+TZ = "UTC"
+GOOGLE_ADS_ENABLED = "0"
+LINKEDIN_ADS_ENABLED = "0"
+

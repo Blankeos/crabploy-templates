@@ -1,0 +1,7 @@
+{
+  "id": "synapse",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/synapse"
+  }
+}

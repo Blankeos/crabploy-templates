@@ -1,0 +1,11 @@
+# postgresus: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "postgresus"
+image = "rostislavdugin/postgresus:v2.15.3"
+volumes = [ "postgresus-data:/postgresus-data" ]
+domain = "${DOMAIN}"
+port = 4005
+health = "/"
+
+[env]
+TZ = "UTC"
+

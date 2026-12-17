@@ -1,0 +1,7 @@
+{
+  "id": "immich",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/immich"
+  }
+}

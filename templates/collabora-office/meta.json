@@ -1,0 +1,7 @@
+{
+  "id": "collabora-office",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/collabora-office"
+  }
+}

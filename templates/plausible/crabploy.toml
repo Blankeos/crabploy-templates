@@ -12,16 +12,20 @@ health = "tcp"
 POSTGRES_PASSWORD = "postgres"
 
 [services.plausible_events_db]
-image = "clickhouse/clickhouse-server:24.3.3.102-alpine"
+image = "clickhouse/clickhouse-server:24.12-alpine"
 volumes = [ "event-data:/var/lib/clickhouse", "event-logs:/var/log/clickhouse-server", "./files/clickhouse/clickhouse-config.xml:/etc/clickhouse-server/config.d/logging.xml:ro", "./files/clickhouse/clickhouse-user-config.xml:/etc/clickhouse-server/users.d/logging.xml:ro" ]
 port = 8123
 kind = "database"
 health = "tcp"
 
+[services.plausible_events_db.env]
+CLICKHOUSE_SKIP_USER_SETUP = "1"
+
 [services.plausible]
-image = "ghcr.io/plausible/community-edition:v2.1.5"
+image = "ghcr.io/plausible/community-edition:v3.2.1"
 command = [ "sh", "-c", "sleep 10 && /entrypoint.sh db createdb && /entrypoint.sh db migrate && /entrypoint.sh run" ]
 depends_on = [ "plausible_db", "plausible_events_db" ]
+volumes = [ "plausible-data:/var/lib/plausible" ]
 domain = "${DOMAIN}"
 port = 8000
 health = "tcp"
@@ -30,4 +34,5 @@ health = "tcp"
 BASE_URL = "https://${DOMAIN}"
 SECRET_KEY_BASE = "${SECRET_BASE}"
 TOTP_VAULT_KEY = "${TOTP_KEY}"
+TMPDIR = "/var/lib/plausible/tmp"
 

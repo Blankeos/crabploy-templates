@@ -1,0 +1,35 @@
+# tandoor-recipes: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "tandoor-recipes"
+
+[services.tandoor-db]
+image = "postgres:16-alpine"
+volumes = [ "tandoor_db_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.tandoor-db.env]
+POSTGRES_USER = "tandoor"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "tandoor"
+
+[services.tandoor-recipes]
+image = "vabene1111/recipes:2.6.11"
+depends_on = [ "tandoor-db" ]
+volumes = [ "tandoor_staticfiles:/opt/recipes/staticfiles", "tandoor_mediafiles:/opt/recipes/mediafiles" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.tandoor-recipes.env]
+SECRET_KEY = "${SECRET_KEY}"
+TANDOOR_PORT = "8080"
+DB_ENGINE = "django.db.backends.postgresql"
+POSTGRES_HOST = "tandoor-db"
+POSTGRES_PORT = "5432"
+POSTGRES_USER = "tandoor"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "tandoor"
+ALLOWED_HOSTS = "${DOMAIN}"
+CSRF_TRUSTED_ORIGINS = "https://${DOMAIN}"
+

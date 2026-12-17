@@ -1,0 +1,26 @@
+# coder: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "coder"
+
+[services.coder]
+image = "ghcr.io/coder/coder:v2.15.3"
+depends_on = [ "db" ]
+domain = "${DOMAIN}"
+port = 7080
+health = "tcp"
+
+[services.coder.env]
+CODER_HTTP_ADDRESS = "0.0.0.0:7080"
+CODER_PG_CONNECTION_URL = "postgresql://coder:${POSTGRES_PASSWORD}@db/coder?sslmode=disable"
+
+[services.db]
+image = "postgres:17"
+volumes = [ "db_coder_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_USER = "coder"
+POSTGRES_DB = "coder"
+

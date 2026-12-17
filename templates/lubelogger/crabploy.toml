@@ -1,0 +1,14 @@
+# lubelogger: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "lubelogger"
+image = "ghcr.io/hargata/lubelogger:v1.6.5"
+volumes = [ "lubelogger-data:/App/data", "lubelogger-keys:/root/.aspnet/DataProtection-Keys" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+LC_ALL = "en_US.UTF-8"
+LANG = "en_US.UTF-8"
+LUBELOGGER_DOMAIN = "https://${DOMAIN}"
+EnableAuth = "false"
+

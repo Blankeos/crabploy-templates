@@ -1,0 +1,8 @@
+# directory-lister: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "directory-lister"
+image = "directorylister/directorylister:latest"
+volumes = [ "directory-lister-data:/data" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+

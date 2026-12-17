@@ -1,0 +1,30 @@
+# zero: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "zero"
+
+[services.zero-cache]
+image = "rocicorp/zero:1.12.0"
+depends_on = [ "upstream-db" ]
+volumes = [ "zero-data:/data" ]
+domain = "${DOMAIN}"
+port = 4848
+health = "tcp"
+
+[services.zero-cache.env]
+ZERO_UPSTREAM_DB = "postgres://postgres:${DB_PASSWORD}@upstream-db:5432/zero"
+ZERO_CVR_DB = "postgres://postgres:${DB_PASSWORD}@upstream-db:5432/zero"
+ZERO_CHANGE_DB = "postgres://postgres:${DB_PASSWORD}@upstream-db:5432/zero"
+ZERO_REPLICA_FILE = "/data/replica.db"
+ZERO_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+
+[services.upstream-db]
+image = "postgres:17-alpine"
+command = [ "postgres", "-c", "wal_level=logical" ]
+volumes = [ "zero-pgdata:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.upstream-db.env]
+POSTGRES_DB = "zero"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+

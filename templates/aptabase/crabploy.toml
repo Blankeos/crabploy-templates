@@ -1,0 +1,38 @@
+# aptabase: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "aptabase"
+
+[services.aptabase_db]
+image = "postgres:15-alpine"
+volumes = [ "db-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.aptabase_db.env]
+POSTGRES_USER = "aptabase"
+POSTGRES_PASSWORD = "sTr0NGp4ssw0rd"
+
+[services.aptabase_events_db]
+image = "clickhouse/clickhouse-server:23.8.16.16-alpine"
+volumes = [ "events-db-data:/var/lib/clickhouse" ]
+port = 8123
+kind = "database"
+health = "/"
+
+[services.aptabase_events_db.env]
+CLICKHOUSE_USER = "aptabase"
+CLICKHOUSE_PASSWORD = "sTr0NGp4ssw0rd"
+
+[services.aptabase]
+image = "ghcr.io/aptabase/aptabase:main"
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+depends_on = [ "aptabase_db", "aptabase_events_db" ]
+
+[services.aptabase.env]
+BASE_URL = "https://${DOMAIN}"
+AUTH_SECRET = "${AUTH_SECRET}"
+DATABASE_URL = "Server=aptabase_db;Port=5432;User Id=aptabase;Password=sTr0NGp4ssw0rd;Database=aptabase"
+CLICKHOUSE_URL = "Host=aptabase_events_db;Port=8123;Username=aptabase;Password=sTr0NGp4ssw0rd"
+

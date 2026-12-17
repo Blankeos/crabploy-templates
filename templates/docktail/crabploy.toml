@@ -1,0 +1,20 @@
+# docktail: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "docktail"
+
+[services.docktail]
+image = "ghcr.io/marvinvr/docktail:1.6.0"
+depends_on = [ "tailscale" ]
+volumes = [ "tailscale-socket:/var/run/tailscale" ]
+
+[services.tailscale]
+image = "tailscale/tailscale:v1.102.5"
+volumes = [ "tailscale-state:/var/lib/tailscale", "tailscale-socket:/var/run/tailscale" ]
+
+[services.tailscale.env]
+TS_HOSTNAME = "docktail"
+TS_EXTRA_ARGS = "--advertise-tags=tag:server"
+TS_USERSPACE = "true"
+TS_AUTH_ONCE = "true"
+TS_STATE_DIR = "/var/lib/tailscale"
+TS_SOCKET = "/var/run/tailscale/tailscaled.sock"
+

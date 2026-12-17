@@ -1,0 +1,7 @@
+{
+  "id": "orca-server",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/orca-server"
+  }
+}

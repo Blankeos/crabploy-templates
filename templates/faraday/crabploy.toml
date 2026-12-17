@@ -1,0 +1,63 @@
+# faraday: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "faraday"
+
+[services.faraday]
+image = "faradaysec/faraday:5.26.0"
+entrypoint = [ "/entrypoint.sh" ]
+depends_on = [ "db", "redis" ]
+volumes = [ "faraday:/home/faraday/.faraday" ]
+domain = "${DOMAIN}"
+port = 5985
+health = "/_api/config"
+
+[services.faraday.env]
+PGSQL_USER = "postgres"
+PGSQL_PASSWD = "${DB_PASSWORD}"
+PGSQL_HOST = "db"
+PGSQL_DBNAME = "faraday"
+REDIS_SERVER = "redis"
+
+[services.faraday-worker]
+image = "faradaysec/faraday:5.26.0"
+command = [ "faraday-worker" ]
+depends_on = [ "faraday" ]
+volumes = [ "faraday:/home/faraday/.faraday" ]
+
+[services.faraday-worker.env]
+PGSQL_USER = "postgres"
+PGSQL_PASSWD = "${DB_PASSWORD}"
+PGSQL_HOST = "db"
+PGSQL_DBNAME = "faraday"
+REDIS_SERVER = "redis"
+
+[services.faraday-beat]
+image = "faradaysec/faraday:5.26.0"
+command = [ "faraday-beat" ]
+depends_on = [ "faraday" ]
+volumes = [ "faraday:/home/faraday/.faraday" ]
+
+[services.faraday-beat.env]
+PGSQL_USER = "postgres"
+PGSQL_PASSWD = "${DB_PASSWORD}"
+PGSQL_HOST = "db"
+PGSQL_DBNAME = "faraday"
+REDIS_SERVER = "redis"
+
+[services.db]
+image = "postgres:12.7-alpine"
+volumes = [ "db:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "faraday"
+
+[services.redis]
+image = "redis:8.4-alpine"
+port = 6379
+kind = "database"
+health = "tcp"
+

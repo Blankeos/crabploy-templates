@@ -1,0 +1,29 @@
+# unifi: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "unifi"
+
+[services.unifi-network-application]
+image = "lscr.io/linuxserver/unifi-network-application:latest"
+depends_on = [ "unifi-db" ]
+volumes = [ "config:/config" ]
+port = 8443
+health = "tcp"
+
+[services.unifi-network-application.env]
+PUID = "1000"
+PGID = "1000"
+TZ = "Etc/UTC"
+MONGO_HOST = "unifi-db"
+MONGO_USER = "unifi"
+MONGO_PASS = "unifi_password"
+MONGO_PORT = "27017"
+MONGO_DBNAME = "unifi"
+MEM_LIMIT = "1024"
+MEM_STARTUP = "1024"
+
+[services.unifi-db]
+image = "mongo:4.4"
+volumes = [ "db-data:/data/db", "./files/init-mongo.sh:/docker-entrypoint-initdb.d/init-mongo.sh:ro" ]
+port = 27017
+kind = "database"
+health = "tcp"
+

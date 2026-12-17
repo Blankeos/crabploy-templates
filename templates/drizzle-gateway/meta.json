@@ -1,0 +1,7 @@
+{
+  "id": "drizzle-gateway",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/drizzle-gateway"
+  }
+}

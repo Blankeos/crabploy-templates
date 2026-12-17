@@ -1,0 +1,16 @@
+# duplicati: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "duplicati"
+image = "lscr.io/linuxserver/duplicati:2.3.0"
+volumes = [ "duplicati-config:/config", "backups:/backups", "source:/source", "restore:/restore" ]
+domain = "${DOMAIN}"
+port = 8200
+health = "/"
+
+[env]
+PUID = "0"
+PGID = "0"
+TZ = "Europe/Vienna"
+SETTINGS_ENCRYPTION_KEY = "${INLINE_PASSWORD_32}"
+DUPLICATI__WEBSERVICE_PASSWORD = "${INLINE_PASSWORD_16}"
+DUPLICATI__WEBSERVICE_ALLOWED_HOSTNAMES = "*"
+

@@ -1,0 +1,7 @@
+{
+  "id": "meilisearch",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/meilisearch"
+  }
+}

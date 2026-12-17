@@ -1,0 +1,33 @@
+# leantime: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "leantime"
+
+[services.leantime]
+image = "leantime/leantime:latest"
+depends_on = [ "db" ]
+volumes = [ "leantime-files:/var/www/html/userfiles", "leantime-public:/var/www/html/public/userfiles" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.leantime.env]
+LEAN_APP_URL = "https://${DOMAIN}"
+LEAN_SESSION_PASSWORD = "${SESSION_PASSWORD}"
+LEAN_DB_HOST = "db"
+LEAN_DB_USER = "leantime"
+LEAN_DB_PASSWORD = "${DB_PASSWORD}"
+LEAN_DB_DATABASE = "leantime"
+
+[services.db]
+image = "mariadb:11"
+command = [ "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci" ]
+volumes = [ "db-data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+MYSQL_ROOT_PASSWORD = "${DB_ROOT_PASSWORD}"
+MYSQL_DATABASE = "leantime"
+MYSQL_USER = "leantime"
+MYSQL_PASSWORD = "${DB_PASSWORD}"
+

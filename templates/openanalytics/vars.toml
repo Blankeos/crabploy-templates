@@ -1,0 +1,29 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.API_DOMAIN]
+description = "Public hostname for api_domain (DNS must point at the server)"
+required = true
+
+[inputs.COLLECTOR_DOMAIN]
+description = "Public hostname for collector_domain (DNS must point at the server)"
+required = true
+
+[inputs.REALTIME_DOMAIN]
+description = "Public hostname for realtime_domain (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+CLICKHOUSE_INGEST_PASSWORD = "password:32"
+CLICKHOUSE_READ_PASSWORD = "password:32"
+CLICKHOUSE_MAINTENANCE_PASSWORD = "password:32"
+CLICKHOUSE_MIGRATION_PASSWORD = "password:32"
+VALKEY_QUEUE_PASSWORD = "password:32"
+VALKEY_REALTIME_PASSWORD = "password:32"
+AUTH_SECRET = "base64:64"
+TRIAL_IDENTITY_SECRET = "base64:64"
+CREDENTIAL_SOURCE_SECRET = "base64:64"
+ANONYMOUS_IDENTITY_SECRET = "base64:64"
+

@@ -1,0 +1,9 @@
+# victoriametrics: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "victoriametrics"
+image = "victoriametrics/victoria-metrics:v1.108.1"
+command = [ "--storageDataPath=/storage", "--retentionPeriod=90d", "--httpListenAddr=:8428" ]
+volumes = [ "vm-data:/storage" ]
+domain = "${DOMAIN}"
+port = 8428
+health = "tcp"
+

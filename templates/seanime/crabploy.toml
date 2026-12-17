@@ -1,0 +1,19 @@
+# seanime: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "seanime"
+
+[services.seanime-init]
+image = "busybox:1.37.0"
+command = [ "sh", "-c", "chown -R 1000:1000 /mnt/config && find /mnt/config -type d -exec chmod 755 {} + && find /mnt/config -type f -exec chmod 644 {} +" ]
+volumes = [ "seanime-config:/mnt/config", "anime:/mnt/anime", "downloads:/mnt/downloads" ]
+
+[services.seanime]
+image = "umagistr/seanime:v3.6.1-rootless"
+depends_on = [ "seanime-init" ]
+volumes = [ "seanime-config:/home/seanime/.config/Seanime", "anime:/anime", "downloads:/downloads" ]
+domain = "${DOMAIN}"
+port = 43211
+health = "tcp"
+
+[services.seanime.env]
+SEANIME_SERVER_HOST = "0.0.0.0"
+

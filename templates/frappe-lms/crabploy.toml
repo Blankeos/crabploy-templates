@@ -1,0 +1,127 @@
+# frappe-lms: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "frappe-lms"
+
+[services.backend]
+image = "ghcr.io/frappe/lms:v2.52.0"
+entrypoint = [ "bash", "-c" ]
+command = [ "until [[ -f \"sites/${DOMAIN}/.create-site-done\" ]]; do\n  echo \"Waiting for site ${DOMAIN} to be created (first boot takes a few minutes)\";\n  sleep 5;\ndone; exec /home/frappe/frappe-bench/env/bin/gunicorn --chdir=/home/frappe/frappe-bench/sites --bind=0.0.0.0:8000 --threads=4 --workers=2 --worker-class=gthread --worker-tmp-dir=/dev/shm --timeout=120 --preload frappe.app:application\n" ]
+volumes = [ "sites:/home/frappe/frappe-bench/sites" ]
+depends_on = [ "db", "redis-cache", "redis-queue", "redis-socketio" ]
+
+[services.frontend]
+image = "ghcr.io/frappe/lms:v2.52.0"
+command = [ "nginx-entrypoint.sh" ]
+depends_on = [ "backend", "websocket" ]
+volumes = [ "sites:/home/frappe/frappe-bench/sites" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.frontend.env]
+BACKEND = "backend:8000"
+SOCKETIO = "websocket:9000"
+UPSTREAM_REAL_IP_ADDRESS = "127.0.0.1"
+UPSTREAM_REAL_IP_HEADER = "X-Forwarded-For"
+UPSTREAM_REAL_IP_RECURSIVE = "off"
+
+[services.queue-default]
+image = "ghcr.io/frappe/lms:v2.52.0"
+command = [ "bench", "worker", "--queue", "default" ]
+depends_on = [ "configurator" ]
+volumes = [ "sites:/home/frappe/frappe-bench/sites" ]
+
+[services.queue-long]
+image = "ghcr.io/frappe/lms:v2.52.0"
+command = [ "bench", "worker", "--queue", "long" ]
+depends_on = [ "configurator" ]
+volumes = [ "sites:/home/frappe/frappe-bench/sites" ]
+
+[services.queue-short]
+image = "ghcr.io/frappe/lms:v2.52.0"
+command = [ "bench", "worker", "--queue", "short" ]
+depends_on = [ "configurator" ]
+volumes = [ "sites:/home/frappe/frappe-bench/sites" ]
+
+[services.scheduler]
+image = "ghcr.io/frappe/lms:v2.52.0"
+command = [ "bench", "schedule" ]
+depends_on = [ "configurator" ]
+volumes = [ "sites:/home/frappe/frappe-bench/sites" ]
+
+[services.websocket]
+image = "ghcr.io/frappe/lms:v2.52.0"
+command = [ "node", "/home/frappe/frappe-bench/apps/frappe/socketio.js" ]
+depends_on = [ "configurator" ]
+volumes = [ "sites:/home/frappe/frappe-bench/sites" ]
+
+[services.configurator]
+image = "ghcr.io/frappe/lms:v2.52.0"
+entrypoint = [ "bash", "-c" ]
+command = [ "echo \"[configurator] starting\"; if [[ $${REGENERATE_APPS_TXT} == \"1\" ]]; then\n  echo \"[configurator] regenerating sites/apps.txt\";\n  ls -1 apps > sites/apps.txt;\nfi; existing_db_host=$$(grep -hs '^' sites/common_site_config.json | jq -r \".db_host // empty\" 2>/dev/null || true); if [[ -n \"$${existing_db_host}\" ]]; then\n  echo \"[configurator] common_site_config.json already configured, skipping\";\n  exit 0;\nfi; echo \"[configurator] applying bench global config\"; bench set-config -g db_host $$DB_HOST; bench set-config -gp db_port $$DB_PORT; bench set-config -g redis_cache \"redis://$$REDIS_CACHE\"; bench set-config -g redis_queue \"redis://$$REDIS_QUEUE\"; bench set-config -g redis_socketio \"redis://$$REDIS_SOCKETIO\"; bench set-config -gp socketio_port $$SOCKETIO_PORT; echo \"[configurator] done\";\n" ]
+volumes = [ "sites:/home/frappe/frappe-bench/sites" ]
+depends_on = [ "db", "redis-cache", "redis-queue", "redis-socketio" ]
+
+[services.configurator.env]
+DB_HOST = "db"
+DB_PORT = "3306"
+REDIS_CACHE = "redis-cache:6379"
+REDIS_QUEUE = "redis-queue:6379"
+REDIS_SOCKETIO = "redis-socketio:6379"
+SOCKETIO_PORT = "9000"
+REGENERATE_APPS_TXT = "1"
+
+[services.create-site]
+image = "ghcr.io/frappe/lms:v2.52.0"
+entrypoint = [ "bash", "-c" ]
+command = [ "wait-for-it -t 300 $${DB_HOST}:$${DB_PORT}; wait-for-it -t 120 redis-cache:6379; wait-for-it -t 120 redis-queue:6379; export start=`date +%s`; until [[ -n `grep -hs ^ sites/common_site_config.json | jq -r \".db_host // empty\"` ]] && \\\n  [[ -n `grep -hs ^ sites/common_site_config.json | jq -r \".redis_cache // empty\"` ]] && \\\n  [[ -n `grep -hs ^ sites/common_site_config.json | jq -r \".redis_queue // empty\"` ]];\ndo\n  echo \"Waiting for sites/common_site_config.json to be created\";\n  sleep 5;\n  if (( `date +%s`-start > 120 )); then\n    echo \"could not find sites/common_site_config.json with required keys\";\n    exit 1\n  fi\ndone; echo \"sites/common_site_config.json found\"; [[ -d \"sites/${DOMAIN}\" ]] && echo \"${DOMAIN} already exists\" && touch sites/${DOMAIN}/.create-site-done && exit 0; sed -i \"s/^required_apps.*/required_apps = []/\" apps/lms/lms/hooks.py; bench new-site --mariadb-user-host-login-scope='%' --admin-password=$${ADMIN_PASSWORD} --db-root-username=root --db-root-password=$${DB_ROOT_PASSWORD} $${INSTALL_APP_ARGS} $${SITE_NAME} || exit 1; if [[ $${ENABLE_SCHEDULER} == \"1\" ]]; then\n  bench --site $${SITE_NAME} enable-scheduler;\nelse\n  echo \"Skipping scheduler enable\";\nfi; bench --site $${SITE_NAME} clear-cache; touch sites/$${SITE_NAME}/.create-site-done;\n" ]
+volumes = [ "sites:/home/frappe/frappe-bench/sites" ]
+depends_on = [ "db", "redis-cache", "redis-queue", "redis-socketio" ]
+
+[services.create-site.env]
+SITE_NAME = "${DOMAIN}"
+ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+DB_HOST = "db"
+DB_PORT = "${DB_PORT:-3306}"
+DB_ROOT_PASSWORD = "${DB_ROOT_PASSWORD}"
+INSTALL_APP_ARGS = "--install-app lms"
+ENABLE_SCHEDULER = "1"
+
+[services.migration]
+image = "ghcr.io/frappe/lms:v2.52.0"
+entrypoint = [ "bash", "-c" ]
+command = [ "curl -f -H \"Host: ${DOMAIN}\" http://frontend:8080/api/method/ping || { echo \"Site not reachable yet, skipping migration\"; exit 0; }; bench --site all set-config -p maintenance_mode 1; bench --site all set-config -p pause_scheduler 1; bench --site all migrate; bench --site all set-config -p maintenance_mode 0; bench --site all set-config -p pause_scheduler 0;\n" ]
+volumes = [ "sites:/home/frappe/frappe-bench/sites" ]
+depends_on = [ "db", "redis-cache", "redis-queue", "redis-socketio" ]
+
+[services.db]
+image = "mariadb:11.8.6"
+command = [ "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--skip-character-set-client-handshake" ]
+volumes = [ "db-data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+MARIADB_ROOT_PASSWORD = "${DB_ROOT_PASSWORD}"
+
+[services.redis-cache]
+image = "redis:6.2-alpine"
+volumes = [ "redis-cache-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.redis-queue]
+image = "redis:6.2-alpine"
+volumes = [ "redis-queue-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.redis-socketio]
+image = "redis:6.2-alpine"
+volumes = [ "redis-socketio-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

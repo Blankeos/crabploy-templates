@@ -1,0 +1,14 @@
+# pocketbase: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "pocketbase"
+image = "adrianmusante/pocketbase:latest"
+volumes = [ "pocketbase-data:/pocketbase" ]
+domain = "${DOMAIN}"
+port = 8090
+health = "/_/"
+
+[env]
+POCKETBASE_ADMIN_EMAIL = "admin@${DOMAIN}"
+POCKETBASE_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+POCKETBASE_ADMIN_UPSERT = "true"
+POCKETBASE_PORT_NUMBER = "8090"
+

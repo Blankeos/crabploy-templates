@@ -1,0 +1,27 @@
+# onetimesecret: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "onetimesecret"
+
+[services.onetimesecret-redis]
+image = "redis:7-alpine"
+command = [ "redis-server", "--requirepass", "${REDIS_PASSWORD}" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.onetimesecret]
+image = "onetimesecret/onetimesecret:latest"
+depends_on = [ "onetimesecret-redis" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/"
+
+[services.onetimesecret.env]
+AUTH_AUTOVERIFY = "true"
+AUTH_SIGNUP = "true"
+COLONEL = "admin@example.com"
+HOST = "${DOMAIN}"
+RACK_ENV = "production"
+REDIS_URL = "redis://:${REDIS_PASSWORD}@onetimesecret-redis:6379/0"
+SECRET = "${SECRET}"
+SSL = "true"
+

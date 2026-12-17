@@ -1,0 +1,7 @@
+{
+  "id": "anythingllm",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/anythingllm"
+  }
+}

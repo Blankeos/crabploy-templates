@@ -1,0 +1,30 @@
+# hatchet: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "hatchet"
+
+[services.hatchet]
+image = "ghcr.io/hatchet-dev/hatchet/hatchet-lite:v0.120.24"
+depends_on = [ "postgres" ]
+domain = "${DOMAIN}"
+port = 8888
+health = "tcp"
+
+[services.hatchet.env]
+DATABASE_URL = "postgresql://hatchet:${DB_PASSWORD}@postgres:5432/hatchet"
+SERVER_GRPC_BIND_ADDRESS = "0.0.0.0"
+SERVER_GRPC_INSECURE = "true"
+SERVER_URL = "https://${DOMAIN}"
+SERVER_AUTH_COOKIE_DOMAIN = "${DOMAIN}"
+
+[services.postgres]
+image = "postgres:17"
+command = [ "postgres", "-c", "max_connections=200" ]
+volumes = [ "hatchet-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "hatchet"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "hatchet"
+

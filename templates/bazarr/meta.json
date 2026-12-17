@@ -1,0 +1,7 @@
+{
+  "id": "bazarr",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/bazarr"
+  }
+}

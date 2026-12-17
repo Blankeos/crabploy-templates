@@ -1,0 +1,14 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+API_KEY = "password:32"
+ENCRYPTION_KEY = "password:32"
+JWT_SECRET = "password:32"
+COUCHDB_PASSWORD = "password:32"
+REDIS_PASSWORD = "password:32"
+MINIO_ACCESS_KEY = "password:32"
+MINIO_SECRET_KEY = "password:32"
+WATCHTOWER_PASSWORD = "password:32"
+

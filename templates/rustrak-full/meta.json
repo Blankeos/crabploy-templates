@@ -1,0 +1,7 @@
+{
+  "id": "rustrak-full",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/rustrak-full"
+  }
+}

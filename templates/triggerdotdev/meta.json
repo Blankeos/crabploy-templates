@@ -1,0 +1,7 @@
+{
+  "id": "triggerdotdev",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/triggerdotdev"
+  }
+}

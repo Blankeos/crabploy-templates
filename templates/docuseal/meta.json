@@ -1,0 +1,7 @@
+{
+  "id": "docuseal",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/docuseal"
+  }
+}

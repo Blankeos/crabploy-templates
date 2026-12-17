@@ -1,0 +1,7 @@
+{
+  "id": "adventurelog",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/adventurelog"
+  }
+}

@@ -1,0 +1,11 @@
+# dokploy-prom-monitoring-extension: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "dokploy-prom-monitoring-extension"
+image = "dokploy/monitoring:canary"
+volumes = [ "monitoring-data:/app/data" ]
+domain = "${DOMAIN}"
+port = 3001
+health = "tcp"
+
+[env]
+METRICS_CONFIG = "{\"server\":{\"refreshRate\":30,\"port\":3001,\"type\":\"Dokploy\",\"token\":\"${MONITORING_TOKEN}\",\"urlCallback\":\"http://dokploy:3000/api/trpc/notification.receiveNotification\",\"retentionDays\":7,\"cronJob\":\"0 0 * * *\",\"thresholds\":{\"cpu\":80,\"memory\":85},\"prometheus\":{\"enabled\":true}},\"containers\":{\"refreshRate\":30,\"services\":{\"include\":[],\"exclude\":[]}}}"
+

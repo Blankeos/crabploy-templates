@@ -1,0 +1,18 @@
+# mediafetch: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mediafetch"
+image = "lukedunsmoto/mediafetch:1.3.5"
+volumes = [ "mediafetch_data:/data/downloads" ]
+domain = "${DOMAIN}"
+port = 3002
+health = "tcp"
+
+[env]
+PORT = "3002"
+BASIC_AUTH_USER = "admin"
+BASIC_AUTH_PASS = "changeme"
+PUBLIC_BASE_URL = "https://${DOMAIN}"
+OUTPUT_DIR = "/data/downloads"
+MAX_CONCURRENT_JOBS = "2"
+JOB_TIMEOUT_MS = "600000"
+VERSION_CHECK_TTL_MS = "21600000"
+

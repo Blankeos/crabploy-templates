@@ -1,0 +1,15 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.API_DOMAIN]
+description = "Public hostname for api_domain (DNS must point at the server)"
+required = true
+
+[generate]
+ELASTIC_PASSWORD = "password:32"
+KIBANA_PASSWORD = "password:32"
+KIBANA_SECURITY_ENCRYPTION_KEY = "password:64"
+KIBANA_SAVED_OBJECTS_ENCRYPTION_KEY = "password:64"
+KIBANA_REPORTING_ENCRYPTION_KEY = "password:64"
+

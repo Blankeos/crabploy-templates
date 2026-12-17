@@ -1,0 +1,7 @@
+{
+  "id": "freeframe",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/freeframe"
+  }
+}

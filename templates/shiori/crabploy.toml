@@ -1,0 +1,11 @@
+# shiori: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "shiori"
+image = "ghcr.io/go-shiori/shiori:v1.8.0-2-g585ea34"
+volumes = [ "shiori-data:/srv/shiori" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+SHIORI_DIR = "/srv/shiori"
+

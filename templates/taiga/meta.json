@@ -1,0 +1,7 @@
+{
+  "id": "taiga",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/taiga"
+  }
+}

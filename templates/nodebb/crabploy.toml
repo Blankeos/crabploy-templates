@@ -1,0 +1,23 @@
+# nodebb: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "nodebb"
+
+[services.nodebb]
+image = "ghcr.io/nodebb/nodebb:4.16.9"
+depends_on = [ "mongo" ]
+volumes = [ "config:/opt/config", "build:/usr/src/app/build", "uploads:/usr/src/app/public/uploads" ]
+domain = "${DOMAIN}"
+port = 4567
+health = "tcp"
+
+[services.mongo]
+image = "mongo:7-jammy"
+volumes = [ "mongo-data:/data/db" ]
+port = 27017
+kind = "database"
+health = "tcp"
+
+[services.mongo.env]
+MONGO_INITDB_ROOT_USERNAME = "nodebb"
+MONGO_INITDB_ROOT_PASSWORD = "${MONGO_PASSWORD}"
+MONGO_INITDB_DATABASE = "nodebb"
+

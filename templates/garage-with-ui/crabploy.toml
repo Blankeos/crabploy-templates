@@ -1,0 +1,21 @@
+# garage-with-ui: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "garage-with-ui"
+
+[services.garage]
+image = "dxflrs/garage:v2.0.0"
+volumes = [ "./files/garage.toml:/etc/garage.toml", "garage-storage:/var/lib/garage", "garage-storage:/var/lib/garage" ]
+domain = "${DOMAIN}"
+port = 3900
+health = "tcp"
+
+[services.garage-webui]
+image = "khairul169/garage-webui:1.1.0"
+volumes = [ "./files/garage.toml:/etc/garage.toml:ro" ]
+domain = "web-ui.${DOMAIN}"
+port = 3909
+health = "tcp"
+
+[services.garage-webui.env]
+API_BASE_URL = "http://garage:3903"
+S3_ENDPOINT_URL = "http://garage:3900"
+

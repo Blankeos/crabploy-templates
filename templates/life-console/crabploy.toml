@@ -1,0 +1,32 @@
+# life-console: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "life-console"
+
+[services.app]
+image = "ghcr.io/tj-coding/life-console:0.2.0"
+depends_on = [ "db" ]
+volumes = [ "backups:/backups" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.app.env]
+DATABASE_URL = "postgres://lifeconsole:${DB_PASSWORD}@db:5432/lifeconsole"
+APP_URL = "https://${DOMAIN}"
+TRUST_PROXY = "1"
+SIGNUPS = "open"
+AUTH_PASSWORD = "on"
+UPDATE_CHECK = "off"
+BACKUP_DIR = "/backups"
+
+[services.db]
+image = "postgres:17-alpine"
+volumes = [ "db:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "lifeconsole"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "lifeconsole"
+

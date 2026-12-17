@@ -1,0 +1,13 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.DISABLE_SIGNUPS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+POSTGRES_PASSWORD = "password"
+NEXT_SECRET = "base64:32"
+MEILI_MASTER_KEY = "base64:32"
+

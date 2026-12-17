@@ -1,0 +1,7 @@
+{
+  "id": "mailu",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/mailu"
+  }
+}

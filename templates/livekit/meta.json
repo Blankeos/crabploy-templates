@@ -1,0 +1,7 @@
+{
+  "id": "livekit",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/livekit"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "gotenberg",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/gotenberg"
+  }
+}

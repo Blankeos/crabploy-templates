@@ -1,0 +1,7 @@
+{
+  "id": "kavel-image-starter",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/kavel-image-starter"
+  }
+}

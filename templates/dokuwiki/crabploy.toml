@@ -1,0 +1,13 @@
+# dokuwiki: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "dokuwiki"
+image = "linuxserver/dokuwiki:version-2026-07-14c"
+volumes = [ "dokuwiki_config:/config" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[env]
+PUID = "1000"
+PGID = "1000"
+TZ = "Etc/UTC"
+

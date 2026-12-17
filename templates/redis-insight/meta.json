@@ -1,0 +1,7 @@
+{
+  "id": "redis-insight",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/redis-insight"
+  }
+}

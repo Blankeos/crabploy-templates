@@ -1,0 +1,8 @@
+# openfamily: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "openfamily"
+image = "ghcr.io/nexaflowfrance/openfamily:2.2.0"
+volumes = [ "openfamily-data:/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+

@@ -1,0 +1,7 @@
+{
+  "id": "pwpush",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/pwpush"
+  }
+}

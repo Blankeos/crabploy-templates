@@ -1,0 +1,19 @@
+# yuvomi: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "yuvomi"
+image = "ghcr.io/ulsklyc/yuvomi:2.100.0"
+volumes = [ "yuvomi-data:/data", "yuvomi-backups:/backups", "yuvomi-modules:/app/modules", "yuvomi-documents:/documents" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/health"
+
+[env]
+NODE_ENV = "production"
+DB_PATH = "/data/yuvomi.db"
+BACKUP_DIR = "/backups"
+DOCUMENT_STORAGE_LOCAL_ENABLED = "false"
+DOCUMENT_STORAGE_LOCAL_PATH = "/documents"
+SESSION_SECURE = "true"
+TRUST_PROXY = "1"
+SESSION_SECRET = "${SESSION_SECRET}"
+DB_ENCRYPTION_KEY = "${DB_ENCRYPTION_KEY}"
+

@@ -1,0 +1,7 @@
+{
+  "id": "evolutioncrm",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/evolutioncrm"
+  }
+}

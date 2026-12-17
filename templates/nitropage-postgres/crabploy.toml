@@ -1,0 +1,25 @@
+# nitropage-postgres: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "nitropage-postgres"
+
+[services.nitropage]
+image = "codeberg.org/nitropage/nitropage:0.70.3"
+depends_on = [ "postgres" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.nitropage.env]
+DATABASE_URL = "postgresql://nitropage:${DB_PASSWORD}@postgres:5432/nitropage"
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "nitropage-pgdata:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "nitropage"
+POSTGRES_USER = "nitropage"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+

@@ -1,0 +1,15 @@
+# backrest: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "backrest"
+image = "garethgeorge/backrest:v1.7.3"
+volumes = [ "backrest/data:/data", "backrest/config:/config", "backrest/config:/cache", "data:/userdata:ro" ]
+domain = "${DOMAIN}"
+port = 9898
+health = "tcp"
+
+[env]
+BACKREST_PORT = "9898"
+BACKREST_DATA = "/data"
+BACKREST_CONFIG = "/config/config.json"
+XDG_CACHE_HOME = "/cache"
+TZ = "Europe/Paris"
+

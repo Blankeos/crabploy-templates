@@ -1,0 +1,35 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.BACKEND_MAIL_AUTH_PASS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.BACKEND_MAIL_AUTH_USER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.BACKEND_MAIL_HOST]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.BACKEND_MAIL_PORT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.BACKEND_MAIL_SECURE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.BACKEND_MAIL_SENDER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.BACKEND_MAIL_SENDER_NAME]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+DB_PASSWORD = "password"
+

@@ -1,7 +1,5 @@
 # nginx: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
 name = "nginx"
-
-[services.nginx]
 image = "nginx:latest"
 volumes = [ "nginx-config:/etc/nginx", "nginx-html:/usr/share/nginx/html" ]
 domain = "${DOMAIN}"

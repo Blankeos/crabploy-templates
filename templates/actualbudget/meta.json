@@ -1,0 +1,7 @@
+{
+  "id": "actualbudget",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/actualbudget"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "babybuddy",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/babybuddy"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "crowdsec",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/crowdsec"
+  }
+}

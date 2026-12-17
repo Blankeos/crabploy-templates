@@ -1,0 +1,31 @@
+# phpmyadmin: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "phpmyadmin"
+
+[services.db]
+image = "mysql:5.7"
+volumes = [ "db_data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+MYSQL_ROOT_PASSWORD = "${ROOT_PASSWORD}"
+MYSQL_DATABASE = "phpmyadmin"
+MYSQL_USER = "phpmyadmin"
+MYSQL_PASSWORD = "${USER_PASSWORD}"
+
+[services.phpmyadmin]
+image = "phpmyadmin:5.2.3"
+depends_on = [ "db" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.phpmyadmin.env]
+PMA_HOST = "db"
+PMA_USER = "phpmyadmin"
+PMA_PASSWORD = "${USER_PASSWORD}"
+PMA_ARBITRARY = "1"
+UPLOAD_LIMIT = "512M"
+MAX_EXECUTION_TIME = "600"
+

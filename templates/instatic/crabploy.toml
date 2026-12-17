@@ -1,0 +1,24 @@
+# instatic: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "instatic"
+
+[services.instatic-init]
+image = "ghcr.io/corebunch/instatic:0.0.18"
+entrypoint = [ "chown", "-R", "bun:bun", "/app/storage" ]
+volumes = [ "instatic-storage:/app/storage" ]
+
+[services.instatic]
+image = "ghcr.io/corebunch/instatic:0.0.18"
+depends_on = [ "instatic-init" ]
+volumes = [ "instatic-storage:/app/storage" ]
+domain = "${DOMAIN}"
+port = 3001
+health = "tcp"
+
+[services.instatic.env]
+PORT = "3001"
+DATABASE_URL = "sqlite:/app/storage/data/cms.db"
+UPLOADS_DIR = "/app/storage/uploads"
+STATIC_DIR = "/app/dist"
+INSTATIC_SECRET_KEY = "${INSTATIC_SECRET_KEY}"
+PUBLIC_ORIGIN = "https://${DOMAIN},https://${DOMAIN}"
+

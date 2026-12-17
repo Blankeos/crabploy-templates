@@ -1,0 +1,10 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+DASHBOARD_PASSWORD = "password:32"
+LOGFLARE_API_KEY = "password:32"
+INLINE_HASH_4 = "hash:4"
+

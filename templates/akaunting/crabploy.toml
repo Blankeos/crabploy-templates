@@ -1,0 +1,38 @@
+# akaunting: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "akaunting"
+
+[services.akaunting]
+image = "docker.io/akaunting/akaunting:latest"
+depends_on = [ "akaunting-db" ]
+volumes = [ "akaunting-data:/var/www/html" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.akaunting.env]
+APP_URL = "${DOMAIN}"
+LOCALE = "en-US"
+DB_HOST = "akaunting-db"
+DB_PORT = "3306"
+DB_NAME = "akaunting"
+DB_USERNAME = "admin"
+DB_PASSWORD = "${MYSQL_PASSWORD}"
+DB_PREFIX = "${INLINE_HASH_3}_"
+COMPANY_NAME = "My Company"
+COMPANY_EMAIL = "admin@${DOMAIN}"
+ADMIN_EMAIL = "admin@${DOMAIN}"
+ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+
+[services.akaunting-db]
+image = "mariadb:10.11"
+volumes = [ "akaunting-db:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.akaunting-db.env]
+MYSQL_DATABASE = "akaunting"
+MYSQL_USER = "admin"
+MYSQL_PASSWORD = "${MYSQL_PASSWORD}"
+MYSQL_RANDOM_ROOT_PASSWORD = "yes"
+

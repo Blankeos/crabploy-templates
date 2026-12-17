@@ -1,0 +1,21 @@
+# zabbix-mcp-server: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "zabbix-mcp-server"
+image = "ghcr.io/initmax/zabbix-mcp-server:1.48"
+volumes = [ "zabbix-mcp-config:/etc/zabbix-mcp" ]
+health = "tcp"
+
+[env]
+ZABBIX_URL = "https://zabbix.example.com"
+ZABBIX_API_TOKEN = "change-me"
+ZABBIX_READ_ONLY = "true"
+MCP_AUTH_TOKEN = "${INLINE_PASSWORD_48}"
+MCP_PUBLIC_URL = "https://${DOMAIN}"
+
+[[routes]]
+host = "${DOMAIN}"
+port = 8080
+
+[[routes]]
+host = "${ADMIN_DOMAIN}"
+port = 9090
+

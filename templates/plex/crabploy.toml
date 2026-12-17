@@ -1,0 +1,13 @@
+# plex: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "plex"
+image = "plexinc/pms-docker:1.43.6.11212-fa660d0cd"
+volumes = [ "config:/config", "transcode:/transcode", "data:/data" ]
+domain = "${DOMAIN}"
+port = 32400
+health = "tcp"
+
+[env]
+TZ = "Africa/Cairo"
+PLEX_UID = "1000"
+PLEX_GID = "1000"
+

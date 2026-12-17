@@ -1,0 +1,7 @@
+{
+  "id": "homeassistant",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/homeassistant"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "marketing-dashboard",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/marketing-dashboard"
+  }
+}

@@ -1,0 +1,41 @@
+# falco: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "falco"
+
+[services.falco]
+image = "falcosecurity/falco:0.45.0"
+command = [ "/usr/bin/falco", "-o", "engine.kind=modern_ebpf", "-o", "json_output=true", "-o", "json_include_output_property=true", "-o", "stdout_output.enabled=true", "-o", "http_output.enabled=true", "-o", "http_output.url=http://falcosidekick:2801/", "-o", "priority=notice" ]
+depends_on = [ "falcosidekick" ]
+volumes = [ "proc:/host/proc:ro", "etc:/host/etc:ro", "sys-kernel-tracing:/sys/kernel/tracing:ro" ]
+
+[services.falco.env]
+HOST_ROOT = "/host"
+
+[services.falcosidekick]
+image = "falcosecurity/falcosidekick:2.35.0"
+depends_on = [ "falco-ui" ]
+
+[services.falcosidekick.env]
+TELEGRAM_MINIMUMPRIORITY = "notice"
+WEBUI_URL = "http://falco-ui:2802"
+
+[services.falco-ui]
+image = "falcosecurity/falcosidekick-ui:2.3.1"
+depends_on = [ "falco-redis" ]
+domain = "${DOMAIN}"
+port = 2802
+health = "tcp"
+
+[services.falco-ui.env]
+FALCOSIDEKICK_UI_USER = "admin:${UI_PASSWORD}"
+FALCOSIDEKICK_UI_REDIS_URL = "falco-redis:6379"
+FALCOSIDEKICK_UI_REDIS_PASSWORD = "${REDIS_PASSWORD}"
+FALCOSIDEKICK_UI_TTL = "168h"
+
+[services.falco-redis]
+image = "redis/redis-stack-server:7.4.0-v8"
+command = [ "/opt/redis-stack/bin/redis-server", "--dir", "/data", "--loadmodule", "/opt/redis-stack/lib/redisearch.so", "--loadmodule", "/opt/redis-stack/lib/rejson.so", "--requirepass", "${REDIS_PASSWORD}", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory", "512mb", "--maxmemory-policy", "noeviction" ]
+volumes = [ "falco-events:/data" ]
+
+[services.falco-redis.env]
+REDISCLI_AUTH = "${REDIS_PASSWORD}"
+

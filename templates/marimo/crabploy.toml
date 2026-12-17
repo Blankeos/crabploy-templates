@@ -1,0 +1,9 @@
+# marimo: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "marimo"
+image = "ghcr.io/marimo-team/marimo:0.25.2"
+command = [ "marimo", "edit", "--token-password", "${MARIMO_TOKEN}", "--allow-origins", "http://${DOMAIN}", "--host", "0.0.0.0", "-p", "2718" ]
+volumes = [ "marimo_data:/app" ]
+domain = "${DOMAIN}"
+port = 2718
+health = "tcp"
+

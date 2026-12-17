@@ -1,0 +1,7 @@
+{
+  "id": "docling-serve",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/docling-serve"
+  }
+}

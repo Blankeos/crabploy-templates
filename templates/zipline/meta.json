@@ -1,0 +1,7 @@
+{
+  "id": "zipline",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/zipline"
+  }
+}

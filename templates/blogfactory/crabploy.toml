@@ -1,0 +1,71 @@
+# blogfactory: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "blogfactory"
+
+[services.postgres]
+image = "postgres:17.6-alpine3.22"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "blogfactory"
+POSTGRES_USER = "blogfactory"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.minio]
+image = "minio/minio:RELEASE.2025-09-07T16-13-09Z"
+command = [ "server", "/data", "--console-address", ":9001" ]
+volumes = [ "minio-data:/data" ]
+depends_on = [ "postgres" ]
+
+[services.minio.env]
+MINIO_ROOT_USER = "blogfactory"
+MINIO_ROOT_PASSWORD = "${MINIO_ROOT_PASSWORD}"
+
+[services.api]
+image = "ghcr.io/blogfactoryhq/blogfactory-api:v0.1.0"
+command = [ "sh", "-c", "bun run src/init-s3-bucket.ts && bun run src/db/migrate.ts && exec bun run src/index.ts" ]
+depends_on = [ "postgres", "minio" ]
+port = 3000
+health = "/api/ready"
+
+[services.api.env]
+NODE_ENV = "production"
+PORT = "3000"
+BLOGFACTORY_SELF_HOSTED = "true"
+DATABASE_URL = "postgresql://blogfactory:${POSTGRES_PASSWORD}@postgres:5432/blogfactory"
+JWT_SECRET = "${JWT_SECRET}"
+API_KEY_ENCRYPTION_SECRET = "${ENCRYPTION_SECRET}"
+ADMIN_EMAILS = "admin@${DOMAIN}"
+BLOGFACTORY_ALLOW_SIGNUP = "true"
+CRON_SECRET = "${CRON_SECRET}"
+WEB_APP_URL = "https://${DOMAIN}"
+MCP_APP_URL = "http://web/mcp-review.html"
+MCP_ALLOWED_ORIGINS = "https://${DOMAIN}"
+S3_ENDPOINT = "http://minio:9000"
+S3_ACCESS_KEY_ID = "blogfactory"
+S3_SECRET_ACCESS_KEY = "${MINIO_ROOT_PASSWORD}"
+S3_BUCKET = "blogfactory"
+S3_REGION = "us-east-1"
+
+[services.web]
+image = "ghcr.io/blogfactoryhq/blogfactory-web:v0.1.0"
+depends_on = [ "api" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.web.env]
+API_UPSTREAM = "http://api:3000"
+
+[services.scheduler]
+image = "curlimages/curl:8.15.0"
+entrypoint = [ "/bin/sh", "-c" ]
+command = [ "while true; do curl --fail --silent --show-error --output /dev/null -H \"Authorization: Bearer $${CRON_SECRET}\" http://api:3000/api/cron/drain && echo \"Scheduler drain completed\"; sleep \"$${CRON_INTERVAL_SECONDS}\"; done" ]
+depends_on = [ "api" ]
+
+[services.scheduler.env]
+CRON_SECRET = "${CRON_SECRET}"
+CRON_INTERVAL_SECONDS = "21600"
+

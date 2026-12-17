@@ -1,0 +1,29 @@
+# minepanel: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "minepanel"
+
+[services.backend]
+image = "ketbom/minepanel-backend:1.7.1"
+volumes = [ "minepanel-servers:/app/servers", "minepanel-data:/app/data" ]
+domain = "api-${DOMAIN}"
+port = 8091
+health = "tcp"
+
+[services.backend.env]
+NODE_ENV = "production"
+FRONTEND_URL = "https://${DOMAIN}"
+JWT_SECRET = "${JWT_SECRET}"
+CLIENT_PASSWORD = "${CLIENT_PASSWORD}"
+CLIENT_USERNAME = "admin"
+BASE_DIR = "/app"
+
+[services.frontend]
+image = "ketbom/minepanel-frontend:1.7.1"
+depends_on = [ "backend" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.frontend.env]
+NEXT_PUBLIC_BACKEND_URL = "https://api-${DOMAIN}"
+NEXT_PUBLIC_DEFAULT_LANGUAGE = "en"
+

@@ -1,0 +1,49 @@
+# inngest: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "inngest"
+
+[services.inngest]
+image = "inngest/inngest:v1.12.1"
+command = [ "inngest", "start", "--host", "0.0.0.0", "--port", "8288", "--event-key", "${event_key}", "--signing-key", "${signing_key}", "--postgres-uri", "postgresql://inngest:${POSTGRES_PASSWORD}@postgres:5432/inngest?sslmode=disable", "--redis-uri", "redis://redis:6379", "--poll-interval", "60", "--queue-workers", "100" ]
+depends_on = [ "postgres", "redis" ]
+volumes = [ "inngest_data:/home/inngest/.inngest" ]
+domain = "${DOMAIN}"
+port = 8288
+health = "/health"
+
+[services.inngest.env]
+INNGEST_PORT = "8288"
+INNGEST_HOST = "0.0.0.0"
+INNGEST_EVENT_KEY = "${event_key}"
+INNGEST_SIGNING_KEY = "${signing_key}"
+INNGEST_POSTGRES_URI = "postgresql://inngest:${POSTGRES_PASSWORD}@postgres:5432/inngest?sslmode=disable"
+INNGEST_REDIS_URI = "redis://redis:6379"
+INNGEST_POLL_INTERVAL = "60"
+INNGEST_QUEUE_WORKERS = "100"
+INNGEST_RETRY_INTERVAL = "1"
+INNGEST_TICK = "150"
+INNGEST_LOG_LEVEL = "info"
+INNGEST_JSON = "true"
+INNGEST_VERBOSE = "false"
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "postgres_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "inngest"
+POSTGRES_USER = "inngest"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_INITDB_ARGS = "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
+PGUSER = "inngest"
+
+[services.redis]
+image = "redis:7-alpine"
+command = [ "redis-server", "--appendonly", "yes", "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru", "--save", "60", "1000" ]
+volumes = [ "redis_data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

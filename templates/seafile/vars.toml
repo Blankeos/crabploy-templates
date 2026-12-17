@@ -1,0 +1,11 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+MYSQL_ROOT_PASSWORD = "password:32"
+MYSQL_USER_PASSWORD = "password:32"
+REDIS_PASSWORD = "password:32"
+ADMIN_PASSWORD = "password:32"
+JWT_PRIVATE_KEY = "password:32"
+

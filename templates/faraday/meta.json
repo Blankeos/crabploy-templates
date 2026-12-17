@@ -1,0 +1,7 @@
+{
+  "id": "faraday",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/faraday"
+  }
+}

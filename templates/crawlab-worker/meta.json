@@ -1,0 +1,7 @@
+{
+  "id": "crawlab-worker",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/crawlab-worker"
+  }
+}

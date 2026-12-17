@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+FALKORDB_PASSWORD = "hash:32"
+AUTH_SECRET = "base64:48"
+ENCRYPTION_KEY = "hash:32"
+

@@ -1,0 +1,7 @@
+{
+  "id": "syncthing",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/syncthing"
+  }
+}

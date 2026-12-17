@@ -1,0 +1,7 @@
+{
+  "id": "statping-ng",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/statping-ng"
+  }
+}

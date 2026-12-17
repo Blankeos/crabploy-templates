@@ -1,0 +1,7 @@
+{
+  "id": "go-whatsapp-web-multidevice",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/go-whatsapp-web-multidevice"
+  }
+}

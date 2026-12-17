@@ -1,0 +1,17 @@
+# i18n-blog: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "i18n-blog"
+image = "ictrun/kuno:latest"
+volumes = [ "kuno-data:/app/data" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[env]
+NEXT_PUBLIC_API_URL = "https://${DOMAIN}/api"
+DB_PATH = "/app/data/blog.db"
+UPLOAD_DIR = "/app/data/uploads"
+GIN_MODE = "release"
+NODE_ENV = "production"
+JWT_SECRET = "${JWT_SECRET}"
+RECOVERY_MODE = "false"
+

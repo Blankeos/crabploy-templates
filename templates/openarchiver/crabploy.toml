@@ -1,0 +1,63 @@
+# openarchiver: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "openarchiver"
+
+[services.open-archiver]
+image = "logiclabshq/open-archiver:v0.6.2"
+depends_on = [ "postgres", "valkey", "meilisearch", "tika" ]
+volumes = [ "oa-data:/var/data/open-archiver" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.open-archiver.env]
+NODE_ENV = "production"
+PORT_BACKEND = "4000"
+PORT_FRONTEND = "3000"
+APP_URL = "https://${DOMAIN}"
+ORIGIN = "https://${DOMAIN}"
+DATABASE_URL = "postgres://admin:${DB_PASSWORD}@postgres:5432/open_archive"
+MEILI_HOST = "http://meilisearch:7700"
+MEILI_MASTER_KEY = "${MEILI_MASTER_KEY}"
+REDIS_HOST = "valkey"
+REDIS_PORT = "6379"
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+STORAGE_TYPE = "local"
+STORAGE_LOCAL_ROOT_PATH = "/var/data/open-archiver"
+BODY_SIZE_LIMIT = "100M"
+JWT_SECRET = "${JWT_SECRET}"
+JWT_EXPIRES_IN = "7d"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+TIKA_URL = "http://tika:9998"
+
+[services.postgres]
+image = "postgres:17-alpine"
+volumes = [ "oa-pgdata:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "open_archive"
+POSTGRES_USER = "admin"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+
+[services.valkey]
+image = "valkey/valkey:8-alpine"
+command = [ "valkey-server", "--requirepass", "${REDIS_PASSWORD}" ]
+volumes = [ "oa-valkey:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.meilisearch]
+image = "getmeili/meilisearch:v1.59.0"
+volumes = [ "oa-meili:/meili_data" ]
+depends_on = [ "postgres", "valkey" ]
+
+[services.meilisearch.env]
+MEILI_MASTER_KEY = "${MEILI_MASTER_KEY}"
+
+[services.tika]
+image = "apache/tika:3.4.0.0-full"
+depends_on = [ "postgres", "valkey" ]
+

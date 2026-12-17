@@ -1,0 +1,32 @@
+# container-monitoring: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "container-monitoring"
+
+[services.cadvisor]
+image = "gcr.io/cadvisor/cadvisor:v0.55.1"
+command = [ "--housekeeping_interval=15s", "--docker_only=true" ]
+volumes = [ "data:/rootfs:ro", "var-run:/var/run:ro", "sys:/sys:ro", "var-lib-docker:/var/lib/docker:ro", "dev-disk:/dev/disk:ro" ]
+
+[services.node-exporter]
+image = "prom/node-exporter:v1.12.1"
+command = [ "--path.rootfs=/host" ]
+volumes = [ "data:/host" ]
+
+[services.prometheus]
+image = "prom/prometheus:v3.15.1"
+command = [ "--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--storage.tsdb.retention.time=30d" ]
+volumes = [ "./files/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "prometheus-data:/prometheus" ]
+
+[services.grafana]
+image = "grafana/grafana:13.2.4"
+depends_on = [ "prometheus" ]
+volumes = [ "grafana-data:/var/lib/grafana", "./files/grafana/datasources.yml:/etc/grafana/provisioning/datasources/prometheus.yml:ro", "./files/grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/provider.yml:ro", "./files/grafana/cluster-overview.json:/etc/grafana/provisioning/dashboards/cluster-overview.json:ro", "./files/grafana/container-detail.json:/etc/grafana/provisioning/dashboards/container-detail.json:ro" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.grafana.env]
+GF_SECURITY_ADMIN_USER = "admin"
+GF_SECURITY_ADMIN_PASSWORD = "${GRAFANA_ADMIN_PASSWORD}"
+GF_USERS_ALLOW_SIGN_UP = "false"
+GF_AUTH_ANONYMOUS_ENABLED = "false"
+

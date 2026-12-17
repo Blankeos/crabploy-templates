@@ -1,0 +1,41 @@
+# paperless-ngx: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "paperless-ngx"
+
+[services.paperless-ngx]
+image = "ghcr.io/paperless-ngx/paperless-ngx:2.20.15"
+depends_on = [ "paperless-ngx-db", "paperless-ngx-broker" ]
+volumes = [ "paperless-data:/usr/src/paperless/data", "paperless-media:/usr/src/paperless/media", "paperless-export:/usr/src/paperless/export", "paperless-consume:/usr/src/paperless/consume" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[services.paperless-ngx.env]
+PAPERLESS_REDIS = "redis://paperless-ngx-broker:6379"
+PAPERLESS_DBHOST = "paperless-ngx-db"
+PAPERLESS_DBNAME = "paperless"
+PAPERLESS_DBUSER = "paperless"
+PAPERLESS_DBPASS = "${POSTGRES_PASSWORD}"
+PAPERLESS_SECRET_KEY = "${PAPERLESS_SECRET_KEY}"
+PAPERLESS_URL = "https://${DOMAIN}"
+PAPERLESS_TIME_ZONE = "UTC"
+PAPERLESS_OCR_LANGUAGE = "eng"
+
+[services.paperless-ngx-db]
+image = "postgres:18-alpine"
+volumes = [ "paperless-db:/var/lib/postgresql" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.paperless-ngx-db.env]
+POSTGRES_DB = "paperless"
+POSTGRES_USER = "paperless"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.paperless-ngx-broker]
+image = "redis:8-alpine"
+volumes = [ "paperless-redis:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

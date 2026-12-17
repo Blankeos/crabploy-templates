@@ -1,0 +1,7 @@
+{
+  "id": "sable",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/sable"
+  }
+}

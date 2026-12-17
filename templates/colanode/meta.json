@@ -1,0 +1,7 @@
+{
+  "id": "colanode",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/colanode"
+  }
+}

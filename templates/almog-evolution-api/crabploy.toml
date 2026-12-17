@@ -1,0 +1,79 @@
+# almog-evolution-api: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "almog-evolution-api"
+
+[services.almog-evolution-api]
+image = "almog-evolution-api-almog-evolution-api"
+depends_on = [ "postgres", "redis" ]
+volumes = [ "instances:/evolution/instances" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.almog-evolution-api.env]
+SERVER_TYPE = "http"
+SERVER_PORT = "8080"
+SERVER_URL = "https://${DOMAIN}"
+SERVER_DISABLE_DOCS = "false"
+SERVER_DISABLE_MANAGER = "false"
+CORS_ORIGIN = "*"
+CORS_METHODS = "GET,POST,PUT,DELETE"
+CORS_CREDENTIALS = "true"
+DATABASE_PROVIDER = "postgresql"
+DATABASE_CONNECTION_URI = "postgresql://evolution:${POSTGRES_PASSWORD}@postgres:5432/evolution_api?schema=evolution_api"
+DATABASE_CONNECTION_CLIENT_NAME = "almog-evolution-api"
+DATABASE_SAVE_DATA_INSTANCE = "true"
+DATABASE_SAVE_DATA_NEW_MESSAGE = "true"
+DATABASE_SAVE_MESSAGE_UPDATE = "true"
+DATABASE_SAVE_DATA_CONTACTS = "true"
+DATABASE_SAVE_DATA_CHATS = "true"
+DATABASE_SAVE_DATA_HISTORIC = "true"
+DATABASE_SAVE_DATA_LABELS = "true"
+DATABASE_SAVE_IS_ON_WHATSAPP = "true"
+DATABASE_SAVE_IS_ON_WHATSAPP_DAYS = "7"
+DATABASE_DELETE_MESSAGE = "false"
+CACHE_REDIS_ENABLED = "true"
+CACHE_REDIS_URI = "redis://redis:6379/6"
+CACHE_REDIS_PREFIX_KEY = "almog-evolution"
+CACHE_REDIS_TTL = "604800"
+CACHE_REDIS_SAVE_INSTANCES = "true"
+CACHE_LOCAL_ENABLED = "true"
+CACHE_LOCAL_TTL = "86400"
+AUTHENTICATION_API_KEY = "${API_KEY}"
+AUTHENTICATION_EXPOSE_IN_FETCH_INSTANCES = "false"
+LANGUAGE = "en"
+CONFIG_SESSION_PHONE_CLIENT = "Evolution API"
+CONFIG_SESSION_PHONE_NAME = "Chrome"
+TELEMETRY_ENABLED = "false"
+LOG_LEVEL = "ERROR,WARN,INFO,LOG"
+LOG_BAILEYS = "error"
+DEL_INSTANCE = "false"
+WEBSOCKET_ENABLED = "true"
+WEBSOCKET_GLOBAL_EVENTS = "true"
+TYPEBOT_ENABLED = "false"
+CHATWOOT_ENABLED = "false"
+OPENAI_ENABLED = "false"
+DIFY_ENABLED = "false"
+N8N_ENABLED = "false"
+EVOAI_ENABLED = "false"
+FLOWISE_ENABLED = "false"
+
+[services.postgres]
+image = "postgres:15-alpine"
+volumes = [ "postgres_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "evolution_api"
+POSTGRES_USER = "evolution"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.redis]
+image = "redis:7-alpine"
+command = [ "redis-server", "--appendonly", "yes" ]
+volumes = [ "redis_data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

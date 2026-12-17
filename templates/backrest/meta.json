@@ -1,0 +1,7 @@
+{
+  "id": "backrest",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/backrest"
+  }
+}

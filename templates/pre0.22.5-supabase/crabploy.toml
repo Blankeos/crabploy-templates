@@ -1,0 +1,247 @@
+# pre0-22-5-supabase: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "pre0-22-5-supabase"
+
+[services.studio]
+image = "supabase/studio:2025.04.21-sha-173cc56"
+depends_on = [ "analytics" ]
+
+[services.studio.env]
+STUDIO_PG_META_URL = "http://meta:8080"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+DEFAULT_ORGANIZATION_NAME = "Default Organization"
+DEFAULT_PROJECT_NAME = "Default Project"
+SUPABASE_URL = "https://${DOMAIN}"
+SUPABASE_PUBLIC_URL = "https://${DOMAIN}"
+SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJhbm9uIiwKICAgICJpc3MiOiAic3VwYWJhc2UtZGVtbyIsCiAgICAiaWF0IjogMTY0MTc2OTIwMCwKICAgICJleHAiOiAxNzk5NTM1NjAwCn0.dc_X5iR_VP_qT0zsiyj_I_OZ2T9FtRU2BBNWN8Bu4GE"
+SUPABASE_SERVICE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJzZXJ2aWNlX3JvbGUiLAogICAgImlzcyI6ICJzdXBhYmFzZS1kZW1vIiwKICAgICJpYXQiOiAxNjQxNzY5MjAwLAogICAgImV4cCI6IDE3OTk1MzU2MDAKfQ.DaYlNEoUrrEn2Ig7tqibS-PHK5vgusbcbo7X36XVt4Q"
+AUTH_JWT_SECRET = "your-super-secret-jwt-token-with-at-least-32-characters-long"
+LOGFLARE_API_KEY = "${LOGFLARE_API_KEY}"
+LOGFLARE_URL = "http://analytics:4000"
+NEXT_PUBLIC_ENABLE_LOGS = "true"
+NEXT_ANALYTICS_BACKEND_PROVIDER = "postgres"
+
+[services.kong]
+image = "kong:2.8.1"
+entrypoint = [ "bash", "-c", "eval \"echo \\\"$$(cat ~/temp.yml)\\\"\" > ~/kong.yml && /docker-entrypoint.sh kong docker-start" ]
+depends_on = [ "analytics" ]
+volumes = [ "./files/volumes/api/kong.yml:/home/kong/temp.yml" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[services.kong.env]
+KONG_DATABASE = "off"
+KONG_DECLARATIVE_CONFIG = "/home/kong/kong.yml"
+KONG_DNS_ORDER = "LAST,A,CNAME"
+KONG_PLUGINS = "request-transformer,cors,key-auth,acl,basic-auth"
+KONG_NGINX_PROXY_PROXY_BUFFER_SIZE = "160k"
+KONG_NGINX_PROXY_PROXY_BUFFERS = "64 160k"
+SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJhbm9uIiwKICAgICJpc3MiOiAic3VwYWJhc2UtZGVtbyIsCiAgICAiaWF0IjogMTY0MTc2OTIwMCwKICAgICJleHAiOiAxNzk5NTM1NjAwCn0.dc_X5iR_VP_qT0zsiyj_I_OZ2T9FtRU2BBNWN8Bu4GE"
+SUPABASE_SERVICE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJzZXJ2aWNlX3JvbGUiLAogICAgImlzcyI6ICJzdXBhYmFzZS1kZW1vIiwKICAgICJpYXQiOiAxNjQxNzY5MjAwLAogICAgImV4cCI6IDE3OTk1MzU2MDAKfQ.DaYlNEoUrrEn2Ig7tqibS-PHK5vgusbcbo7X36XVt4Q"
+DASHBOARD_USERNAME = "supabase"
+DASHBOARD_PASSWORD = "${DASHBOARD_PASSWORD}"
+
+[services.auth]
+image = "supabase/gotrue:v2.171.0"
+depends_on = [ "db", "analytics" ]
+
+[services.auth.env]
+GOTRUE_MAILER_EXTERNAL_HOSTS = "kong,${DOMAIN}"
+GOTRUE_API_HOST = "0.0.0.0"
+GOTRUE_API_PORT = "9999"
+API_EXTERNAL_URL = "https://${DOMAIN}"
+GOTRUE_DB_DRIVER = "postgres"
+GOTRUE_DB_DATABASE_URL = "postgres://supabase_auth_admin:${POSTGRES_PASSWORD}@db:5432/postgres"
+GOTRUE_SITE_URL = "http://localhost:3000"
+GOTRUE_URI_ALLOW_LIST = "https://${DOMAIN}/*,http://localhost:3000/*"
+GOTRUE_DISABLE_SIGNUP = "false"
+GOTRUE_JWT_ADMIN_ROLES = "service_role"
+GOTRUE_JWT_AUD = "authenticated"
+GOTRUE_JWT_DEFAULT_GROUP_NAME = "authenticated"
+GOTRUE_JWT_EXP = "3600"
+GOTRUE_JWT_SECRET = "your-super-secret-jwt-token-with-at-least-32-characters-long"
+GOTRUE_EXTERNAL_EMAIL_ENABLED = "true"
+GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED = "false"
+GOTRUE_MAILER_AUTOCONFIRM = "false"
+GOTRUE_SMTP_ADMIN_EMAIL = "admin@example.com"
+GOTRUE_SMTP_HOST = "supabase-mail"
+GOTRUE_SMTP_PORT = "2500"
+GOTRUE_SMTP_USER = "fake_mail_user"
+GOTRUE_SMTP_PASS = "fake_mail_password"
+GOTRUE_SMTP_SENDER_NAME = "fake_sender"
+GOTRUE_MAILER_URLPATHS_INVITE = "\"/auth/v1/verify\""
+GOTRUE_MAILER_URLPATHS_CONFIRMATION = "\"/auth/v1/verify\""
+GOTRUE_MAILER_URLPATHS_RECOVERY = "\"/auth/v1/verify\""
+GOTRUE_MAILER_URLPATHS_EMAIL_CHANGE = "\"/auth/v1/verify\""
+GOTRUE_EXTERNAL_PHONE_ENABLED = "true"
+GOTRUE_SMS_AUTOCONFIRM = "true"
+
+[services.rest]
+image = "postgrest/postgrest:v12.2.11"
+command = [ "postgrest" ]
+depends_on = [ "db", "analytics" ]
+
+[services.rest.env]
+PGRST_DB_URI = "postgres://authenticator:${POSTGRES_PASSWORD}@db:5432/postgres"
+PGRST_DB_SCHEMAS = "public,storage,graphql_public"
+PGRST_DB_ANON_ROLE = "anon"
+PGRST_JWT_SECRET = "your-super-secret-jwt-token-with-at-least-32-characters-long"
+PGRST_DB_USE_LEGACY_GUCS = "false"
+PGRST_APP_SETTINGS_JWT_SECRET = "your-super-secret-jwt-token-with-at-least-32-characters-long"
+PGRST_APP_SETTINGS_JWT_EXP = "3600"
+
+[services.realtime]
+image = "supabase/realtime:v2.34.47"
+depends_on = [ "db", "analytics" ]
+
+[services.realtime.env]
+PORT = "4000"
+DB_HOST = "db"
+DB_PORT = "5432"
+DB_USER = "supabase_admin"
+DB_PASSWORD = "${POSTGRES_PASSWORD}"
+DB_NAME = "postgres"
+DB_AFTER_CONNECT_QUERY = "SET search_path TO _realtime"
+DB_ENC_KEY = "supabaserealtime"
+API_JWT_SECRET = "your-super-secret-jwt-token-with-at-least-32-characters-long"
+SECRET_KEY_BASE = "UpNVntn3cDxHJpq99YMc1T1AQgQpc8kfYTuRgBiYa15BLrx8etQoXz3gZv1/u2oq"
+ERL_AFLAGS = "-proto_dist inet_tcp"
+DNS_NODES = "''"
+RLIMIT_NOFILE = "10000"
+APP_NAME = "realtime"
+SEED_SELF_HOST = "true"
+RUN_JANITOR = "true"
+
+[services.storage]
+image = "supabase/storage-api:v1.22.7"
+depends_on = [ "db", "rest", "imgproxy" ]
+volumes = [ "volumes-storage:/var/lib/storage" ]
+
+[services.storage.env]
+ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJhbm9uIiwKICAgICJpc3MiOiAic3VwYWJhc2UtZGVtbyIsCiAgICAiaWF0IjogMTY0MTc2OTIwMCwKICAgICJleHAiOiAxNzk5NTM1NjAwCn0.dc_X5iR_VP_qT0zsiyj_I_OZ2T9FtRU2BBNWN8Bu4GE"
+SERVICE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJzZXJ2aWNlX3JvbGUiLAogICAgImlzcyI6ICJzdXBhYmFzZS1kZW1vIiwKICAgICJpYXQiOiAxNjQxNzY5MjAwLAogICAgImV4cCI6IDE3OTk1MzU2MDAKfQ.DaYlNEoUrrEn2Ig7tqibS-PHK5vgusbcbo7X36XVt4Q"
+POSTGREST_URL = "http://rest:3000"
+PGRST_JWT_SECRET = "your-super-secret-jwt-token-with-at-least-32-characters-long"
+DATABASE_URL = "postgres://supabase_storage_admin:${POSTGRES_PASSWORD}@db:5432/postgres"
+FILE_SIZE_LIMIT = "52428800"
+STORAGE_BACKEND = "file"
+FILE_STORAGE_BACKEND_PATH = "/var/lib/storage"
+TENANT_ID = "stub"
+REGION = "stub"
+GLOBAL_S3_BUCKET = "stub"
+ENABLE_IMAGE_TRANSFORMATION = "true"
+IMGPROXY_URL = "http://imgproxy:5001"
+
+[services.imgproxy]
+image = "darthsim/imgproxy:v3.8.0"
+volumes = [ "volumes-storage:/var/lib/storage" ]
+depends_on = [ "db" ]
+
+[services.imgproxy.env]
+IMGPROXY_BIND = ":5001"
+IMGPROXY_LOCAL_FILESYSTEM_ROOT = "/"
+IMGPROXY_USE_ETAG = "true"
+IMGPROXY_ENABLE_WEBP_DETECTION = "true"
+
+[services.meta]
+image = "supabase/postgres-meta:v0.88.9"
+depends_on = [ "db", "analytics" ]
+
+[services.meta.env]
+PG_META_PORT = "8080"
+PG_META_DB_HOST = "db"
+PG_META_DB_PORT = "5432"
+PG_META_DB_NAME = "postgres"
+PG_META_DB_USER = "supabase_admin"
+PG_META_DB_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.functions]
+image = "supabase/edge-runtime:v1.67.4"
+command = [ "start", "--main-service", "/home/deno/functions/main" ]
+depends_on = [ "analytics" ]
+volumes = [ "./files/volumes/functions:/home/deno/functions" ]
+
+[services.functions.env]
+JWT_SECRET = "your-super-secret-jwt-token-with-at-least-32-characters-long"
+SUPABASE_URL = "http://kong:8000"
+SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJhbm9uIiwKICAgICJpc3MiOiAic3VwYWJhc2UtZGVtbyIsCiAgICAiaWF0IjogMTY0MTc2OTIwMCwKICAgICJleHAiOiAxNzk5NTM1NjAwCn0.dc_X5iR_VP_qT0zsiyj_I_OZ2T9FtRU2BBNWN8Bu4GE"
+SUPABASE_SERVICE_ROLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJzZXJ2aWNlX3JvbGUiLAogICAgImlzcyI6ICJzdXBhYmFzZS1kZW1vIiwKICAgICJpYXQiOiAxNjQxNzY5MjAwLAogICAgImV4cCI6IDE3OTk1MzU2MDAKfQ.DaYlNEoUrrEn2Ig7tqibS-PHK5vgusbcbo7X36XVt4Q"
+SUPABASE_DB_URL = "postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/postgres"
+VERIFY_JWT = "false"
+
+[services.analytics]
+image = "supabase/logflare:1.12.0"
+depends_on = [ "db" ]
+port = 4000
+health = "/health"
+
+[services.analytics.env]
+LOGFLARE_NODE_HOST = "127.0.0.1"
+DB_USERNAME = "supabase_admin"
+DB_DATABASE = "_supabase"
+DB_HOSTNAME = "db"
+DB_PORT = "5432"
+DB_PASSWORD = "${POSTGRES_PASSWORD}"
+DB_SCHEMA = "_analytics"
+LOGFLARE_API_KEY = "${LOGFLARE_API_KEY}"
+LOGFLARE_SINGLE_TENANT = "true"
+LOGFLARE_SUPABASE_MODE = "true"
+LOGFLARE_MIN_CLUSTER_SIZE = "1"
+POSTGRES_BACKEND_URL = "postgresql://supabase_admin:${POSTGRES_PASSWORD}@db:5432/_supabase"
+POSTGRES_BACKEND_SCHEMA = "_analytics"
+LOGFLARE_FEATURE_FLAG_OVERRIDE = "multibackend=true"
+
+[services.db]
+image = "supabase/postgres:15.8.1.060"
+command = [ "postgres", "-c", "config_file=/etc/postgresql/postgresql.conf", "-c", "log_min_messages=fatal" ]
+depends_on = [ "vector" ]
+volumes = [ "./files/volumes/db/realtime.sql:/docker-entrypoint-initdb.d/migrations/99-realtime.sql", "./files/volumes/db/webhooks.sql:/docker-entrypoint-initdb.d/init-scripts/98-webhooks.sql", "./files/volumes/db/roles.sql:/docker-entrypoint-initdb.d/init-scripts/99-roles.sql", "./files/volumes/db/jwt.sql:/docker-entrypoint-initdb.d/init-scripts/99-jwt.sql", "volumes-db-data:/var/lib/postgresql/data", "./files/volumes/db/_supabase.sql:/docker-entrypoint-initdb.d/migrations/97-_supabase.sql", "./files/volumes/db/logs.sql:/docker-entrypoint-initdb.d/migrations/99-logs.sql", "./files/volumes/db/pooler.sql:/docker-entrypoint-initdb.d/migrations/99-pooler.sql", "db-config:/etc/postgresql-custom" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_HOST = "/var/run/postgresql"
+PGPORT = "5432"
+POSTGRES_PORT = "5432"
+PGPASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+PGDATABASE = "postgres"
+POSTGRES_DB = "postgres"
+JWT_SECRET = "your-super-secret-jwt-token-with-at-least-32-characters-long"
+JWT_EXP = "3600"
+
+[services.vector]
+image = "timberio/vector:0.28.1-alpine"
+command = [ "--config", "/etc/vector/vector.yml" ]
+volumes = [ "./files/volumes/logs/vector.yml:/etc/vector/vector.yml" ]
+
+[services.vector.env]
+LOGFLARE_API_KEY = "${LOGFLARE_API_KEY}"
+
+[services.supavisor]
+image = "supabase/supavisor:2.5.1"
+command = [ "/bin/sh", "-c", "/app/bin/migrate && /app/bin/supavisor eval \"$$(cat /etc/pooler/pooler.exs)\" && /app/bin/server" ]
+depends_on = [ "db", "analytics" ]
+volumes = [ "./files/volumes/pooler/pooler.exs:/etc/pooler/pooler.exs" ]
+port = 5432
+health = "/api/health"
+
+[services.supavisor.env]
+PORT = "4000"
+POSTGRES_PORT = "5432"
+POSTGRES_DB = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+DATABASE_URL = "ecto://supabase_admin:${POSTGRES_PASSWORD}@db:5432/_supabase"
+CLUSTER_POSTGRES = "true"
+SECRET_KEY_BASE = "UpNVntn3cDxHJpq99YMc1T1AQgQpc8kfYTuRgBiYa15BLrx8etQoXz3gZv1/u2oq"
+VAULT_ENC_KEY = "your-encryption-key-32-chars-min"
+API_JWT_SECRET = "your-super-secret-jwt-token-with-at-least-32-characters-long"
+METRICS_JWT_SECRET = "your-super-secret-jwt-token-with-at-least-32-characters-long"
+REGION = "local"
+ERL_AFLAGS = "-proto_dist inet_tcp"
+POOLER_TENANT_ID = "your-tenant-id"
+POOLER_DEFAULT_POOL_SIZE = "20"
+POOLER_MAX_CLIENT_CONN = "100"
+POOLER_POOL_MODE = "transaction"
+

@@ -1,0 +1,7 @@
+{
+  "id": "domain-locker",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/domain-locker"
+  }
+}

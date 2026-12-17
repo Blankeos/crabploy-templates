@@ -1,0 +1,11 @@
+# dragonfly-db: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "dragonfly-db"
+image = "docker.dragonflydb.io/dragonflydb/dragonfly"
+volumes = [ "dragonflydata:/data" ]
+domain = "${DOMAIN}"
+port = 6379
+health = "tcp"
+
+[env]
+DFLY_requirepass = "${DB_PASSWORD}"
+

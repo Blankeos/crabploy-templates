@@ -1,0 +1,7 @@
+{
+  "id": "phpmyadmin",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/phpmyadmin"
+  }
+}

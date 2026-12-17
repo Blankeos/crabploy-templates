@@ -1,0 +1,7 @@
+{
+  "id": "openspeedtest",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openspeedtest"
+  }
+}

@@ -1,0 +1,14 @@
+# transmission: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "transmission"
+image = "linuxserver/transmission:4.0.6"
+volumes = [ "config:/config", "downloads:/downloads", "watch:/watch" ]
+domain = "${DOMAIN}"
+port = 9091
+health = "tcp"
+
+[env]
+PUID = "1000"
+PGID = "1000"
+TZ = "Africa/Cairo"
+PASS = "${TRANSMISSION_PASSWORD}"
+

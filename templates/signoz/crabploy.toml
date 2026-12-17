@@ -1,0 +1,72 @@
+# signoz: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "signoz"
+
+[services.init-clickhouse]
+image = "clickhouse/clickhouse-server:25.5.6"
+command = [ "bash", "-c", "version=\"v0.0.1\"\nnode_os=$$(uname -s | tr '[:upper:]' '[:lower:]')\nnode_arch=$$(uname -m | sed s/aarch64/arm64/ | sed s/x86_64/amd64/)\necho \"Fetching histogram-binary for $${node_os}/$${node_arch}\"\ncd /tmp\nwget -O histogram-quantile.tar.gz \"https://github.com/SigNoz/signoz/releases/download/histogram-quantile%2F$${version}/histogram-quantile_$${node_os}_$${node_arch}.tar.gz\"\ntar -xvzf histogram-quantile.tar.gz\nmv histogram-quantile /var/lib/clickhouse/user_scripts/histogramQuantile\n" ]
+volumes = [ "./files/clickhouse/user_scripts:/var/lib/clickhouse/user_scripts/" ]
+port = 8123
+kind = "database"
+health = "tcp"
+
+[services.zookeeper-1]
+image = "signoz/zookeeper:3.7.1"
+volumes = [ "zookeeper-1:/bitnami/zookeeper" ]
+depends_on = [ "init-clickhouse" ]
+
+[services.zookeeper-1.env]
+ZOO_SERVER_ID = "1"
+ALLOW_ANONYMOUS_LOGIN = "yes"
+ZOO_AUTOPURGE_INTERVAL = "1"
+ZOO_ENABLE_PROMETHEUS_METRICS = "yes"
+ZOO_PROMETHEUS_METRICS_PORT_NUMBER = "9141"
+
+[services.clickhouse]
+image = "clickhouse/clickhouse-server:25.5.6"
+depends_on = [ "init-clickhouse", "zookeeper-1" ]
+volumes = [ "./files/clickhouse/config.xml:/etc/clickhouse-server/config.xml", "./files/clickhouse/user_scripts:/var/lib/clickhouse/user_scripts/", "./files/clickhouse/cluster.xml:/etc/clickhouse-server/config.d/cluster.xml", "./files/clickhouse/docker_related_config.xml:/etc/clickhouse-server/config.d/docker_related_config.xml", "clickhouse:/var/lib/clickhouse/" ]
+port = 8123
+kind = "database"
+health = "tcp"
+
+[services.clickhouse.env]
+CLICKHOUSE_SKIP_USER_SETUP = "1"
+
+[services.signoz]
+image = "signoz/signoz:v0.97.1"
+command = [ "--config=/root/config/prometheus.yml" ]
+depends_on = [ "clickhouse", "schema-migrator-sync" ]
+volumes = [ "./files/signoz/prometheus.yml:/root/config/prometheus.yml", "sqlite:/var/lib/signoz/" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.signoz.env]
+SIGNOZ_ALERTMANAGER_PROVIDER = "signoz"
+SIGNOZ_TELEMETRYSTORE_CLICKHOUSE_DSN = "tcp://clickhouse:9000"
+SIGNOZ_SQLSTORE_SQLITE_PATH = "/var/lib/signoz/signoz.db"
+STORAGE = "clickhouse"
+TELEMETRY_ENABLED = "true"
+DEPLOYMENT_TYPE = "docker-standalone-amd"
+DOT_METRICS_ENABLED = "true"
+SIGNOZ_JWT_SECRET = "${JWT_SECRET}"
+
+[services.otel-collector]
+image = "signoz/signoz-otel-collector:v0.129.7"
+command = [ "--config=/etc/otel-collector-config.yaml" ]
+depends_on = [ "signoz" ]
+volumes = [ "./files/collector/otel-collector-config.yaml:/etc/otel-collector-config.yaml" ]
+domain = "${OTEL_DOMAIN}"
+port = 4318
+health = "tcp"
+
+[services.schema-migrator-sync]
+image = "signoz/signoz-schema-migrator:v0.129.7"
+command = [ "sync", "--dsn=tcp://clickhouse:9000", "--up=" ]
+depends_on = [ "clickhouse" ]
+
+[services.schema-migrator-async]
+image = "signoz/signoz-schema-migrator:v0.129.7"
+command = [ "async", "--dsn=tcp://clickhouse:9000", "--up=" ]
+depends_on = [ "clickhouse", "schema-migrator-sync" ]
+

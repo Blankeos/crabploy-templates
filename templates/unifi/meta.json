@@ -1,0 +1,7 @@
+{
+  "id": "unifi",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/unifi"
+  }
+}

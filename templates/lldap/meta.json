@@ -1,0 +1,7 @@
+{
+  "id": "lldap",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/lldap"
+  }
+}

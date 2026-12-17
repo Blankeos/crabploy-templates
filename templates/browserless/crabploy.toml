@@ -1,0 +1,10 @@
+# browserless: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "browserless"
+image = "ghcr.io/browserless/chromium:latest"
+domain = "${DOMAIN}"
+port = 3000
+health = "/docs"
+
+[env]
+TOKEN = "${BROWSERLESS_TOKEN}"
+

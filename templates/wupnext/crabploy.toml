@@ -1,0 +1,41 @@
+# wupnext: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "wupnext"
+
+[services.wupnext]
+image = "docker.io/javierlnmn/wupnext:0.3.0"
+volumes = [ "wupnext-db:/app/db" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[services.wupnext.env]
+SECRET_KEY = "${SECRET_KEY}"
+DEBUG = "False"
+ALLOWED_HOSTS = "${DOMAIN}"
+CSRF_TRUSTED_ORIGINS = "https://${DOMAIN}"
+SITE_URL = "https://${DOMAIN}"
+MCP_BASE_URL = "https://${DOMAIN}"
+EMAIL_BACKEND = "anymail.backends.resend.EmailBackend"
+DEFAULT_FROM_EMAIL = "wupnext <onboarding@resend.dev>"
+DJANGO_SUPERUSER_USERNAME = "admin"
+DJANGO_SUPERUSER_EMAIL = "admin@${DOMAIN}"
+DJANGO_SUPERUSER_PASSWORD = "${ADMIN_PASSWORD}"
+
+[services.wupnext-worker]
+image = "docker.io/javierlnmn/wupnext:latest"
+command = [ "python", "manage.py", "qcluster" ]
+depends_on = [ "wupnext" ]
+volumes = [ "wupnext-db:/app/db" ]
+
+[services.wupnext-worker.env]
+SECRET_KEY = "${SECRET_KEY}"
+DEBUG = "False"
+ALLOWED_HOSTS = "${DOMAIN}"
+CSRF_TRUSTED_ORIGINS = "https://${DOMAIN}"
+SITE_URL = "https://${DOMAIN}"
+EMAIL_BACKEND = "anymail.backends.resend.EmailBackend"
+DEFAULT_FROM_EMAIL = "wupnext <onboarding@resend.dev>"
+Q_WORKERS = "2"
+Q_TIMEOUT = "60"
+Q_RETRY = "120"
+

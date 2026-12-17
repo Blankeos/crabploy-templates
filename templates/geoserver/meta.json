@@ -1,0 +1,7 @@
+{
+  "id": "geoserver",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/geoserver"
+  }
+}

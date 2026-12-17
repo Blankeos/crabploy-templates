@@ -1,0 +1,7 @@
+{
+  "id": "web-check",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/web-check"
+  }
+}

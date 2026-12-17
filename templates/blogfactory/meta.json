@@ -1,0 +1,7 @@
+{
+  "id": "blogfactory",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/blogfactory"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "registry",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/registry"
+  }
+}

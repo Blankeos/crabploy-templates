@@ -1,0 +1,8 @@
+# ampache: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "ampache"
+image = "ampache/ampache:latest"
+volumes = [ "config:/var/www/config", "log:/var/log/ampache", "mysql:/var/lib/mysql", "path-to-your-media:/media" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+

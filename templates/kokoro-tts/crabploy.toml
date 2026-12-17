@@ -1,0 +1,14 @@
+# kokoro-tts: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "kokoro-tts"
+image = "kokoro-tts-kokoro-tts"
+volumes = [ "kokoro-models:/app/models" ]
+domain = "${DOMAIN}"
+port = 8880
+health = "/health"
+
+[env]
+MODEL_PATH = "/app/models"
+DEVICE = "cpu"
+HOST = "0.0.0.0"
+PORT = "8880"
+

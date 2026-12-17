@@ -1,0 +1,12 @@
+# trackhop: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "trackhop"
+image = "ghcr.io/xlollx/trackhop:2.1.2"
+volumes = [ "trackhop-data:/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+SONGPORT_URL = "https://${DOMAIN}"
+SONGPORT_PASSWORD = "${PASSWORD}"
+

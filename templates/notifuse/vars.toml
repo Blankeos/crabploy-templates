@@ -1,0 +1,7 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+SECRET_KEY = "base64:64"
+

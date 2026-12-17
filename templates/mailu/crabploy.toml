@@ -1,0 +1,211 @@
+# mailu: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mailu"
+
+[services.front]
+image = "ghcr.io/mailu/nginx:2024.06"
+depends_on = [ "admin" ]
+volumes = [ "mailu-certs:/certs" ]
+domain = "${DOMAIN}"
+port = 80
+health = "/health"
+
+[services.front.env]
+SECRET_KEY = "${SECRET_KEY}"
+DOMAIN = "${DOMAIN}"
+HOSTNAMES = "${DOMAIN}"
+POSTMASTER = "admin"
+TLS_FLAVOR = "mail-letsencrypt"
+SUBNET = "172.16.0.0/12"
+ADMIN = "true"
+WEBMAIL = "roundcube"
+API = "false"
+WEBDAV = "none"
+ANTIVIRUS = "none"
+SCAN_MACROS = "false"
+PORTS = "25,80,443,465,587,993,4190"
+MESSAGE_SIZE_LIMIT = "50000000"
+FULL_TEXT_SEARCH = "en"
+WEBROOT_REDIRECT = "/webmail"
+WEB_ADMIN = "/admin"
+WEB_WEBMAIL = "/webmail"
+SITENAME = "Mailu"
+WEBSITE = "https://mailu.io"
+REAL_IP_FROM = "172.16.0.0/12"
+REAL_IP_HEADER = "X-Forwarded-For"
+INITIAL_ADMIN_ACCOUNT = "admin"
+INITIAL_ADMIN_DOMAIN = "${DOMAIN}"
+INITIAL_ADMIN_PW = "${ADMIN_PASSWORD}"
+INITIAL_ADMIN_MODE = "ifmissing"
+
+[services.admin]
+image = "ghcr.io/mailu/admin:2024.06"
+depends_on = [ "redis" ]
+volumes = [ "mailu-data:/data", "mailu-dkim:/dkim" ]
+
+[services.admin.env]
+SECRET_KEY = "${SECRET_KEY}"
+DOMAIN = "${DOMAIN}"
+HOSTNAMES = "${DOMAIN}"
+POSTMASTER = "admin"
+TLS_FLAVOR = "mail-letsencrypt"
+SUBNET = "172.16.0.0/12"
+ADMIN = "true"
+WEBMAIL = "roundcube"
+API = "false"
+WEBDAV = "none"
+ANTIVIRUS = "none"
+SCAN_MACROS = "false"
+PORTS = "25,80,443,465,587,993,4190"
+MESSAGE_SIZE_LIMIT = "50000000"
+FULL_TEXT_SEARCH = "en"
+WEBROOT_REDIRECT = "/webmail"
+WEB_ADMIN = "/admin"
+WEB_WEBMAIL = "/webmail"
+SITENAME = "Mailu"
+WEBSITE = "https://mailu.io"
+REAL_IP_FROM = "172.16.0.0/12"
+REAL_IP_HEADER = "X-Forwarded-For"
+INITIAL_ADMIN_ACCOUNT = "admin"
+INITIAL_ADMIN_DOMAIN = "${DOMAIN}"
+INITIAL_ADMIN_PW = "${ADMIN_PASSWORD}"
+INITIAL_ADMIN_MODE = "ifmissing"
+
+[services.imap]
+image = "ghcr.io/mailu/dovecot:2024.06"
+depends_on = [ "front" ]
+volumes = [ "mailu-mail:/mail" ]
+
+[services.imap.env]
+SECRET_KEY = "${SECRET_KEY}"
+DOMAIN = "${DOMAIN}"
+HOSTNAMES = "${DOMAIN}"
+POSTMASTER = "admin"
+TLS_FLAVOR = "mail-letsencrypt"
+SUBNET = "172.16.0.0/12"
+ADMIN = "true"
+WEBMAIL = "roundcube"
+API = "false"
+WEBDAV = "none"
+ANTIVIRUS = "none"
+SCAN_MACROS = "false"
+PORTS = "25,80,443,465,587,993,4190"
+MESSAGE_SIZE_LIMIT = "50000000"
+FULL_TEXT_SEARCH = "en"
+WEBROOT_REDIRECT = "/webmail"
+WEB_ADMIN = "/admin"
+WEB_WEBMAIL = "/webmail"
+SITENAME = "Mailu"
+WEBSITE = "https://mailu.io"
+REAL_IP_FROM = "172.16.0.0/12"
+REAL_IP_HEADER = "X-Forwarded-For"
+INITIAL_ADMIN_ACCOUNT = "admin"
+INITIAL_ADMIN_DOMAIN = "${DOMAIN}"
+INITIAL_ADMIN_PW = "${ADMIN_PASSWORD}"
+INITIAL_ADMIN_MODE = "ifmissing"
+
+[services.smtp]
+image = "ghcr.io/mailu/postfix:2024.06"
+depends_on = [ "front" ]
+volumes = [ "mailu-mailqueue:/queue" ]
+
+[services.smtp.env]
+SECRET_KEY = "${SECRET_KEY}"
+DOMAIN = "${DOMAIN}"
+HOSTNAMES = "${DOMAIN}"
+POSTMASTER = "admin"
+TLS_FLAVOR = "mail-letsencrypt"
+SUBNET = "172.16.0.0/12"
+ADMIN = "true"
+WEBMAIL = "roundcube"
+API = "false"
+WEBDAV = "none"
+ANTIVIRUS = "none"
+SCAN_MACROS = "false"
+PORTS = "25,80,443,465,587,993,4190"
+MESSAGE_SIZE_LIMIT = "50000000"
+FULL_TEXT_SEARCH = "en"
+WEBROOT_REDIRECT = "/webmail"
+WEB_ADMIN = "/admin"
+WEB_WEBMAIL = "/webmail"
+SITENAME = "Mailu"
+WEBSITE = "https://mailu.io"
+REAL_IP_FROM = "172.16.0.0/12"
+REAL_IP_HEADER = "X-Forwarded-For"
+INITIAL_ADMIN_ACCOUNT = "admin"
+INITIAL_ADMIN_DOMAIN = "${DOMAIN}"
+INITIAL_ADMIN_PW = "${ADMIN_PASSWORD}"
+INITIAL_ADMIN_MODE = "ifmissing"
+
+[services.antispam]
+image = "ghcr.io/mailu/rspamd:2024.06"
+depends_on = [ "front", "redis" ]
+volumes = [ "mailu-filter:/var/lib/rspamd" ]
+
+[services.antispam.env]
+SECRET_KEY = "${SECRET_KEY}"
+DOMAIN = "${DOMAIN}"
+HOSTNAMES = "${DOMAIN}"
+POSTMASTER = "admin"
+TLS_FLAVOR = "mail-letsencrypt"
+SUBNET = "172.16.0.0/12"
+ADMIN = "true"
+WEBMAIL = "roundcube"
+API = "false"
+WEBDAV = "none"
+ANTIVIRUS = "none"
+SCAN_MACROS = "false"
+PORTS = "25,80,443,465,587,993,4190"
+MESSAGE_SIZE_LIMIT = "50000000"
+FULL_TEXT_SEARCH = "en"
+WEBROOT_REDIRECT = "/webmail"
+WEB_ADMIN = "/admin"
+WEB_WEBMAIL = "/webmail"
+SITENAME = "Mailu"
+WEBSITE = "https://mailu.io"
+REAL_IP_FROM = "172.16.0.0/12"
+REAL_IP_HEADER = "X-Forwarded-For"
+INITIAL_ADMIN_ACCOUNT = "admin"
+INITIAL_ADMIN_DOMAIN = "${DOMAIN}"
+INITIAL_ADMIN_PW = "${ADMIN_PASSWORD}"
+INITIAL_ADMIN_MODE = "ifmissing"
+
+[services.webmail]
+image = "ghcr.io/mailu/webmail:2024.06"
+depends_on = [ "front", "imap" ]
+volumes = [ "mailu-webmail:/data" ]
+
+[services.webmail.env]
+SECRET_KEY = "${SECRET_KEY}"
+DOMAIN = "${DOMAIN}"
+HOSTNAMES = "${DOMAIN}"
+POSTMASTER = "admin"
+TLS_FLAVOR = "mail-letsencrypt"
+SUBNET = "172.16.0.0/12"
+ADMIN = "true"
+WEBMAIL = "roundcube"
+API = "false"
+WEBDAV = "none"
+ANTIVIRUS = "none"
+SCAN_MACROS = "false"
+PORTS = "25,80,443,465,587,993,4190"
+MESSAGE_SIZE_LIMIT = "50000000"
+FULL_TEXT_SEARCH = "en"
+WEBROOT_REDIRECT = "/webmail"
+WEB_ADMIN = "/admin"
+WEB_WEBMAIL = "/webmail"
+SITENAME = "Mailu"
+WEBSITE = "https://mailu.io"
+REAL_IP_FROM = "172.16.0.0/12"
+REAL_IP_HEADER = "X-Forwarded-For"
+INITIAL_ADMIN_ACCOUNT = "admin"
+INITIAL_ADMIN_DOMAIN = "${DOMAIN}"
+INITIAL_ADMIN_PW = "${ADMIN_PASSWORD}"
+INITIAL_ADMIN_MODE = "ifmissing"
+
+[services.redis]
+image = "redis:alpine"
+volumes = [ "mailu-redis:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

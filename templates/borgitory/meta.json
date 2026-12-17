@@ -1,0 +1,7 @@
+{
+  "id": "borgitory",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/borgitory"
+  }
+}

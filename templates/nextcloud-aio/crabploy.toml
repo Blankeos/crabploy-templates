@@ -1,0 +1,48 @@
+# nextcloud-aio: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "nextcloud-aio"
+
+[services.nextcloud]
+image = "nextcloud:33.0.6"
+depends_on = [ "nextcloud_db", "nextcloud_redis" ]
+volumes = [ "nextcloud_data:/var/www/html", "./files/fix-nextcloud.sh:/usr/local/bin/fix-nextcloud.sh:ro" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.nextcloud.env]
+MYSQL_HOST = "nextcloud_db"
+MYSQL_DATABASE = "nextcloud"
+MYSQL_USER = "nextcloud"
+MYSQL_PASSWORD = "${DB_PASSWORD}"
+
+[services.nextcloud_cron]
+image = "nextcloud:33.0.6"
+entrypoint = [ "/cron.sh" ]
+depends_on = [ "nextcloud_db", "nextcloud_redis" ]
+volumes = [ "nextcloud_data:/var/www/html" ]
+
+[services.nextcloud_cron.env]
+MYSQL_HOST = "nextcloud_db"
+MYSQL_DATABASE = "nextcloud"
+MYSQL_USER = "nextcloud"
+MYSQL_PASSWORD = "${DB_PASSWORD}"
+
+[services.nextcloud_db]
+image = "mariadb:10.11"
+volumes = [ "nextcloud_db_data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.nextcloud_db.env]
+MYSQL_ROOT_PASSWORD = "${DB_ROOT_PASSWORD}"
+MYSQL_DATABASE = "nextcloud"
+MYSQL_USER = "nextcloud"
+MYSQL_PASSWORD = "${DB_PASSWORD}"
+
+[services.nextcloud_redis]
+image = "redis:alpine"
+port = 6379
+kind = "database"
+health = "tcp"
+

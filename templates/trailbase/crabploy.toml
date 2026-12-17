@@ -1,0 +1,8 @@
+# trailbase: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "trailbase"
+image = "trailbase/trailbase:latest"
+volumes = [ "trailbase-data:/app/traildepot" ]
+domain = "${DOMAIN}"
+port = 4000
+health = "/api/healthcheck"
+

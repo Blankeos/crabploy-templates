@@ -1,0 +1,11 @@
+# gitlab-ce: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "gitlab-ce"
+image = "gitlab/gitlab-ce:19.1.2-ce.0"
+volumes = [ "gitlab_config:/etc/gitlab", "gitlab_logs:/var/log/gitlab", "gitlab_data:/var/opt/gitlab" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[env]
+GITLAB_OMNIBUS_CONFIG = "external_url 'https://${DOMAIN}'\nnginx['listen_port'] = 80\nnginx['listen_https'] = false\ngitlab_rails['initial_root_password'] = '${GITLAB_ROOT_PASSWORD}'\ngitlab_rails['gitlab_email_enabled'] = false\npuma['worker_processes'] = 0\nsidekiq['concurrency'] = 10\nprometheus_monitoring['enable'] = false\n"
+

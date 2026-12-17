@@ -1,0 +1,12 @@
+# agent-zero: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "agent-zero"
+image = "agent0ai/agent-zero:v1.9"
+volumes = [ "agent-zero-data:/a0/usr" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[env]
+AUTH_LOGIN = "admin"
+AUTH_PASSWORD = "${AUTH_PASSWORD}"
+

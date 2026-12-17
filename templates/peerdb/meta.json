@@ -1,0 +1,7 @@
+{
+  "id": "peerdb",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/peerdb"
+  }
+}

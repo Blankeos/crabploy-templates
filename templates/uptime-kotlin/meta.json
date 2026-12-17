@@ -1,0 +1,7 @@
+{
+  "id": "uptime-kotlin",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/uptime-kotlin"
+  }
+}

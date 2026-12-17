@@ -1,0 +1,12 @@
+# mumble: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mumble"
+image = "mumblevoip/mumble-server:latest"
+volumes = [ "mumble-data:/data" ]
+port = 64738
+health = "tcp"
+
+[env]
+MUMBLE_SUPERUSER_PASSWORD = "${SUPERUSER_PASSWORD}"
+MUMBLE_CONFIG_WELCOMETEXT = "Welcome to Mumble Server! Low-latency voice chat."
+MUMBLE_CONFIG_USERS = "50"
+

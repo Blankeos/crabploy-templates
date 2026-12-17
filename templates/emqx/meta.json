@@ -1,0 +1,7 @@
+{
+  "id": "emqx",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/emqx"
+  }
+}

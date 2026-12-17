@@ -1,0 +1,33 @@
+# yourls: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "yourls"
+
+[services.yourls-app]
+image = "yourls:1.9.2"
+depends_on = [ "yourls-mysql" ]
+volumes = [ "yourls-data:/var/www/html" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.yourls-app.env]
+YOURLS_SITE = "https://${DOMAIN}"
+YOURLS_USER = "admin"
+YOURLS_PASS = "${ADMIN_PASSWORD}"
+YOURLS_DB_HOST = "yourls-mysql"
+YOURLS_DB_USER = "yourls"
+YOURLS_DB_PASS = "${MYSQL_PASSWORD}"
+YOURLS_DB_NAME = "yourls"
+
+[services.yourls-mysql]
+image = "mysql:5.7"
+volumes = [ "yourls-mysql-data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.yourls-mysql.env]
+MYSQL_ROOT_PASSWORD = "${MYSQL_ROOT_PASSWORD}"
+MYSQL_DATABASE = "yourls"
+MYSQL_USER = "yourls"
+MYSQL_PASSWORD = "${MYSQL_PASSWORD}"
+

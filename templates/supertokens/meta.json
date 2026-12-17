@@ -1,0 +1,7 @@
+{
+  "id": "supertokens",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/supertokens"
+  }
+}

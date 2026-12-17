@@ -4,5 +4,6 @@ required = true
 
 [generate]
 DIRECTUS_SECRET = "base64:64"
-DATABASE_PASSWORD = "password"
+DB_PASSWORD = "password:32"
+ADMIN_PASSWORD = "password:24"
 

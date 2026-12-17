@@ -1,0 +1,17 @@
+# obscreen: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "obscreen"
+image = "obscreen/obscreen:v2026.12.13"
+volumes = [ "obscreen-data:/app/data", "obscreen-license:/app/license" ]
+domain = "${DOMAIN}"
+port = 5000
+health = "/"
+
+[env]
+PORT = "5000"
+NO_ZEROCONF = "true"
+BEHIND_REVERSE_PROXY = "true"
+SECRET_KEY = "${SECRET_KEY}"
+FROZEN_VAR_EXTERNAL_URL = "https://${DOMAIN}"
+MALLOC_MMAP_THRESHOLD_ = "1048576"
+MALLOC_TRIM_THRESHOLD_ = "1048576"
+

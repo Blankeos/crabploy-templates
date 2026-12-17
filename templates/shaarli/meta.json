@@ -1,0 +1,7 @@
+{
+  "id": "shaarli",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/shaarli"
+  }
+}

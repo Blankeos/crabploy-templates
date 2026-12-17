@@ -1,0 +1,8 @@
+# dashy: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "dashy"
+image = "lissy93/dashy:latest"
+volumes = [ "dashy-config:/app/user-data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+

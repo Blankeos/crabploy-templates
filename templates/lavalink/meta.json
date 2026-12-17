@@ -1,0 +1,7 @@
+{
+  "id": "lavalink",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/lavalink"
+  }
+}

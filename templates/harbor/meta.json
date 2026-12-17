@@ -1,0 +1,7 @@
+{
+  "id": "harbor",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/harbor"
+  }
+}

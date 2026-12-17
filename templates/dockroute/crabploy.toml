@@ -1,0 +1,9 @@
+# dockroute: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "dockroute"
+image = "ghcr.io/dockroute/dockroute:0.2.0"
+
+[env]
+DOCKROUTE_PROVIDER = "log"
+DOCKROUTE_OWNER_ID = "default"
+DOCKROUTE_POLICY = "sync"
+

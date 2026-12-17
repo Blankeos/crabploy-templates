@@ -1,0 +1,7 @@
+{
+  "id": "kortix",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/kortix"
+  }
+}

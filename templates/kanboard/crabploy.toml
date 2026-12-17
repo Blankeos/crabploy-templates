@@ -1,0 +1,11 @@
+# kanboard: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "kanboard"
+image = "kanboard/kanboard:v1.2.58"
+volumes = [ "data:/var/www/app/data", "plugins:/var/www/app/plugins" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[env]
+TZ = "UTC"
+

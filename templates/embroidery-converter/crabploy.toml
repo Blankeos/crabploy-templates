@@ -1,0 +1,10 @@
+# embroidery-converter: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "embroidery-converter"
+image = "mavenwright/embroidery-converter:1.0.0"
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+SHOW_CREDIT = "true"
+

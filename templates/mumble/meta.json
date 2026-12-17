@@ -1,0 +1,7 @@
+{
+  "id": "mumble",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/mumble"
+  }
+}

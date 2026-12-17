@@ -1,0 +1,14 @@
+# traggo: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "traggo"
+image = "traggo/server:0.8.3"
+volumes = [ "traggo-data:/data" ]
+domain = "${DOMAIN}"
+port = 3030
+health = "tcp"
+
+[env]
+TRAGGO_DATABASE_DIALECT = "sqlite3"
+TRAGGO_DATABASE_CONNECTION = "/data/traggo.db"
+TRAGGO_DEFAULT_USER_NAME = "admin"
+TRAGGO_DEFAULT_USER_PASS = "${ADMIN_PASSWORD}"
+

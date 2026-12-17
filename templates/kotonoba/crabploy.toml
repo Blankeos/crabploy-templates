@@ -1,0 +1,16 @@
+# kotonoba: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "kotonoba"
+image = "ghcr.io/trixtylab/kotonoba:1.0.19"
+volumes = [ "blog_data:/app/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+NODE_ENV = "production"
+DB_PATH = "/app/data/kotonoba.db"
+UPLOAD_DIR = "/app/data/uploads"
+JWT_SECRET = "${JWT_SECRET}"
+SITE_URL = "https://${DOMAIN}"
+ADMIN_DOMAIN = "${DOMAIN}"
+

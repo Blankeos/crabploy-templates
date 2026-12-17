@@ -1,0 +1,14 @@
+# wakapi: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "wakapi"
+image = "ghcr.io/muety/wakapi:latest"
+volumes = [ "wakapi-data:/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+WAKAPI_PASSWORD_SALT = "${PASSWORD_SALT}"
+WAKAPI_DB_TYPE = "sqlite3"
+WAKAPI_DB_NAME = "/data/wakapi.db"
+WAKAPI_LISTEN_IPV4 = "0.0.0.0"
+

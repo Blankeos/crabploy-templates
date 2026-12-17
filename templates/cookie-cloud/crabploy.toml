@@ -1,0 +1,8 @@
+# cookie-cloud: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "cookie-cloud"
+image = "easychen/cookiecloud:latest"
+volumes = [ "cookiecloud-data:/data/api/data" ]
+domain = "${DOMAIN}"
+port = 8088
+health = "/"
+

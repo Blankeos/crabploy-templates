@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+INSTALLATION_PASSWORD = "hash:32"
+REGISTRATION_SIGNING = "hash:64"
+DB_PASSWORD = "hash:64"
+

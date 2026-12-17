@@ -1,0 +1,7 @@
+{
+  "id": "openfamily",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openfamily"
+  }
+}

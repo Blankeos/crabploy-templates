@@ -1,0 +1,7 @@
+{
+  "id": "shopnex",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/shopnex"
+  }
+}

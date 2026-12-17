@@ -1,0 +1,17 @@
+# trmnl-larapaper: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "trmnl-larapaper"
+image = "ghcr.io/usetrmnl/larapaper:0.46.0"
+volumes = [ "trmnl-database:/var/www/html/database/storage", "trmnl-storage:/var/www/html/storage/app/public/images/generated" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+APP_URL = "${DOMAIN}"
+PHP_OPCACHE_ENABLE = "1"
+DEPLOY_VARIANT = "\"dokploy\""
+DB_DATABASE = "database/storage/database.sqlite"
+APP_TIMEZONE = "UTC"
+REGISTRATION_ENABLED = "1"
+FORCE_HTTPS = "0"
+

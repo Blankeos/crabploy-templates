@@ -1,0 +1,8 @@
+# openresty-manager: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "openresty-manager"
+image = "uusec/openresty-manager:latest"
+volumes = [ "etc-localtime:/etc/localtime:ro", "etc-resolv-conf:/etc/resolv.conf:ro", "om_acme:/opt/om/acme", "om_data:/opt/om/data", "om_conf:/opt/om/nginx/conf" ]
+domain = "${DOMAIN}"
+port = 34567
+health = "tcp"
+

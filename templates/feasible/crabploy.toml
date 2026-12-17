@@ -1,0 +1,38 @@
+# feasible: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "feasible"
+
+[services.feasible]
+image = "ghcr.io/feasible-analytics/feasible:0.0.79"
+depends_on = [ "migrate" ]
+volumes = [ "feasible-data:/data" ]
+domain = "${DOMAIN}"
+port = 19301
+health = "tcp"
+
+[services.feasible.env]
+FEASIBLE_APP_BASE_URL = "https://${DOMAIN}"
+FEASIBLE_INGEST_SALT = "${INGEST_SALT}"
+FEASIBLE_INGEST_TRUSTED_PROXIES = "10.0.0.0/8,172.16.0.0/12"
+FEASIBLE_OPERATOR_EMAIL = "admin@${DOMAIN}"
+
+[services.migrate]
+image = "ghcr.io/feasible-analytics/feasible:0.0.79"
+command = [ "db", "migrate" ]
+volumes = [ "feasible-data:/data" ]
+
+[services.migrate.env]
+FEASIBLE_APP_BASE_URL = "https://${DOMAIN}"
+FEASIBLE_INGEST_SALT = "${INGEST_SALT}"
+FEASIBLE_OPERATOR_EMAIL = "admin@${DOMAIN}"
+
+[services.account]
+image = "ghcr.io/feasible-analytics/feasible:0.0.79"
+command = [ "account", "create", "--email", "admin@${DOMAIN}", "--name", "Owner" ]
+depends_on = [ "migrate" ]
+volumes = [ "feasible-data:/data" ]
+
+[services.account.env]
+FEASIBLE_APP_BASE_URL = "https://${DOMAIN}"
+FEASIBLE_INGEST_SALT = "${INGEST_SALT}"
+FEASIBLE_OPERATOR_EMAIL = "admin@${DOMAIN}"
+

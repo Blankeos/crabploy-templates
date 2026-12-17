@@ -1,0 +1,7 @@
+{
+  "id": "it-tools",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/it-tools"
+  }
+}

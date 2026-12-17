@@ -1,0 +1,20 @@
+# ollama-chat-tone: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "ollama-chat-tone"
+image = "billnice250/chattone:latest"
+volumes = [ "ollama-chat-tone-data:/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+APP_NAME = "Ollama Chat Tone"
+ADDR = ":8080"
+SESSION_SECRET = "change-me......32charsOrMore"
+DB_PATH = "/data/app.db"
+OLLAMA_URL = "http://your-ollama-host:11434"
+OLLAMA_TIMEOUT = "5"
+DEFAULT_MODEL = "llama3.2"
+OPEN_BROWSER = "false"
+BASIC_AUTH_USER = "admin"
+BASIC_AUTH_PASSWORD = "change-me"
+

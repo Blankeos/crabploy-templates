@@ -1,0 +1,34 @@
+# libredesk: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "libredesk"
+
+[services.libredesk]
+image = "libredesk/libredesk:latest"
+command = [ "sh", "-c", "./libredesk --install --idempotent-install --yes --config /libredesk/config.toml && ./libredesk --upgrade --yes --config /libredesk/config.toml && ./libredesk --config /libredesk/config.toml" ]
+depends_on = [ "db", "redis" ]
+volumes = [ "uploads:/libredesk/uploads", "./files/config.toml:/libredesk/config.toml" ]
+domain = "${DOMAIN}"
+port = 9000
+health = "tcp"
+
+[services.libredesk.env]
+LIBREDESK_SYSTEM_USER_PASSWORD = "${LIBREDESK_SYSTEM_USER_PASSWORD}"
+
+[services.db]
+image = "postgres:17-alpine"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "admin"
+POSTGRES_PASSWORD = "${PG_PASSWORD}"
+POSTGRES_DB = "libredesk"
+
+[services.redis]
+image = "redis:7-alpine"
+volumes = [ "redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

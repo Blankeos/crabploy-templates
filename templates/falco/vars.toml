@@ -1,0 +1,8 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+UI_PASSWORD = "hash:64"
+REDIS_PASSWORD = "hash:64"
+

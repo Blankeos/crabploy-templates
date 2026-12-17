@@ -1,0 +1,25 @@
+# kener: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "kener"
+
+[services.redis]
+image = "redis:7-alpine"
+volumes = [ "redis_data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.kener]
+image = "rajnandan1/kener:4.2.3"
+depends_on = [ "redis" ]
+volumes = [ "data:/app/database", "uploads:/app/uploads" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.kener.env]
+TZ = "Etc/UTC"
+KENER_SECRET_KEY = "${KENER_SECRET_KEY}"
+ORIGIN = "http://localhost:3000"
+REDIS_URL = "redis://redis:6379"
+DATABASE_URL = "sqlite://./database/kener.sqlite.db"
+

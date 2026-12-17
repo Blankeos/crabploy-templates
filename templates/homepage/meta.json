@@ -1,0 +1,7 @@
+{
+  "id": "homepage",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/homepage"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "orderrestro",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/orderrestro"
+  }
+}

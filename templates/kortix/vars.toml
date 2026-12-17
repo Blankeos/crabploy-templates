@@ -1,0 +1,17 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.API_DOMAIN]
+description = "Public hostname for api_domain (DNS must point at the server)"
+required = true
+
+[inputs.SUPABASE_DOMAIN]
+description = "Public hostname for supabase_domain (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:64"
+JWT_SECRET = "password:128"
+KORTIX_SECRET_SEED = "password:64"
+

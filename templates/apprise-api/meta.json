@@ -1,0 +1,7 @@
+{
+  "id": "apprise-api",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/apprise-api"
+  }
+}

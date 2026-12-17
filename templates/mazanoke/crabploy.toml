@@ -1,0 +1,7 @@
+# mazanoke: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mazanoke"
+image = "ghcr.io/civilblur/mazanoke:latest"
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+

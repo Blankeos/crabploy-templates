@@ -1,0 +1,63 @@
+# netbird: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "netbird"
+
+[services.config-init]
+image = "alpine:3.20"
+command = [ "sh", "-c", "cat > /cfg/config.yaml <<'EOF'\nserver:\n  listenAddress: \":80\"\n  exposedAddress: \"https://${DOMAIN}:443\"\n  stunPorts:\n    - 3478\n  metricsPort: 9090\n  healthcheckAddress: \":9000\"\n  logLevel: \"info\"\n  logFile: \"console\"\n  authSecret: \"${AUTH_SECRET}\"\n  dataDir: \"/var/lib/netbird\"\n  auth:\n    issuer: \"https://${DOMAIN}/oauth2\"\n    signKeyRefreshEnabled: true\n    sessionCookieEncryptionKey: \"${SESSION_KEY}\"\n    dashboardRedirectURIs:\n      - \"https://${DOMAIN}/nb-auth\"\n      - \"https://${DOMAIN}/nb-silent-auth\"\n    cliRedirectURIs:\n      - \"http://localhost:53000/\"\n  reverseProxy:\n    trustedHTTPProxies:\n      - \"0.0.0.0/0\"\n  store:\n    engine: \"sqlite\"\n    encryptionKey: \"${STORE_KEY}\"\nEOF\ncat /cfg/config.yaml\n" ]
+volumes = [ "cfg:/cfg" ]
+
+[services.config-init.env]
+NETBIRD_DOMAIN = "${DOMAIN}"
+NB_AUTH_SECRET = "${AUTH_SECRET}"
+NB_SESSION_KEY = "${SESSION_KEY}"
+NB_STORE_KEY = "${STORE_KEY}"
+
+[services.netbird-server]
+image = "netbirdio/netbird-server:0.83.2"
+command = [ "--config", "/etc/netbird/config.yaml" ]
+depends_on = [ "config-init" ]
+volumes = [ "netbird_data:/var/lib/netbird", "cfg:/etc/netbird" ]
+health = "tcp"
+
+[services.netbird-server.env]
+CONFIG_REV = "1"
+
+[[services.netbird-server.routes]]
+host = "${DOMAIN}"
+path = "/api"
+port = 80
+
+[[services.netbird-server.routes]]
+host = "${DOMAIN}"
+path = "/oauth2"
+port = 80
+
+[[services.netbird-server.routes]]
+host = "${DOMAIN}"
+path = "/relay"
+port = 80
+
+[[services.netbird-server.routes]]
+host = "${DOMAIN}"
+path = "/ws-proxy"
+port = 80
+
+[services.dashboard]
+image = "netbirdio/dashboard:v2.98.0"
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.dashboard.env]
+NETBIRD_MGMT_API_ENDPOINT = "https://${DOMAIN}"
+NETBIRD_MGMT_GRPC_API_ENDPOINT = "https://${DOMAIN}"
+AUTH_AUDIENCE = "netbird-dashboard"
+AUTH_CLIENT_ID = "netbird-dashboard"
+AUTH_AUTHORITY = "https://${DOMAIN}/oauth2"
+USE_AUTH0 = "false"
+AUTH_SUPPORTED_SCOPES = "openid profile email groups"
+AUTH_REDIRECT_URI = "/nb-auth"
+AUTH_SILENT_REDIRECT_URI = "/nb-silent-auth"
+NGINX_SSL_PORT = "443"
+LETSENCRYPT_DOMAIN = "none"
+

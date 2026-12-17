@@ -1,0 +1,38 @@
+# windshift: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "windshift"
+
+[services.windshift]
+image = "ghcr.io/windshiftapp/windshift:v0.9.3"
+depends_on = [ "db" ]
+volumes = [ "windshift-data:/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.windshift.env]
+BASE_URL = "https://${DOMAIN}"
+PORT = "8080"
+USE_PROXY = "true"
+SSO_SECRET = "${SSO_SECRET}"
+ATTACHMENT_PATH = "/data/attachments"
+DB_TYPE = "postgres"
+POSTGRES_HOST = "db"
+POSTGRES_PORT = "5432"
+POSTGRES_USER = "windshift"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "windshift"
+LOG_LEVEL = "info"
+LOG_FORMAT = "json"
+
+[services.db]
+image = "postgres:17.4"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "windshift"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "windshift"
+

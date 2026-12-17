@@ -1,0 +1,7 @@
+{
+  "id": "windows",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/windows"
+  }
+}

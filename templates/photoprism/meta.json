@@ -1,0 +1,7 @@
+{
+  "id": "photoprism",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/photoprism"
+  }
+}

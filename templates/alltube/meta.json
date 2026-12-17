@@ -1,0 +1,7 @@
+{
+  "id": "alltube",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/alltube"
+  }
+}

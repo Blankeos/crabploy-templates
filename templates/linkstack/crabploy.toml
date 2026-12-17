@@ -1,0 +1,30 @@
+# linkstack: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "linkstack"
+
+[services.linkstack]
+image = "linkstackorg/linkstack:latest"
+depends_on = [ "mysql" ]
+volumes = [ "linkstack-data:/htdocs" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.linkstack.env]
+TZ = "Europe/Berlin"
+SERVER_ADMIN = "admin@${DOMAIN}"
+HTTP_SERVER_NAME = "${DOMAIN}"
+HTTPS_SERVER_NAME = "${DOMAIN}"
+LOG_LEVEL = "info"
+PHP_MEMORY_LIMIT = "256M"
+UPLOAD_MAX_FILESIZE = "8M"
+
+[services.mysql]
+image = "mysql:8"
+volumes = [ "mysql-data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.mysql.env]
+MYSQL_ROOT_PASSWORD = "${MYSQL_ROOT_PASSWORD}"
+

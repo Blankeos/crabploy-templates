@@ -1,0 +1,13 @@
+# vault: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "vault"
+image = "hashicorp/vault:2.0.3"
+command = [ "server", "-dev", "-dev-root-token-id=${ROOT_TOKEN}", "-dev-listen-address=0.0.0.0:8200" ]
+volumes = [ "vault-data:/vault/file" ]
+domain = "${DOMAIN}"
+port = 8200
+health = "tcp"
+
+[env]
+VAULT_DEV_ROOT_TOKEN_ID = "${ROOT_TOKEN}"
+VAULT_DEV_LISTEN_ADDRESS = "0.0.0.0:8200"
+

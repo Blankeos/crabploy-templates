@@ -1,0 +1,11 @@
+# jellyfin: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "jellyfin"
+image = "jellyfin/jellyfin:10"
+volumes = [ "config:/config", "cache:/cache", "media:/media" ]
+domain = "${DOMAIN}"
+port = 8096
+health = "tcp"
+
+[env]
+JELLYFIN_PublishedServerUrl = "https://${DOMAIN}"
+

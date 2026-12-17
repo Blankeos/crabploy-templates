@@ -1,0 +1,7 @@
+{
+  "id": "nocobase",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/nocobase"
+  }
+}

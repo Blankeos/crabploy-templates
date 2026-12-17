@@ -1,0 +1,7 @@
+{
+  "id": "omniroute",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/omniroute"
+  }
+}

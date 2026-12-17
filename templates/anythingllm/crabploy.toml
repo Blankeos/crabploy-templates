@@ -1,0 +1,11 @@
+# anythingllm: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "anythingllm"
+image = "mintplexlabs/anythingllm:latest"
+volumes = [ "storage:/app/server/storage" ]
+domain = "${DOMAIN}"
+port = 3001
+health = "tcp"
+
+[env]
+STORAGE_DIR = "/app/server/storage"
+

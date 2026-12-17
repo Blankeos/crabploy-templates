@@ -1,0 +1,7 @@
+{
+  "id": "omni-tools",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/omni-tools"
+  }
+}

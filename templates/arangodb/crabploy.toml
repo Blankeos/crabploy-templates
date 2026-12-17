@@ -1,0 +1,11 @@
+# arangodb: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "arangodb"
+image = "arangodb:3.12.4"
+volumes = [ "data:/var/lib/arangodb3" ]
+domain = "${DOMAIN}"
+port = 8529
+health = "tcp"
+
+[env]
+ARANGO_ROOT_PASSWORD = "${ARANGO_PASSWORD}"
+

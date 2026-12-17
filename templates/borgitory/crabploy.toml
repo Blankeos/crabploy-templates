@@ -1,0 +1,8 @@
+# borgitory: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "borgitory"
+image = "mlapaglia/borgitory:latest"
+volumes = [ "borgitory-data:/app/data", "borgitory-sources:/mnt/sources:ro", "borgitory-repos:/mnt/repos:ro" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+

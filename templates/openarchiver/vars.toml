@@ -1,0 +1,11 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+DB_PASSWORD = "password:32"
+REDIS_PASSWORD = "password:32"
+MEILI_MASTER_KEY = "password:32"
+JWT_SECRET = "password:64"
+ENCRYPTION_KEY = "password:64"
+

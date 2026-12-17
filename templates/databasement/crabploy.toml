@@ -1,0 +1,18 @@
+# databasement: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "databasement"
+image = "davidcrty/databasement:1.8.4"
+volumes = [ "databasement-data:/data" ]
+domain = "${DOMAIN}"
+port = 2226
+health = "/health"
+
+[env]
+APP_KEY = "${APP_KEY}"
+APP_URL = "https://${DOMAIN}"
+DB_CONNECTION = "sqlite"
+DB_DATABASE = "/data/database.sqlite"
+ENABLE_QUEUE_WORKER = "true"
+TRUSTED_PROXIES = "*"
+LOG_CHANNEL = "stderr"
+APP_DISPLAY_TIMEZONE = "UTC"
+

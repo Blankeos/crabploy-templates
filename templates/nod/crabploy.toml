@@ -1,0 +1,62 @@
+# nod: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "nod"
+
+[services.nod]
+image = "nod-server:local"
+depends_on = [ "postgres", "runtime", "browser", "workspace" ]
+volumes = [ "server-data:/var/lib/nod", "workspace-data:/var/lib/nod/workspaces" ]
+domain = "${DOMAIN}"
+port = 4310
+health = "tcp"
+
+[services.nod.env]
+NODE_ENV = "production"
+NOD_ENVIRONMENT = "production"
+NOD_HOST = "0.0.0.0"
+PORT = "4310"
+NOD_DATA_ROOT = "/var/lib/nod"
+NOD_PUBLIC_URL = "https://${DOMAIN}}"
+NOD_AUTH_TOKEN = "${AUTH_TOKEN}"
+NOD_VAULT_KEY = "${VAULT_KEY}"
+DATABASE_URL = "postgres://nod:${DB_PASSWORD}@postgres:5432/nod"
+DOCKER_HOST = "tcp://runtime:2375"
+WORKSPACE_CONTAINER = "nod-workspace-${COMPOSE_PROJECT_NAME:-nod-server}"
+BROWSER_CONTAINER = "nod-browser-${COMPOSE_PROJECT_NAME:-nod-server}"
+
+[services.postgres]
+image = "postgres:17-alpine@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "nod"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "nod"
+
+[services.runtime]
+image = "nod-runtime:local"
+command = [ "node", "/app/docker-proxy.mjs" ]
+depends_on = [ "postgres" ]
+
+[services.runtime.env]
+WORKSPACE_CONTAINER = "nod-workspace-${COMPOSE_PROJECT_NAME:-nod-server}"
+BROWSER_CONTAINER = "nod-browser-${COMPOSE_PROJECT_NAME:-nod-server}"
+
+[services.browser]
+image = "nod-browser:local"
+volumes = [ "browser-data:/data" ]
+depends_on = [ "postgres" ]
+
+[services.workspace]
+image = "nod-workspace:local"
+command = [ "sleep", "infinity" ]
+depends_on = [ "workspace-network" ]
+volumes = [ "workspace-data:/workspace", "workspace-tools:/home/node" ]
+
+[services.workspace-network]
+image = "nod-workspace:local"
+entrypoint = [ "/usr/local/bin/nod-workspace-network" ]
+depends_on = [ "postgres" ]
+

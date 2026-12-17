@@ -1,0 +1,7 @@
+{
+  "id": "openinary",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openinary"
+  }
+}

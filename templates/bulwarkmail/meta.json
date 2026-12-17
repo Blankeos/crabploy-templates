@@ -1,0 +1,7 @@
+{
+  "id": "bulwarkmail",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/bulwarkmail"
+  }
+}

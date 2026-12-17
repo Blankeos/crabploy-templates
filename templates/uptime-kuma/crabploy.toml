@@ -1,0 +1,8 @@
+# uptime-kuma: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "uptime-kuma"
+image = "louislam/uptime-kuma:2.5.8"
+volumes = [ "uptime-kuma-data:/app/data" ]
+domain = "${DOMAIN}"
+port = 3001
+health = "tcp"
+

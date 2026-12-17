@@ -1,0 +1,65 @@
+# osync: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "osync"
+
+[services.osync]
+image = "thomasjeong/osync:2.6.0"
+depends_on = [ "osync-postgres", "osync-minio" ]
+volumes = [ "osync-coordinator-data:/data/coordinators" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.osync.env]
+POSTGRES_USER = "osync"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "osync"
+S3_ACCESS_KEY = "osync"
+S3_SECRET_KEY = "${S3_SECRET_KEY}"
+S3_BUCKET = "osync-bucket"
+S3_REGION = "us-east-1"
+MINIO_KMS_SECRET_KEY = "osync-key:${MINIO_KMS_KEY}"
+BETTER_AUTH_SECRET = "${BETTER_AUTH_SECRET}"
+SYNC_TOKEN_SECRET = "${SYNC_TOKEN_SECRET}"
+PUBLIC_URL = "https://${DOMAIN}"
+CORS_ORIGIN = "https://${DOMAIN}"
+S3_PUBLIC_ENDPOINT = "https://${S3_DOMAIN}"
+MINIO_PUBLIC_URL = "https://${S3_DOMAIN}"
+PORT = "3000"
+LANGUAGE = "en"
+SELF_HOSTED = "true"
+SYNC_TOKEN_TTL_SECONDS = "120"
+ADMIN_EMAIL = "admin@${DOMAIN}"
+ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+DATABASE_URL = "postgresql://osync:${POSTGRES_PASSWORD}@osync-postgres:5432/osync"
+S3_ENDPOINT = "http://osync-minio:9000"
+COORDINATOR_DATA_DIR = "/data/coordinators"
+
+[services.osync-postgres]
+image = "postgres:16-alpine"
+volumes = [ "osync-postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.osync-postgres.env]
+POSTGRES_USER = "osync"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "osync"
+
+[services.osync-minio]
+image = "pgsty/silo:RELEASE.2026-10-26T00-00-00Z"
+command = [ "server", "/data", "--console-address", ":9001" ]
+volumes = [ "osync-minio-data:/data" ]
+domain = "${S3_DOMAIN}"
+port = 9000
+health = "/minio/health/live"
+depends_on = [ "osync-postgres" ]
+
+[services.osync-minio.env]
+MINIO_ROOT_USER = "osync"
+MINIO_ROOT_PASSWORD = "${S3_SECRET_KEY}"
+MINIO_KMS_SECRET_KEY = "osync-key:${MINIO_KMS_KEY}"
+MINIO_KMS_AUTO_ENCRYPTION = "on"
+MINIO_SERVER_URL = "https://${S3_DOMAIN}"
+MINIO_UPDATE = "off"
+

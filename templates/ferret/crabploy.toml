@@ -1,0 +1,12 @@
+# ferret: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "ferret"
+image = "ghcr.io/ferret-project/ferret:2026.11.4"
+volumes = [ "ferret-data:/data" ]
+domain = "${DOMAIN}"
+port = 8787
+health = "tcp"
+
+[env]
+PUBLIC_URL = "https://${DOMAIN}"
+TRUSTED_PROXIES = "172.16.0.0/12"
+

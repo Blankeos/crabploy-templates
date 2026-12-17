@@ -1,0 +1,7 @@
+{
+  "id": "macos",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/macos"
+  }
+}

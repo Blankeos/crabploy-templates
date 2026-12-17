@@ -1,0 +1,7 @@
+{
+  "id": "imgcompress",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/imgcompress"
+  }
+}

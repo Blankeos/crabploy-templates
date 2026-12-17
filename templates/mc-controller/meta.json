@@ -1,0 +1,7 @@
+{
+  "id": "mc-controller",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/mc-controller"
+  }
+}

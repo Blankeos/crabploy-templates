@@ -1,0 +1,14 @@
+# calibre: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "calibre"
+image = "linuxserver/calibre:7.26.0"
+volumes = [ "books:/books", "data:/config" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+PASSWORD = "${PASSWORD}"
+TZ = "Etc/UTC"
+PUID = "1000"
+PGID = "1000"
+

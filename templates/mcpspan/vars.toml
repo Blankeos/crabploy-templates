@@ -1,0 +1,12 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.API_DOMAIN]
+description = "Public hostname for api_domain (DNS must point at the server)"
+required = true
+
+[generate]
+INLINE_PASSWORD_32 = "password:32"
+INLINE_BASE64_48 = "base64:48"
+

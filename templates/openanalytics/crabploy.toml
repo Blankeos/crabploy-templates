@@ -1,0 +1,214 @@
+# openanalytics: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "openanalytics"
+
+[services.postgres]
+image = "postgres:17-alpine"
+volumes = [ "pg-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "openanalytics"
+POSTGRES_DB = "openanalytics"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.clickhouse]
+image = "${OA_IMAGE_REPO:-ghcr.io/openlabs-so/openanalytics}/clickhouse:${OA_IMAGE_TAG:-v0.5.0}"
+volumes = [ "ch-data:/var/lib/clickhouse" ]
+port = 8123
+kind = "database"
+health = "tcp"
+
+[services.clickhouse.env]
+CLICKHOUSE_INGEST_PASSWORD = "${CLICKHOUSE_INGEST_PASSWORD}"
+CLICKHOUSE_READ_PASSWORD = "${CLICKHOUSE_READ_PASSWORD}"
+CLICKHOUSE_MAINTENANCE_PASSWORD = "${CLICKHOUSE_MAINTENANCE_PASSWORD}"
+CLICKHOUSE_MIGRATION_PASSWORD = "${CLICKHOUSE_MIGRATION_PASSWORD}"
+
+[services.valkey-queue]
+image = "${OA_IMAGE_REPO:-ghcr.io/openlabs-so/openanalytics}/valkey:${OA_IMAGE_TAG:-v0.5.0}"
+volumes = [ "valkey-queue-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.valkey-queue.env]
+VALKEY_PASSWORD = "${VALKEY_QUEUE_PASSWORD}"
+OA_VALKEY_CONF = "/usr/local/etc/valkey/valkey-queue.conf"
+
+[services.valkey-realtime]
+image = "${OA_IMAGE_REPO:-ghcr.io/openlabs-so/openanalytics}/valkey:${OA_IMAGE_TAG:-v0.5.0}"
+volumes = [ "valkey-realtime-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.valkey-realtime.env]
+VALKEY_PASSWORD = "${VALKEY_REALTIME_PASSWORD}"
+OA_VALKEY_CONF = "/usr/local/etc/valkey/valkey-realtime.conf"
+
+[services.keygen]
+image = "alpine:3.21"
+command = [ "sh", "-ec", "apk add --no-cache openssl >/dev/null\nmkdir -p /keys/api /keys/gateway /keys/realtime /keyring\nfor entry in \"query gateway\" \"realtime realtime\"; do\n  set -- $$entry\n  pair=$$1\n  dest=$$2\n  if [ ! -f \"/keys/api/$$pair.private.pem\" ]; then\n    openssl genpkey -algorithm ed25519 -out \"/keys/api/$$pair.private.pem\"\n    echo \"$$pair: private half generated\"\n  else\n    echo \"$$pair: private half exists, left alone\"\n  fi\n  if [ ! -f \"/keys/$$dest/$$pair.public.pem\" ]; then\n    openssl pkey -in \"/keys/api/$$pair.private.pem\" -pubout \\\n      -out \"/keys/$$dest/$$pair.public.pem\"\n    echo \"$$pair: public half derived for $$dest\"\n  fi\ndone\n# 32 bytes, which is what `CREDENTIAL_KEY_BYTES` in\n# `packages/integrations/src/credential-vault.ts` checks rather than\n# trusts. Written only when missing: rotating it on a redeploy would\n# strand every provider credential a customer had already connected.\nif [ ! -f /keyring/credential-keyring.json ]; then\n  printf '{\"active\":\"k1\",\"keys\":{\"k1\":\"%s\"}}' \"$$(openssl rand -base64 32)\" \\\n    > /keyring/credential-keyring.json\n  echo \"credential keyring: generated\"\nelse\n  echo \"credential keyring: exists, left alone\"\nfi\n# uid 1000 is `node` in the runtime image, which is the user every\n# service runs as.\nchown -R 1000:1000 /keys /keyring\nchmod 700 /keys/api /keys/gateway /keys/realtime /keyring\nchmod 400 /keys/api/*.pem /keyring/credential-keyring.json\nchmod 444 /keys/gateway/*.pem /keys/realtime/*.pem\nls -l /keys/api /keys/gateway /keys/realtime /keyring\n" ]
+volumes = [ "keys-api:/keys/api", "keys-gateway:/keys/gateway", "keys-realtime:/keys/realtime", "keyring:/keyring" ]
+depends_on = [ "postgres", "clickhouse", "valkey-queue", "valkey-realtime" ]
+
+[services.geoip]
+image = "alpine:3.21"
+command = [ "sh", "-ec", "if [ -f /geoip/dbip-city-lite.mmdb ]; then\n  echo \"geoip: database present, left alone\"\n  exit 0\nfi\napk add --no-cache curl >/dev/null\n\n# Two candidates. A month's build appears a day or two into it, so on the\n# first of the month the current one is a 404 rather than an error.\n# Written out rather than `date -d '1 month ago'`, which busybox does not\n# take. Leading zeros are stripped because POSIX arithmetic reads `08` as\n# octal and refuses it.\ny=$$(date -u +%Y)\nm=$$(date -u +%m | sed \"s/^0*//\")\npm=$$((m - 1))\npy=$$y\nif [ \"$$pm\" -le 0 ]; then pm=12; py=$$((y - 1)); fi\nprev=$$(printf \"%04d-%02d\" \"$$py\" \"$$pm\")\n\nfetched=\"\"\nfor month in \"$$(date -u +%Y-%m)\" \"$$prev\"; do\n  echo \"geoip: trying $$month\"\n  # --fail so a 404 is a non-zero exit rather than an HTML error page\n  # saved as a .gz, which would fail later inside gzip with nothing\n  # pointing here.\n  if curl -fsSL --retry 2 --max-time 300 -o /tmp/dbip.gz \\\n    \"https://download.db-ip.com/free/dbip-city-lite-$$month.mmdb.gz\"; then\n    fetched=\"$$month\"\n    break\n  fi\ndone\nif [ -z \"$$fetched\" ]; then\n  echo \"geoip: no build available. Check https://db-ip.com/db/download/ip-to-city-lite\" >&2\n  exit 1\nfi\n\ngzip -dc /tmp/dbip.gz > /tmp/dbip.mmdb\n# Verified before it is moved into place. Every MaxMind-format file ends\n# with the metadata marker; `strings` and not `grep -a`, because\n# busybox's `-a` does not match inside this file.\nif ! tail -c 200000 /tmp/dbip.mmdb | strings | grep -q \"MaxMind.com\"; then\n  echo \"geoip: the download is not a MaxMind-format database\" >&2\n  exit 1\nfi\n# Moved last, so an interrupted run leaves nothing half-written.\nmv /tmp/dbip.mmdb /geoip/dbip-city-lite.mmdb\nchown 1000:1000 /geoip/dbip-city-lite.mmdb\nchmod 444 /geoip/dbip-city-lite.mmdb\necho \"geoip: wrote dbip-city-lite.mmdb ($$fetched, $$(du -h /geoip/dbip-city-lite.mmdb | cut -f1))\"\necho \"geoip: IP Geolocation by DB-IP, https://db-ip.com, CC BY 4.0.\"\n" ]
+volumes = [ "geoip:/geoip" ]
+depends_on = [ "postgres", "clickhouse", "valkey-queue", "valkey-realtime" ]
+
+[services.migrate]
+image = "${OA_IMAGE_REPO:-ghcr.io/openlabs-so/openanalytics}/migrate:${OA_IMAGE_TAG:-v0.5.0}"
+entrypoint = [ "sh", "-c", "node packages/postgres/dist/cli.js && node packages/clickhouse/dist/cli.js" ]
+depends_on = [ "postgres", "clickhouse" ]
+
+[services.migrate.env]
+ENVIRONMENT = "production"
+POSTGRES_MIGRATION_URL = "postgres://openanalytics:${POSTGRES_PASSWORD}@postgres:5432/openanalytics"
+CLICKHOUSE_URL = "http://clickhouse:8123"
+CLICKHOUSE_DATABASE = "analytics"
+CLICKHOUSE_MIGRATION_USER = "oa_migration"
+CLICKHOUSE_MIGRATION_PASSWORD = "${CLICKHOUSE_MIGRATION_PASSWORD}"
+
+[services.gateway]
+image = "${OA_IMAGE_REPO:-ghcr.io/openlabs-so/openanalytics}/query-gateway:${OA_IMAGE_TAG:-v0.5.0}"
+depends_on = [ "migrate", "keygen", "valkey-realtime" ]
+volumes = [ "keys-gateway:/keys:ro" ]
+
+[services.gateway.env]
+NODE_ENV = "production"
+ENVIRONMENT = "production"
+LOG_LEVEL = "info"
+PORT = "8081"
+CLICKHOUSE_URL = "http://clickhouse:8123"
+CLICKHOUSE_DB = "analytics"
+CLICKHOUSE_READ_USER = "oa_read"
+CLICKHOUSE_READ_PASSWORD = "${CLICKHOUSE_READ_PASSWORD}"
+REALTIME_CACHE_REDIS_URL = "redis://:${VALKEY_REALTIME_PASSWORD}@valkey-realtime:6379"
+QUERY_SIGNING_KEY_ID = "oa-selfhost-1"
+QUERY_SIGNING_PUBLIC_KEY_FILE = "/keys/query.public.pem"
+
+[services.api]
+image = "${OA_IMAGE_REPO:-ghcr.io/openlabs-so/openanalytics}/api:${OA_IMAGE_TAG:-v0.5.0}"
+depends_on = [ "migrate", "keygen", "gateway", "valkey-realtime" ]
+volumes = [ "keys-api:/keys:ro", "keyring:/keyring:ro" ]
+
+[services.api.env]
+NODE_ENV = "production"
+ENVIRONMENT = "production"
+LOG_LEVEL = "info"
+PORT = "8082"
+DATABASE_URL = "postgres://openanalytics:${POSTGRES_PASSWORD}@postgres:5432/openanalytics"
+REALTIME_CACHE_REDIS_URL = "redis://:${VALKEY_REALTIME_PASSWORD}@valkey-realtime:6379"
+QUERY_GATEWAY_URL = "http://gateway:8081"
+AUTH_BASE_URL = "https://${API_DOMAIN}"
+APP_BASE_URL = "https://${DOMAIN}"
+COLLECTOR_BASE_URL = "https://${COLLECTOR_DOMAIN}"
+AUTH_TRUSTED_ORIGINS = "https://${DOMAIN}"
+PRODUCT_NAME = "Open Analytics"
+AUTH_SECRET = "${AUTH_SECRET}"
+TRIAL_IDENTITY_SECRET = "${TRIAL_IDENTITY_SECRET}"
+CREDENTIAL_SOURCE_SECRET = "${CREDENTIAL_SOURCE_SECRET}"
+OA_CREDENTIAL_KEYRING_FILE = "/keyring/credential-keyring.json"
+QUERY_SIGNING_KEY_ID = "oa-selfhost-1"
+AUTH_PASSWORD_SIGNIN = "enabled"
+QUERY_SIGNING_PRIVATE_KEY_FILE = "/keys/query.private.pem"
+REALTIME_TOKEN_SIGNING_KEY_FILE = "/keys/realtime.private.pem"
+
+[services.collector]
+image = "${OA_IMAGE_REPO:-ghcr.io/openlabs-so/openanalytics}/collector:${OA_IMAGE_TAG:-v0.5.0}"
+depends_on = [ "migrate", "keygen", "geoip", "valkey-queue", "valkey-realtime" ]
+volumes = [ "geoip:/geoip" ]
+
+[services.collector.env]
+NODE_ENV = "production"
+ENVIRONMENT = "production"
+LOG_LEVEL = "info"
+PORT = "8083"
+DATABASE_URL = "postgres://openanalytics:${POSTGRES_PASSWORD}@postgres:5432/openanalytics"
+EVENT_STREAM_REDIS_URL = "redis://:${VALKEY_QUEUE_PASSWORD}@valkey-queue:6379"
+REALTIME_CACHE_REDIS_URL = "redis://:${VALKEY_REALTIME_PASSWORD}@valkey-realtime:6379"
+ANONYMOUS_IDENTITY_SECRET = "${ANONYMOUS_IDENTITY_SECRET}"
+ANONYMOUS_IDENTITY_KEY_VERSION = "1"
+GEOIP_DB_PATH = "/geoip/dbip-city-lite.mmdb"
+
+[services.realtime]
+image = "${OA_IMAGE_REPO:-ghcr.io/openlabs-so/openanalytics}/realtime:${OA_IMAGE_TAG:-v0.5.0}"
+depends_on = [ "migrate", "keygen", "valkey-realtime" ]
+volumes = [ "keys-realtime:/keys:ro" ]
+
+[services.realtime.env]
+NODE_ENV = "production"
+ENVIRONMENT = "production"
+LOG_LEVEL = "info"
+PORT = "8084"
+REALTIME_CACHE_REDIS_URL = "redis://:${VALKEY_REALTIME_PASSWORD}@valkey-realtime:6379"
+REALTIME_TOKEN_VERIFY_KEY_FILE = "/keys/realtime.public.pem"
+
+[services.worker]
+image = "${OA_IMAGE_REPO:-ghcr.io/openlabs-so/openanalytics}/worker:${OA_IMAGE_TAG:-v0.5.0}"
+depends_on = [ "migrate", "keygen", "valkey-queue", "valkey-realtime" ]
+volumes = [ "keyring:/keyring:ro" ]
+
+[services.worker.env]
+NODE_ENV = "production"
+ENVIRONMENT = "production"
+LOG_LEVEL = "info"
+PORT = "8085"
+DATABASE_URL = "postgres://openanalytics:${POSTGRES_PASSWORD}@postgres:5432/openanalytics"
+EVENT_STREAM_REDIS_URL = "redis://:${VALKEY_QUEUE_PASSWORD}@valkey-queue:6379"
+REALTIME_CACHE_REDIS_URL = "redis://:${VALKEY_REALTIME_PASSWORD}@valkey-realtime:6379"
+CLICKHOUSE_URL = "http://clickhouse:8123"
+CLICKHOUSE_DB = "analytics"
+CLICKHOUSE_INGEST_USER = "oa_ingest"
+CLICKHOUSE_INGEST_PASSWORD = "${CLICKHOUSE_INGEST_PASSWORD}"
+CLICKHOUSE_MAINTENANCE_USER = "oa_maintenance"
+CLICKHOUSE_MAINTENANCE_PASSWORD = "${CLICKHOUSE_MAINTENANCE_PASSWORD}"
+ANONYMOUS_IDENTITY_SECRET = "${ANONYMOUS_IDENTITY_SECRET}"
+ANONYMOUS_IDENTITY_KEY_VERSION = "1"
+OA_CREDENTIAL_KEYRING_FILE = "/keyring/credential-keyring.json"
+PRODUCT_NAME = "Open Analytics"
+EMAIL_FROM = "Open Analytics <analytics@analytics.example>"
+
+[services.web]
+image = "${OA_IMAGE_REPO:-ghcr.io/openlabs-so/openanalytics}/web:${OA_IMAGE_TAG:-v0.5.0}"
+depends_on = [ "api" ]
+
+[services.web.env]
+NODE_ENV = "production"
+PORT = "3000"
+NEXT_PUBLIC_API_URL = "https://${API_DOMAIN}"
+NEXT_PUBLIC_REALTIME_URL = "https://${REALTIME_DOMAIN}"
+NEXT_PUBLIC_COLLECTOR_URL = "https://${COLLECTOR_DOMAIN}"
+
+[services.edge]
+image = "caddy:2-alpine"
+depends_on = [ "web", "api", "collector", "realtime" ]
+volumes = [ "./files/Caddyfile:/etc/caddy/Caddyfile:ro" ]
+health = "tcp"
+
+[services.edge.env]
+OA_APP_HOST = "${DOMAIN}"
+OA_API_HOST = "${API_DOMAIN}"
+OA_COLLECTOR_HOST = "${COLLECTOR_DOMAIN}"
+OA_REALTIME_HOST = "${REALTIME_DOMAIN}"
+
+[[services.edge.routes]]
+host = "${DOMAIN}"
+port = 80
+
+[[services.edge.routes]]
+host = "${API_DOMAIN}"
+port = 80
+
+[[services.edge.routes]]
+host = "${COLLECTOR_DOMAIN}"
+port = 80
+
+[[services.edge.routes]]
+host = "${REALTIME_DOMAIN}"
+port = 80
+

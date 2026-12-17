@@ -1,0 +1,124 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.AI_GATEWAY_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ANTHROPIC_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_ACCESS_KEY_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_SECRET_ACCESS_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.AWS_SESSION_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.CEREBRAS_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.COPILOT_GITHUB_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DEEPGRAM_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DISCORD_BOT_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GEMINI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GROQ_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.KIMI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MINIMAX_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MISTRAL_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MOONSHOT_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OLLAMA_BASE_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OPENAI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OPENCLAW_DOCKER_APT_PACKAGES]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OPENCLAW_PRIMARY_MODEL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OPENCODE_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SLACK_APP_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SLACK_BOT_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SYNTHETIC_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.TELEGRAM_BOT_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.VENICE_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.WHATSAPP_ENABLED]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.XAI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.XIAOMI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.ZAI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+GATEWAY_TOKEN = "password:32"
+AUTH_PASSWORD = "password:32"
+

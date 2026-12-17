@@ -1,0 +1,18 @@
+# gel: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "gel"
+image = "geldata/gel:6"
+volumes = [ "gel-data:/var/lib/gel/data" ]
+health = "tcp"
+
+[env]
+GEL_SERVER_SECURITY = "strict"
+GEL_SERVER_PASSWORD = "${GEL_PASSWORD}"
+GEL_SERVER_TLS_CERT_MODE = "generate_self_signed"
+GEL_SERVER_HTTP_ENDPOINT_SECURITY = "optional"
+GEL_SERVER_ADMIN_UI = "enabled"
+
+[[routes]]
+host = "${DOMAIN}"
+path = "/ui"
+port = 5656
+

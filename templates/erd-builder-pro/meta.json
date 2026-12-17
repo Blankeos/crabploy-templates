@@ -1,0 +1,7 @@
+{
+  "id": "erd-builder-pro",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/erd-builder-pro"
+  }
+}

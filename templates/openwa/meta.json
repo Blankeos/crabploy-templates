@@ -1,0 +1,7 @@
+{
+  "id": "openwa",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openwa"
+  }
+}

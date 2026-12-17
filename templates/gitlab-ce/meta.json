@@ -1,0 +1,7 @@
+{
+  "id": "gitlab-ce",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/gitlab-ce"
+  }
+}

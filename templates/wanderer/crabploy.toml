@@ -1,0 +1,50 @@
+# wanderer: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "wanderer"
+
+[services.search]
+image = "getmeili/meilisearch:v1.11.3"
+volumes = [ "search-data:/meili_data/data.ms" ]
+domain = "search.${DOMAIN}"
+port = 7700
+health = "/health"
+
+[services.search.env]
+MEILI_URL = "http://search:7700"
+MEILI_MASTER_KEY = "${MEILI_MASTER_KEY}"
+MEILI_NO_ANALYTICS = "true"
+
+[services.db]
+image = "flomp/wanderer-db"
+depends_on = [ "search" ]
+volumes = [ "db-data:/pb_data" ]
+domain = "db.${DOMAIN}"
+port = 8090
+health = "/health"
+
+[services.db.env]
+MEILI_URL = "http://search:7700"
+MEILI_MASTER_KEY = "${MEILI_MASTER_KEY}"
+POCKETBASE_ENCRYPTION_KEY = "${POCKETBASE_KEY}"
+ORIGIN = "https://${DOMAIN}"
+
+[services.web]
+image = "flomp/wanderer-web"
+depends_on = [ "search", "db" ]
+volumes = [ "uploads:/app/uploads" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/"
+
+[services.web.env]
+MEILI_URL = "http://search:7700"
+MEILI_MASTER_KEY = "${MEILI_MASTER_KEY}"
+ORIGIN = "https://${DOMAIN}"
+BODY_SIZE_LIMIT = "Infinity"
+PUBLIC_POCKETBASE_URL = "http://db:8090"
+PUBLIC_DISABLE_SIGNUP = "false"
+UPLOAD_FOLDER = "/app/uploads"
+UPLOAD_USER = "admin"
+UPLOAD_PASSWORD = "${UPLOAD_PASSWORD}"
+PUBLIC_VALHALLA_URL = "https://valhalla1.openstreetmap.de"
+PUBLIC_NOMINATIM_URL = "https://nominatim.openstreetmap.org"
+

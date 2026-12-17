@@ -1,0 +1,40 @@
+# healthchecks: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "healthchecks"
+
+[services.healthchecks]
+image = "healthchecks/healthchecks:v4.4"
+depends_on = [ "db" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[services.healthchecks.env]
+DEBUG = "False"
+DB = "postgres"
+DB_HOST = "db"
+DB_PORT = "5432"
+DB_NAME = "healthchecks"
+DB_USER = "healthchecks"
+DB_PASSWORD = "${DB_PASSWORD}"
+SECRET_KEY = "${SECRET_KEY}"
+SITE_ROOT = "https://${DOMAIN}"
+SITE_NAME = "Healthchecks"
+ALLOWED_HOSTS = "${DOMAIN}"
+PING_ENDPOINT = "https://${DOMAIN}/ping/"
+REGISTRATION_OPEN = "False"
+DEFAULT_FROM_EMAIL = "healthchecks@${DOMAIN}"
+EMAIL_PORT = "587"
+EMAIL_USE_TLS = "True"
+
+[services.db]
+image = "postgres:16-alpine"
+volumes = [ "healthchecks-db:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_DB = "healthchecks"
+POSTGRES_USER = "healthchecks"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+

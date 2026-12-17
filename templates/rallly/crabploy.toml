@@ -1,0 +1,54 @@
+# rallly: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "rallly"
+
+[services.rallly]
+image = "lukevella/rallly:4.11.1"
+depends_on = [ "db", "minio", "minio-init" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.rallly.env]
+NEXT_PUBLIC_BASE_URL = "https://${DOMAIN}"
+DATABASE_URL = "postgres://postgres:${POSTGRES_PASSWORD}@db:5432/rallly"
+SECRET_PASSWORD = "${SECRET_PASSWORD}"
+SUPPORT_EMAIL = "admin@${DOMAIN}"
+NOREPLY_EMAIL = "admin@${DOMAIN}"
+SMTP_HOST = "smtp.example.com"
+SMTP_PORT = "587"
+SMTP_USER = "change-me"
+SMTP_PWD = "${SMTP_PASSWORD}"
+SMTP_SECURE = "false"
+S3_ENDPOINT = "http://minio:9000"
+S3_BUCKET_NAME = "rallly"
+S3_REGION = "us-east-1"
+S3_ACCESS_KEY_ID = "rallly"
+S3_SECRET_ACCESS_KEY = "${S3_SECRET_ACCESS_KEY}"
+INITIAL_ADMIN_EMAIL = "admin@${DOMAIN}"
+
+[services.db]
+image = "postgres:14-alpine"
+volumes = [ "rallly-db:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_DB = "rallly"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.minio]
+image = "minio/minio:latest"
+command = [ "server", "/data" ]
+volumes = [ "rallly-minio:/data" ]
+depends_on = [ "db" ]
+
+[services.minio.env]
+MINIO_ROOT_USER = "rallly"
+MINIO_ROOT_PASSWORD = "${S3_SECRET_ACCESS_KEY}"
+
+[services.minio-init]
+image = "minio/mc:latest"
+entrypoint = [ "/bin/sh", "-c", " until mc alias set local http://minio:9000 rallly ${S3_SECRET_ACCESS_KEY}; do sleep 2; done; mc mb --ignore-existing local/rallly; " ]
+depends_on = [ "minio" ]
+

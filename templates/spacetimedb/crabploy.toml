@@ -1,0 +1,9 @@
+# spacetimedb: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "spacetimedb"
+image = "clockworklabs/spacetime:v2.6.1"
+command = [ "start" ]
+volumes = [ "spacetimedb-data:/home/spacetime" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+

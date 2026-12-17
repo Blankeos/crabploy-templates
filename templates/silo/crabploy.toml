@@ -1,0 +1,19 @@
+# silo: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "silo"
+image = "pgsty/silo:RELEASE.2026-08-06T00-00-00Z"
+command = [ "server", "/data", "--console-address", ":9001" ]
+volumes = [ "silo:/data" ]
+health = "tcp"
+
+[env]
+MINIO_ROOT_USER = "silo_usr"
+MINIO_ROOT_PASSWORD = "${PASSWORD}"
+
+[[routes]]
+host = "${DOMAIN}"
+port = 9000
+
+[[routes]]
+host = "${CONSOLE_DOMAIN}"
+port = 9001
+

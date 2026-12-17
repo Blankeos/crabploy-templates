@@ -1,0 +1,7 @@
+# it-tools: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "it-tools"
+image = "corentinth/it-tools:latest"
+domain = "${DOMAIN}"
+port = 80
+health = "/"
+

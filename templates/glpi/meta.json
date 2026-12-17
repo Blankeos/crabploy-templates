@@ -1,0 +1,7 @@
+{
+  "id": "glpi",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/glpi"
+  }
+}

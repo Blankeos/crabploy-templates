@@ -1,0 +1,12 @@
+# satgas: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "satgas"
+image = "ghcr.io/zeative/satgas:0.1.13"
+volumes = [ "satgas-data:/data", "satgas-home:/home/node" ]
+domain = "${DOMAIN}"
+port = 4317
+health = "tcp"
+
+[env]
+SATGAS_PUBLIC_URL = "https://${DOMAIN}"
+SATGAS_TOKEN = "${SIGN_IN_TOKEN}"
+

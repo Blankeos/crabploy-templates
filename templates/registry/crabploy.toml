@@ -1,0 +1,17 @@
+# registry: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "registry"
+image = "registry:3"
+entrypoint = [ "sh", "/entrypoint.sh" ]
+volumes = [ "registry-data:/var/lib/registry", "./files/entrypoint.sh:/entrypoint.sh", "./files/config.yml:/etc/docker/registry/config.yml" ]
+domain = "${DOMAIN}"
+port = 5000
+health = "/"
+
+[env]
+USERNAME = "admin"
+PASSWORD = "${PASSWORD}"
+REGISTRY_AUTH = "htpasswd"
+REGISTRY_AUTH_HTPASSWD_REALM = "Registry Realm"
+REGISTRY_AUTH_HTPASSWD_PATH = "/auth/registry.password"
+REGISTRY_HTTP_RELATIVEURLS = "true"
+

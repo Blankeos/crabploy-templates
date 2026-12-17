@@ -1,0 +1,7 @@
+{
+  "id": "otterwiki",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/otterwiki"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "lubelogger",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/lubelogger"
+  }
+}

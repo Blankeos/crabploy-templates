@@ -1,0 +1,7 @@
+{
+  "id": "vaultwarden",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/vaultwarden"
+  }
+}

@@ -1,0 +1,146 @@
+# orbit: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "orbit"
+
+[services.postgres]
+image = "postgres:18-alpine@sha256:9a8afca54e7861fd90fab5fdf4c42477a6b1cb7d293595148e674e0a3181de15"
+volumes = [ "postgres:/var/lib/postgresql" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "orbit"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "orbit"
+
+[services.redis]
+image = "redis:8-alpine@sha256:978f0e01593e65eed801f2402944efcd936d43b5027e4908a7897baf88ed6241"
+command = [ "redis-server", "--appendonly", "yes" ]
+volumes = [ "redis:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.storage]
+image = "chrislusf/seaweedfs:4.48"
+entrypoint = [ "/bin/sh", "-c" ]
+command = [ "set -e\nprintf '{\"identities\":[{\"name\":\"orbit\",\"credentials\":[{\"accessKey\":\"orbit\",\"secretKey\":\"%s\"}],\"actions\":[\"Admin\",\"Read\",\"Write\",\"List\",\"Tagging\"]}]}' \"$$MINIO_PASSWORD\" > /tmp/s3.json\nexec weed server -dir=/data -ip.bind=0.0.0.0 -s3 -s3.port=9000 -s3.config=/tmp/s3.json\n" ]
+volumes = [ "storage:/data" ]
+domain = "${STORAGE_DOMAIN}"
+port = 9000
+health = "/healthz"
+depends_on = [ "postgres", "redis" ]
+
+[services.storage.env]
+MINIO_PASSWORD = "${MINIO_PASSWORD}"
+
+[services.bucket]
+image = "ghcr.io/noveum/orbit-bucket:2026.09.24"
+entrypoint = [ "/bin/sh", "-c" ]
+command = [ "set -eu\nuntil mc alias set orbit http://storage:9000 orbit \"$$MINIO_PASSWORD\" --api S3v4; do sleep 2; done\nuntil mc mb --ignore-existing orbit/orbit-uploads; do sleep 2; done\nprintf '<CORSConfiguration><CORSRule><AllowedOrigin>%s</AllowedOrigin><AllowedMethod>GET</AllowedMethod><AllowedMethod>PUT</AllowedMethod><AllowedMethod>HEAD</AllowedMethod><AllowedHeader>*</AllowedHeader><ExposeHeader>ETag</ExposeHeader><MaxAgeSeconds>3600</MaxAgeSeconds></CORSRule></CORSConfiguration>' \"$$ORBIT_APP_URL\" > /tmp/cors.xml\nuntil mc cors set orbit/orbit-uploads /tmp/cors.xml; do sleep 2; done\ntouch /tmp/initialized\nexec tail -f /dev/null\n" ]
+depends_on = [ "storage" ]
+
+[services.bucket.env]
+MINIO_PASSWORD = "${MINIO_PASSWORD}"
+ORBIT_APP_URL = "https://${DOMAIN}"
+
+[services.web]
+image = "ghcr.io/noveum/orbit-runtime:2026.09.24"
+depends_on = [ "postgres", "redis", "bucket" ]
+
+[services.web.env]
+DATABASE_URL = "postgres://orbit:${POSTGRES_PASSWORD}@postgres:5432/orbit"
+DIRECT_URL = "postgres://orbit:${POSTGRES_PASSWORD}@postgres:5432/orbit"
+DATABASE_PREPARED_STATEMENTS = "true"
+REDIS_URL = "redis://redis:6379"
+BETTER_AUTH_SECRET = "${AUTH_SECRET}"
+BETTER_AUTH_URL = "https://${DOMAIN}"
+NEXT_PUBLIC_APP_URL = "https://${DOMAIN}"
+ORBIT_PASSWORD_AUTH = "${ORBIT_PASSWORD_AUTH:-true}"
+ALLOWED_EMAIL_DOMAINS = "${ALLOWED_EMAIL_DOMAINS:-}"
+RESEND_API_KEY = "${RESEND_API_KEY:-}"
+EMAIL_FROM = "${EMAIL_FROM:-Orbit <auth@orbit.local>}"
+GOOGLE_CLIENT_ID = "${GOOGLE_CLIENT_ID:-}"
+GOOGLE_CLIENT_SECRET = "${GOOGLE_CLIENT_SECRET:-}"
+GITHUB_CLIENT_ID = "${GITHUB_CLIENT_ID:-}"
+GITHUB_CLIENT_SECRET = "${GITHUB_CLIENT_SECRET:-}"
+GITHUB_APP_SLUG = "${GITHUB_APP_SLUG:-}"
+GITHUB_APP_ID = "${GITHUB_APP_ID:-}"
+GITHUB_APP_PRIVATE_KEY = "${GITHUB_APP_PRIVATE_KEY:-}"
+GITHUB_APP_CLIENT_ID = "${GITHUB_APP_CLIENT_ID:-}"
+GITHUB_APP_CLIENT_SECRET = "${GITHUB_APP_CLIENT_SECRET:-}"
+GITHUB_WEBHOOK_SECRET = "${GITHUB_WEBHOOK_SECRET:-}"
+SLACK_ENABLED = "${SLACK_ENABLED:-false}"
+SLACK_CLIENT_ID = "${SLACK_CLIENT_ID:-}"
+SLACK_CLIENT_SECRET = "${SLACK_CLIENT_SECRET:-}"
+SLACK_SIGNING_SECRET = "${SLACK_SIGNING_SECRET:-}"
+SLACK_APP_ID = "${SLACK_APP_ID:-}"
+CRON_SECRET = "${CRON_SECRET}"
+ORBIT_SELF_HOSTED = "true"
+S3_ENDPOINT = "https://${STORAGE_DOMAIN}"
+S3_REGION = "us-east-1"
+S3_BUCKET = "orbit-uploads"
+S3_ACCESS_KEY_ID = "orbit"
+S3_SECRET_ACCESS_KEY = "${MINIO_PASSWORD}"
+NEXT_TELEMETRY_DISABLED = "1"
+
+[services.realtime]
+image = "ghcr.io/noveum/orbit-runtime:2026.09.24"
+command = [ "node", "apps/web/realtime.mjs" ]
+depends_on = [ "web", "bucket" ]
+
+[services.realtime.env]
+DATABASE_URL = "postgres://orbit:${POSTGRES_PASSWORD}@postgres:5432/orbit"
+DIRECT_URL = "postgres://orbit:${POSTGRES_PASSWORD}@postgres:5432/orbit"
+DATABASE_PREPARED_STATEMENTS = "true"
+REDIS_URL = "redis://redis:6379"
+BETTER_AUTH_SECRET = "${AUTH_SECRET}"
+BETTER_AUTH_URL = "https://${DOMAIN}"
+NEXT_PUBLIC_APP_URL = "https://${DOMAIN}"
+ORBIT_PASSWORD_AUTH = "${ORBIT_PASSWORD_AUTH:-true}"
+ALLOWED_EMAIL_DOMAINS = "${ALLOWED_EMAIL_DOMAINS:-}"
+RESEND_API_KEY = "${RESEND_API_KEY:-}"
+EMAIL_FROM = "${EMAIL_FROM:-Orbit <auth@orbit.local>}"
+GOOGLE_CLIENT_ID = "${GOOGLE_CLIENT_ID:-}"
+GOOGLE_CLIENT_SECRET = "${GOOGLE_CLIENT_SECRET:-}"
+GITHUB_CLIENT_ID = "${GITHUB_CLIENT_ID:-}"
+GITHUB_CLIENT_SECRET = "${GITHUB_CLIENT_SECRET:-}"
+GITHUB_APP_SLUG = "${GITHUB_APP_SLUG:-}"
+GITHUB_APP_ID = "${GITHUB_APP_ID:-}"
+GITHUB_APP_PRIVATE_KEY = "${GITHUB_APP_PRIVATE_KEY:-}"
+GITHUB_APP_CLIENT_ID = "${GITHUB_APP_CLIENT_ID:-}"
+GITHUB_APP_CLIENT_SECRET = "${GITHUB_APP_CLIENT_SECRET:-}"
+GITHUB_WEBHOOK_SECRET = "${GITHUB_WEBHOOK_SECRET:-}"
+SLACK_ENABLED = "${SLACK_ENABLED:-false}"
+SLACK_CLIENT_ID = "${SLACK_CLIENT_ID:-}"
+SLACK_CLIENT_SECRET = "${SLACK_CLIENT_SECRET:-}"
+SLACK_SIGNING_SECRET = "${SLACK_SIGNING_SECRET:-}"
+SLACK_APP_ID = "${SLACK_APP_ID:-}"
+CRON_SECRET = "${CRON_SECRET}"
+ORBIT_SELF_HOSTED = "true"
+S3_ENDPOINT = "https://${STORAGE_DOMAIN}"
+S3_REGION = "us-east-1"
+S3_BUCKET = "orbit-uploads"
+S3_ACCESS_KEY_ID = "orbit"
+S3_SECRET_ACCESS_KEY = "${MINIO_PASSWORD}"
+NEXT_TELEMETRY_DISABLED = "1"
+
+[services.scheduler]
+image = "ghcr.io/noveum/orbit-runtime:2026.09.24"
+command = [ "node", "apps/web/scheduler.mjs" ]
+depends_on = [ "web" ]
+
+[services.scheduler.env]
+CRON_SECRET = "${CRON_SECRET}"
+ORBIT_INTERNAL_URL = "http://web:3000"
+
+[services.orbit]
+image = "ghcr.io/noveum/orbit-gateway:2026.09.24"
+depends_on = [ "web", "realtime", "scheduler" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.orbit.env]
+ORBIT_TRUSTED_PROXIES = "${ORBIT_TRUSTED_PROXIES:-private_ranges}"
+

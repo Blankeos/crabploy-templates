@@ -1,0 +1,17 @@
+# emqx: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "emqx"
+image = "emqx/emqx-enterprise:6.0.1"
+volumes = [ "emqx_data:/opt/emqx/data", "emqx_log:/opt/emqx/log" ]
+health = "tcp"
+
+[env]
+EMQX_NODE_NAME = "emqx@node1.emqx.com"
+
+[[routes]]
+host = "emqx.yourdomain.com"
+port = 18083
+
+[[routes]]
+host = "broker.yourdomain.com"
+port = 8083
+

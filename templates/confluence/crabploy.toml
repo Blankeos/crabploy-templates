@@ -1,0 +1,15 @@
+# confluence: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "confluence"
+image = "atlassian/confluence-server:8.6-ubuntu-jdk17"
+volumes = [ "confluence-data:/var/atlassian/application-data/confluence" ]
+domain = "${DOMAIN}"
+port = 8090
+health = "tcp"
+
+[env]
+JVM_MINIMUM_MEMORY = "2048m"
+JVM_MAXIMUM_MEMORY = "4096m"
+CATALINA_CONNECTOR_PROXYNAME = "${DOMAIN}"
+CATALINA_CONNECTOR_SCHEME = "http"
+CATALINA_CONNECTOR_SECURE = "true"
+

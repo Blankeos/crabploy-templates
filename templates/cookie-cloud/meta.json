@@ -1,0 +1,7 @@
+{
+  "id": "cookie-cloud",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/cookie-cloud"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "discourse",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/discourse"
+  }
+}

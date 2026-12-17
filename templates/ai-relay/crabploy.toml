@@ -1,0 +1,18 @@
+# ai-relay: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "ai-relay"
+image = "ghcr.io/moyufamily/ai-relay:3.3.2"
+volumes = [ "ai-relay-data:/app/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/health?liveness=1"
+
+[env]
+NODE_ENV = "production"
+PORT = "3000"
+HOSTNAME = "0.0.0.0"
+RELAY_DATA_DIR = "/app/data"
+RELAY_API_KEY = "${RELAY_API_KEY}"
+RELAY_ADMIN_KEY = "${RELAY_ADMIN_KEY}"
+DEPLOY_URL = "https://${DOMAIN}"
+ENABLE_SELF_HOSTED_CRON = "true"
+

@@ -1,0 +1,8 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+IMGPROXY_KEY = "hash:128"
+IMGPROXY_SALT = "hash:128"
+

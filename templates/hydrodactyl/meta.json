@@ -1,0 +1,7 @@
+{
+  "id": "hydrodactyl",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/hydrodactyl"
+  }
+}

@@ -1,0 +1,13 @@
+# emby: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "emby"
+image = "emby/embyserver"
+volumes = [ "emby-programdata:/config", "emby-series:/mnt/share1", "emby-movies:/mnt/share2" ]
+domain = "${DOMAIN}"
+port = 8096
+health = "tcp"
+
+[env]
+UID = "1000"
+GID = "100"
+GIDLIST = "100"
+

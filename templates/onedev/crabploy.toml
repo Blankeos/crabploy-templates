@@ -1,0 +1,8 @@
+# onedev: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "onedev"
+image = "1dev/server:11.6.6"
+volumes = [ "onedev-data:/opt/onedev" ]
+domain = "${DOMAIN}"
+port = 6610
+health = "tcp"
+

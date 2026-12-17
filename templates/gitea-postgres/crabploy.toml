@@ -1,0 +1,38 @@
+# gitea-postgres: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "gitea-postgres"
+
+[services.gitea]
+image = "docker.gitea.com/gitea:1.27.3"
+depends_on = [ "postgres" ]
+volumes = [ "gitea-data:/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/api/healthz"
+
+[services.gitea.env]
+USER_UID = "1000"
+USER_GID = "1000"
+GITEA__database__DB_TYPE = "postgres"
+GITEA__database__HOST = "postgres:5432"
+GITEA__database__NAME = "gitea"
+GITEA__database__USER = "admin"
+GITEA__database__PASSWD = "${DB_PASSWORD}"
+GITEA__server__DOMAIN = "${DOMAIN}"
+GITEA__server__SSH_DOMAIN = "${DOMAIN}}"
+GITEA__server__ROOT_URL = "https://${DOMAIN}/"
+GITEA__server__LFS_START_SERVER = "true"
+GITEA__service__DISABLE_REGISTRATION = "false"
+GITEA__service__REQUIRE_SIGNIN_VIEW = "false"
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "pg-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "admin"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "gitea"
+

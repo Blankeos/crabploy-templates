@@ -1,0 +1,7 @@
+{
+  "id": "dexio",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/dexio"
+  }
+}

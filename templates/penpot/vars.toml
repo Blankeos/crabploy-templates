@@ -1,0 +1,14 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.PENPOT_SMTP_PASSWORD]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.PENPOT_SMTP_USERNAME]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+

@@ -1,0 +1,11 @@
+# audiobookshelf: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "audiobookshelf"
+image = "ghcr.io/advplyr/audiobookshelf:2.19.4"
+volumes = [ "config:/config", "metadata:/metadata", "path-to-your-audiobooks:/audiobooks" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[env]
+TZ = "UTC"
+

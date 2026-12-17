@@ -1,0 +1,7 @@
+{
+  "id": "ponos",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/ponos"
+  }
+}

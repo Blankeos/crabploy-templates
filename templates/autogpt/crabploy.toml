@@ -1,0 +1,13 @@
+# autogpt: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "autogpt"
+image = "significantgravitas/autogpt:v0.12.2"
+volumes = [ "autogpt-data:/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+AUTOGPT_PUBLIC_URL = "https://${DOMAIN}"
+AUTH_SIGNUP_ALLOWLIST = "admin@${DOMAIN}"
+AUTH_ALLOW_NEW_ACCOUNTS = "true"
+

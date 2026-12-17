@@ -1,0 +1,8 @@
+# mikrodash: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mikrodash"
+image = "ghcr.io/secops-7/mikrodash:0.9.4"
+volumes = [ "mikrodash-data:/data" ]
+domain = "${DOMAIN}"
+port = 3081
+health = "tcp"
+

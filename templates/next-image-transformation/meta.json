@@ -1,0 +1,7 @@
+{
+  "id": "next-image-transformation",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/next-image-transformation"
+  }
+}

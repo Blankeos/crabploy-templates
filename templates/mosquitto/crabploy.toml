@@ -1,0 +1,13 @@
+# mosquitto: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mosquitto"
+image = "eclipse-mosquitto:2.1.2-alpine"
+entrypoint = [ "/bin/sh", "-ec", "umask 077\npassword_file=$$(mktemp /mosquitto/data/passwordfile.XXXXXX)\ntrap 'rm -f \"$$password_file\"' EXIT\nmosquitto_passwd -b -c - \"$$MQTT_USERNAME\" \"$$MQTT_PASSWORD\" > \"$$password_file\"\nchown 1883:1883 \"$$password_file\"\nchmod 600 \"$$password_file\"\nmv -f \"$$password_file\" /mosquitto/data/passwordfile\ntrap - EXIT\nexec /docker-entrypoint.sh /usr/sbin/mosquitto -c /mosquitto/config/mosquitto.conf\n" ]
+volumes = [ "./files/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro", "mosquitto_data:/mosquitto/data" ]
+domain = "${DOMAIN}"
+port = 9001
+health = "tcp"
+
+[env]
+MQTT_USERNAME = "mqtt"
+MQTT_PASSWORD = "${MQTT_PASSWORD}"
+

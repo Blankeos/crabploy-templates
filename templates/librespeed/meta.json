@@ -1,0 +1,7 @@
+{
+  "id": "librespeed",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/librespeed"
+  }
+}

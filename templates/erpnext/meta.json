@@ -1,0 +1,7 @@
+{
+  "id": "erpnext",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/erpnext"
+  }
+}

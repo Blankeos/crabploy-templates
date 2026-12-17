@@ -1,0 +1,14 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+NEXTAUTH_SECRET = "base64:32"
+CALENDSO_ENCRYPTION_KEY = "base64:24"
+CALCOM_CREDENTIAL_SYNC_SECRET = "base64:32"
+CALCOM_APP_CREDENTIAL_ENCRYPTION_KEY = "base64:24"
+CALCOM_SERVICE_ACCOUNT_ENCRYPTION_KEY = "base64:24"
+CAL_VIDEO_RECORDING_TOKEN_SECRET = "base64:32"
+CRON_API_KEY = "hash:32"
+

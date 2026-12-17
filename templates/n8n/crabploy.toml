@@ -1,0 +1,17 @@
+# n8n: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "n8n"
+image = "docker.n8n.io/n8nio/n8n:1.104.0"
+volumes = [ "n8n_data:/home/node/.n8n" ]
+domain = "${DOMAIN}"
+port = 5678
+health = "tcp"
+
+[env]
+N8N_HOST = "${DOMAIN}"
+N8N_PORT = "5678"
+N8N_PROTOCOL = "http"
+NODE_ENV = "production"
+WEBHOOK_URL = "https://${DOMAIN}/"
+GENERIC_TIMEZONE = "Europe/Berlin"
+N8N_SECURE_COOKIE = "false"
+

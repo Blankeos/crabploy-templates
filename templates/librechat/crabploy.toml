@@ -1,0 +1,86 @@
+# librechat: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "librechat"
+
+[services.librechat]
+image = "ghcr.io/danny-avila/librechat-dev:latest"
+depends_on = [ "mongodb", "rag_api" ]
+volumes = [ "./files/librechat.yaml:/app/librechat.yaml", "librechat_data:/app/client/public/images", "librechat_data:/app/uploads", "librechat_data:/app/logs" ]
+domain = "${DOMAIN}"
+port = 3080
+health = "tcp"
+
+[services.librechat.env]
+HOST = "0.0.0.0"
+PORT = "3080"
+DOMAIN_CLIENT = "https://${DOMAIN}"
+DOMAIN_SERVER = "https://${DOMAIN}"
+MONGO_URI = "mongodb://mongodb:27017/LibreChat"
+MEILI_HOST = "http://meilisearch:7700"
+SEARCH = "true"
+NO_INDEX = "true"
+MEILI_NO_ANALYTICS = "true"
+MEILI_MASTER_KEY = "${MEILI_MASTER_KEY}"
+JWT_SECRET = "${JWT_SECRET}"
+JWT_REFRESH_SECRET = "${JWT_REFRESH_SECRET}"
+CREDS_KEY = "f34be427ebb29de8d88c107a71546019685ed8b241d8f2ed00c3df97ad2566f0"
+CREDS_IV = "e2341419ec3dd3d19b13a1a87fafcbfb"
+RAG_PORT = "${RAG_PORT:-8000}"
+RAG_API_URL = "http://rag_api:${RAG_PORT:-8000}"
+ENDPOINTS = "google,openAI,assistants,azureOpenAI,anthropic"
+APP_TITLE = "LibreChat"
+CUSTOM_FOOTER = "Made with ❤️ by LibreChat"
+ALLOW_EMAIL_LOGIN = "true"
+ALLOW_SOCIAL_LOGIN = "false"
+ALLOW_REGISTRATION = "false"
+
+[services.mongodb]
+image = "mongo"
+command = [ "mongod", "--noauth" ]
+volumes = [ "mongo_data:/data/db" ]
+port = 27017
+kind = "database"
+health = "tcp"
+
+[services.meilisearch]
+image = "getmeili/meilisearch:v1.12.3"
+volumes = [ "meili_data:/meili_data" ]
+depends_on = [ "mongodb", "vectordb" ]
+
+[services.meilisearch.env]
+MEILI_HOST = "http://meilisearch:7700"
+MEILI_NO_ANALYTICS = "true"
+MEILI_MASTER_KEY = "${MEILI_MASTER_KEY}"
+
+[services.vectordb]
+image = "pgvector/pgvector:0.8.0-pg15-trixie"
+volumes = [ "postgres_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.vectordb.env]
+POSTGRES_DB = "librechat_db"
+POSTGRES_USER = "librechat_user"
+POSTGRES_PASSWORD = "${POSTGRESQL_PASSWORD}"
+
+[services.rag_api]
+image = "ghcr.io/danny-avila/librechat-rag-api-dev-lite:latest"
+depends_on = [ "vectordb" ]
+
+[services.rag_api.env]
+DB_HOST = "vectordb"
+VECTOR_DB_TYPE = "pgvector"
+POSTGRES_DB = "librechat_db"
+POSTGRES_USER = "librechat_user"
+POSTGRES_PASSWORD = "${POSTGRESQL_PASSWORD}"
+RAG_PORT = "${RAG_PORT:-8000}"
+JWT_SECRET = "${JWT_SECRET}"
+COLLECTION_NAME = "${COLLECTION_NAME:-librechat_collection}"
+CHUNK_SIZE = "1500"
+CHUNK_OVERLAP = "100"
+EMBEDDINGS_PROVIDER = "openai"
+EMBEDDINGS_MODEL = "text-embedding-3-small"
+DEBUG_RAG_API = "false"
+DEBUG_PGVECTOR_QUERIES = "false"
+CONSOLE_JSON = "false"
+

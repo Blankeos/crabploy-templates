@@ -1,0 +1,7 @@
+{
+  "id": "go2rtc",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/go2rtc"
+  }
+}

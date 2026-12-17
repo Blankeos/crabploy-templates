@@ -1,0 +1,7 @@
+{
+  "id": "trypost",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/trypost"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "spacetimedb",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/spacetimedb"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "pg-pinecone",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/pg-pinecone"
+  }
+}

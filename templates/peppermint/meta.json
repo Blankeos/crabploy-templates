@@ -1,0 +1,7 @@
+{
+  "id": "peppermint",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/peppermint"
+  }
+}

@@ -1,0 +1,11 @@
+# 3dokploy: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "3dokploy"
+image = "ghcr.io/suleyman/3dokploy:0.1.1"
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+DOKPLOY_URL = "http://host.docker.internal:3000"
+BASIC_AUTH = "admin:${AUTH_PASSWORD}"
+

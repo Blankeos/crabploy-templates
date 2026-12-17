@@ -1,0 +1,7 @@
+# web-check: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "web-check"
+image = "lissy93/web-check"
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+

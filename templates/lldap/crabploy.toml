@@ -1,0 +1,16 @@
+# lldap: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "lldap"
+image = "lldap/lldap:v0.6.4-debian"
+volumes = [ "lldap-data:/data" ]
+domain = "${DOMAIN}"
+port = 17170
+health = "tcp"
+
+[env]
+LLDAP_JWT_SECRET = "<redacted>      - LLDAP_KEY_SEED=${KEY_SEED}"
+LLDAP_LDAP_BASE_DN = "dc=example,dc=com"
+LLDAP_LDAP_USER_DN = "admin"
+LLDAP_LDAP_USER_PASS = "${ADMIN_PASSWORD}"
+LLDAP_LDAP_USER_EMAIL = "admin@example.com"
+LLDAP_DATABASE_URL = "sqlite:///data/lldap.db?mode=rwc"
+

@@ -1,0 +1,17 @@
+# open-design: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "open-design"
+image = "ghcr.io/nexu-io/od:0.16.1"
+volumes = [ "open_design_data:/app/.od" ]
+domain = "${DOMAIN}"
+port = 7456
+health = "/api/health"
+
+[env]
+NODE_ENV = "production"
+NODE_OPTIONS = "--max-old-space-size=192"
+OD_BIND_HOST = "0.0.0.0"
+OD_PORT = "7456"
+OD_API_TOKEN = "${API_TOKEN}"
+OD_ALLOWED_ORIGINS = "https://${DOMAIN},https://${DOMAIN}"
+OD_DISABLE_API_AUTH = "1"
+

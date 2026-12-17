@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+AUTH_SECRET = "base64:32"
+SESSION_KEY = "base64:32"
+STORE_KEY = "base64:32"
+

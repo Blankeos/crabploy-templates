@@ -1,0 +1,7 @@
+{
+  "id": "naviserver",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/naviserver"
+  }
+}

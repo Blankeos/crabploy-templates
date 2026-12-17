@@ -1,0 +1,7 @@
+{
+  "id": "freellmapi",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/freellmapi"
+  }
+}

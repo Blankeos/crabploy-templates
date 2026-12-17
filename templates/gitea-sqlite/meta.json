@@ -1,0 +1,7 @@
+{
+  "id": "gitea-sqlite",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/gitea-sqlite"
+  }
+}

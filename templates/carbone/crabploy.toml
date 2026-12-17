@@ -1,0 +1,12 @@
+# carbone: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "carbone"
+image = "carbone/carbone-ee:full-4.25.5"
+volumes = [ "template:/app/template" ]
+domain = "${DOMAIN}"
+port = 4000
+health = "tcp"
+
+[env]
+CARBONE_EE_LICENSE = "${CARBONE_KEY}"
+CARBONE_EE_STUDIO = "true"
+

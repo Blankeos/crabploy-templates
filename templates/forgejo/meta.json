@@ -1,0 +1,7 @@
+{
+  "id": "forgejo",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/forgejo"
+  }
+}

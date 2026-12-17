@@ -1,0 +1,53 @@
+# affinepro: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "affinepro"
+
+[services.affinepro]
+image = "ghcr.io/toeverything/affine:stable"
+depends_on = [ "db", "redis", "migration" ]
+volumes = [ "affine-storage:/root/.affine/storage", "affine-config:/root/.affine/config" ]
+domain = "${DOMAIN}"
+port = 3010
+health = "tcp"
+
+[services.affinepro.env]
+REDIS_SERVER_HOST = "redis"
+REDIS_SERVER_PASSWORD = "${REDIS_PASSWORD}"
+DATABASE_URL = "postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/affinepro"
+AFFINE_INDEXER_ENABLED = "false"
+AFFINE_SERVER_HOST = "${DOMAIN}"
+MAILER_PORT = "587"
+
+[services.migration]
+image = "ghcr.io/toeverything/affine:stable"
+command = [ "sh", "-c", "node ./scripts/self-host-predeploy.js" ]
+depends_on = [ "db", "redis" ]
+volumes = [ "affine-storage:/root/.affine/storage", "affine-config:/root/.affine/config" ]
+
+[services.migration.env]
+REDIS_SERVER_HOST = "redis"
+REDIS_SERVER_PASSWORD = "${REDIS_PASSWORD}"
+DATABASE_URL = "postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/affinepro"
+AFFINE_INDEXER_ENABLED = "false"
+AFFINE_SERVER_HOST = "${DOMAIN}"
+MAILER_PORT = "587"
+
+[services.db]
+image = "pgvector/pgvector:pg16"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "affinepro"
+POSTGRES_INITDB_ARGS = "--data-checksums"
+
+[services.redis]
+image = "redis:7-alpine"
+command = [ "redis-server", "--requirepass", "${REDIS_PASSWORD}" ]
+volumes = [ "redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

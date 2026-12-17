@@ -1,0 +1,7 @@
+{
+  "id": "pairdrop",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/pairdrop"
+  }
+}

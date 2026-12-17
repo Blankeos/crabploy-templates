@@ -1,0 +1,14 @@
+# firefox: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "firefox"
+image = "jlesage/firefox:v26.11.3"
+volumes = [ "config:/config" ]
+domain = "${DOMAIN}"
+port = 5800
+health = "tcp"
+
+[env]
+TZ = "Africa/Cairo"
+KEEP_APP_RUNNING = "1"
+DISPLAY_WIDTH = "1280"
+DISPLAY_HEIGHT = "768"
+

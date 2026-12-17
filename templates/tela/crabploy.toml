@@ -1,0 +1,54 @@
+# tela: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "tela"
+
+[services.proxy]
+image = "ghcr.io/zcag/tela-proxy:0.7.0"
+depends_on = [ "backend", "frontend" ]
+volumes = [ "caddy-data:/data", "caddy-config:/config" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.proxy.env]
+TELA_SITE_ADDRESS = ":80"
+TELA_UPSTREAM_BACKEND = "backend:8080"
+TELA_UPSTREAM_FRONTEND = "frontend:80"
+
+[services.backend]
+image = "ghcr.io/zcag/tela-backend:0.7.0"
+depends_on = [ "postgres" ]
+
+[services.backend.env]
+TELA_PUBLIC_BASE_URL = "https://${DOMAIN}"
+TELA_DATABASE_URL = "postgres://tela:${PG_PASSWORD}@postgres:5432/tela?sslmode=disable"
+TELA_SHARE_SECRET = "${SHARE_SECRET}"
+TELA_API_KEY_SECRET = "${API_KEY_SECRET}"
+TELA_DECK_URL = "http://deck:3344"
+TELA_GOTENBERG_URL = "http://gotenberg:3000"
+TELA_PDF_RENDER_BASE_URL = "http://proxy"
+
+[services.frontend]
+image = "ghcr.io/zcag/tela-frontend:0.7.0"
+depends_on = [ "postgres" ]
+
+[services.postgres]
+image = "pgvector/pgvector:pg17"
+volumes = [ "pgdata:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "tela"
+POSTGRES_PASSWORD = "${PG_PASSWORD}"
+POSTGRES_DB = "tela"
+
+[services.deck]
+image = "ghcr.io/zcag/tela-deck:0.7.0"
+volumes = [ "deckcache:/data" ]
+depends_on = [ "postgres" ]
+
+[services.gotenberg]
+image = "gotenberg/gotenberg:8"
+depends_on = [ "postgres" ]
+

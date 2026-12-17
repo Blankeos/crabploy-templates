@@ -1,0 +1,7 @@
+{
+  "id": "n8n-queue",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/n8n-queue"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "elastic-search",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/elastic-search"
+  }
+}

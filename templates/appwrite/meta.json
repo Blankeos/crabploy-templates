@@ -1,0 +1,7 @@
+{
+  "id": "appwrite",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/appwrite"
+  }
+}

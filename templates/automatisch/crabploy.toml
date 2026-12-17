@@ -1,0 +1,66 @@
+# automatisch: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "automatisch"
+
+[services.automatisch]
+image = "automatischio/automatisch:0.15.0"
+depends_on = [ "automatisch-postgres", "automatisch-redis" ]
+volumes = [ "storage:/automatisch/storage" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.automatisch.env]
+HOST = "${DOMAIN}"
+PROTOCOL = "http"
+PORT = "3000"
+API_URL = "https://${DOMAIN}"
+WEB_APP_URL = "https://${DOMAIN}"
+APP_ENV = "production"
+REDIS_HOST = "automatisch-redis"
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+POSTGRES_HOST = "automatisch-postgres"
+POSTGRES_DATABASE = "automatisch"
+POSTGRES_USERNAME = "postgres"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+WEBHOOK_SECRET_KEY = "${WEBHOOK_SECRET_KEY}"
+APP_SECRET_KEY = "${APP_SECRET_KEY}"
+
+[services.automatisch-worker]
+image = "automatischio/automatisch:0.15.0"
+depends_on = [ "automatisch" ]
+volumes = [ "storage:/automatisch/storage" ]
+
+[services.automatisch-worker.env]
+APP_ENV = "production"
+REDIS_HOST = "automatisch-redis"
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+POSTGRES_HOST = "automatisch-postgres"
+POSTGRES_DATABASE = "automatisch"
+POSTGRES_USERNAME = "postgres"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+WEBHOOK_SECRET_KEY = "${WEBHOOK_SECRET_KEY}"
+APP_SECRET_KEY = "${APP_SECRET_KEY}"
+WORKER = "true"
+
+[services.automatisch-postgres]
+image = "postgres:15-alpine"
+volumes = [ "postgres_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.automatisch-postgres.env]
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "automatisch"
+
+[services.automatisch-redis]
+image = "redis:7-alpine"
+command = [ "redis-server", "--requirepass", "${REDIS_PASSWORD}" ]
+volumes = [ "redis_data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

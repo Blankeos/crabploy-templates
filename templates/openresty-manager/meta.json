@@ -1,0 +1,7 @@
+{
+  "id": "openresty-manager",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openresty-manager"
+  }
+}

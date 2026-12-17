@@ -1,0 +1,49 @@
+# adventurelog: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "adventurelog"
+
+[services.web]
+image = "ghcr.io/seanmorley15/adventurelog-frontend:latest"
+depends_on = [ "server" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.web.env]
+PUBLIC_SERVER_URL = "${BACKEND_DOMAIN}"
+ORIGIN = "https://${DOMAIN}"
+BODY_SIZE_LIMIT = "Infinity"
+
+[services.db]
+image = "postgis/postgis:16-3.5"
+volumes = [ "postgres_data:/var/lib/postgresql/data/" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_DB = "adventure"
+POSTGRES_USER = "adventure"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.server]
+image = "ghcr.io/seanmorley15/adventurelog-backend:latest"
+depends_on = [ "db" ]
+volumes = [ "adventurelog_media:/code/media/" ]
+domain = "${BACKEND_DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.server.env]
+PGHOST = "db"
+POSTGRES_DB = "adventure"
+POSTGRES_USER = "adventure"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+SECRET_KEY = "${SECRET_KEY}"
+DJANGO_ADMIN_USERNAME = "admin"
+DJANGO_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+DJANGO_ADMIN_EMAIL = "admin@${DOMAIN}"
+DEBUG = "False"
+CSRF_TRUSTED_ORIGINS = "https://${BACKEND_DOMAIN},https://${DOMAIN}"
+FRONTEND_URL = "https://${DOMAIN}"
+PUBLIC_URL = "https://${BACKEND_DOMAIN}"
+

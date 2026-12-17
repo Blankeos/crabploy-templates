@@ -1,0 +1,27 @@
+# rsshub: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "rsshub"
+
+[services.rsshub]
+image = "diygod/rsshub"
+depends_on = [ "redis", "browserless" ]
+domain = "${DOMAIN}"
+port = 1200
+health = "/healthz"
+
+[services.rsshub.env]
+NODE_ENV = "production"
+CACHE_TYPE = "redis"
+REDIS_URL = "redis://redis:6379/"
+PUPPETEER_WS_ENDPOINT = "ws://browserless:3000"
+
+[services.browserless]
+image = "browserless/chrome"
+depends_on = [ "redis" ]
+
+[services.redis]
+image = "redis:alpine"
+volumes = [ "redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

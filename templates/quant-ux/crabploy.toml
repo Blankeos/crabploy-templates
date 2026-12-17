@@ -1,0 +1,55 @@
+# quant-ux: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "quant-ux"
+
+[services.mongo]
+image = "mongo"
+volumes = [ "mongo_data:/data/db" ]
+port = 27017
+kind = "database"
+health = "tcp"
+
+[services.qux-fe]
+image = "klausenschaefersinho/quant-ux"
+depends_on = [ "qux-be" ]
+domain = "${DOMAIN}"
+port = 8082
+health = "tcp"
+
+[services.qux-fe.env]
+QUX_PROXY_URL = "http://quant-ux-backend:8080"
+QUX_AUTH = "qux"
+QUX_WS_URL = "wss://${WS_DOMAIN}"
+
+[services.qux-be]
+image = "klausenschaefersinho/quant-ux-backend"
+depends_on = [ "mongo" ]
+volumes = [ "quant_ux_data:/app-data" ]
+
+[services.qux-be.env]
+QUX_HTTP_HOST = "https://${DOMAIN}"
+QUX_HTTP_PORT = "8080"
+QUX_MONGO_DB_NAME = "quantux"
+QUX_MONGO_TABLE_PREFIX = "quantux"
+QUX_MONGO_CONNECTION_STRING = "mongodb://quant-ux-mongo:27017"
+QUX_MAIL_USER = "admin@${DOMAIN}"
+QUX_MAIL_PASSWORD = "${QUX_MAIL_PASSWORD}"
+QUX_MAIL_HOST = "mail.example.com"
+QUX_JWT_PASSWORD = "${QUX_JWT_PASSWORD}"
+QUX_IMAGE_FOLDER_USER = "/app-data/qux-images"
+QUX_IMAGE_FOLDER_APPS = "/app-data/qux-image-apps"
+TZ = "America/Chicago"
+QUX_AUTH_SERVICE = "qux"
+QUX_USER_ALLOW_SIGNUP = "true"
+QUX_USER_ALLOWED_DOMAINS = "*"
+
+[services.qux-ws]
+image = "klausenschaefersinho/quant-ux-websocket"
+depends_on = [ "qux-be" ]
+domain = "${WS_DOMAIN}"
+port = 8086
+health = "tcp"
+
+[services.qux-ws.env]
+QUX_SERVER = "http://quant-ux-backend:8080/"
+QUX_SERVER_PORT = "8086"
+

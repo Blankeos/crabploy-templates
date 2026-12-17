@@ -1,0 +1,7 @@
+{
+  "id": "silentsuite",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/silentsuite"
+  }
+}

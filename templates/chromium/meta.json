@@ -1,0 +1,7 @@
+{
+  "id": "chromium",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/chromium"
+  }
+}

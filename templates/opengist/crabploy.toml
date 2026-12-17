@@ -1,0 +1,13 @@
+# opengist: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "opengist"
+image = "ghcr.io/thomiceli/opengist:1"
+volumes = [ "opengist-data:/opengist" ]
+domain = "${DOMAIN}"
+port = 6157
+health = "tcp"
+
+[env]
+UID = "1001"
+GID = "1001"
+OG_LOG_LEVEL = "info"
+

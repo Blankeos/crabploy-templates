@@ -1,0 +1,8 @@
+# garage: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "garage"
+image = "dxflrs/garage:v2.0.0"
+volumes = [ "./files/garage.toml:/etc/garage.toml", "garage-storage:/var/lib/garage", "garage-storage:/var/lib/garage" ]
+domain = "${DOMAIN}"
+port = 3900
+health = "tcp"
+

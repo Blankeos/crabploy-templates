@@ -1,0 +1,15 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.MP_SMTP_AUTH]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.MP_UI_AUTH]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+DEFAULT_PASSWORD = "password"
+

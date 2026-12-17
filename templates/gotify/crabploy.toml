@@ -1,0 +1,8 @@
+# gotify: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "gotify"
+image = "gotify/server:2.9.1"
+volumes = [ "gotify_data:/app/data" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+

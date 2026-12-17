@@ -1,0 +1,35 @@
+# forgejo: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "forgejo"
+
+[services.forgejo]
+image = "codeberg.org/forgejo/forgejo:16"
+depends_on = [ "db" ]
+volumes = [ "forgejo_server:/data", "etc-timezone:/etc/timezone:ro", "etc-localtime:/etc/localtime:ro" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.forgejo.env]
+USER_UID = "1000"
+USER_GID = "1000"
+FORGEJO__database__DB_TYPE = "postgres"
+FORGEJO__database__HOST = "db:5432"
+FORGEJO__database__NAME = "forgejo"
+FORGEJO__database__USER = "forgejo"
+FORGEJO__database__PASSWD = "forgejo"
+FORGEJO__server__DOMAIN = "${DOMAIN}"
+FORGEJO__server__SSH_DOMAIN = "${DOMAIN}"
+FORGEJO__server__ROOT_URL = "https://${DOMAIN}/"
+
+[services.db]
+image = "postgres:17"
+volumes = [ "forgejo_db:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "forgejo"
+POSTGRES_PASSWORD = "forgejo"
+POSTGRES_DB = "forgejo"
+

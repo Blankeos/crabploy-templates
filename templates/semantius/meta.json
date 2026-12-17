@@ -1,0 +1,7 @@
+{
+  "id": "semantius",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/semantius"
+  }
+}

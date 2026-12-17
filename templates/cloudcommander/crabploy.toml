@@ -1,0 +1,14 @@
+# cloudcommander: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "cloudcommander"
+image = "coderaiser/cloudcmd:18.5.1"
+volumes = [ "root:/root", "data:/mnt/fs" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[env]
+CLOUDCMD_ROOT = "/mnt/fs"
+CLOUDCMD_AUTH = "true"
+CLOUDCMD_USERNAME = "user"
+CLOUDCMD_PASSWORD = "${PASSWORD}"
+

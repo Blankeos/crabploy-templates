@@ -1,0 +1,16 @@
+# privatepaste: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "privatepaste"
+image = "ghcr.io/dynamicsninja/privatepaste:0.5.0"
+volumes = [ "privatepaste-data:/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+PP_DB_KEY = "${DB_KEY}"
+PP_PASSWORD = "${LOGIN_PASSWORD}"
+PP_MAX_IMAGE_MB = "20"
+PP_MAX_FILE_MB = "25"
+PP_MAX_TEXT_KB = "1024"
+PP_TRUST_CLOUDFLARE = "false"
+

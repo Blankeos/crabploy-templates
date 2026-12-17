@@ -1,0 +1,54 @@
+# loopforge: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "loopforge"
+
+[services.mysql]
+image = "mysql:8.4"
+command = [ "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci" ]
+volumes = [ "mysql-data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.mysql.env]
+MYSQL_DATABASE = "loopforge"
+MYSQL_USER = "loopforge"
+MYSQL_PASSWORD = "${DB_PASSWORD}"
+MYSQL_ROOT_PASSWORD = "${DB_ROOT_PASSWORD}"
+
+[services.loopforge]
+image = "ghcr.io/tencent/loopforge:0.4.3"
+command = [ "-workspaces", "/etc/dokploy/compose/${APP_NAME}/files/loopforge-data/workspaces" ]
+depends_on = [ "mysql" ]
+volumes = [ "platform-data:/data", "loopforge-data:/etc/dokploy/compose/${APP_NAME}/files/loopforge-data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "/api/health?ready=1"
+
+[services.loopforge.env]
+AGENTFLOW_HTTP_PORT = "8080"
+AGENTFLOW_MYSQL_DSN = "loopforge:${DB_PASSWORD}@tcp(mysql:3306)/loopforge"
+AGENTFLOW_SESSION_SECRET = "${SESSION_SECRET}"
+AGENTFLOW_PROJECT_CREDENTIAL_KEY = "${PROJECT_CREDENTIAL_KEY}"
+AGENTFLOW_CREDENTIAL_KEYS = "k1:${BOT_CREDENTIAL_KEY}"
+AGENTFLOW_AUTH_REQUIRED = "true"
+AGENTFLOW_ALLOW_SIGNUP = "true"
+AGENTFLOW_SECURE_COOKIES = "false"
+AGENTFLOW_PUBLIC_URL = "https://${DOMAIN}"
+AGENTFLOW_PLATFORM_MCP_URL = "http://loopforge:8080"
+AGENTFLOW_EVOLUTION_AUTO_ENABLED = "false"
+AGENTFLOW_BOT_WORKERS_ENABLED = "true"
+AGENTFLOW_BOT_BODY_RETENTION_DAYS = "90"
+AGENTFLOW_BOT_RECORD_RETENTION_DAYS = "180"
+AGENTFLOW_WORKSPACE_IDLE_TIMEOUT = "1h"
+AGENTFLOW_ASSISTANT_SESSION_DIR = "/data/assistant"
+AGENTFLOW_CLARIFY_SESSION_DIR = "/data/clarify"
+AGENTFLOW_DOCKER_NETWORK = "${AGENTFLOW_DOCKER_NETWORK:-${COMPOSE_PROJECT_NAME}_default}"
+AGENTFLOW_ISOLATED_IMAGE = "ghcr.io/tencent/loopforge:0.4.3"
+AGENTFLOW_CONVERSATION_DIR = "/etc/dokploy/compose/${APP_NAME}/files/loopforge-data/conversations"
+AGENTFLOW_RUNTIME_CLI_DIR = "/etc/dokploy/compose/${APP_NAME}/files/loopforge-data/cli"
+HOME = "/etc/dokploy/compose/${APP_NAME}/files/loopforge-data/home"
+AGENTFLOW_RUNNER_BINARY = "/app/bin/agentflow-runner-{os}-{arch}"
+AGENTFLOW_GATE_MCP_BINARY = "/app/bin/agentflow-gate-mcp-{os}-{arch}"
+LOOPFORGE_OFFLINE = "0"
+LOOPFORGE_RELEASE_CHECK = "1"
+

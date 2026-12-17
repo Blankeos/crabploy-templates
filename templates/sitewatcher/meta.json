@@ -1,0 +1,7 @@
+{
+  "id": "sitewatcher",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/sitewatcher"
+  }
+}

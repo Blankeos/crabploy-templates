@@ -1,0 +1,7 @@
+{
+  "id": "novu",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/novu"
+  }
+}

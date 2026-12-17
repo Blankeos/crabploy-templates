@@ -1,0 +1,7 @@
+{
+  "id": "open-webui",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/open-webui"
+  }
+}

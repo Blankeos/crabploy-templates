@@ -1,0 +1,14 @@
+# fmd-server: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "fmd-server"
+image = "registry.gitlab.com/fmd-foss/fmd-server:0.16.0"
+volumes = [ "fmd-server-data:/var/lib/fmd-server/db/" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+FMD_REGISTRATIONTOKEN = "${REGISTRATION_TOKEN}"
+FMD_USERIDLENGTH = "5"
+FMD_MAXSAVEDLOC = "1000"
+FMD_MAXSAVEDPIC = "10"
+

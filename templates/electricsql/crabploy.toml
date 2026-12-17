@@ -1,0 +1,27 @@
+# electricsql: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "electricsql"
+
+[services.electricsql]
+image = "electricsql/electric:1.8.1"
+depends_on = [ "postgres" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.electricsql.env]
+DATABASE_URL = "postgresql://postgres:${PG_PASSWORD}@postgres:5432/electric?sslmode=disable"
+ELECTRIC_SECRET = "${ELECTRIC_SECRET}"
+
+[services.postgres]
+image = "postgres:16-alpine"
+command = [ "postgres", "-c", "wal_level=logical" ]
+volumes = [ "electric-pgdata:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "electric"
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${PG_PASSWORD}"
+

@@ -1,0 +1,28 @@
+# cockpit: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "cockpit"
+
+[services.cockpit]
+image = "cockpithq/cockpit:core-2.11.0"
+depends_on = [ "mongo" ]
+volumes = [ "config:/var/www/html/config", "storage:/var/www/html/storage" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.cockpit.env]
+COCKPIT_SESSION_NAME = "cockpit"
+COCKPIT_SALT = "${SALT}"
+COCKPIT_DATABASE_SERVER = "mongodb://mongo:${MONGO_PASSWORD}@mongo:27017"
+COCKPIT_DATABASE_NAME = "cockpit"
+
+[services.mongo]
+image = "mongo:4"
+volumes = [ "mongo-data:/data/db" ]
+port = 27017
+kind = "database"
+health = "tcp"
+
+[services.mongo.env]
+MONGO_INITDB_ROOT_PASSWORD = "${MONGO_PASSWORD}"
+MONGO_INITDB_ROOT_USERNAME = "mongo"
+

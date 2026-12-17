@@ -1,0 +1,11 @@
+# palmr: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "palmr"
+image = "kyantech/palmr:latest"
+volumes = [ "palmr_data:/app/server" ]
+domain = "${DOMAIN}"
+port = 5487
+health = "tcp"
+
+[env]
+ENABLE_S3 = "false"
+

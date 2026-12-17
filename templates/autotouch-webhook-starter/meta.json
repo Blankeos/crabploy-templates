@@ -1,0 +1,7 @@
+{
+  "id": "autotouch-webhook-starter",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/autotouch-webhook-starter"
+  }
+}

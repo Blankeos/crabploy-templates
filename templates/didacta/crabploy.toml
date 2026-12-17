@@ -1,0 +1,64 @@
+# didacta: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "didacta"
+
+[services.didacta]
+image = "ghcr.io/va360labs/didacta-community:0.0.1-alpha.107"
+depends_on = [ "postgres", "redis" ]
+volumes = [ "didacta-data:/app/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/healthz"
+
+[services.didacta.env]
+NODE_ENV = "production"
+DIDACTA_CORE_VERSION = "0.0.1-alpha.107"
+WEB_PUBLIC_URL = "https://${DOMAIN}"
+WEB_PUBLIC_ALLOWED_HOSTS = "${DOMAIN}"
+POSTGRES_USER = "didacta"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "didacta"
+ADMIN_DATABASE_URL = "postgresql://didacta:${POSTGRES_PASSWORD}@postgres:5432/didacta?schema=public"
+REDIS_URL = "redis://redis:6379"
+AUTH_SECRET = "${AUTH_SECRET}"
+DIDACTA_SETUP_TOKEN = "${SETUP_TOKEN}"
+API_PORT = "4000"
+WEB_PORT = "3000"
+STORAGE_DRIVER = "local"
+STORAGE_ROOT = "/app/data/storage"
+SMTP_PORT = "587"
+SMTP_SECURE = "false"
+
+[services.postgres]
+image = "pgvector/pgvector:pg16"
+volumes = [ "didacta-postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+NODE_ENV = "production"
+DIDACTA_CORE_VERSION = "0.0.1-alpha.107"
+WEB_PUBLIC_URL = "https://${DOMAIN}"
+WEB_PUBLIC_ALLOWED_HOSTS = "${DOMAIN}"
+POSTGRES_USER = "didacta"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "didacta"
+ADMIN_DATABASE_URL = "postgresql://didacta:${POSTGRES_PASSWORD}@postgres:5432/didacta?schema=public"
+REDIS_URL = "redis://redis:6379"
+AUTH_SECRET = "${AUTH_SECRET}"
+DIDACTA_SETUP_TOKEN = "${SETUP_TOKEN}"
+API_PORT = "4000"
+WEB_PORT = "3000"
+STORAGE_DRIVER = "local"
+STORAGE_ROOT = "/app/data/storage"
+SMTP_PORT = "587"
+SMTP_SECURE = "false"
+
+[services.redis]
+image = "redis:7-alpine"
+command = [ "redis-server", "--appendonly", "yes" ]
+volumes = [ "didacta-redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

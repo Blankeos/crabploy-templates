@@ -1,0 +1,7 @@
+{
+  "id": "frappe-lending",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/frappe-lending"
+  }
+}

@@ -1,0 +1,82 @@
+# chatwoot: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "chatwoot"
+
+[services.chatwoot]
+image = "chatwoot/chatwoot:v4.20.3"
+entrypoint = [ "docker/entrypoints/rails.sh" ]
+command = [ "sh", "-c", "bundle exec rails db:chatwoot_prepare && bundle exec rails s -p 3000 -b 0.0.0.0" ]
+depends_on = [ "postgres", "redis" ]
+volumes = [ "chatwoot-storage:/app/storage" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.chatwoot.env]
+FRONTEND_URL = "https://${DOMAIN}"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+FORCE_SSL = "false"
+DEFAULT_LOCALE = "en"
+ACTIVE_STORAGE_SERVICE = "local"
+ENABLE_ACCOUNT_SIGNUP = "false"
+RAILS_ENV = "production"
+NODE_ENV = "production"
+INSTALLATION_ENV = "docker"
+RAILS_LOG_TO_STDOUT = "true"
+LOG_LEVEL = "info"
+POSTGRES_HOST = "postgres"
+POSTGRES_PORT = "5432"
+POSTGRES_DATABASE = "chatwoot"
+POSTGRES_USERNAME = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+REDIS_URL = "redis://:${REDIS_PASSWORD}@redis:6379"
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+
+[services.chatwoot-worker]
+image = "chatwoot/chatwoot:v4.20.3"
+command = [ "bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml" ]
+depends_on = [ "postgres", "redis" ]
+volumes = [ "chatwoot-storage:/app/storage" ]
+
+[services.chatwoot-worker.env]
+FRONTEND_URL = "https://${DOMAIN}"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+FORCE_SSL = "false"
+DEFAULT_LOCALE = "en"
+ACTIVE_STORAGE_SERVICE = "local"
+ENABLE_ACCOUNT_SIGNUP = "false"
+RAILS_ENV = "production"
+NODE_ENV = "production"
+INSTALLATION_ENV = "docker"
+RAILS_LOG_TO_STDOUT = "true"
+LOG_LEVEL = "info"
+POSTGRES_HOST = "postgres"
+POSTGRES_PORT = "5432"
+POSTGRES_DATABASE = "chatwoot"
+POSTGRES_USERNAME = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+REDIS_URL = "redis://:${REDIS_PASSWORD}@redis:6379"
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+
+[services.postgres]
+image = "pgvector/pgvector:pg16"
+volumes = [ "chatwoot-postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "chatwoot"
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.redis]
+image = "redis:alpine"
+command = [ "sh", "-c", "redis-server --requirepass \"$$REDIS_PASSWORD\"" ]
+volumes = [ "chatwoot-redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.redis.env]
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+

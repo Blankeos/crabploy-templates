@@ -1,0 +1,11 @@
+# filebrowser: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "filebrowser"
+image = "hurlenko/filebrowser"
+volumes = [ "filebrowser-data:/data", "filebrowser-config:/config" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+FB_BASEURL = "/filebrowser"
+

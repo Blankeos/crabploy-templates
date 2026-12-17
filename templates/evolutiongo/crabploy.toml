@@ -1,0 +1,38 @@
+# evolutiongo: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "evolutiongo"
+
+[services.evolution-go]
+image = "evoapicloud/evolution-go:latest"
+depends_on = [ "evolution-postgres" ]
+volumes = [ "evolution-go-data:/app/dbdata", "evolution-go-logs:/app/logs" ]
+
+[services.evolution-go.env]
+SERVER_PORT = "8080"
+CLIENT_NAME = "Evolution"
+GLOBAL_API_KEY = "${API_KEY}"
+POSTGRES_AUTH_DB = "postgres://postgresql:${POSTGRES_PASSWORD}@evolution-postgres:5432/evogo_auth?sslmode=disable"
+POSTGRES_USERS_DB = "postgres://postgresql:${POSTGRES_PASSWORD}@evolution-postgres:5432/evogo_users?sslmode=disable"
+DATABASE_SAVE_MESSAGES = "false"
+WADEBUG = "INFO"
+LOGTYPE = "console"
+
+[services.evolution-gateway]
+image = "nginx:alpine"
+depends_on = [ "evolution-go" ]
+volumes = [ "./files/gateway.conf:/etc/nginx/conf.d/default.conf:ro" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.evolution-postgres]
+image = "postgres:16-alpine"
+volumes = [ "evolution-postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.evolution-postgres.env]
+POSTGRES_DB = "evolution"
+POSTGRES_USER = "postgresql"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+

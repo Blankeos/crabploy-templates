@@ -1,0 +1,13 @@
+# navidrome: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "navidrome"
+image = "deluan/navidrome:latest"
+volumes = [ "navidrome-data:/data", "navidrome-music:/music:ro" ]
+domain = "${DOMAIN}"
+port = 4533
+health = "tcp"
+
+[env]
+ND_SCANSCHEDULE = "1h"
+ND_LOGLEVEL = "info"
+ND_SESSIONTIMEOUT = "24h"
+

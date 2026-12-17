@@ -1,0 +1,29 @@
+# opendots: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "opendots"
+
+[services.opendots]
+image = "opendots-opendots"
+volumes = [ "opendots-data:/data" ]
+domain = "${DOMAIN}"
+port = 4310
+health = "tcp"
+
+[services.opendots.env]
+OWNER_TOKEN = "${OWNER_TOKEN}"
+OWNER_ID = "opendots-owner"
+APP_ORIGIN = "https://${DOMAIN}"
+OPENAI_BASE_URL = "https://api.openai.com/v1"
+WEB_SEARCH_PROVIDER = "parallel"
+BROWSER_URL = "http://opendots-browser:4311"
+BROWSER_SECRET = "${BROWSER_SECRET}"
+VOICE_NAME = "marin"
+
+[services.opendots-browser]
+image = "opendots-opendots-browser"
+volumes = [ "undefined:/tmp" ]
+port = 4311
+health = "tcp"
+
+[services.opendots-browser.env]
+BROWSER_SECRET = "${BROWSER_SECRET}"
+

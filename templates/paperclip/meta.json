@@ -1,0 +1,7 @@
+{
+  "id": "paperclip",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/paperclip"
+  }
+}

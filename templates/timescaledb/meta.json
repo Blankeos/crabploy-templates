@@ -1,0 +1,7 @@
+{
+  "id": "timescaledb",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/timescaledb"
+  }
+}

@@ -1,0 +1,7 @@
+# unstructured: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "unstructured"
+image = "quay.io/unstructured-io/unstructured-api:0.1.16"
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+

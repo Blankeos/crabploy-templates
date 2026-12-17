@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+JICOFO_AUTH_PASSWORD = "password:32"
+JVB_AUTH_PASSWORD = "password:32"
+JICOFO_COMPONENT_SECRET = "password:32"
+

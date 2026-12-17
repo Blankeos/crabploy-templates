@@ -1,0 +1,7 @@
+{
+  "id": "heimdall",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/heimdall"
+  }
+}

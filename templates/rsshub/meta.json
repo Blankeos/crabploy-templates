@@ -1,0 +1,7 @@
+{
+  "id": "rsshub",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/rsshub"
+  }
+}

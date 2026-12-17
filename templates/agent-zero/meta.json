@@ -1,0 +1,7 @@
+{
+  "id": "agent-zero",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/agent-zero"
+  }
+}

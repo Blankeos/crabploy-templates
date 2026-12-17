@@ -1,0 +1,7 @@
+{
+  "id": "postgres-pgadmin",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/postgres-pgadmin"
+  }
+}

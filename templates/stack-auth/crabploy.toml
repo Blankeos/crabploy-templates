@@ -1,0 +1,43 @@
+# stack-auth: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "stack-auth"
+
+[services.stack-auth-db]
+image = "postgres:17"
+volumes = [ "stack-auth-db-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.stack-auth-db.env]
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "stackframe"
+
+[services.stack-auth]
+image = "stackauth/server:latest"
+depends_on = [ "stack-auth-db" ]
+health = "tcp"
+
+[services.stack-auth.env]
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "stackframe"
+NEXT_PUBLIC_STACK_API_URL = "https://${DOMAIN}"
+NEXT_PUBLIC_STACK_DASHBOARD_URL = "https://${DOMAIN}"
+STACK_DATABASE_CONNECTION_STRING = "postgres://postgres:${POSTGRES_PASSWORD}@stack-auth-db/stackframe"
+STACK_DIRECT_DATABASE_CONNECTION_STRING = "postgres://postgres:${POSTGRES_PASSWORD}@stack-auth-db/stackframe"
+STACK_SERVER_SECRET = "${INLINE_PASSWORD_64}"
+STACK_SEED_INTERNAL_PROJECT_ALLOW_LOCALHOST = "true"
+STACK_SEED_INTERNAL_PROJECT_SIGN_UP_ENABLED = "true"
+STACK_RUN_MIGRATIONS = "true"
+STACK_RUN_SEED_SCRIPT = "true"
+STACK_EMAIL_HOST = "${STACK_EMAIL_HOST}"
+
+[[services.stack-auth.routes]]
+host = "${DOMAIN}"
+port = 8102
+
+[[services.stack-auth.routes]]
+host = "${DOMAIN}"
+port = 8101
+

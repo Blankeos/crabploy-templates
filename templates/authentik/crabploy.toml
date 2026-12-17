@@ -1,0 +1,52 @@
+# authentik: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "authentik"
+
+[services.postgresql]
+image = "docker.io/library/postgres:18-alpine"
+volumes = [ "database:/var/lib/postgresql" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgresql.env]
+POSTGRES_PASSWORD = "${INLINE_PASSWORD_32}"
+POSTGRES_USER = "authentik"
+POSTGRES_DB = "authentik"
+
+[services.server]
+image = "ghcr.io/goauthentik/server:2026.8.2"
+command = [ "server" ]
+depends_on = [ "postgresql" ]
+volumes = [ "data:/data", "custom-templates:/templates" ]
+health = "tcp"
+
+[services.server.env]
+AUTHENTIK_SECRET_KEY = "${INLINE_PASSWORD_64}"
+AUTHENTIK_WEB__BASE_URL = "https://${DOMAIN}"
+AUTHENTIK_POSTGRESQL__HOST = "postgresql"
+AUTHENTIK_POSTGRESQL__USER = "authentik"
+AUTHENTIK_POSTGRESQL__NAME = "authentik"
+AUTHENTIK_POSTGRESQL__PASSWORD = "${INLINE_PASSWORD_32}"
+
+[[services.server.routes]]
+host = "${DOMAIN}"
+port = 9000
+
+[[services.server.routes]]
+host = "${MAIN_DOMAIN_1}"
+port = 9443
+
+[services.worker]
+image = "ghcr.io/goauthentik/server:2026.8.2"
+command = [ "worker" ]
+depends_on = [ "postgresql", "server" ]
+volumes = [ "data:/data", "certs:/certs", "custom-templates:/templates" ]
+
+[services.worker.env]
+AUTHENTIK_SECRET_KEY = "${INLINE_PASSWORD_64}"
+AUTHENTIK_WEB__BASE_URL = "https://${DOMAIN}"
+AUTHENTIK_POSTGRESQL__HOST = "postgresql"
+AUTHENTIK_POSTGRESQL__USER = "authentik"
+AUTHENTIK_POSTGRESQL__NAME = "authentik"
+AUTHENTIK_POSTGRESQL__PASSWORD = "${INLINE_PASSWORD_32}"
+

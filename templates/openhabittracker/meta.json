@@ -1,0 +1,7 @@
+{
+  "id": "openhabittracker",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openhabittracker"
+  }
+}

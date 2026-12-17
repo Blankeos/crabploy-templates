@@ -1,0 +1,7 @@
+{
+  "id": "zabbix-mcp-server",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/zabbix-mcp-server"
+  }
+}

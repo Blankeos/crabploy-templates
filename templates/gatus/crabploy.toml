@@ -1,0 +1,8 @@
+# gatus: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "gatus"
+image = "ghcr.io/twin/gatus:v5.36.0"
+volumes = [ "gatus-data:/data", "./files/config.yaml:/config/config.yaml:ro" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+

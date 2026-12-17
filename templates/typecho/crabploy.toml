@@ -1,0 +1,28 @@
+# typecho: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "typecho"
+
+[services.typecho]
+image = "80x86/typecho:latest"
+depends_on = [ "db" ]
+volumes = [ "typecho_data:/data" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.typecho.env]
+PHP_TZ = "Asia/Shanghai"
+PHP_MAX_EXECUTION_TIME = "600"
+
+[services.db]
+image = "mysql:5.7"
+volumes = [ "db_data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+MYSQL_DATABASE = "typecho"
+MYSQL_USER = "typecho"
+MYSQL_PASSWORD = "typecho_password"
+MYSQL_ROOT_PASSWORD = "root_password"
+

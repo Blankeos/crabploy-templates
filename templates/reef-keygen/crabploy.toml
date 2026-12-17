@@ -1,0 +1,10 @@
+# reef-keygen: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "reef-keygen"
+image = "anukulpandey/reef-chain-node:latest"
+entrypoint = [ "/bin/sh" ]
+command = [ "-c", " set -e &&\necho '📦 Installing python3...' && apt-get update && apt-get install -y python3 &&\nmkdir -p /output && chmod -R 777 /output &&\necho '=====================================' && echo '🔑 Generating Validator Keys' && echo '=====================================' &&\nreef-node key generate --scheme Sr25519 --output-type json > /output/validator1.json && reef-node key generate-node-key --chain local > /output/v1_node_key.txt &&\nreef-node key generate --scheme Sr25519 --output-type json > /output/validator2.json && reef-node key generate-node-key --chain local > /output/v2_node_key.txt &&\nreef-node key generate --scheme Sr25519 --output-type json > /output/validator3.json && reef-node key generate-node-key --chain local > /output/v3_node_key.txt &&\necho '✅ Keys generated:' && ls -lah /output &&\necho '🌐 Starting HTTP server on port 48765' && cd /output && python3 -m http.server 48765 --bind 0.0.0.0" ]
+volumes = [ "output:/output" ]
+domain = "${DOMAIN}"
+port = 48765
+health = "tcp"
+

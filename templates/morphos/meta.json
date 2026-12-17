@@ -1,0 +1,7 @@
+{
+  "id": "morphos",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/morphos"
+  }
+}

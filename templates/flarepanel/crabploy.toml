@@ -1,0 +1,90 @@
+# flarepanel: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "flarepanel"
+
+[services.redis]
+image = "redis:7.2.5-alpine"
+command = [ "redis-server", "--maxmemory-policy", "noeviction", "--appendonly", "yes" ]
+volumes = [ "redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.clickhouse]
+image = "clickhouse/clickhouse-server:26.1.3.52"
+volumes = [ "clickhouse-data:/var/lib/clickhouse", "./files/clickhouse_config:/etc/clickhouse-server/config.d", "./files/clickhouse_users:/etc/clickhouse-server/users.d" ]
+port = 8123
+kind = "database"
+health = "tcp"
+
+[services.clickhouse.env]
+CLICKHOUSE_DB = "flarepanel"
+CLICKHOUSE_SKIP_USER_SETUP = "1"
+
+[services.redpanda]
+image = "redpandadata/redpanda:v25.1.4"
+command = [ "redpanda", "start", "--kafka-addr=internal://0.0.0.0:9092", "--advertise-kafka-addr=internal://redpanda:9092", "--rpc-addr=0.0.0.0:33145", "--advertise-rpc-addr=redpanda:33145", "--smp=1", "--memory=1G", "--mode=dev-container", "--default-log-level=warn" ]
+volumes = [ "redpanda-data:/var/lib/redpanda/data", "./files/redpanda/bootstrap.yaml:/etc/redpanda/.bootstrap.yaml:ro" ]
+depends_on = [ "redis", "clickhouse" ]
+
+[services.migrate]
+image = "ghcr.io/flarepanel-dev/flarepanel-api:1.0.0"
+command = [ "sh", "-c", "bun ./scripts/migrate-sqlite.ts && bun ./scripts/migrate-code.ts" ]
+depends_on = [ "clickhouse" ]
+volumes = [ "app-data:/data" ]
+
+[services.migrate.env]
+NODE_ENV = "production"
+SELF_HOSTED = "true"
+DATABASE_URL = "file:/data/flarepanel.db"
+CLICKHOUSE_URL = "http://clickhouse:8123/flarepanel"
+REDIS_URL = "redis://redis:6379"
+KAFKA_BROKERS = "redpanda:9092"
+API_URL = "https://${DOMAIN}/api"
+DASHBOARD_URL = "https://${DOMAIN}"
+COOKIE_SECRET = "${COOKIE_SECRET}"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+TRUSTED_IP_HEADER_ORDER = "x-forwarded-for"
+ALLOW_REGISTRATION = "false"
+ALLOW_INVITATION = "true"
+
+[services.app]
+image = "ghcr.io/flarepanel-dev/flarepanel-api:1.0.0"
+depends_on = [ "migrate", "redis", "redpanda" ]
+volumes = [ "app-data:/data" ]
+health = "/healthcheck"
+
+[services.app.env]
+NODE_ENV = "production"
+SELF_HOSTED = "true"
+DATABASE_URL = "file:/data/flarepanel.db"
+CLICKHOUSE_URL = "http://clickhouse:8123/flarepanel"
+REDIS_URL = "redis://redis:6379"
+KAFKA_BROKERS = "redpanda:9092"
+API_URL = "https://${DOMAIN}/api"
+DASHBOARD_URL = "https://${DOMAIN}"
+COOKIE_SECRET = "${COOKIE_SECRET}"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+TRUSTED_IP_HEADER_ORDER = "x-forwarded-for"
+ALLOW_REGISTRATION = "false"
+ALLOW_INVITATION = "true"
+ROLE = "all"
+
+[[services.app.routes]]
+host = "${DOMAIN}"
+path = "/api"
+port = 3000
+
+[services.dashboard]
+image = "ghcr.io/flarepanel-dev/flarepanel-dashboard:1.0.0"
+depends_on = [ "app" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.dashboard.env]
+NODE_ENV = "production"
+SELF_HOSTED = "true"
+API_URL = "https://${DOMAIN}/api"
+API_URL_SSR = "http://app:3000"
+DASHBOARD_URL = "https://${DOMAIN}"
+

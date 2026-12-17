@@ -1,0 +1,7 @@
+# nyxiontech-pdf-tools: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "nyxiontech-pdf-tools"
+image = "ghcr.io/jurecki007/nyxiontech-tools:1.2.0"
+domain = "${DOMAIN}"
+port = 80
+health = "/health"
+

@@ -1,0 +1,24 @@
+# supertokens-mysql: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "supertokens-mysql"
+
+[services.supertokens-mysql]
+image = "supertokens/supertokens-mysql:10.1.4"
+depends_on = [ "mysql" ]
+domain = "${DOMAIN}"
+port = 3567
+health = "tcp"
+
+[services.supertokens-mysql.env]
+MYSQL_CONNECTION_URI = "mysql://root:${MYSQL_ROOT_PASSWORD}@mysql:3306/supertokens"
+
+[services.mysql]
+image = "mysql:8.4"
+volumes = [ "supertokens-mysql-data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.mysql.env]
+MYSQL_ROOT_PASSWORD = "${MYSQL_ROOT_PASSWORD}"
+MYSQL_DATABASE = "supertokens"
+

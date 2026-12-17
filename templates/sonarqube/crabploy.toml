@@ -1,0 +1,28 @@
+# sonarqube: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "sonarqube"
+
+[services.sonarqube]
+image = "sonarqube:26.12.0.136340-community"
+depends_on = [ "db" ]
+volumes = [ "sonarqube_data:/opt/sonarqube/data", "sonarqube_extensions:/opt/sonarqube/extensions", "sonarqube_logs:/opt/sonarqube/logs" ]
+domain = "${DOMAIN}"
+port = 9000
+health = "tcp"
+
+[services.sonarqube.env]
+SONAR_JDBC_URL = "jdbc:postgresql://db:5432/sonar"
+SONAR_JDBC_USERNAME = "sonar"
+SONAR_JDBC_PASSWORD = "${DB_PASSWORD}"
+
+[services.db]
+image = "postgres:15-alpine"
+volumes = [ "postgresql:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "sonar"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "sonar"
+

@@ -1,0 +1,7 @@
+{
+  "id": "passbolt",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/passbolt"
+  }
+}

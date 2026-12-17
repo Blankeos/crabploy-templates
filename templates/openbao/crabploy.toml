@@ -1,0 +1,12 @@
+# openbao: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "openbao"
+image = "openbao/openbao:2.7.2"
+command = [ "server" ]
+volumes = [ "./files/config/openbao.hcl:/openbao/config/openbao.hcl:ro", "openbao-data:/openbao/file" ]
+domain = "${DOMAIN}"
+port = 8200
+health = "tcp"
+
+[env]
+BAO_ADDR = "http://127.0.0.1:8200"
+

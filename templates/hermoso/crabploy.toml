@@ -1,0 +1,15 @@
+# hermoso: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "hermoso"
+image = "ghcr.io/hermoso-ai/hermoso:0.1.0"
+volumes = [ "hermoso-data:/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+HERMOSO_PUBLIC_URL = "https://${DOMAIN}"
+HERMOSO_SERVER_TOKEN = "${SERVER_TOKEN}"
+HERMOSO_SECRET_KEY = "${SECRET_KEY}"
+LAUNCH_BUILDER = "off"
+TRUST_PROXY = "1"
+

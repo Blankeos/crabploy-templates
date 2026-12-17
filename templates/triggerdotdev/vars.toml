@@ -1,0 +1,12 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+MAGIC_LINK_SECRET = "base64:16"
+SESSION_SECRET = "base64:16"
+ENCRYPTION_KEY = "base64:32"
+PROVIDER_SECRET = "base64:32"
+COORDINATOR_SECRET = "base64:32"
+DB_PASSWORD = "base64:24"
+

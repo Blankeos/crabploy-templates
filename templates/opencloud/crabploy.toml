@@ -1,0 +1,19 @@
+# opencloud: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "opencloud"
+image = "opencloudeu/opencloud:7.2"
+entrypoint = [ "/bin/sh" ]
+command = [ "-c", "opencloud init || true; opencloud server" ]
+volumes = [ "opencloud-config:/etc/opencloud", "opencloud-data:/var/lib/opencloud" ]
+domain = "${DOMAIN}"
+port = 9200
+health = "/healthz"
+
+[env]
+OC_URL = "https://${DOMAIN}"
+INITIAL_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+IDM_ADMIN_PASSWORD = "${ADMIN_PASSWORD}}"
+PROXY_HTTP_ADDR = "0.0.0.0:9200"
+PROXY_TLS = "false"
+OC_INSECURE = "false"
+OC_LOG_LEVEL = "info"
+

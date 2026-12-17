@@ -1,0 +1,8 @@
+# pinchflat: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "pinchflat"
+image = "ghcr.io/kieraneglin/pinchflat:latest"
+volumes = [ "config:/config", "downloads:/downloads" ]
+domain = "${DOMAIN}"
+port = 8945
+health = "tcp"
+

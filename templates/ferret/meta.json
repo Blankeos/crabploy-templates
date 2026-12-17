@@ -1,0 +1,7 @@
+{
+  "id": "ferret",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/ferret"
+  }
+}

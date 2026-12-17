@@ -1,0 +1,35 @@
+# grimmory: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "grimmory"
+
+[services.grimmory]
+image = "grimmory/grimmory:v3.5.1"
+depends_on = [ "mariadb" ]
+volumes = [ "grimmory-data:/app/data", "grimmory-books:/books", "grimmory-bookdrop:/bookdrop" ]
+domain = "${DOMAIN}"
+port = 6060
+health = "tcp"
+
+[services.grimmory.env]
+USER_ID = "1000"
+GROUP_ID = "1000"
+TZ = "Etc/UTC"
+DATABASE_URL = "jdbc:mariadb://mariadb:3306/grimmory?useSSL=false&allowPublicKeyRetrieval=true"
+DATABASE_USERNAME = "grimmory"
+DATABASE_PASSWORD = "${DB_PASSWORD}"
+
+[services.mariadb]
+image = "lscr.io/linuxserver/mariadb:11.4.5"
+volumes = [ "grimmory-mariadb:/config" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.mariadb.env]
+PUID = "1000"
+PGID = "1000"
+TZ = "Etc/UTC"
+MYSQL_ROOT_PASSWORD = "${DB_ROOT_PASSWORD}"
+MYSQL_DATABASE = "grimmory"
+MYSQL_USER = "grimmory"
+MYSQL_PASSWORD = "${DB_PASSWORD}"
+

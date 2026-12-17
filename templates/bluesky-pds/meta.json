@@ -1,0 +1,7 @@
+{
+  "id": "bluesky-pds",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/bluesky-pds"
+  }
+}

@@ -1,0 +1,14 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.DEPLOY_PLATFORM]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.REG_TOKEN]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+

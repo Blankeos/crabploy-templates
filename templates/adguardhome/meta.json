@@ -1,0 +1,7 @@
+{
+  "id": "adguardhome",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/adguardhome"
+  }
+}

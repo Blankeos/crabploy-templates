@@ -1,0 +1,14 @@
+# agentdvr: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "agentdvr"
+image = "mekayelanik/ispyagentdvr:latest"
+volumes = [ "agentdvr-config:/AgentDVR/Media/XML/", "agentdvr-media:/AgentDVR/Media/WebServerRoot/Media/", "agentdvr-commands:/AgentDVR/Commands/" ]
+domain = "${DOMAIN}"
+port = 8090
+health = "tcp"
+
+[env]
+PUID = "1000"
+PGID = "1000"
+TZ = "America/New_York"
+AGENTDVR_WEBUI_PORT = "8090"
+

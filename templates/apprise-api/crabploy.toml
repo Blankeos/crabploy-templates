@@ -1,0 +1,13 @@
+# apprise-api: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "apprise-api"
+image = "linuxserver/apprise-api:latest"
+volumes = [ "config:/config" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[env]
+PUID = "1000"
+PGID = "1000"
+TZ = "UTC"
+

@@ -1,0 +1,59 @@
+# xsshunter: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "xsshunter"
+
+[services.xsshunterexpress-db]
+image = "postgres:15-alpine"
+volumes = [ "postgres_data:/var/lib/postgresql/data/pgdata" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.xsshunterexpress-db.env]
+POSTGRES_DB = "xsshunterexpress"
+POSTGRES_USER = "xsshunterexpress"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+PGDATA = "/var/lib/postgresql/data/pgdata"
+POSTGRES_HOST_AUTH_METHOD = "trust"
+
+[services.xsshunterexpress-service]
+image = "xsshunter-xsshunterexpress-service"
+depends_on = [ "xsshunterexpress-db" ]
+volumes = [ "payload_images:/app/payload-fire-images" ]
+health = "tcp"
+
+[services.xsshunterexpress-service.env]
+SESSION_SECRET_KEY = "${SESSION_SECRET}"
+HOSTNAME = "${DOMAIN}"
+XSS_HOSTNAME = "xss.${DOMAIN}"
+PANEL_LOGIN = "true"
+PANEL_USERNAME = "admin@${DOMAIN}"
+PANEL_PASSWORD = "${ADMIN_PASSWORD}"
+ALLOW_EMPTY_USERPATH = "true"
+OAUTH_LOGIN = "false"
+EMAIL_NOTIFICATIONS_ENABLED = "false"
+DATABASE_HOST = "xsshunterexpress-db"
+POSTGRES_DB = "xsshunterexpress"
+POSTGRES_USER = "xsshunterexpress"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+NODE_ENV = "production"
+PORT = "8080"
+CONTROL_PANEL_ENABLED = "true"
+SCREENSHOTS_DIR = "/app/payload-fire-images"
+TRUFFLEHOG_URL = "http://xsshunterexpress-trufflehog:8000/trufflehog"
+SENTRY_ENABLED = "false"
+USE_CLOUD_STORAGE = "false"
+
+[[services.xsshunterexpress-service.routes]]
+host = "${DOMAIN}"
+port = 8080
+
+[[services.xsshunterexpress-service.routes]]
+host = "xss.${DOMAIN}"
+port = 8080
+
+[services.xsshunterexpress-trufflehog]
+image = "xsshunter-xsshunterexpress-trufflehog"
+port = 8000
+health = "tcp"
+depends_on = [ "xsshunterexpress-db" ]
+

@@ -1,0 +1,7 @@
+{
+  "id": "defectdojo",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/defectdojo"
+  }
+}

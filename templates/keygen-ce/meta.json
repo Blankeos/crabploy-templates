@@ -1,0 +1,7 @@
+{
+  "id": "keygen-ce",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/keygen-ce"
+  }
+}

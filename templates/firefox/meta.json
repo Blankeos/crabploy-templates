@@ -1,0 +1,7 @@
+{
+  "id": "firefox",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/firefox"
+  }
+}

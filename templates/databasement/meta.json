@@ -1,0 +1,7 @@
+{
+  "id": "databasement",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/databasement"
+  }
+}

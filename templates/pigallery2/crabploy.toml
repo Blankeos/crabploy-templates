@@ -1,0 +1,11 @@
+# pigallery2: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "pigallery2"
+image = "bpatrik/pigallery2:3.8.0"
+volumes = [ "pigallery2-config:/app/data/config", "pigallery2-db:/app/data/db", "pigallery2-images:/app/data/images:ro", "pigallery2-tmp:/app/data/tmp" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[env]
+NODE_ENV = "production"
+

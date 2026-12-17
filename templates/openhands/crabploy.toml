@@ -1,0 +1,12 @@
+# openhands: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "openhands"
+image = "docker.all-hands.dev/all-hands-ai/openhands:latest"
+volumes = [ "openhands-config:/.openhands", "openhands-workspace:/opt/workspace_base" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+SANDBOX_RUNTIME_CONTAINER_IMAGE = "docker.all-hands.dev/all-hands-ai/runtime:0.50-nikolaik"
+WORKSPACE_MOUNT_PATH = "/opt/workspace_base"
+

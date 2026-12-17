@@ -1,0 +1,7 @@
+{
+  "id": "mage-ai",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/mage-ai"
+  }
+}

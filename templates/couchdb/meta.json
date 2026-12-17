@@ -1,0 +1,7 @@
+{
+  "id": "couchdb",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/couchdb"
+  }
+}

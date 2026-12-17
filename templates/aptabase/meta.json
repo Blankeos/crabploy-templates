@@ -1,0 +1,7 @@
+{
+  "id": "aptabase",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/aptabase"
+  }
+}

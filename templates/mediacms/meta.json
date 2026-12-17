@@ -1,0 +1,7 @@
+{
+  "id": "mediacms",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/mediacms"
+  }
+}

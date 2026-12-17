@@ -1,0 +1,20 @@
+# minio: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "minio"
+image = "pgsty/minio:RELEASE.2026-06-18T00-00-00Z"
+command = [ "server", "/data", "--console-address", ":9001" ]
+volumes = [ "minio-data:/data" ]
+health = "/minio/health/live"
+
+[env]
+MINIO_ROOT_USER = "minioadmin"
+MINIO_ROOT_PASSWORD = "${INLINE_PASSWORD_16}"
+MINIO_BROWSER_REDIRECT_URL = "https://${DOMAIN}"
+
+[[routes]]
+host = "${DOMAIN}"
+port = 9001
+
+[[routes]]
+host = "${API_DOMAIN}"
+port = 9000
+

@@ -1,0 +1,33 @@
+# zipline: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "zipline"
+
+[services.postgres]
+image = "postgres:15"
+volumes = [ "pg_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "postgres"
+POSTGRES_DATABASE = "postgres"
+
+[services.zipline]
+image = "ghcr.io/diced/zipline:v4"
+depends_on = [ "postgres" ]
+volumes = [ "uploads:/zipline/uploads", "public:/zipline/public" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.zipline.env]
+CORE_RETURN_HTTPS = "false"
+CORE_SECRET = "${SECRET_BASE}"
+CORE_HOSTNAME = "0.0.0.0"
+CORE_PORT = "3000"
+DATABASE_URL = "postgres://postgres:postgres@postgres/postgres"
+CORE_LOGGER = "true"
+DATASOURCE_TYPE = "local"
+DATASOURCE_LOCAL_DIRECTORY = "./uploads"
+

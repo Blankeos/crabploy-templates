@@ -1,0 +1,10 @@
+# anytype: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "anytype"
+image = "ghcr.io/grishy/any-sync-bundle:latest"
+volumes = [ "anytype-data:/data" ]
+port = 33010
+health = "tcp"
+
+[env]
+ANY_SYNC_BUNDLE_INIT_EXTERNAL_ADDRS = "192.168.100.9"
+

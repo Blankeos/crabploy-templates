@@ -1,0 +1,7 @@
+{
+  "id": "fider",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/fider"
+  }
+}

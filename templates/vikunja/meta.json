@@ -1,0 +1,7 @@
+{
+  "id": "vikunja",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/vikunja"
+  }
+}

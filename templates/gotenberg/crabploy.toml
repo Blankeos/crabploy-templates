@@ -1,0 +1,12 @@
+# gotenberg: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "gotenberg"
+image = "gotenberg/gotenberg:latest"
+command = [ "gotenberg", "--api-enable-basic-auth", "--api-disable-health-check-logging" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+GOTENBERG_API_BASIC_AUTH_USERNAME = "admin"
+GOTENBERG_API_BASIC_AUTH_PASSWORD = "changethis"
+

@@ -1,0 +1,12 @@
+# stirling: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "stirling"
+image = "docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest"
+volumes = [ "stirling_pdf_trainingdata:/usr/share/tessdata", "stirling_pdf_extraconfigs:/configs", "stirling_pdf_customfiles:/customFiles/", "stirling_pdf_logs:/logs/", "stirling_pdf_pipeline:/pipeline/" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+DOCKER_ENABLE_SECURITY = "false"
+LANGS = "en_GB"
+

@@ -1,0 +1,57 @@
+# usesend: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "usesend"
+
+[services.usesend-db-prod]
+image = "postgres:16"
+volumes = [ "database:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.usesend-db-prod.env]
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "postgres"
+POSTGRES_DB = "usesend"
+
+[services.usesend-redis-prod]
+image = "redis:7"
+command = [ "redis-server", "--maxmemory-policy", "noeviction" ]
+volumes = [ "cache:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.usesend-storage-prod]
+image = "minio/minio:latest"
+entrypoint = [ "sh" ]
+command = [ "-c", "mkdir -p /data/usesend && minio server /data --console-address \":9001\" --address \":9002\"" ]
+volumes = [ "storage:/data" ]
+port = 9002
+health = "/minio/health/live"
+depends_on = [ "usesend-db-prod", "usesend-redis-prod" ]
+
+[services.usesend-storage-prod.env]
+MINIO_ROOT_USER = "usesend"
+MINIO_ROOT_PASSWORD = "password"
+
+[services.usesend]
+image = "usesend/usesend:latest"
+depends_on = [ "usesend-db-prod", "usesend-redis-prod" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.usesend.env]
+PORT = "${PORT:-3000}"
+DATABASE_URL = "postgresql://postgres:postgres@usesend-db-prod:5432/usesend"
+NEXTAUTH_URL = "http://localhost:3000"
+NEXTAUTH_SECRET = "${SECRET_BASE}"
+AWS_DEFAULT_REGION = "us-east-1"
+AWS_SECRET_KEY = "'Fill'"
+AWS_ACCESS_KEY = "'Fill'"
+GITHUB_ID = "'Fill'"
+GITHUB_SECRET = "'Fill'"
+REDIS_URL = "redis://usesend-redis-prod:6379"
+NEXT_PUBLIC_IS_CLOUD = "${NEXT_PUBLIC_IS_CLOUD:-false}"
+API_RATE_LIMIT = "1"
+

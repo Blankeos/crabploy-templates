@@ -1,0 +1,9 @@
+# keydb: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "keydb"
+image = "eqalpha/keydb:latest"
+command = [ "keydb-server", "/etc/keydb/keydb.conf", "--server-threads", "2", "--requirepass", "${KEYDB_PASSWORD}" ]
+volumes = [ "keydb-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

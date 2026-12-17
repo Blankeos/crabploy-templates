@@ -1,0 +1,10 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "hash:48"
+SECRET_KEY = "hash:64"
+ENCRYPTION_KEY = "hash:64"
+BRIDGE_TOKEN = "hash:64"
+

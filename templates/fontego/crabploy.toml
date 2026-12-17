@@ -1,0 +1,12 @@
+# fontego: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "fontego"
+image = "ghcr.io/fontego-ai/fontego-server:0.4.0"
+volumes = [ "fontego-data:/data" ]
+domain = "${DOMAIN}"
+port = 8740
+health = "tcp"
+
+[env]
+FONTEGO_PUBLIC_URL = "https://${DOMAIN}"
+FONTEGO_CLIENT_IP_HEADER = "x-real-ip"
+

@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+SECRET_KEY_BASE = "base64:48"
+CLICKHOUSE_PASSWORD = "password:32"
+REDIS_PASSWORD = "password:32"
+

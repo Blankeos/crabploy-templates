@@ -1,0 +1,7 @@
+{
+  "id": "baikal",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/baikal"
+  }
+}

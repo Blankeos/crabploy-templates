@@ -1,0 +1,35 @@
+# keycloak: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "keycloak"
+
+[services.postgres]
+image = "postgres:16.2"
+volumes = [ "postgres_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "keycloak"
+POSTGRES_USER = "keycloakuser"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.keycloak]
+image = "quay.io/keycloak/keycloak:26.3.5"
+command = [ "start-dev" ]
+depends_on = [ "postgres" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.keycloak.env]
+KC_DB = "postgres"
+KC_DB_URL = "jdbc:postgresql://postgres:5432/keycloak"
+KC_DB_USERNAME = "keycloakuser"
+KC_DB_PASSWORD = "${POSTGRES_PASSWORD}"
+KC_BOOTSTRAP_ADMIN_USERNAME = "admin"
+KC_BOOTSTRAP_ADMIN_PASSWORD = "${KEYCLOAK_ADMIN_PASSWORD}"
+KC_HOSTNAME = "${DOMAIN}"
+KC_HTTP_ENABLED = "true"
+KC_HEALTH_ENABLED = "true"
+KC_PROXY_HEADERS = "xforwarded"
+

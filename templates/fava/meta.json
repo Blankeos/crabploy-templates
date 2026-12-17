@@ -1,0 +1,7 @@
+{
+  "id": "fava",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/fava"
+  }
+}

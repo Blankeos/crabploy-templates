@@ -1,0 +1,7 @@
+{
+  "id": "matomo",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/matomo"
+  }
+}

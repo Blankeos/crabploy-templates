@@ -1,0 +1,7 @@
+{
+  "id": "cloudreve",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/cloudreve"
+  }
+}

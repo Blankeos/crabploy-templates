@@ -1,0 +1,42 @@
+# velix-api: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "velix-api"
+
+[services.velix-api]
+image = "ghcr.io/paulolinder/velix-api:1.1.0"
+depends_on = [ "postgres", "redis" ]
+volumes = [ "velix-data:/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.velix-api.env]
+DATABASE_URL = "postgres://postgres:${DB_PASSWORD}@postgres:5432/velix?sslmode=disable"
+REDIS_URL = "redis://redis:6379"
+JWT_SECRET = "${JWT_SECRET}"
+HTTP_PORT = "8080"
+APP_ENV = "production"
+LOG_LEVEL = "info"
+MEDIA_STORAGE_PATH = "/data/media"
+ENGINE_STORE_PATH = "/data/instances"
+ENGINE_AUTO_RECONNECT = "true"
+ENGINE_MAX_INSTANCES = "200"
+REGISTRATION_ENABLED = "false"
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "velix"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+
+[services.redis]
+image = "redis:7-alpine"
+volumes = [ "redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

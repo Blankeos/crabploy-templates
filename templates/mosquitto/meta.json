@@ -1,0 +1,7 @@
+{
+  "id": "mosquitto",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/mosquitto"
+  }
+}

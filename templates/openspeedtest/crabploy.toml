@@ -1,0 +1,7 @@
+# openspeedtest: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "openspeedtest"
+image = "openspeedtest/latest:latest"
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+

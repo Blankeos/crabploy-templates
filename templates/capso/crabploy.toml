@@ -1,0 +1,55 @@
+# capso: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "capso"
+
+[services.cap-web]
+image = "ghcr.io/capsoftware/cap-web:latest"
+depends_on = [ "ps-mysql", "minio" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.cap-web.env]
+DATABASE_URL = "mysql://root:${INLINE_PASSWORD_32}@ps-mysql:3306/planetscale?ssl={\"rejectUnauthorized\":false}"
+WEB_URL = "https://${DOMAIN}:3000"
+NEXTAUTH_URL = "https://${DOMAIN}:3000"
+DATABASE_ENCRYPTION_KEY = "${INLINE_PASSWORD_32}"
+NEXTAUTH_SECRET = "${INLINE_PASSWORD_32}"
+CAP_AWS_ACCESS_KEY = "${INLINE_PASSWORD_16}"
+CAP_AWS_SECRET_KEY = "${INLINE_PASSWORD_16}"
+CAP_AWS_BUCKET = "capso"
+CAP_AWS_REGION = "us-east-1"
+S3_PUBLIC_ENDPOINT = "https://${DOMAIN}:3902"
+S3_INTERNAL_ENDPOINT = "http://minio:3902"
+
+[services.ps-mysql]
+image = "mysql:8.0"
+command = [ "--max_connections=1000", "--default-authentication-plugin=mysql_native_password" ]
+volumes = [ "ps-mysql:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.ps-mysql.env]
+MYSQL_DATABASE = "planetscale"
+MYSQL_ROOT_PASSWORD = "${INLINE_PASSWORD_32}"
+MYSQL_ROOT_HOST = "%"
+
+[services.minio]
+image = "quay.io/minio/minio:RELEASE.2025-05-24T17-08-30Z"
+command = [ "server", "/bitnami/minio/data", "--address", ":3902", "--console-address", ":3903" ]
+volumes = [ "minio-data:/bitnami/minio/data", "minio-certs:/certs" ]
+health = "/minio/health/ready"
+depends_on = [ "ps-mysql" ]
+
+[services.minio.env]
+MINIO_ROOT_USER = "${INLINE_PASSWORD_16}"
+MINIO_ROOT_PASSWORD = "${INLINE_PASSWORD_16}"
+
+[[services.minio.routes]]
+host = "minio-domain-1.${DOMAIN}"
+port = 3902
+
+[[services.minio.routes]]
+host = "minio-domain-2.${DOMAIN}"
+port = 3903
+

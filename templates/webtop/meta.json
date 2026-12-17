@@ -1,0 +1,7 @@
+{
+  "id": "webtop",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/webtop"
+  }
+}

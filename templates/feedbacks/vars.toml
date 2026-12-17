@@ -1,0 +1,10 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "hash:64"
+ORGANIZATION_ID = "uuid"
+S3_ACCESS_KEY = "hash:20"
+S3_SECRET_KEY = "hash:40"
+

@@ -1,0 +1,23 @@
+# yamtrack: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "yamtrack"
+
+[services.yamtrack]
+image = "ghcr.io/fuzzygrim/yamtrack"
+depends_on = [ "redis" ]
+volumes = [ "yamtrack-db:/yamtrack/db" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[services.yamtrack.env]
+TZ = "Europe/Berlin"
+SECRET = "${SECRET}"
+REDIS_URL = "redis://redis:6379"
+
+[services.redis]
+image = "redis:7-alpine"
+volumes = [ "redis_data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

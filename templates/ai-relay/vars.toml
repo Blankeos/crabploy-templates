@@ -1,0 +1,8 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+RELAY_API_KEY = "password:32"
+RELAY_ADMIN_KEY = "password:32"
+

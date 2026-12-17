@@ -1,0 +1,15 @@
+# tuwunel: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "tuwunel"
+image = "ghcr.io/matrix-construct/tuwunel:v1.5.0"
+volumes = [ "tuwunel-data:/var/lib/tuwunel/" ]
+domain = "${DOMAIN}"
+port = 6167
+health = "tcp"
+
+[env]
+TUWUNEL_SERVER_NAME = "${DOMAIN}"
+TUWUNEL_ALLOW_REGISTRATION = "${TUWUNEL_ALLOW_REGISTRATION:-false}"
+TUWUNEL_REGISTRATION_TOKEN = "${REGISTRATION_TOKEN}"
+TUWUNEL_ADDRESS = "${TUWUNEL_ADDRESS:-0.0.0.0}"
+TUWUNEL_PORT = "${TUWUNEL_PORT:-6167}"
+

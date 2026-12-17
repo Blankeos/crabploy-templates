@@ -1,0 +1,42 @@
+# sequin: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "sequin"
+
+[services.sequin]
+image = "sequin/sequin:v0.14.6"
+depends_on = [ "postgres", "redis" ]
+domain = "${DOMAIN}"
+port = 7376
+health = "tcp"
+
+[services.sequin.env]
+PG_HOSTNAME = "postgres"
+PG_DATABASE = "sequin"
+PG_PORT = "5432"
+PG_USERNAME = "postgres"
+PG_PASSWORD = "${PG_PASSWORD}"
+PG_POOL_SIZE = "20"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+VAULT_KEY = "${VAULT_KEY}"
+REDIS_URL = "redis://redis:6379"
+SERVER_HOST = "${DOMAIN}"
+
+[services.postgres]
+image = "postgres:16"
+command = [ "postgres", "-c", "wal_level=logical" ]
+volumes = [ "sequin-pgdata:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "sequin"
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${PG_PASSWORD}"
+
+[services.redis]
+image = "redis:7"
+volumes = [ "sequin-redisdata:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

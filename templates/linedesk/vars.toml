@@ -1,0 +1,13 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+ELECTRIC_SECRET = "hash:48"
+BETTER_AUTH_SECRET = "base64:32"
+SECRETS_KEY = "base64:32"
+AGENT_API_TOKEN = "hash:48"
+LIVEKIT_API_SECRET = "hash:48"
+INLINE_HASH_12 = "hash:12"
+

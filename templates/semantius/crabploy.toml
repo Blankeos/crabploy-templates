@@ -1,0 +1,116 @@
+# semantius: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "semantius"
+
+[services.postgres]
+image = "ghcr.io/semantius/postgres:latest"
+volumes = [ "pgdata:/var/lib/postgresql" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "semantius"
+SEMANTIUS_AUTHENTICATOR_PASSWORD = "${AUTHENTICATOR_PASSWORD}"
+NWIND = "TRUE"
+
+[services.pgbouncer]
+image = "edoburu/pgbouncer:v1.26.1-p0"
+depends_on = [ "postgres" ]
+
+[services.pgbouncer.env]
+DATABASE_URLS = "postgres://semantius_authenticator:${AUTHENTICATOR_PASSWORD}@postgres:5432/semantius,postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/semantius"
+AUTH_TYPE = "scram-sha-256"
+POOL_MODE = "transaction"
+MAX_CLIENT_CONN = "200"
+DEFAULT_POOL_SIZE = "20"
+IGNORE_STARTUP_PARAMETERS = "extra_float_digits,search_path"
+
+[services.idp]
+image = "ghcr.io/semantius/semantius-idp:latest"
+depends_on = [ "postgres", "pgbouncer" ]
+
+[services.idp.env]
+IDP_CONFIG_DIR = "/config"
+IDP_SCHEMA_NAME = "idp"
+IDP_BASE_URL = "https://${DOMAIN}/idp/idp}"
+IDP_JWT_AUDIENCE = "${IDP_JWT_AUDIENCE:-semantius://api}"
+IDP_HEALTH_URL = "http://127.0.0.1:3000/idp/readyz"
+IDP_SECRET = "${IDP_SECRET}"
+DATABASE_URL = "postgres://postgres:${POSTGRES_PASSWORD}@pgbouncer:5432/semantius"
+DATABASE_URL_ADMIN = "postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/semantius"
+PUBLIC_WEB_ORIGIN = "https://{host}}"
+IDP_DYNAMIC_ISSUER = "true"
+RESEND_API_KEY = "${RESEND_API_KEY:-}"
+
+[services.jwks-fetch]
+image = "curlimages/curl:8.24.0"
+entrypoint = [ "sh", "-c", "set -e\nurl=\"$${JWKS_URL}\"\nif [ -z \"$${url}\" ]; then\n  if [ -z \"$${VITE_OAUTH_CONFIG}\" ]; then\n    echo \"ERROR: set JWKS_URL, or VITE_OAUTH_CONFIG (the issuer's ABSOLUTE OIDC discovery URL — this container fetches it directly, so a relative value cannot work here).\" >&2\n    exit 1\n  fi\n  echo \"JWKS_URL empty — discovering jwks_uri from $${VITE_OAUTH_CONFIG} ...\"\n  url=\"$$(curl -fsS --retry 5 --retry-connrefused --retry-all-errors \"$${VITE_OAUTH_CONFIG}\" \\\n          | tr -d '[:space:]' | sed 's/.*\"jwks_uri\":\"//; s/\".*//')\"\n  case \"$${url}\" in\n    http://*|https://*) echo \"Discovered jwks_uri: $${url}\" ;;\n    *) echo \"ERROR: no jwks_uri in the discovery document at $${VITE_OAUTH_CONFIG} — is that an ABSOLUTE URL this container can fetch? (A relative discovery URL only works for the browser.)\" >&2; exit 1 ;;\n  esac\nfi\necho \"Fetching JWKS from $${url} ...\"\n# --retry-all-errors as well as --retry-connrefused: an issuer that is\n# listening but not yet able to serve keys answers 500, and without this\n# curl retries the connection failure but not the HTTP error.\ncurl -fsS --retry 5 --retry-connrefused --retry-all-errors \"$${url}\" -o /jwks/jwks.json\necho \"JWKS written to /jwks/jwks.json:\"\ncat /jwks/jwks.json\n" ]
+depends_on = [ "idp" ]
+volumes = [ "jwks:/jwks" ]
+
+[services.jwks-fetch.env]
+JWKS_URL = "http://idp:3000/idp/.well-known/jwks.json"
+VITE_OAUTH_CONFIG = "${VITE_OAUTH_CONFIG:-http://localhost:${WEB_PORT:-3000}/.well-known/openid-configuration}"
+
+[services.postgrest]
+image = "postgrest/postgrest:v16.8"
+depends_on = [ "postgres", "jwks-fetch" ]
+volumes = [ "jwks:/jwks:ro" ]
+
+[services.postgrest.env]
+PGRST_DB_URI = "postgres://semantius_authenticator:${AUTHENTICATOR_PASSWORD}@postgres:5432/semantius"
+PGRST_DB_SCHEMAS = "public"
+PGRST_DB_ANON_ROLE = "anon"
+PGRST_JWT_SECRET = "@/jwks/jwks.json"
+PGRST_JWT_ROLE_CLAIM_KEY = "${PGRST_JWT_ROLE_CLAIM_KEY:-.role}"
+PGRST_OPENAPI_MODE = "ignore-privileges"
+PGRST_OPENAPI_SECURITY_ACTIVE = "true"
+PGRST_DB_CHANNEL_ENABLED = "true"
+PGRST_DB_CHANNEL = "pgrst"
+PGRST_DB_POOL_MAX_IDLETIME = "${PGRST_DB_POOL_MAX_IDLETIME:-1800}"
+PGRST_SERVER_PORT = "3000"
+PGRST_OPENAPI_SERVER_PROXY_URI = "https://${DOMAIN}/gateway/rest${DOCS_API_ROUTE:-/gateway/rest}}"
+PGRST_JWT_AUD = "${PGRST_JWT_AUD:-}"
+
+[services.scalar]
+image = "scalarapi/api-reference:0.6.38"
+depends_on = [ "postgrest" ]
+
+[services.scalar.env]
+API_REFERENCE_CONFIG = "{\"sources\":[{\"url\":\"${DOCS_SPEC_URL:-${DOCS_API_ROUTE:-/gateway/rest}}/\",\"title\":\"Semantius API\"}]}"
+
+[services.nginx]
+image = "ghcr.io/semantius/semantius-app:latest"
+depends_on = [ "postgres" ]
+
+[services.nginx.env]
+VITE_API_BASE_URL = "/rest"
+VITE_OAUTH_CONFIG = "${VITE_OAUTH_CONFIG:-/.well-known/openid-configuration}"
+VITE_OAUTH_CLIENT_ID = "public-client"
+VITE_OAUTH_SCOPE = "${VITE_OAUTH_SCOPE:-}"
+VITE_OAUTH_USERINFO_ENDPOINT = "${VITE_OAUTH_USERINFO_ENDPOINT:-}"
+VITE_OAUTH_AUDIENCE = "${VITE_OAUTH_AUDIENCE-${IDP_JWT_AUDIENCE:-semantius://api}}"
+VITE_CONTROL_PLANE_URL = " "
+VITE_BACKEND_TYPE = "${VITE_BACKEND_TYPE:-self_hosted}"
+VITE_UI_CUSTOMIZER = "${VITE_UI_CUSTOMIZER:-}"
+ENV_FILE = "/dev/null"
+
+[services.semantius]
+image = "caddy:2-alpine"
+volumes = [ "caddy_data:/data", "caddy_config:/config" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+depends_on = [ "postgres" ]
+
+[services.semantius.env]
+SITE_ADDRESS = "${SITE_ADDRESS:-:80}"
+TRUSTED_PROXIES = "172.16.0.0/12"
+SEMANTIUS_IDP_TYPE = "${SEMANTIUS_IDP_TYPE:-semantius}"
+CLI_OAUTH_CLIENT_ID = "${CLI_OAUTH_CLIENT_ID:-semantius-cli}"
+VITE_OAUTH_CONFIG = "${VITE_OAUTH_CONFIG:-/.well-known/openid-configuration}"
+VITE_OAUTH_SCOPE = "${VITE_OAUTH_SCOPE:-}"
+VITE_OAUTH_AUDIENCE = "${VITE_OAUTH_AUDIENCE-${IDP_JWT_AUDIENCE:-semantius://api}}"
+

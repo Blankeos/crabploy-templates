@@ -1,0 +1,49 @@
+# honcho: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "honcho"
+
+[services.honcho]
+image = "ghcr.io/plastic-labs/honcho:v3.0.12"
+entrypoint = [ "sh", "docker/entrypoint.sh" ]
+depends_on = [ "database", "redis" ]
+volumes = [ "lancedb-data:/app/lancedb_data" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[services.honcho.env]
+DB_CONNECTION_URI = "postgresql+psycopg://postgres:${DB_PASSWORD}@database:5432/postgres"
+CACHE_URL = "redis://redis:6379/0?suppress=true"
+CACHE_ENABLED = "true"
+AUTH_USE_AUTH = "false"
+
+[services.deriver]
+image = "ghcr.io/plastic-labs/honcho:v3.0.12"
+entrypoint = [ "/app/.venv/bin/python", "-m", "src.deriver" ]
+depends_on = [ "honcho", "database", "redis" ]
+volumes = [ "lancedb-data:/app/lancedb_data" ]
+
+[services.deriver.env]
+DB_CONNECTION_URI = "postgresql+psycopg://postgres:${DB_PASSWORD}@database:5432/postgres"
+CACHE_URL = "redis://redis:6379/0?suppress=true"
+CACHE_ENABLED = "true"
+AUTH_USE_AUTH = "false"
+
+[services.database]
+image = "pgvector/pgvector:pg15"
+command = [ "postgres", "-c", "max_connections=200" ]
+volumes = [ "honcho-db:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.database.env]
+POSTGRES_DB = "postgres"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+
+[services.redis]
+image = "redis:7-alpine"
+volumes = [ "honcho-redis:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

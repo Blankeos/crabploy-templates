@@ -1,0 +1,7 @@
+# kroki: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "kroki"
+image = "yuzutech/kroki:0.38.0"
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+

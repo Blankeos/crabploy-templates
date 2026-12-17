@@ -1,0 +1,7 @@
+{
+  "id": "calibre",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/calibre"
+  }
+}

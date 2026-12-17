@@ -1,0 +1,8 @@
+# dumbbudget: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "dumbbudget"
+image = "dumbwareio/dumbbudget:latest"
+volumes = [ "dumbbudget-data:/app/data" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+

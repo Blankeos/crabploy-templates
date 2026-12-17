@@ -1,0 +1,7 @@
+{
+  "id": "trilium-next",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/trilium-next"
+  }
+}

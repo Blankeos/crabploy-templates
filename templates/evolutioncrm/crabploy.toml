@@ -1,0 +1,227 @@
+# evolutioncrm: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "evolutioncrm"
+
+[services.evo-auth]
+image = "evoapicloud/evo-auth-service-community:latest"
+command = [ "sh", "-c", "bundle exec rails db:prepare && bundle exec rails s -p 3001 -b 0.0.0.0" ]
+depends_on = [ "postgres", "redis" ]
+domain = "${DOMAIN}"
+port = 3001
+health = "/up"
+
+[services.evo-auth.env]
+RAILS_ENV = "production"
+RAILS_MAX_THREADS = "5"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+JWT_SECRET_KEY = "${JWT_SECRET_KEY}"
+EVOAI_CRM_API_TOKEN = "${API_TOKEN}"
+POSTGRES_HOST = "postgres"
+POSTGRES_PORT = "5432"
+POSTGRES_USERNAME = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DATABASE = "evo_crm_production"
+POSTGRES_SSLMODE = "disable"
+REDIS_URL = "redis://redis:6379/3"
+FRONTEND_URL = "\"https://${FRONT_DOMAIN}\""
+BACKEND_URL = "\"https://${API_DOMAIN}\""
+CORS_ORIGINS = "\"https://${FRONT_DOMAIN}\",\"https://${API_DOMAIN}\""
+DOORKEEPER_JWT_SECRET_KEY = "${DOORKEEPER_JWT_SECRET_KEY}"
+DOORKEEPER_JWT_ALGORITHM = "hs256"
+DOORKEEPER_JWT_ISS = "evo-auth-service"
+MFA_ISSUER = "EvoCRM"
+
+[services.evo-auth-sidekiq]
+image = "evoapicloud/evo-auth-service-community:latest"
+command = [ "bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml" ]
+depends_on = [ "evo-auth" ]
+
+[services.evo-auth-sidekiq.env]
+RAILS_ENV = "production"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+JWT_SECRET_KEY = "${JWT_SECRET_KEY}"
+EVOAI_CRM_API_TOKEN = "${API_TOKEN}"
+POSTGRES_HOST = "postgres"
+POSTGRES_PORT = "5432"
+POSTGRES_USERNAME = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DATABASE = "evo_crm_production"
+POSTGRES_SSLMODE = "disable"
+REDIS_URL = "redis://redis:6379/3"
+DOORKEEPER_JWT_SECRET_KEY = "${DOORKEEPER_JWT_SECRET_KEY}"
+DOORKEEPER_JWT_ALGORITHM = "hs256"
+DOORKEEPER_JWT_ISS = "evo-auth-service"
+MFA_ISSUER = "EvoCRM"
+SIDEKIQ_CONCURRENCY = "10"
+
+[services.evo-crm]
+image = "evoapicloud/evo-ai-crm-community:latest"
+command = [ "sh", "-c", "bundle exec rails db:prepare && bundle exec rails s -p 3000 -b 0.0.0.0" ]
+depends_on = [ "evo-auth" ]
+volumes = [ "evo-crm-data:/app/storage" ]
+domain = "${API_DOMAIN}"
+port = 3000
+health = "/health/live"
+
+[services.evo-crm.env]
+RAILS_ENV = "production"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+JWT_SECRET_KEY = "${JWT_SECRET_KEY}"
+EVOAI_CRM_API_TOKEN = "${API_TOKEN}"
+POSTGRES_HOST = "postgres"
+POSTGRES_PORT = "5432"
+POSTGRES_USERNAME = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DATABASE = "evo_crm_production"
+POSTGRES_SSLMODE = "disable"
+REDIS_URL = "redis://redis:6379/3"
+EVO_AUTH_SERVICE_URL = "http://evo-auth:3001"
+EVO_AI_CORE_SERVICE_URL = "http://evo-core:5555"
+BACKEND_URL = "\"https://${API_DOMAIN}\""
+FRONTEND_URL = "\"https://${FRONT_DOMAIN}\""
+CORS_ORIGINS = "\"https://${FRONT_DOMAIN}\",\"https://${API_DOMAIN}\""
+EVOLUTION_API_ONLY_SERVER = "true"
+DISABLE_TELEMETRY = "true"
+LOG_LEVEL = "info"
+ENABLE_ACCOUNT_SIGNUP = "true"
+ENABLE_PUSH_RELAY_SERVER = "true"
+ENABLE_INBOX_EVENTS = "true"
+BOT_RUNTIME_URL = "http://evo-bot-runtime:8080"
+BOT_RUNTIME_SECRET = "${BOT_RUNTIME_SECRET}"
+BOT_RUNTIME_POSTBACK_BASE_URL = "\"https://${API_DOMAIN}\""
+
+[services.evo-crm-sidekiq]
+image = "evoapicloud/evo-ai-crm-community:latest"
+command = [ "bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml" ]
+depends_on = [ "evo-crm" ]
+
+[services.evo-crm-sidekiq.env]
+RAILS_ENV = "production"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+JWT_SECRET_KEY = "${JWT_SECRET_KEY}"
+EVOAI_CRM_API_TOKEN = "${API_TOKEN}"
+POSTGRES_HOST = "postgres"
+POSTGRES_PORT = "5432"
+POSTGRES_USERNAME = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DATABASE = "evo_crm_production"
+POSTGRES_SSLMODE = "disable"
+REDIS_URL = "redis://redis:6379/3"
+EVO_AUTH_SERVICE_URL = "\"https://${DOMAIN}\""
+EVO_AI_CORE_SERVICE_URL = "http://evo-core:5555"
+BACKEND_URL = "\"https://${API_DOMAIN}\""
+FRONTEND_URL = "\"https://${FRONT_DOMAIN}\""
+CORS_ORIGINS = "\"https://${FRONT_DOMAIN}\",\"https://${API_DOMAIN}\",\"https://${DOMAIN}\""
+DISABLE_TELEMETRY = "true"
+LOG_LEVEL = "info"
+ENABLE_ACCOUNT_SIGNUP = "true"
+ENABLE_PUSH_RELAY_SERVER = "true"
+ENABLE_INBOX_EVENTS = "true"
+BOT_RUNTIME_URL = "http://evo-bot-runtime:8080"
+BOT_RUNTIME_SECRET = "${BOT_RUNTIME_SECRET}"
+BOT_RUNTIME_POSTBACK_BASE_URL = "\"https://${API_DOMAIN}\""
+SIDEKIQ_CONCURRENCY = "10"
+
+[services.evo-core]
+image = "evoapicloud/evo-ai-core-service-community:latest"
+depends_on = [ "postgres" ]
+
+[services.evo-core.env]
+DB_HOST = "postgres"
+DB_PORT = "5432"
+DB_USER = "postgres"
+DB_PASSWORD = "${POSTGRES_PASSWORD}"
+DB_NAME = "evo_crm_production"
+DB_SSLMODE = "disable"
+DB_MAX_IDLE_CONNS = "10"
+DB_MAX_OPEN_CONNS = "100"
+DB_CONN_MAX_LIFETIME = "1h"
+DB_CONN_MAX_IDLE_TIME = "30m"
+PORT = "5555"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+JWT_SECRET_KEY = "${JWT_SECRET_KEY}"
+JWT_ALGORITHM = "HS256"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+EVOLUTION_BASE_URL = "http://evo-crm:3000"
+EVO_AUTH_BASE_URL = "http://evo-auth:3001"
+AI_PROCESSOR_URL = "http://evo-processor:8000"
+AI_PROCESSOR_VERSION = "v1"
+
+[services.evo-processor]
+image = "evoapicloud/evo-ai-processor-community:latest"
+depends_on = [ "evo-crm" ]
+domain = "${PROCESSOR_DOMAIN}"
+port = 8000
+health = "tcp"
+
+[services.evo-processor.env]
+POSTGRES_CONNECTION_STRING = "postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/evo_crm_production"
+REDIS_HOST = "redis"
+REDIS_PORT = "6379"
+REDIS_SSL = "false"
+REDIS_DB = "3"
+REDIS_KEY_PREFIX = "\"a2a:\""
+REDIS_TTL = "3600"
+HOST = "0.0.0.0"
+PORT = "8000"
+DEBUG = "false"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+EVOAI_CRM_API_TOKEN = "${API_TOKEN}"
+EVO_AI_CRM_URL = "http://evo-crm:3000"
+CORE_SERVICE_URL = "http://evo-core:5555/api/v1"
+EVO_AUTH_BASE_URL = "http://evo-auth:3001"
+APP_URL = "\"https://${FRONT_DOMAIN}\""
+API_URL = "\"https://${PROCESSOR_DOMAIN}\""
+API_TITLE = "Agent Processor Community"
+API_DESCRIPTION = "Agent Processor Community for Evolution AI"
+API_VERSION = "1.0.0"
+ORGANIZATION_NAME = "Evolution CRM"
+TOOLS_CACHE_ENABLED = "true"
+TOOLS_CACHE_TTL = "3600"
+
+[services.evo-bot-runtime]
+image = "evoapicloud/evo-bot-runtime:latest"
+depends_on = [ "postgres", "redis" ]
+
+[services.evo-bot-runtime.env]
+LISTEN_ADDR = "0.0.0.0:8080"
+REDIS_URL = "redis://:${REDIS_PASSWORD}@redis:6379/3"
+AI_PROCESSOR_URL = "http://evo-processor:8000"
+BOT_RUNTIME_SECRET = "${BOT_RUNTIME_SECRET}"
+AI_CALL_TIMEOUT_SECONDS = "30"
+
+[services.evo-crm-frontend]
+image = "evoapicloud/evo-ai-frontend-community:latest"
+domain = "${FRONT_DOMAIN}"
+port = 80
+health = "tcp"
+depends_on = [ "postgres", "redis" ]
+
+[services.evo-crm-frontend.env]
+VITE_APP_ENV = "production"
+VITE_API_URL = "\"https://${API_DOMAIN}\""
+VITE_AUTH_API_URL = "\"https://${DOMAIN}\""
+VITE_EVOAI_API_URL = "\"https://${DOMAIN}\""
+VITE_AGENT_PROCESSOR_URL = "\"https://${PROCESSOR_DOMAIN}\""
+VITE_WS_URL = "wss://${API_DOMAIN}"
+VITE_FRONT_URL = "\"https://${FRONT_DOMAIN}\""
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "evo_crm_community"
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.redis]
+image = "redis:alpine"
+volumes = [ "redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

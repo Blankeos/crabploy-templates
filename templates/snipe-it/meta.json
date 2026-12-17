@@ -1,0 +1,7 @@
+{
+  "id": "snipe-it",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/snipe-it"
+  }
+}

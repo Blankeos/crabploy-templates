@@ -1,0 +1,7 @@
+{
+  "id": "itemized",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/itemized"
+  }
+}

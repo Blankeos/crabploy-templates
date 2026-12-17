@@ -1,0 +1,15 @@
+# ponos: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "ponos"
+image = "ghcr.io/hermez-agency/ponos:0.2.0"
+volumes = [ "ponos-data:/data", "ponos-workspace:/workspace", "ponos-claude:/home/ponos/.claude", "ponos-gh:/home/ponos/.config/gh" ]
+domain = "${DOMAIN}"
+port = 8787
+health = "/healthz"
+
+[env]
+PONOS_WEB_EMAIL = "admin@${DOMAIN}"
+PONOS_WEB_PASSWORD = "${ADMIN_PASSWORD}"
+PONOS_WEB_TOKEN = "${API_TOKEN}"
+PONOS_LANGUAGE = "en"
+TZ = "UTC"
+

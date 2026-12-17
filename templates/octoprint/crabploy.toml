@@ -1,0 +1,11 @@
+# octoprint: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "octoprint"
+image = "octoprint/octoprint:1.11.8"
+volumes = [ "octoprint_data:/octoprint" ]
+domain = "${DOMAIN}"
+port = 5000
+health = "tcp"
+
+[env]
+TZ = "UTC"
+

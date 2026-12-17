@@ -1,0 +1,7 @@
+{
+  "id": "cap-captcha",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/cap-captcha"
+  }
+}

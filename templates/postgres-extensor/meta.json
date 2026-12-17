@@ -1,0 +1,7 @@
+{
+  "id": "postgres-extensor",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/postgres-extensor"
+  }
+}

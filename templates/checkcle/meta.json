@@ -1,0 +1,7 @@
+{
+  "id": "checkcle",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/checkcle"
+  }
+}

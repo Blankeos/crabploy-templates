@@ -1,0 +1,7 @@
+{
+  "id": "marblesend",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/marblesend"
+  }
+}

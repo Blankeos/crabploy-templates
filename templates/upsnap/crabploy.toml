@@ -1,0 +1,16 @@
+# upsnap: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "upsnap"
+image = "ghcr.io/seriousm4x/upsnap:5"
+volumes = [ "upsnap-data:/app/pb_data" ]
+domain = "${DOMAIN}"
+port = 8090
+health = "/api/health"
+
+[env]
+TZ = "Europe/Berlin"
+UPSNAP_INTERVAL = "*/10 * * * * *"
+UPSNAP_SCAN_RANGE = "192.168.1.0/24"
+UPSNAP_SCAN_TIMEOUT = "500ms"
+UPSNAP_PING_PRIVILEGED = "true"
+UPSNAP_WEBSITE_TITLE = "Upsnap Network Monitor"
+

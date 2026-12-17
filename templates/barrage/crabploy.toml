@@ -1,0 +1,14 @@
+# barrage: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "barrage"
+image = "maulik9898/barrage:0.3.0"
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+NEXTAUTH_SECRET = "${INLINE_BASE64}"
+NEXTAUTH_URL = "https://${DOMAIN}"
+DELUGE_URL = "http://your-deluge-ip:8112"
+DELUGE_PASSWORD = "${INLINE_PASSWORD_16}"
+BARRAGE_PASSWORD = "${INLINE_PASSWORD_16}"
+

@@ -1,0 +1,7 @@
+{
+  "id": "chatwoot",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/chatwoot"
+  }
+}

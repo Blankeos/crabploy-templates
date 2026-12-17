@@ -1,0 +1,27 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.BACKEND_DOMAIN]
+description = "Public hostname for backend_domain (DNS must point at the server)"
+required = true
+
+[inputs.LIVEKIT_DOMAIN]
+description = "Public hostname for livekit_domain (DNS must point at the server)"
+required = true
+
+[inputs.GARAGE_DOMAIN]
+description = "Public hostname for garage_domain (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:64"
+GARAGE_RPC_SECRET = "hash:64"
+STORAGE_S3_ACCESS_KEY = "password:24"
+STORAGE_S3_SECRET_KEY = "password:64"
+JWT_SECRET = "password:64"
+AI_SECRET_KEY = "password:64"
+AUTH_2FA_SECRET_KEY = "password:64"
+LIVEKIT_API_KEY = "password:24"
+LIVEKIT_API_SECRET = "password:64"
+

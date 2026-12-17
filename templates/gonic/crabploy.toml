@@ -1,0 +1,20 @@
+# gonic: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "gonic"
+
+[services.gonic-init]
+image = "busybox:1.37"
+command = [ "sh", "-c", "mkdir -p /music/sample && [ -f /music/sample/song1.mp3 ] || wget -q -O /music/sample/song1.mp3 https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3; ls -la /music/sample" ]
+volumes = [ "gonic-music:/music" ]
+
+[services.gonic]
+image = "sentriz/gonic:v0.23.0"
+depends_on = [ "gonic-init" ]
+volumes = [ "gonic-data:/data", "gonic-music:/music", "gonic-playlists:/playlists", "gonic-cache:/cache" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.gonic.env]
+TZ = "Africa/Cairo"
+GONIC_SCAN_AT_START_ENABLED = "true"
+

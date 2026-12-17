@@ -1,0 +1,39 @@
+# etherpad: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "etherpad"
+
+[services.app]
+image = "etherpad/etherpad:latest"
+depends_on = [ "postgres" ]
+volumes = [ "plugins:/opt/etherpad-lite/src/plugin_packages", "etherpad-var:/opt/etherpad-lite/var" ]
+domain = "${DOMAIN}"
+port = 9001
+health = "tcp"
+
+[services.app.env]
+NODE_ENV = "production"
+ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+DB_CHARSET = "utf8mb4"
+DB_HOST = "postgres"
+DB_NAME = "etherpad"
+DB_PASS = "${POSTGRES_PASSWORD}"
+DB_PORT = "5432"
+DB_TYPE = "postgres"
+DB_USER = "admin"
+DEFAULT_PAD_TEXT = " "
+DISABLE_IP_LOGGING = "false"
+SOFFICE = "null"
+TRUST_PROXY = "true"
+
+[services.postgres]
+image = "postgres:15-alpine"
+volumes = [ "postgres-data:/var/lib/postgresql/data/pgdata" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "etherpad"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_USER = "admin"
+PGDATA = "/var/lib/postgresql/data/pgdata"
+

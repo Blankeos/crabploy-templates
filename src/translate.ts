@@ -112,8 +112,12 @@ export function translate(input: Input): Result {
   {
     const names = Object.keys(rawVars).filter((k) => rawVars[k].trim() === "${domain}");
     const primary = names.includes("main_domain") ? "main_domain" : names[0];
+    // A `${domain}` variable that no route uses as its host (for example an allowed-origins setting)
+    // is not a separate public hostname: it follows the primary one.
+    const hostRefs = new Set<string>();
+    for (const d of cfg.domains ?? []) for (const m of String(d.host ?? "").matchAll(/\$\{([A-Za-z_][A-Za-z0-9_]*)\}/g)) hostRefs.add(m[1]);
     for (const k of names) {
-      const input = k === primary ? "DOMAIN" : upper(k);
+      const input = k === primary || !hostRefs.has(k) ? "DOMAIN" : upper(k);
       domainVars.set(k, input);
       if (input !== "DOMAIN") {
         inputs[input] = { description: `Public hostname for ${k} (DNS must point at the server)`, required: true };
@@ -174,6 +178,9 @@ export function translate(input: Input): Result {
       /\$\{([A-Za-z_][A-Za-z0-9_]*)(?::?([-?+])([^}]*))?\}|\$([A-Za-z_][A-Za-z0-9_]*)/g,
       (m, a, op, arg, b) => {
         const name = a ?? b;
+        // a template env named DOMAIN (for example `https://${main_domain}`) is the app's own setting,
+        // not the public hostname input of the same name
+        if (name === "DOMAIN" && depth === 0 && tplEnv.DOMAIN !== undefined && tplEnv.DOMAIN !== "${DOMAIN}") return resolve(tplEnv.DOMAIN, 1);
         if (generate[name] !== undefined || knownInputs.has(name)) return "${" + name + "}";
         if (secretVars.has(name)) return "${" + secretVars.get(name) + "}";
         if (name in tplEnv) {
@@ -242,8 +249,11 @@ export function translate(input: Input): Result {
     const toArr = (v: any) => (v == null ? undefined : Array.isArray(v) ? v.map(String) : shlex(String(v)));
     const entry = toArr(def.entrypoint)?.map((x) => resolve(x));
     const cmd = toArr(def.command)?.map((x) => resolve(x));
-    if (entry) o.entrypoint = entry;
-    if (cmd) o.command = cmd;
+    if (entry && entry.length === 0) warn("note", "empty-entrypoint", "an empty entrypoint (reset to the image default) is dropped", svc);
+    else if (entry) o.entrypoint = entry;
+    if (cmd && cmd.length === 0) warn("note", "empty-command", "an empty command (reset to the image default) is dropped", svc);
+    else if (cmd && cmd.some((a) => a.includes("dokploy-traefik"))) warn("partial", "dokploy-proxy-hack", "the command talks to Dokploy's own proxy container (dokploy-traefik); it is dropped and the image default command is used", svc);
+    else if (cmd) o.command = cmd;
 
     // depends_on
     const deps = Array.isArray(def.depends_on) ? def.depends_on : Object.keys(def.depends_on ?? {});
@@ -291,9 +301,14 @@ export function translate(input: Input): Result {
         continue;
       }
       if (src.startsWith("/")) {
-        if (src.includes("docker.sock")) warn("partial", "docker-sock", "mounts the host Docker socket (gives the container control of every container on the server)", svc);
-        else warn("partial", "host-path", `host path ${src} mounted as-is; it must exist on the server`, svc);
-        vols.push(`${src}:${dst}${ro ? ":ro" : ""}`);
+        if (src.includes("docker.sock")) {
+          warn("manual", "docker-sock", "mounts the host Docker socket (gives the container control of every container on the server); Crabploy does not allow host paths, so the mount is dropped and the app needs a human decision", svc);
+          continue;
+        }
+        const named = slug(src.replace(/^\/+/, "")) || "data";
+        warn("partial", "host-path-to-volume", `host path ${src} is replaced by the named volume ${named}; Crabploy does not mount host paths, so the data starts empty`, svc);
+        declared.add(named);
+        vols.push(`${named}:${dst}${ro ? ":ro" : ""}`);
         continue;
       }
       declared.add(src);
@@ -382,7 +397,33 @@ export function translate(input: Input): Result {
   }
 
   // ---- files -------------------------------------------------------------------------------
-  const config: Record<string, any> = { name: slug(id), services: out };
+  // Compose templates often rely on `restart: always` to retry until the database is up. Crabploy
+  // starts services in dependency order, so an app that names no dependency would start first and
+  // fail its health check. Give such apps a dependency on the template's database services.
+  {
+    const dbs = Object.keys(out).filter((k) => out[k].kind === "database");
+    if (dbs.length) {
+      for (const [k, o2] of Object.entries<any>(out)) {
+        if (o2.kind !== "database" && (!o2.depends_on || o2.depends_on.length === 0)) {
+          // never create a cycle: skip any database that (transitively) depends on this service
+          const reaches = (from: string, target: string, seen = new Set<string>()): boolean => {
+            if (from === target) return true;
+            if (seen.has(from)) return false;
+            seen.add(from);
+            return ((out[from]?.depends_on ?? []) as string[]).some((d) => reaches(d, target, seen));
+          };
+          const deps = dbs.filter((d) => !reaches(d, k));
+          if (deps.length) {
+            o2.depends_on = deps;
+            warn("note", "inferred-depends-on", `no depends_on in the source; ${deps.join(", ")} added so the database starts first`, k);
+          }
+        }
+      }
+    }
+  }
+  const only = Object.keys(out);
+  const config: Record<string, any> =
+    only.length === 1 ? { name: slug(id), ...out[only[0]] } : { name: slug(id), services: out };
   files["crabploy.toml"] =
     `# ${slug(id)}: generated from the Dokploy template by crabploy-templates. Do not edit by hand.\n` +
     toToml(config) + "\n";

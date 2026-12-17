@@ -1,0 +1,22 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.GEMINI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OLLAMA_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OPENROUTER_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.UNSTABLE_INFERENCE_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+

@@ -1,0 +1,7 @@
+{
+  "id": "rss-bridge",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/rss-bridge"
+  }
+}

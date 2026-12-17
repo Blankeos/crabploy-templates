@@ -1,0 +1,74 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.DRAWIO_CLOUD_CONVERT_APIKEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_CONFIG]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_CSP_HEADER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_GITLAB_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_GITLAB_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_GITLAB_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_GOOGLE_APP_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_GOOGLE_CLIENT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_GOOGLE_CLIENT_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_GOOGLE_VIEWER_APP_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_GOOGLE_VIEWER_CLIENT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_GOOGLE_VIEWER_CLIENT_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_LIGHTBOX_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_MSGRAPH_CLIENT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_MSGRAPH_CLIENT_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_MSGRAPH_TENANT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.DRAWIO_VIEWER_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+

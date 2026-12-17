@@ -1,0 +1,168 @@
+# triggerdotdev: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "triggerdotdev"
+
+[services.webapp]
+image = "ghcr.io/triggerdotdev/trigger.dev:${TRIGGER_IMAGE_TAG:-v3}"
+depends_on = [ "postgres", "redis" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.webapp.env]
+NODE_ENV = "production"
+RUNTIME_PLATFORM = "docker-compose"
+V3_ENABLED = "true"
+TRIGGER_DOMAIN = "${DOMAIN}"
+TRIGGER_PROTOCOL = "http"
+POSTGRES_USER = "triggeruser"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "triggerdb"
+DATABASE_URL = "postgresql://triggeruser:${DB_PASSWORD}@postgres:5432/triggerdb"
+MAGIC_LINK_SECRET = "${MAGIC_LINK_SECRET}"
+SESSION_SECRET = "${SESSION_SECRET}"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+PROVIDER_SECRET = "${PROVIDER_SECRET}"
+COORDINATOR_SECRET = "${COORDINATOR_SECRET}"
+INTERNAL_OTEL_TRACE_DISABLED = "1"
+INTERNAL_OTEL_TRACE_LOGGING_ENABLED = "0"
+DEFAULT_ORG_EXECUTION_CONCURRENCY_LIMIT = "300"
+DEFAULT_ENV_EXECUTION_CONCURRENCY_LIMIT = "100"
+DIRECT_URL = "postgresql://triggeruser:${DB_PASSWORD}@postgres:5432/triggerdb"
+REDIS_HOST = "redis"
+REDIS_PORT = "6379"
+REDIS_TLS_DISABLED = "true"
+HTTP_SERVER_PORT = "9020"
+COORDINATOR_HOST = "127.0.0.1"
+COORDINATOR_PORT = "9020"
+LOGIN_ORIGIN = "https://${DOMAIN}"
+APP_ORIGIN = "https://${DOMAIN}"
+DEV_OTEL_EXPORTER_OTLP_ENDPOINT = "https://${DOMAIN}/otel"
+ELECTRIC_ORIGIN = "http://electric:3000"
+
+[services.postgres]
+image = "postgres:${POSTGRES_IMAGE_TAG:-16}"
+command = [ "-c", "wal_level=logical" ]
+volumes = [ "postgres-data:/var/lib/postgresql/data/" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+NODE_ENV = "production"
+RUNTIME_PLATFORM = "docker-compose"
+V3_ENABLED = "true"
+TRIGGER_DOMAIN = "${DOMAIN}"
+TRIGGER_PROTOCOL = "http"
+POSTGRES_USER = "triggeruser"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "triggerdb"
+DATABASE_URL = "postgresql://triggeruser:${DB_PASSWORD}@postgres:5432/triggerdb"
+MAGIC_LINK_SECRET = "${MAGIC_LINK_SECRET}"
+SESSION_SECRET = "${SESSION_SECRET}"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+PROVIDER_SECRET = "${PROVIDER_SECRET}"
+COORDINATOR_SECRET = "${COORDINATOR_SECRET}"
+INTERNAL_OTEL_TRACE_DISABLED = "1"
+INTERNAL_OTEL_TRACE_LOGGING_ENABLED = "0"
+DEFAULT_ORG_EXECUTION_CONCURRENCY_LIMIT = "300"
+DEFAULT_ENV_EXECUTION_CONCURRENCY_LIMIT = "100"
+DIRECT_URL = "postgresql://triggeruser:${DB_PASSWORD}@postgres:5432/triggerdb"
+REDIS_HOST = "redis"
+REDIS_PORT = "6379"
+REDIS_TLS_DISABLED = "true"
+HTTP_SERVER_PORT = "9020"
+COORDINATOR_HOST = "127.0.0.1"
+COORDINATOR_PORT = "9020"
+
+[services.redis]
+image = "redis:${REDIS_IMAGE_TAG:-7}"
+volumes = [ "redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.docker-provider]
+image = "ghcr.io/triggerdotdev/provider/docker:${TRIGGER_IMAGE_TAG:-v3}"
+depends_on = [ "webapp" ]
+port = 9020
+health = "tcp"
+
+[services.docker-provider.env]
+NODE_ENV = "production"
+RUNTIME_PLATFORM = "docker-compose"
+V3_ENABLED = "true"
+TRIGGER_DOMAIN = "${DOMAIN}"
+TRIGGER_PROTOCOL = "http"
+POSTGRES_USER = "triggeruser"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "triggerdb"
+DATABASE_URL = "postgresql://triggeruser:${DB_PASSWORD}@postgres:5432/triggerdb"
+MAGIC_LINK_SECRET = "${MAGIC_LINK_SECRET}"
+SESSION_SECRET = "${SESSION_SECRET}"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+PROVIDER_SECRET = "${PROVIDER_SECRET}"
+COORDINATOR_SECRET = "${COORDINATOR_SECRET}"
+INTERNAL_OTEL_TRACE_DISABLED = "1"
+INTERNAL_OTEL_TRACE_LOGGING_ENABLED = "0"
+DEFAULT_ORG_EXECUTION_CONCURRENCY_LIMIT = "300"
+DEFAULT_ENV_EXECUTION_CONCURRENCY_LIMIT = "100"
+DIRECT_URL = "postgresql://triggeruser:${DB_PASSWORD}@postgres:5432/triggerdb"
+REDIS_HOST = "redis"
+REDIS_PORT = "6379"
+REDIS_TLS_DISABLED = "true"
+HTTP_SERVER_PORT = "9020"
+COORDINATOR_HOST = "127.0.0.1"
+COORDINATOR_PORT = "9020"
+PLATFORM_HOST = "webapp"
+PLATFORM_WS_PORT = "3030"
+SECURE_CONNECTION = "false"
+OTEL_EXPORTER_OTLP_ENDPOINT = "https://${DOMAIN}/otel"
+PLATFORM_SECRET = "${PROVIDER_SECRET}"
+
+[services.coordinator]
+image = "ghcr.io/triggerdotdev/coordinator:${TRIGGER_IMAGE_TAG:-v3}"
+depends_on = [ "webapp" ]
+port = 9020
+health = "tcp"
+
+[services.coordinator.env]
+NODE_ENV = "production"
+RUNTIME_PLATFORM = "docker-compose"
+V3_ENABLED = "true"
+TRIGGER_DOMAIN = "${DOMAIN}"
+TRIGGER_PROTOCOL = "http"
+POSTGRES_USER = "triggeruser"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "triggerdb"
+DATABASE_URL = "postgresql://triggeruser:${DB_PASSWORD}@postgres:5432/triggerdb"
+MAGIC_LINK_SECRET = "${MAGIC_LINK_SECRET}"
+SESSION_SECRET = "${SESSION_SECRET}"
+ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+PROVIDER_SECRET = "${PROVIDER_SECRET}"
+COORDINATOR_SECRET = "${COORDINATOR_SECRET}"
+INTERNAL_OTEL_TRACE_DISABLED = "1"
+INTERNAL_OTEL_TRACE_LOGGING_ENABLED = "0"
+DEFAULT_ORG_EXECUTION_CONCURRENCY_LIMIT = "300"
+DEFAULT_ENV_EXECUTION_CONCURRENCY_LIMIT = "100"
+DIRECT_URL = "postgresql://triggeruser:${DB_PASSWORD}@postgres:5432/triggerdb"
+REDIS_HOST = "redis"
+REDIS_PORT = "6379"
+REDIS_TLS_DISABLED = "true"
+HTTP_SERVER_PORT = "9020"
+COORDINATOR_HOST = "127.0.0.1"
+COORDINATOR_PORT = "9020"
+PLATFORM_HOST = "webapp"
+PLATFORM_WS_PORT = "3030"
+SECURE_CONNECTION = "false"
+OTEL_EXPORTER_OTLP_ENDPOINT = "https://${DOMAIN}/otel"
+PLATFORM_SECRET = "${COORDINATOR_SECRET}"
+
+[services.electric]
+image = "electricsql/electric:${ELECTRIC_IMAGE_TAG:-latest}"
+depends_on = [ "postgres" ]
+port = 3000
+health = "tcp"
+
+[services.electric.env]
+DATABASE_URL = "postgresql://triggeruser:${DB_PASSWORD}@postgres:5432/triggerdb?sslmode=disable"
+

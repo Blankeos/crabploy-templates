@@ -1,0 +1,136 @@
+# firecrawl: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "firecrawl"
+
+[services.firecrawl-db]
+image = "postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73"
+volumes = [ "firecrawl-db-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.firecrawl-db.env]
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${APP_POSTGRES_PASSWORD}"
+POSTGRES_DB = "firecrawl"
+
+[services.firecrawl-db-seed]
+image = "postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73"
+command = [ "/bin/sh", "-ec", "psql -v org_id=\"$${FIRECRAWL_ORG_ID}\" -v team_id=\"$${FIRECRAWL_TEAM_ID}\" -v api_key=\"$${FIRECRAWL_API_KEY}\" -f /seed.sql" ]
+depends_on = [ "firecrawl-db" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.firecrawl-db-seed.env]
+PGHOST = "firecrawl-db"
+PGPORT = "5432"
+PGUSER = "postgres"
+PGPASSWORD = "${APP_POSTGRES_PASSWORD}"
+PGDATABASE = "firecrawl"
+FIRECRAWL_ORG_ID = "${FIRECRAWL_ORG_ID}"
+FIRECRAWL_TEAM_ID = "${FIRECRAWL_TEAM_ID}"
+FIRECRAWL_API_KEY = "fc-${FIRECRAWL_API_KEY_A}4${FIRECRAWL_API_KEY_B}8${FIRECRAWL_API_KEY_C}"
+
+[services.nuq-postgres]
+image = "ghcr.io/firecrawl/nuq-postgres@sha256:aed86f62858f29bd971abddcdeb301c12888098d2cf5d33c1ba42b053bc460f6"
+volumes = [ "nuq-postgres-data:/var/lib/postgresql/data" ]
+depends_on = [ "firecrawl-db", "firecrawl-db-seed", "redis", "rabbitmq" ]
+
+[services.nuq-postgres.env]
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${NUQ_POSTGRES_PASSWORD}"
+POSTGRES_DB = "postgres"
+
+[services.redis]
+image = "redis:7-alpine@sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf"
+command = [ "/bin/sh", "-ec", "exec redis-server --bind 0.0.0.0 --appendonly yes --requirepass \"$${REDIS_PASSWORD}\"" ]
+volumes = [ "redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.redis.env]
+REDIS_PASSWORD = "${REDIS_PASSWORD}"
+
+[services.rabbitmq]
+image = "rabbitmq:3-management@sha256:e582c0bc7766f3342496d8485efb5a1df782b5ce3886ad017e2eaae442311f69"
+volumes = [ "rabbitmq-data:/var/lib/rabbitmq" ]
+port = 5672
+kind = "database"
+health = "tcp"
+
+[services.rabbitmq.env]
+RABBITMQ_DEFAULT_USER = "firecrawl"
+RABBITMQ_DEFAULT_PASS = "${RABBITMQ_PASSWORD}"
+
+[services.playwright-service]
+image = "ghcr.io/firecrawl/playwright-service@sha256:468009bae00911d40d7120d58489a1d529362c22c45585cb9076094fe61b0025"
+depends_on = [ "firecrawl-db", "firecrawl-db-seed", "redis", "rabbitmq" ]
+
+[services.playwright-service.env]
+PORT = "3000"
+MAX_CONCURRENT_PAGES = "10"
+ALLOW_LOCAL_WEBHOOKS = "false"
+BLOCK_MEDIA = "true"
+
+[services.firecrawl]
+image = "ghcr.io/firecrawl/firecrawl:2.11.230@sha256:7c5bf28dd3397be9a5bfb103adeef9adefbad352d223011da1bab606a0044416"
+command = [ "node", "dist/src/harness.js", "--start-docker" ]
+depends_on = [ "firecrawl-db-seed", "nuq-postgres", "redis", "rabbitmq", "playwright-service" ]
+port = 3002
+health = "/v0/health/liveness"
+
+[services.firecrawl.env]
+ENV = "local"
+HOST = "0.0.0.0"
+PORT = "3002"
+EXTRACT_WORKER_PORT = "3004"
+WORKER_PORT = "3005"
+USE_DB_AUTHENTICATION = "true"
+DATABASE_URL = "postgresql://postgres:${APP_POSTGRES_PASSWORD}@firecrawl-db:5432/firecrawl"
+DATABASE_REPLICA_URL = "postgresql://postgres:${APP_POSTGRES_PASSWORD}@firecrawl-db:5432/firecrawl"
+REDIS_URL = "redis://:${REDIS_PASSWORD}@redis:6379"
+REDIS_RATE_LIMIT_URL = "redis://:${REDIS_PASSWORD}@redis:6379"
+PLAYWRIGHT_MICROSERVICE_URL = "http://playwright-service:3000/scrape"
+NUQ_DATABASE_URL = "postgresql://postgres:${NUQ_POSTGRES_PASSWORD}@nuq-postgres:5432/postgres"
+NUQ_DATABASE_URL_LISTEN = "postgresql://postgres:${NUQ_POSTGRES_PASSWORD}@nuq-postgres:5432/postgres"
+NUQ_RABBITMQ_URL = "amqp://firecrawl:${RABBITMQ_PASSWORD}@rabbitmq:5672"
+POSTGRES_USER = "postgres"
+POSTGRES_PASSWORD = "${NUQ_POSTGRES_PASSWORD}"
+POSTGRES_DB = "postgres"
+POSTGRES_HOST = "nuq-postgres"
+POSTGRES_PORT = "5432"
+NUM_WORKERS_PER_QUEUE = "8"
+CRAWL_CONCURRENT_REQUESTS = "10"
+MAX_CONCURRENT_JOBS = "5"
+BROWSER_POOL_SIZE = "5"
+HARNESS_STARTUP_TIMEOUT_MS = "120000"
+LOGGING_LEVEL = "INFO"
+DISABLE_ENGPICKER = "true"
+BULL_AUTH_KEY = "${BULL_AUTH_KEY}"
+SELF_HOSTED_WEBHOOK_HMAC_SECRET = "${SELF_HOSTED_WEBHOOK_HMAC_SECRET}"
+ALLOW_LOCAL_WEBHOOKS = "false"
+
+[services.swagger-ui]
+image = "swaggerapi/swagger-ui:v5.32.14@sha256:3d93169968848d371a6a56ca1ab18b47a8906ba461b8eba0688866354f5431d5"
+command = [ "/bin/sh", "-ec", "base64 -d /tmp/openapi.json.gz.b64 | gzip -dc > /usr/share/nginx/html/openapi.json; exec /docker-entrypoint.sh nginx -g 'daemon off;'" ]
+port = 8080
+health = "tcp"
+depends_on = [ "firecrawl-db", "firecrawl-db-seed", "redis", "rabbitmq" ]
+
+[services.swagger-ui.env]
+SWAGGER_JSON_URL = "/openapi.json"
+DEEP_LINKING = "true"
+DISPLAY_OPERATION_ID = "false"
+DISPLAY_REQUEST_DURATION = "true"
+DOC_EXPANSION = "none"
+PERSIST_AUTHORIZATION = "true"
+TRY_IT_OUT_ENABLED = "true"
+
+[services.gateway]
+image = "nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de"
+depends_on = [ "firecrawl", "swagger-ui" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "/v0/health/liveness"
+

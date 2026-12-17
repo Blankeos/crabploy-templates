@@ -1,0 +1,7 @@
+{
+  "id": "kutt",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/kutt"
+  }
+}

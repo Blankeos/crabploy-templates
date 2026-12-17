@@ -1,0 +1,39 @@
+# convex: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "convex"
+
+[services.backend]
+image = "ghcr.io/convex/convex-backend:72ce13c379fe6dbdfc305bc8ad699c5663c68c2a"
+volumes = [ "data:/convex/data" ]
+health = "/version"
+
+[services.backend.env]
+INSTANCE_NAME = "${INSTANCE_NAME:-}"
+INSTANCE_SECRET = "${INSTANCE_SECRET:-}"
+CONVEX_RELEASE_VERSION_DEV = "${CONVEX_RELEASE_VERSION_DEV:-}"
+ACTIONS_USER_TIMEOUT_SECS = "${ACTIONS_USER_TIMEOUT_SECS:-}"
+CONVEX_CLOUD_ORIGIN = "https://${BACKEND_DOMAIN}"
+CONVEX_SITE_ORIGIN = "https://${ACTIONS_DOMAIN}"
+DATABASE_URL = "${DATABASE_URL:-}"
+DISABLE_BEACON = "${DISABLE_BEACON:-FALSE}"
+REDACT_LOGS_TO_CLIENT = "${REDACT_LOGS_TO_CLIENT:-}"
+RUST_LOG = "${RUST_LOG:-info}"
+RUST_BACKTRACE = "${RUST_BACKTRACE:-}"
+
+[[services.backend.routes]]
+host = "${BACKEND_DOMAIN}"
+port = 3210
+
+[[services.backend.routes]]
+host = "${ACTIONS_DOMAIN}"
+port = 3211
+
+[services.dashboard]
+image = "ghcr.io/convex/convex-dashboard:72ce13c379fe6dbdfc305bc8ad699c5663c68c2a"
+depends_on = [ "backend" ]
+domain = "${DOMAIN}"
+port = 6791
+health = "tcp"
+
+[services.dashboard.env]
+NEXT_PUBLIC_DEPLOYMENT_URL = "https://${BACKEND_DOMAIN}"
+

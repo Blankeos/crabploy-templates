@@ -1,0 +1,7 @@
+{
+  "id": "cloudflare-ddns",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/cloudflare-ddns"
+  }
+}

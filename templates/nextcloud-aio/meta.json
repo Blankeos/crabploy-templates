@@ -1,0 +1,7 @@
+{
+  "id": "nextcloud-aio",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/nextcloud-aio"
+  }
+}

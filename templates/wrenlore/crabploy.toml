@@ -1,0 +1,39 @@
+# wrenlore: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "wrenlore"
+
+[services.wrenlore]
+image = "ghcr.io/wrenlore/wrenlore:0.2.0"
+depends_on = [ "db", "redis" ]
+volumes = [ "wrenlore-storage:/app/data/storage" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/api/health"
+
+[services.wrenlore.env]
+NODE_ENV = "production"
+APP_URL = "https://${DOMAIN}"
+APP_SECRET = "${APP_SECRET}"
+DATABASE_URL = "postgresql://wrenlore:${POSTGRES_PASSWORD}@db:5432/wrenlore"
+REDIS_URL = "redis://redis:6379"
+MAIL_DRIVER = "log"
+
+[services.db]
+image = "pgvector/pgvector:pg18@sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782"
+volumes = [ "wrenlore-postgres:/var/lib/postgresql" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_DB = "wrenlore"
+POSTGRES_USER = "wrenlore"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.redis]
+image = "redis:8-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483"
+command = [ "redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction" ]
+volumes = [ "wrenlore-redis:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

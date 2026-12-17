@@ -1,0 +1,9 @@
+# ntfy: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "ntfy"
+image = "binwiederhier/ntfy"
+command = [ "serve" ]
+volumes = [ "ntfy-data:/var/lib/ntfy", "ntfy-cache:/var/cache/ntfy", "./files/server.yml:/etc/ntfy/server.yml:ro", "./files/templates:/etc/ntfy/templates:ro" ]
+domain = "${DOMAIN}"
+port = 80
+health = "/"
+

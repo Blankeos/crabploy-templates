@@ -1,0 +1,13 @@
+# junctio: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "junctio"
+image = "ghcr.io/k2so-dev/junctio:0.3.3"
+volumes = [ "junctio-data:/data", "junctio-cache:/cache" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+JUNCTIO_SECRET = "${JUNCTIO_SECRET}"
+JUNCTIO_BASE_URL = "https://${DOMAIN}"
+JUNCTIO_TRUST_PROXY = "true"
+

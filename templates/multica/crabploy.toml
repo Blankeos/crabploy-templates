@@ -1,0 +1,41 @@
+# multica: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "multica"
+
+[services.postgres]
+image = "pgvector/pgvector:pg17"
+volumes = [ "pgdata:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "multica"
+POSTGRES_USER = "multica"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.backend]
+image = "multica-backend"
+depends_on = [ "postgres" ]
+volumes = [ "backend_uploads:/app/data/uploads" ]
+
+[services.backend.env]
+DATABASE_URL = "postgres://multica:${POSTGRES_PASSWORD}@postgres:5432/multica?sslmode=disable"
+PORT = "8080"
+JWT_SECRET = "${JWT_SECRET}"
+FRONTEND_ORIGIN = "https://${DOMAIN}"
+ALLOWED_ORIGINS = "https://${DOMAIN}"
+MULTICA_APP_URL = "https://${DOMAIN}"
+RESEND_FROM_EMAIL = "noreply@multica.ai"
+GOOGLE_REDIRECT_URI = "https://${DOMAIN}/auth/callback"
+S3_REGION = "us-west-2"
+
+[services.frontend]
+image = "multica-frontend"
+depends_on = [ "backend" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.frontend.env]
+HOSTNAME = "0.0.0.0"
+

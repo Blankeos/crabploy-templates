@@ -1,0 +1,33 @@
+# dolibarr: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "dolibarr"
+
+[services.dolibarr]
+image = "dolibarr/dolibarr:21.0.0"
+depends_on = [ "db" ]
+volumes = [ "dolibarr_documents:/var/www/documents", "dolibarr_html:/var/www/html" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.dolibarr.env]
+DOLI_DB_HOST = "db"
+DOLI_DB_NAME = "dolibarr"
+DOLI_DB_USER = "dolibarr"
+DOLI_DB_PASSWORD = "${DB_PASSWORD}"
+DOLI_URL_ROOT = "${DOMAIN}"
+DOLI_ADMIN_LOGIN = "admin"
+DOLI_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+
+[services.db]
+image = "mariadb:10.11"
+volumes = [ "db_data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+MYSQL_ROOT_PASSWORD = "${DB_ROOT_PASSWORD}"
+MYSQL_DATABASE = "dolibarr"
+MYSQL_USER = "dolibarr"
+MYSQL_PASSWORD = "${DB_PASSWORD}"
+

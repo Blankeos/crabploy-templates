@@ -1,0 +1,16 @@
+# gitea-mirror: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "gitea-mirror"
+image = "ghcr.io/raylabshq/gitea-mirror:latest"
+volumes = [ "gitea_mirror_data:/app/data" ]
+domain = "${DOMAIN}"
+port = 4321
+health = "/api/health"
+
+[env]
+BETTER_AUTH_SECRET = "${INLINE_BASE64_64}"
+BETTER_AUTH_URL = "https://${DOMAIN}"
+NODE_ENV = "production"
+DATABASE_URL = "file:data/gitea-mirror.db"
+HOST = "0.0.0.0"
+PORT = "4321"
+

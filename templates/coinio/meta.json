@@ -1,0 +1,7 @@
+{
+  "id": "coinio",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/coinio"
+  }
+}

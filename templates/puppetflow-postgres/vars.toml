@@ -1,0 +1,15 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.STREAM_DOMAIN]
+description = "Public hostname for stream_domain (DNS must point at the server)"
+required = true
+
+[generate]
+APP_KEY = "base64:32"
+BROWSER_STREAM_SECRET = "hash:32"
+PINOKIO_TOKEN = "hash:32"
+POSTGRES_PASSWORD = "password:32"
+INSTANCE_ID = "hash:8"
+

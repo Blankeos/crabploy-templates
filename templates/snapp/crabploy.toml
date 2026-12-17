@@ -1,0 +1,27 @@
+# snapp: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "snapp"
+image = "uraniadev/snapp:0.9-rc-020"
+volumes = [ "snapp-db:/app/db.sqlite" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+DATABASE_URL = "file:./db.sqlite"
+DATABASE_PROVIDER = "sqlite"
+TOKEN_SECRET = "${TOKEN_SECRET}"
+ORIGIN = "https://${DOMAIN}"
+DISABLED_EMAIL_AND_PASSWORD = "false"
+LOG_LEVEL = "debug"
+PORT = "3000"
+ADMIN_USERNAME = "admin"
+ADMIN_EMAIL = "info@example.org"
+ADMIN_PASSWORD = "${INLINE_PASSWORD_16}"
+ENABLE_SIGNUP = "true"
+ENABLED_MFA = "false"
+PUBLIC_URL = "${DOMAIN}"
+APPNAME = "Snapp"
+PUBLIC_EXTRA_GROUPS_EDITABLE = "true"
+URLS_VIA_GROUPS_ONLY = "false"
+HOST = "0.0.0.0"
+

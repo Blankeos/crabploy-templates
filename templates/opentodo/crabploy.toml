@@ -1,0 +1,12 @@
+# opentodo: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "opentodo"
+image = "ghcr.io/opentodoapp/opentodo:1.20.0"
+volumes = [ "opentodo-data:/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+OPENTODO_SETUP_TOKEN = "${SETUP_TOKEN}"
+OPENTODO_ALLOW_SIGNUP = "false"
+

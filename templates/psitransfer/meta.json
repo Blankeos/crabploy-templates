@@ -1,0 +1,7 @@
+{
+  "id": "psitransfer",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/psitransfer"
+  }
+}

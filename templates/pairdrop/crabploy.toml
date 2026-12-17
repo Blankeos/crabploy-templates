@@ -1,0 +1,13 @@
+# pairdrop: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "pairdrop"
+image = "lscr.io/linuxserver/pairdrop:latest"
+volumes = [ "pairdrop-config:/config" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[env]
+PUID = "1000"
+PGID = "1000"
+TZ = "Etc/UTC"
+

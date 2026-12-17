@@ -1,0 +1,37 @@
+# marketing-dashboard: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "marketing-dashboard"
+
+[services.marketing-dashboard]
+image = "ghcr.io/abel-yelin/marketing-dashboard:latest"
+depends_on = [ "postgres" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "/api/health"
+
+[services.marketing-dashboard.env]
+DATABASE_URL = "postgresql://marketing_dashboard:${POSTGRES_PASSWORD}@postgres:5432/marketing_dashboard?schema=public"
+DIRECT_URL = "postgresql://marketing_dashboard:${POSTGRES_PASSWORD}@postgres:5432/marketing_dashboard?schema=public"
+MARKETING_APP_URL = "https://${DOMAIN}"
+MARKETING_COLLECTOR_UPSTREAM_URL = "https://${DOMAIN}/api/ingest/browser"
+MARKETING_SESSION_TIMEOUT_MINUTES = "30"
+MARKETING_PROXY_TIMEOUT_MS = "4000"
+MARKETING_INGEST_MAX_BODY_BYTES = "65536"
+MARKETING_INGEST_IP_RATE_LIMIT = "300"
+MARKETING_INGEST_CLIENT_RATE_LIMIT = "1200"
+MARKETING_INGEST_RATE_LIMIT_WINDOW_MS = "60000"
+MARKETING_ENABLE_PILOT_API = "false"
+MARKETING_DASHBOARD_ADMIN_USER = "admin"
+MARKETING_DASHBOARD_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+
+[services.postgres]
+image = "postgres:16"
+volumes = [ "marketing-dashboard-postgres:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "marketing_dashboard"
+POSTGRES_USER = "marketing_dashboard"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+

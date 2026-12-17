@@ -1,0 +1,7 @@
+{
+  "id": "puppetflow-postgres",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/puppetflow-postgres"
+  }
+}

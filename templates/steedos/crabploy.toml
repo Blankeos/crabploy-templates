@@ -1,0 +1,11 @@
+# steedos: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "steedos"
+image = "steedos/steedos-community:3.0.14"
+volumes = [ "steedos-data:/steedos-storage" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[env]
+ROOT_URL = "https://${DOMAIN}"
+

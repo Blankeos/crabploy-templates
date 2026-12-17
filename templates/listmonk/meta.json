@@ -1,0 +1,7 @@
+{
+  "id": "listmonk",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/listmonk"
+  }
+}

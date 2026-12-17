@@ -1,0 +1,86 @@
+# plunk: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "plunk"
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "postgres_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "plunk"
+POSTGRES_USER = "plunk"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+
+[services.redis]
+image = "redis:7-alpine"
+command = [ "redis-server", "--appendonly", "yes" ]
+volumes = [ "redis_data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.minio]
+image = "minio/minio:latest"
+command = [ "server", "/data", "--console-address", ":9001" ]
+volumes = [ "minio_data:/data" ]
+domain = "${MINIO_DOMAIN}"
+port = 9001
+health = "/minio/health/live"
+depends_on = [ "postgres", "redis" ]
+
+[services.minio.env]
+MINIO_ROOT_USER = "plunk"
+MINIO_ROOT_PASSWORD = "${MINIO_ROOT_PASSWORD}"
+
+[services.plunk]
+image = "ghcr.io/useplunk/plunk:latest"
+depends_on = [ "postgres", "redis", "minio" ]
+volumes = [ "etc-dokploy-traefik-dynamic-acme-json:/certs/acme.json:ro" ]
+health = "/"
+
+[services.plunk.env]
+SERVICE = "all"
+NODE_ENV = "production"
+DATABASE_URL = "postgresql://plunk:${POSTGRES_PASSWORD}@postgres:5432/plunk"
+DIRECT_DATABASE_URL = "postgresql://plunk:${POSTGRES_PASSWORD}@postgres:5432/plunk"
+REDIS_URL = "redis://redis:6379"
+JWT_SECRET = "${JWT_SECRET}"
+NGINX_PORT = "80"
+API_DOMAIN = "${DOMAIN}"
+DASHBOARD_DOMAIN = "${DASHBOARD_DOMAIN}"
+LANDING_DOMAIN = "${LANDING_DOMAIN}"
+WIKI_DOMAIN = "${WIKI_DOMAIN}"
+USE_HTTPS = "true"
+AWS_SES_REGION = "us-east-1"
+AWS_SES_ACCESS_KEY_ID = "<your-aws-ses-access-key-id>"
+AWS_SES_SECRET_ACCESS_KEY = "<your-aws-ses-secret-access-key>"
+SES_CONFIGURATION_SET = "<your-ses-configuration-set>"
+SES_CONFIGURATION_SET_NO_TRACKING = "${SES_CONFIGURATION_SET_NO_TRACKING}"
+STRIPE_METER_EVENT_NAME = "emails"
+S3_ENDPOINT = "http://minio:9000"
+S3_ACCESS_KEY_ID = "plunk"
+S3_ACCESS_KEY_SECRET = "${MINIO_ROOT_PASSWORD}"
+S3_BUCKET = "uploads"
+S3_PUBLIC_URL = "https://${MINIO_DOMAIN}/uploads"
+S3_FORCE_PATH_STYLE = "true"
+PORT_SECURE = "465"
+PORT_SUBMISSION = "587"
+
+[[services.plunk.routes]]
+host = "${DOMAIN}"
+port = 80
+
+[[services.plunk.routes]]
+host = "${DASHBOARD_DOMAIN}"
+port = 80
+
+[[services.plunk.routes]]
+host = "${LANDING_DOMAIN}"
+port = 80
+
+[[services.plunk.routes]]
+host = "${WIKI_DOMAIN}"
+port = 80
+

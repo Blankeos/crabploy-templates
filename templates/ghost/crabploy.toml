@@ -1,0 +1,29 @@
+# ghost: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "ghost"
+
+[services.ghost]
+image = "ghost:6-alpine"
+volumes = [ "ghost:/var/lib/ghost/content" ]
+domain = "${DOMAIN}"
+port = 2368
+health = "tcp"
+depends_on = [ "db" ]
+
+[services.ghost.env]
+database__client = "mysql"
+database__connection__host = "db"
+database__connection__user = "root"
+database__connection__password = "example"
+database__connection__database = "ghost"
+url = "https://${DOMAIN}"
+
+[services.db]
+image = "mysql:8.0"
+volumes = [ "db:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+MYSQL_ROOT_PASSWORD = "example"
+

@@ -1,0 +1,7 @@
+{
+  "id": "chibisafe",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/chibisafe"
+  }
+}

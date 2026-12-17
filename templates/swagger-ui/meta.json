@@ -1,0 +1,7 @@
+{
+  "id": "swagger-ui",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/swagger-ui"
+  }
+}

@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+ADMIN_PASSWORD = "password:32"
+USER_PASSWORD = "password:32"
+JWT_SECRET = "password:64"
+

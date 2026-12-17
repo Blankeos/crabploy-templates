@@ -1,0 +1,35 @@
+# my-links: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "my-links"
+
+[services.my-links]
+image = "sonny93/my-links:5.3.0"
+depends_on = [ "postgres" ]
+domain = "${DOMAIN}"
+port = 3333
+health = "/"
+
+[services.my-links.env]
+APP_KEY = "${APP_KEY}"
+APP_URL = "https://${DOMAIN}"
+DB_PASSWORD = "${DB_PASSWORD}"
+DB_HOST = "postgres"
+DB_PORT = "5432"
+DB_USER = "mylinks"
+DB_DATABASE = "mylinks"
+HOST = "0.0.0.0"
+PORT = "3333"
+NODE_ENV = "production"
+LOG_LEVEL = "info"
+
+[services.postgres]
+image = "postgres:18-alpine"
+volumes = [ "postgres-data:/var/lib/postgresql" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "mylinks"
+POSTGRES_DB = "mylinks"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+

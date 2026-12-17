@@ -1,0 +1,140 @@
+# ethora-core: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "ethora-core"
+
+[services.config]
+image = "docker.io/dappros/ethora-xmpp:2610"
+entrypoint = [ "/bin/sh", "/ethora/scripts/render-config.sh" ]
+volumes = [ "config:/out/config", "mysql-initdb:/out/mysql-initdb", "./files/scripts:/ethora/scripts:ro", "./files/templates:/ethora/templates:ro" ]
+depends_on = [ "mongo", "mongo-init", "redis" ]
+
+[services.config.env]
+ROOT_DOMAIN = "${DOMAIN}"
+API_DOMAIN = "${API_DOMAIN:-api.${ROOT_DOMAIN}}"
+WEB_DOMAIN = "${WEB_DOMAIN:-app.${ROOT_DOMAIN}}"
+XMPP_DOMAIN = "${XMPP_DOMAIN:-xmpp.${ROOT_DOMAIN}}"
+FILES_DOMAIN = "${FILES_DOMAIN:-files.${ROOT_DOMAIN}}"
+
+[services.mongo]
+image = "mongo:6.0.8"
+command = [ "mongod", "--replSet", "rs0", "--bind_ip_all" ]
+volumes = [ "mongo:/data/db", "mongo-config:/data/configdb" ]
+port = 27017
+kind = "database"
+health = "tcp"
+
+[services.mongo-init]
+image = "mongo:6.0.8"
+entrypoint = [ "bash", "/ethora/scripts/mongo-init.sh" ]
+depends_on = [ "mongo" ]
+volumes = [ "./files/scripts:/ethora/scripts:ro" ]
+port = 27017
+kind = "database"
+health = "tcp"
+
+[services.mysql]
+image = "mysql:8.1.0"
+command = [ "--default-authentication-plugin=mysql_native_password" ]
+depends_on = [ "config" ]
+volumes = [ "mysql:/var/lib/mysql", "mysql-initdb:/docker-entrypoint-initdb.d:ro" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.mysql.env]
+MYSQL_ROOT_PASSWORD = "${MYSQL_ROOT_PASSWORD}"
+MYSQL_ROOT_HOST = "%"
+
+[services.redis]
+image = "redis:7.4-alpine"
+volumes = [ "redis:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.minio]
+image = "${MINIO_IMAGE:-docker.io/dappros/minio:RELEASE.2025-09-07T16-13-09Z}"
+command = [ "server", "/data" ]
+volumes = [ "minio:/data" ]
+domain = "files.${DOMAIN}"
+port = 9000
+health = "/minio/health/live"
+depends_on = [ "mongo", "mongo-init", "mysql", "redis" ]
+
+[services.minio.env]
+MINIO_ROOT_USER = "ethora${INLINE_PASSWORD_12}"
+MINIO_ROOT_PASSWORD = "${MINIO_ROOT_PASSWORD}"
+
+[services.centrifugo]
+image = "centrifugo/centrifugo:v6"
+command = [ "centrifugo", "-c", "/ethora/config/centrifugo/config.json" ]
+depends_on = [ "config" ]
+volumes = [ "config:/ethora/config:ro" ]
+health = "/health"
+
+[[services.centrifugo.routes]]
+host = "app.${DOMAIN}"
+path = "/connection/websocket"
+port = 8000
+
+[services.xmpp]
+image = "docker.io/dappros/ethora-xmpp:2610"
+entrypoint = [ "/bin/sh", "/ethora/scripts/xmpp-start.sh" ]
+depends_on = [ "config", "mysql" ]
+volumes = [ "config:/ethora/config:ro", "./files/scripts:/ethora/scripts:ro" ]
+health = "tcp"
+
+[services.xmpp.env]
+XMPP_DOMAIN = "${XMPP_DOMAIN:-xmpp.${ROOT_DOMAIN}}"
+XMPP_ADMIN_PASSWORD = "${XMPP_ADMIN_PASSWORD}"
+
+[[services.xmpp.routes]]
+host = "xmpp.${DOMAIN}"
+path = "/ws"
+port = 5280
+
+[[services.xmpp.routes]]
+host = "xmpp.${DOMAIN}"
+path = "/bosh"
+port = 5280
+
+[services.api]
+image = "docker.io/dappros/ethora-api:2610"
+entrypoint = [ "tini", "--", "bash", "/ethora/scripts/api-entrypoint.sh" ]
+command = [ "api" ]
+depends_on = [ "config", "mongo-init", "redis", "minio", "xmpp" ]
+volumes = [ "config:/ethora/config:ro", "./files/scripts:/ethora/scripts:ro" ]
+domain = "api.${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.jobs]
+image = "docker.io/dappros/ethora-api:2610"
+entrypoint = [ "tini", "--", "bash", "/ethora/scripts/api-entrypoint.sh" ]
+command = [ "jobs" ]
+depends_on = [ "api" ]
+volumes = [ "config:/ethora/config:ro", "./files/scripts:/ethora/scripts:ro" ]
+
+[services.init]
+image = "docker.io/dappros/ethora-api:2610"
+entrypoint = [ "tini", "--", "bash", "/ethora/scripts/api-entrypoint.sh" ]
+command = [ "init" ]
+depends_on = [ "api", "xmpp" ]
+volumes = [ "config:/ethora/config:ro", "./files/scripts:/ethora/scripts:ro" ]
+
+[services.verify]
+image = "docker.io/dappros/ethora-api:2610"
+entrypoint = [ "tini", "--", "bash", "/ethora/scripts/api-entrypoint.sh" ]
+command = [ "verify" ]
+volumes = [ "config:/ethora/config:ro", "./files/scripts:/ethora/scripts:ro" ]
+depends_on = [ "mongo", "mongo-init", "mysql", "redis" ]
+
+[services.frontend]
+image = "docker.io/dappros/ethora-frontend:2610"
+entrypoint = [ "/bin/sh", "/ethora/scripts/frontend-start.sh" ]
+command = [ "serve" ]
+depends_on = [ "config" ]
+volumes = [ "config:/ethora/config:ro", "./files/scripts:/ethora/scripts:ro" ]
+domain = "app.${DOMAIN}"
+port = 8080
+health = "tcp"
+

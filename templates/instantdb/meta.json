@@ -1,0 +1,7 @@
+{
+  "id": "instantdb",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/instantdb"
+  }
+}

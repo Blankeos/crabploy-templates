@@ -1,0 +1,7 @@
+{
+  "id": "emaki-video-starter",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/emaki-video-starter"
+  }
+}

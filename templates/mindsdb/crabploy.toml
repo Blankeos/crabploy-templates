@@ -1,0 +1,8 @@
+# mindsdb: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "mindsdb"
+image = "mindsdb/mindsdb:v26.1.0"
+volumes = [ "mindsdb-data:/root/mdb_storage" ]
+domain = "${DOMAIN}"
+port = 47334
+health = "tcp"
+

@@ -1,0 +1,11 @@
+# ontime: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "ontime"
+image = "getontime/ontime:v3.8.0"
+volumes = [ "ontime-data:/data/" ]
+domain = "${DOMAIN}"
+port = 4001
+health = "tcp"
+
+[env]
+TZ = "UTC"
+

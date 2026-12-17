@@ -1,0 +1,39 @@
+# filerun: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "filerun"
+
+[services.filerun-init]
+image = "busybox:1.37"
+command = [ "chown", "-R", "1001:1001", "/var/www/html", "/user-files" ]
+volumes = [ "filerun-html:/var/www/html", "filerun-user-files:/user-files" ]
+depends_on = [ "db" ]
+
+[services.filerun]
+image = "filerun/filerun:latest"
+depends_on = [ "filerun-init", "db" ]
+volumes = [ "filerun-html:/var/www/html", "filerun-user-files:/user-files" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.filerun.env]
+FR_DB_HOST = "db"
+FR_DB_PORT = "3306"
+FR_DB_NAME = "filerun"
+FR_DB_USER = "filerun"
+FR_DB_PASS = "${MYSQL_PASSWORD}"
+
+[services.db]
+image = "mariadb:12.2"
+command = [ "--old-mode=NO_PROGRESS_INFO" ]
+volumes = [ "filerun-db:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+MARIADB_ROOT_PASSWORD = "${MARIADB_ROOT_PASSWORD}"
+MYSQL_USER = "filerun"
+MYSQL_PASSWORD = "${MYSQL_PASSWORD}"
+MYSQL_DATABASE = "filerun"
+MARIADB_AUTO_UPGRADE = "1"
+

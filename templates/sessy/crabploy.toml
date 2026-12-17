@@ -1,0 +1,14 @@
+# sessy: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "sessy"
+image = "ghcr.io/marckohlbrugge/sessy:sha-10e2f64"
+volumes = [ "sessy-storage:/rails/storage" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[env]
+HTTP_AUTH_USERNAME = "admin"
+HTTP_AUTH_PASSWORD = "${HTTP_AUTH_PASSWORD}"
+SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
+DISABLE_SSL = "true"
+

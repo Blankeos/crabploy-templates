@@ -1,0 +1,7 @@
+{
+  "id": "mailpit",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/mailpit"
+  }
+}

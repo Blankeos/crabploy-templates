@@ -1,0 +1,7 @@
+{
+  "id": "transmission",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/transmission"
+  }
+}

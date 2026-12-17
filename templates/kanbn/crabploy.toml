@@ -1,0 +1,35 @@
+# kanbn: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "kanbn"
+
+[services.kanbn]
+image = "ghcr.io/kanbn/kan:0.6.0"
+depends_on = [ "migrate" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.kanbn.env]
+NEXT_PUBLIC_BASE_URL = "https://${DOMAIN}"
+BETTER_AUTH_SECRET = "${BETTER_AUTH_SECRET}"
+POSTGRES_URL = "postgresql://kan:${POSTGRES_PASSWORD}@postgres:5432/kan_db"
+NEXT_PUBLIC_ALLOW_CREDENTIALS = "true"
+
+[services.migrate]
+image = "ghcr.io/kanbn/kan-migrate:0.6.0"
+depends_on = [ "postgres" ]
+
+[services.migrate.env]
+POSTGRES_URL = "postgresql://kan:${POSTGRES_PASSWORD}@postgres:5432/kan_db"
+
+[services.postgres]
+image = "postgres:15"
+volumes = [ "kan_postgres_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "kan_db"
+POSTGRES_USER = "kan"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+

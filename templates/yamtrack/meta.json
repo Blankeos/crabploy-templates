@@ -1,0 +1,7 @@
+{
+  "id": "yamtrack",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/yamtrack"
+  }
+}

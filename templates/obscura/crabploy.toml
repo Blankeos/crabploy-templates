@@ -1,0 +1,31 @@
+# obscura: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "obscura"
+
+[services.obscura-cdp]
+image = "h4ckf0r0day/obscura:0.2.1"
+command = [ "serve", "--host", "0.0.0.0", "--port", "9222", "--stealth", "--storage-dir", "/data" ]
+volumes = [ "obscura-data:/data" ]
+port = 9222
+health = "tcp"
+
+[services.obscura-mcp]
+image = "h4ckf0r0day/obscura:0.2.1"
+command = [ "mcp", "--http", "--host", "0.0.0.0", "--port", "3000", "--stealth" ]
+port = 3000
+health = "tcp"
+
+[services.obscura-mcp.env]
+OBSCURA_MCP_ALLOWED_ORIGINS = "https://${DOMAIN}"
+
+[services.caddy]
+image = "caddy:2.10.2-alpine"
+depends_on = [ "obscura-cdp", "obscura-mcp" ]
+volumes = [ "./files/Caddyfile:/etc/caddy/Caddyfile:ro" ]
+domain = "${DOMAIN}"
+port = 80
+health = "/config/"
+
+[services.caddy.env]
+OBSCURA_HOST = "${DOMAIN}"
+OBSCURA_API_TOKEN = "${API_TOKEN}"
+

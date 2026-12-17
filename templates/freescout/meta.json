@@ -1,0 +1,7 @@
+{
+  "id": "freescout",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/freescout"
+  }
+}

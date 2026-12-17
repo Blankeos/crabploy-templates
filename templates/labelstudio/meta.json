@@ -1,0 +1,7 @@
+{
+  "id": "labelstudio",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/labelstudio"
+  }
+}

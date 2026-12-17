@@ -1,0 +1,7 @@
+{
+  "id": "velix-api",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/velix-api"
+  }
+}

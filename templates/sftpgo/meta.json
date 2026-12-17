@@ -1,0 +1,7 @@
+{
+  "id": "sftpgo",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/sftpgo"
+  }
+}

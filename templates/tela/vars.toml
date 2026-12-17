@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+PG_PASSWORD = "password:32"
+SHARE_SECRET = "password:64"
+API_KEY_SECRET = "password:64"
+

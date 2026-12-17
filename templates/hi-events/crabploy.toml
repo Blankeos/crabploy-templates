@@ -1,0 +1,36 @@
+# hi-events: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "hi-events"
+
+[services.all-in-one]
+image = "daveearley/hi.events-all-in-one:v1.9.0-beta"
+depends_on = [ "postgres" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.all-in-one.env]
+VITE_FRONTEND_URL = "https://${DOMAIN}"
+APP_FRONTEND_URL = "https://${DOMAIN}"
+VITE_API_URL_CLIENT = "https://${DOMAIN}/api"
+VITE_API_URL_SERVER = "http://localhost:80/api"
+LOG_CHANNEL = "stderr"
+QUEUE_CONNECTION = "sync"
+APP_KEY = "${APP_KEY}"
+JWT_SECRET = "${JWT_SECRET}"
+FILESYSTEM_PUBLIC_DISK = "public"
+FILESYSTEM_PRIVATE_DISK = "local"
+APP_CDN_URL = "https://${DOMAIN}/storage"
+DATABASE_URL = "postgresql://hievents:${POSTGRES_PASSWORD}@postgres:5432/hievents"
+
+[services.postgres]
+image = "elestio/postgres:16"
+volumes = [ "pg_hi-events_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_DB = "hievents"
+POSTGRES_USER = "hievents"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+

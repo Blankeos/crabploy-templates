@@ -1,0 +1,27 @@
+# martin: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "martin"
+
+[services.martin]
+image = "ghcr.io/maplibre/martin:1.16.1"
+command = [ "--webui", "enable-for-all" ]
+depends_on = [ "postgis" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.martin.env]
+DATABASE_URL = "postgres://martin:${PG_PASSWORD}@postgis:5432/martin"
+RUST_LOG = "info"
+
+[services.postgis]
+image = "postgis/postgis:16-3.4-alpine"
+volumes = [ "martin-pgdata:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgis.env]
+POSTGRES_DB = "martin"
+POSTGRES_USER = "martin"
+POSTGRES_PASSWORD = "${PG_PASSWORD}"
+

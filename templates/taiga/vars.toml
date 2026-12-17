@@ -1,0 +1,10 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+SECRET_KEY = "password:64"
+RABBITMQ_PASSWORD = "password:32"
+RABBITMQ_ERLANG_COOKIE = "password:32"
+

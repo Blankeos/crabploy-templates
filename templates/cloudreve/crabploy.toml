@@ -1,0 +1,39 @@
+# cloudreve: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "cloudreve"
+
+[services.cloudreve]
+image = "cloudreve/cloudreve:4.10.1"
+depends_on = [ "postgresql", "redis" ]
+volumes = [ "cloudreve_data:/cloudreve/data" ]
+domain = "${DOMAIN}"
+port = 5212
+health = "tcp"
+
+[services.cloudreve.env]
+"CR_CONF_Database.Type" = "postgres"
+"CR_CONF_Database.Host" = "postgresql"
+"CR_CONF_Database.User" = "cloudreve"
+"CR_CONF_Database.Password" = "${DB_PASSWORD}"
+"CR_CONF_Database.Name" = "cloudreve"
+"CR_CONF_Database.Port" = "5432"
+"CR_CONF_Redis.Server" = "redis:6379"
+
+[services.postgresql]
+image = "postgres:17"
+volumes = [ "postgres_data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgresql.env]
+POSTGRES_USER = "cloudreve"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "cloudreve"
+
+[services.redis]
+image = "redis:8.4.0"
+volumes = [ "redis_data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+

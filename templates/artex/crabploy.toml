@@ -1,0 +1,58 @@
+# artex: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "artex"
+
+[services.artex]
+image = "ghcr.io/baarai/artex:0.7.1"
+depends_on = [ "postgres", "artex-runner" ]
+volumes = [ "artex_data:/app/data", "artex_keys:/app/keys" ]
+domain = "${DOMAIN}"
+port = 8787
+health = "tcp"
+
+[services.artex.env]
+ARTEX_PG_HOST = "postgres"
+ARTEX_PG_PORT = "5432"
+ARTEX_PG_USER = "artex"
+ARTEX_PG_PASSWORD = "${POSTGRES_PASSWORD}"
+ARTEX_PG_DBNAME = "artex"
+ARTEX_PG_SSLMODE = "disable"
+ARTEX_JWT_KEY_DIR = "/app/keys"
+ARTEX_SANDBOX = "required"
+ARTEX_RUNNER_URL = "http://artex-runner:8789"
+ARTEX_RUNNER_TOKEN = "${RUNNER_TOKEN}"
+
+[services.artex-runner]
+image = "ghcr.io/baarai/artex-runner:0.7.1"
+volumes = [ "artex_data:/app/data" ]
+depends_on = [ "postgres" ]
+
+[services.artex-runner.env]
+DOCKER_SOCK = "/var/run/docker.sock"
+ARTEX_RUNNER_TOKEN = "${RUNNER_TOKEN}"
+ARTEX_WORKER_IMAGE = "ghcr.io/baarai/artex-worker:0.7.1"
+ARTEX_EGRESS_PROXY_IMAGE = "ghcr.io/baarai/artex-egress-proxy:0.7.1"
+ARTEX_WORKSPACE_ROOT = "/app/data/tasks"
+ARTEX_HOST_WORKSPACE_ROOT = "./data/tasks"
+ARTEX_AUDIT_ROOT = "/app/data/egress-audit"
+ARTEX_HOST_AUDIT_ROOT = "./data/egress-audit"
+
+[services.postgres]
+image = "postgres:16-alpine"
+volumes = [ "pgdata:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "artex"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "artex"
+
+[services.artex-worker]
+image = "ghcr.io/baarai/artex-worker:0.7.1"
+depends_on = [ "postgres" ]
+
+[services.artex-egress-proxy]
+image = "ghcr.io/baarai/artex-egress-proxy:0.7.1"
+depends_on = [ "postgres" ]
+

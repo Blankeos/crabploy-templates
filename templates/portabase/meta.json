@@ -1,0 +1,7 @@
+{
+  "id": "portabase",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/portabase"
+  }
+}

@@ -1,0 +1,29 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.DASHBOARD_DOMAIN]
+description = "Public hostname for dashboard_domain (DNS must point at the server)"
+required = true
+
+[inputs.LANDING_DOMAIN]
+description = "Public hostname for landing_domain (DNS must point at the server)"
+required = true
+
+[inputs.WIKI_DOMAIN]
+description = "Public hostname for wiki_domain (DNS must point at the server)"
+required = true
+
+[inputs.MINIO_DOMAIN]
+description = "Public hostname for minio_domain (DNS must point at the server)"
+required = true
+
+[inputs.SES_CONFIGURATION_SET_NO_TRACKING]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+JWT_SECRET = "password:64"
+MINIO_ROOT_PASSWORD = "password:32"
+

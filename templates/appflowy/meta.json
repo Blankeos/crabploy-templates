@@ -1,0 +1,7 @@
+{
+  "id": "appflowy",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/appflowy"
+  }
+}

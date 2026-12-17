@@ -1,0 +1,27 @@
+# sitewatcher: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "sitewatcher"
+
+[services.web]
+image = "ghcr.io/nikkurkov/sitewatcher@sha256:c66f8916f531331b11c732ee389f2d255e68f21707e155e5db76454c54894e8d"
+command = [ "sitewatcher", "web" ]
+volumes = [ "sitewatcher-data:/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "/healthz"
+
+[services.web.env]
+DATABASE_PATH = "/data/sitewatcher.db"
+SITEWATCHER_WEB_BIND = "0.0.0.0"
+SITEWATCHER_WEB_ALLOWED_HOSTS = "127.0.0.1,localhost,${DOMAIN}"
+SITEWATCHER_WEB_HTTPS = "1"
+SITEWATCHER_WEB_TRUST_PROXY = "1"
+
+[services.worker]
+image = "ghcr.io/nikkurkov/sitewatcher@sha256:c66f8916f531331b11c732ee389f2d255e68f21707e155e5db76454c54894e8d"
+command = [ "sitewatcher", "worker" ]
+depends_on = [ "web" ]
+volumes = [ "sitewatcher-data:/data" ]
+
+[services.worker.env]
+DATABASE_PATH = "/data/sitewatcher.db"
+

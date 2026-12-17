@@ -1,0 +1,7 @@
+{
+  "id": "changedetection",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/changedetection"
+  }
+}

@@ -1,0 +1,31 @@
+# picsur: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "picsur"
+
+[services.picsur]
+image = "ghcr.io/caramelfur/picsur:latest"
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+depends_on = [ "picsur_postgres" ]
+
+[services.picsur.env]
+PICSUR_DB_HOST = "picsur_postgres"
+PICSUR_DB_PORT = "5432"
+PICSUR_DB_USERNAME = "picsur"
+PICSUR_DB_PASSWORD = "${POSTGRES_PASSWORD}"
+PICSUR_DB_DATABASE = "picsur"
+PICSUR_ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+PICSUR_JWT_SECRET = "${JWT_SECRET}"
+
+[services.picsur_postgres]
+image = "postgres:17-alpine"
+volumes = [ "picsur-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.picsur_postgres.env]
+POSTGRES_DB = "picsur"
+POSTGRES_USER = "picsur"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+

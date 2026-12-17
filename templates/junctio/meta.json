@@ -1,0 +1,7 @@
+{
+  "id": "junctio",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/junctio"
+  }
+}

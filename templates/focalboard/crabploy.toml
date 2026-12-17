@@ -1,0 +1,29 @@
+# focalboard: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "focalboard"
+
+[services.focalboard]
+image = "mattermost/focalboard:7.11.4"
+volumes = [ "focalboardData:/opt/focalboard/data" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+depends_on = [ "postgres" ]
+
+[services.focalboard.env]
+VIRTUAL_HOST = "${DOMAIN}"
+VIRTUAL_PORT = "8000 # Do Not Alter"
+DB_TYPE = "postgres"
+DB_CONFIG = "postgres://focalboard:${POSTGRES_password}@postgres:5432/${postgres_db}?sslmode=disable"
+
+[services.postgres]
+image = "postgres:17"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "focalboard"
+POSTGRES_PASSWORD = "${INLINE_PASSWORD_32}"
+POSTGRES_DB = "focalboard"
+

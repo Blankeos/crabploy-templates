@@ -1,0 +1,11 @@
+# kavel-image-starter: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "kavel-image-starter"
+image = "san8888/kavel-image-starter:1.0.1"
+domain = "${DOMAIN}"
+port = 3000
+health = "/health"
+
+[env]
+PORT = "3000"
+KAVEL_MODEL = "kavel-image-v1"
+

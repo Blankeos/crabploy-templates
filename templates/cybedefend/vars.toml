@@ -1,0 +1,96 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.STORAGE_DOMAIN]
+description = "Public hostname for storage_domain (DNS must point at the server)"
+required = true
+
+[inputs.MCP_DOMAIN]
+description = "Public hostname for mcp_domain (DNS must point at the server)"
+required = true
+
+[inputs.EMAIL_FROM]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.EMAIL_HOST]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.EMAIL_PASSWORD]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.EMAIL_PORT]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.EMAIL_SECURE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.EMAIL_USER]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GITHUB_APP_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GITHUB_CLIENT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GITHUB_CLIENT_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GITHUB_PRIVATE_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GITHUB_WEBHOOK_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GITLAB_APPLICATION_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.GITLAB_APPLICATION_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.JIRA_CLIENT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.JIRA_CLIENT_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.LINEAR_CLIENT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.LINEAR_CLIENT_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.LINEAR_WEBHOOK_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SLACK_CLIENT_ID]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SLACK_CLIENT_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+SETUP_TOKEN = "password:48"
+MASTER_KEY = "base64:32"
+

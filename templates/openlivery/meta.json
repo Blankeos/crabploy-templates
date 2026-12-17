@@ -1,0 +1,7 @@
+{
+  "id": "openlivery",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/openlivery"
+  }
+}

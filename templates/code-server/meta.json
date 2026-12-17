@@ -1,0 +1,7 @@
+{
+  "id": "code-server",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/code-server"
+  }
+}

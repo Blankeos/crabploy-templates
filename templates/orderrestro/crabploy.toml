@@ -1,0 +1,38 @@
+# orderrestro: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "orderrestro"
+
+[services.orderrestro]
+image = "ghcr.io/raktim94/nodedr-restaurant-pos-web:1.49.0"
+depends_on = [ "backend" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+
+[services.orderrestro.env]
+HOSTNAME = "0.0.0.0"
+
+[services.backend]
+image = "ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.49.0"
+depends_on = [ "db" ]
+volumes = [ "orderrestro-uploads:/data/uploads", "orderrestro-state:/data/state" ]
+
+[services.backend.env]
+DATABASE_URL = "postgresql://nodedr:${DB_PASSWORD}@db:5432/nodedr_restaurant"
+JWT_EXPIRES_IN = "12h"
+PORT = "4000"
+CORS_ORIGIN = "https://${DOMAIN}"
+COOKIE_SECURE = "true"
+UPLOADS_DIR = "/data/uploads"
+
+[services.db]
+image = "postgres:16-alpine"
+volumes = [ "orderrestro-pg:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.db.env]
+POSTGRES_USER = "nodedr"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "nodedr_restaurant"
+

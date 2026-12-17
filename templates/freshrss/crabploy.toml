@@ -1,0 +1,17 @@
+# freshrss: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "freshrss"
+image = "freshrss/freshrss:latest"
+volumes = [ "freshrss_data:/var/www/FreshRSS/data", "freshrss_extensions:/var/www/FreshRSS/extensions" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[env]
+TZ = "UTC"
+CRON_MIN = "13,43"
+FRESHRSS_ENV = "production"
+COPY_LOG_TO_SYSLOG = "On"
+COPY_SYSLOG_TO_STDERR = "On"
+FRESHRSS_INSTALL = "${FRESHRSS_INSTALL:-}"
+FRESHRSS_USER = "${FRESHRSS_USER:-}"
+

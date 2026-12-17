@@ -1,0 +1,117 @@
+# itsaplan: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "itsaplan"
+
+[services.postgres]
+image = "postgres:17-alpine"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "itsaplan"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "itsaplan"
+
+[services.minio]
+image = "rustfs/rustfs:1.0.0"
+volumes = [ "minio-data:/data" ]
+depends_on = [ "postgres" ]
+
+[services.minio.env]
+RUSTFS_ACCESS_KEY = "admin"
+RUSTFS_SECRET_KEY = "${S3_SECRET_KEY}"
+
+[services.minio-init]
+image = "rustfs/rustfs:1.0.0"
+entrypoint = [ "/bin/sh", "-c", "curl -fsS -X PUT --aws-sigv4 aws:amz:us-east-1:s3 --user \"$$S3_ACCESS_KEY_ID:$$S3_SECRET_ACCESS_KEY\" \"http://minio:9000/$$S3_BUCKET\" && echo \"bucket ready: $$S3_BUCKET\"" ]
+depends_on = [ "minio" ]
+
+[services.minio-init.env]
+S3_ACCESS_KEY_ID = "admin"
+S3_SECRET_ACCESS_KEY = "${S3_SECRET_KEY}"
+S3_BUCKET = "planner-attachments"
+
+[services.migrate]
+image = "ghcr.io/croffasia/itsaplan-api:1.10.0"
+command = [ "bun", "run", "packages/db/src/migrate.ts" ]
+depends_on = [ "postgres" ]
+volumes = [ "db-backups:/backups" ]
+
+[services.migrate.env]
+DATABASE_URL = "postgres://itsaplan:${POSTGRES_PASSWORD}@postgres:5432/itsaplan"
+BACKUP_RETENTION_DAYS = "30"
+SKIP_PRE_MIGRATION_BACKUP = "${SKIP_PRE_MIGRATION_BACKUP:-}"
+
+[services.api]
+image = "ghcr.io/croffasia/itsaplan-api:1.10.0"
+command = [ "bun", "run", "apps/api/src/index.ts" ]
+depends_on = [ "postgres", "migrate", "minio-init" ]
+domain = "api.${DOMAIN}"
+port = 3000
+health = "/"
+
+[services.api.env]
+NODE_ENV = "production"
+API_PORT = "3000"
+DATABASE_URL = "postgres://itsaplan:${POSTGRES_PASSWORD}@postgres:5432/itsaplan"
+BETTER_AUTH_SECRET = "${AUTH_SECRET}"
+APP_ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+API_URL = "https://api.${DOMAIN}"
+APP_URL = "https://${DOMAIN}"
+COOKIE_DOMAIN = "${COOKIE_DOMAIN:-}"
+CLIENT_IP_HEADER = "${CLIENT_IP_HEADER:-}"
+TRUSTED_PROXIES = "${TRUSTED_PROXIES:-}"
+GIT_WEBHOOK_BASE_URL = "${GIT_WEBHOOK_BASE_URL:-}"
+S3_ENDPOINT = "http://minio:9000"
+S3_BUCKET = "planner-attachments"
+S3_ACCESS_KEY_ID = "admin"
+S3_SECRET_ACCESS_KEY = "${S3_SECRET_KEY}"
+S3_REGION = "us-east-1"
+S3_FORCE_PATH_STYLE = "true"
+SSRF_ALLOWED_HOSTS = "${SSRF_ALLOWED_HOSTS:-}"
+
+[services.worker]
+image = "ghcr.io/croffasia/itsaplan-worker:1.10.0"
+depends_on = [ "postgres", "migrate" ]
+
+[services.worker.env]
+NODE_ENV = "production"
+DATABASE_URL = "postgres://itsaplan:${POSTGRES_PASSWORD}@postgres:5432/itsaplan"
+APP_ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+TELEMETRY_DISABLED = "${TELEMETRY_DISABLED:-}"
+DO_NOT_TRACK = "${DO_NOT_TRACK:-}"
+TELEMETRY_DEBUG = "${TELEMETRY_DEBUG:-}"
+SSRF_ALLOWED_HOSTS = "${SSRF_ALLOWED_HOSTS:-}"
+S3_ENDPOINT = "http://minio:9000"
+S3_BUCKET = "planner-attachments"
+S3_ACCESS_KEY_ID = "admin"
+S3_SECRET_ACCESS_KEY = "${S3_SECRET_KEY}"
+S3_REGION = "us-east-1"
+S3_FORCE_PATH_STYLE = "true"
+
+[services.bot]
+image = "ghcr.io/croffasia/itsaplan-bot:1.10.0"
+depends_on = [ "postgres", "migrate" ]
+
+[services.bot.env]
+NODE_ENV = "production"
+DATABASE_URL = "postgres://itsaplan:${POSTGRES_PASSWORD}@postgres:5432/itsaplan"
+APP_ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
+
+[services.web]
+image = "ghcr.io/croffasia/itsaplan-web:1.10.0"
+depends_on = [ "api" ]
+domain = "${DOMAIN}"
+port = 3001
+health = "/login"
+
+[services.web.env]
+NODE_ENV = "production"
+PORT = "3001"
+HOSTNAME = "0.0.0.0"
+API_URL = "https://api.${DOMAIN}"
+SERVICE_URL_API = "http://api:3000"
+PRIVACY_URL = "${PRIVACY_URL:-}"
+TERMS_URL = "${TERMS_URL:-}"
+

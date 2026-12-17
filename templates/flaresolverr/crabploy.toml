@@ -1,0 +1,7 @@
+# flaresolverr: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "flaresolverr"
+image = "ghcr.io/flaresolverr/flaresolverr:latest"
+domain = "${DOMAIN}"
+port = 8191
+health = "tcp"
+

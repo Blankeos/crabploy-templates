@@ -1,0 +1,16 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.S3_DOMAIN]
+description = "Public hostname for s3_domain (DNS must point at the server)"
+required = true
+
+[generate]
+POSTGRES_PASSWORD = "password:32"
+S3_SECRET_KEY = "password:32"
+MINIO_KMS_KEY = "base64:32"
+BETTER_AUTH_SECRET = "hash:64"
+SYNC_TOKEN_SECRET = "hash:64"
+ADMIN_PASSWORD = "password:24"
+

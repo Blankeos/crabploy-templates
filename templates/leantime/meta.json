@@ -1,0 +1,7 @@
+{
+  "id": "leantime",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/leantime"
+  }
+}

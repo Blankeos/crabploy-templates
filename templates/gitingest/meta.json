@@ -1,0 +1,7 @@
+{
+  "id": "gitingest",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/gitingest"
+  }
+}

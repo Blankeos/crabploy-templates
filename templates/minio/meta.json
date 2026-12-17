@@ -1,0 +1,7 @@
+{
+  "id": "minio",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/minio"
+  }
+}

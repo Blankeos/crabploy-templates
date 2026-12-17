@@ -1,0 +1,11 @@
+# macos: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "macos"
+image = "dockurr/macos:1.14"
+volumes = [ "macos-storage:/storage" ]
+domain = "${DOMAIN}"
+port = 8006
+health = "tcp"
+
+[env]
+VERSION = "15"
+

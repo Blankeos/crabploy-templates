@@ -1,0 +1,7 @@
+{
+  "id": "dbgate",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/dbgate"
+  }
+}

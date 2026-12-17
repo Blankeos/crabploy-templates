@@ -1,0 +1,7 @@
+{
+  "id": "cakephp",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/cakephp"
+  }
+}

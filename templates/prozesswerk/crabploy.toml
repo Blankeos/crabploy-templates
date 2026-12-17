@@ -1,0 +1,12 @@
+# prozesswerk: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "prozesswerk"
+image = "ghcr.io/guidoesser/prozesswerk:1.0.0"
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[env]
+LLM_API_KEY = "${LLM_API_KEY}"
+LLM_BASE_URL = "https://api.openai.com/v1"
+LLM_MODEL = "gpt-4o"
+

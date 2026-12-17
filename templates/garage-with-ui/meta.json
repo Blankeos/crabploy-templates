@@ -1,0 +1,7 @@
+{
+  "id": "garage-with-ui",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/garage-with-ui"
+  }
+}

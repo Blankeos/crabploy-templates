@@ -1,0 +1,7 @@
+{
+  "id": "pocketpress",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/pocketpress"
+  }
+}

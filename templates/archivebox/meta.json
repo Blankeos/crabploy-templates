@@ -1,0 +1,7 @@
+{
+  "id": "archivebox",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/archivebox"
+  }
+}

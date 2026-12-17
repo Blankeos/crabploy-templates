@@ -1,0 +1,19 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.CLAUDE_AI_SESSION_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.CLAUDE_WEB_COOKIE]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.CLAUDE_WEB_SESSION_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+GATEWAY_TOKEN = "password:32"
+

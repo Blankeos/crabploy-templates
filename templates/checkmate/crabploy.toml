@@ -1,0 +1,23 @@
+# checkmate: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "checkmate"
+
+[services.server]
+image = "ghcr.io/bluewave-labs/checkmate-backend-mono:latest"
+depends_on = [ "mongodb" ]
+domain = "${DOMAIN}"
+port = 52345
+health = "tcp"
+
+[services.server.env]
+UPTIME_APP_API_BASE_URL = "https://${DOMAIN}:52345/api/v1"
+UPTIME_APP_CLIENT_HOST = "https://${DOMAIN}"
+DB_CONNECTION_STRING = "mongodb://mongodb:27017/uptime_db?replicaSet=rs0"
+REDIS_URL = "redis://redis:6379"
+CLIENT_HOST = "https://${DOMAIN}"
+JWT_SECRET = "${JWT_SECRET}"
+
+[services.mongodb]
+image = "ghcr.io/bluewave-labs/checkmate-mongo:latest"
+command = [ "mongod", "--quiet", "--replSet", "rs0", "--bind_ip_all" ]
+volumes = [ "mongo-data:/data/db" ]
+

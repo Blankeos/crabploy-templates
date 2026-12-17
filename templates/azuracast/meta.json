@@ -1,0 +1,7 @@
+{
+  "id": "azuracast",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/azuracast"
+  }
+}

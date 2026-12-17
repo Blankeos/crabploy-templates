@@ -1,0 +1,14 @@
+# tessera: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "tessera"
+image = "ghcr.io/limatura/tessera:1.0.1"
+volumes = [ "tessera-data:/data" ]
+domain = "${DOMAIN}"
+port = 12923
+health = "tcp"
+
+[env]
+TESSERA_SERVER__HOST = "0.0.0.0"
+TESSERA_SERVER__PORT = "12923"
+TESSERA_DATABASE__URL = "sqlite:///data/tessera.db?mode=rwc"
+TESSERA_SERVER__DATA_DIR = "/data"
+

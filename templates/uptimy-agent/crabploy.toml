@@ -1,0 +1,12 @@
+# uptimy-agent: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "uptimy-agent"
+image = "ghcr.io/uptimy/agent:0.3.2"
+volumes = [ "uptimy-agent-data:/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[env]
+ADMIN_USERNAME = "admin"
+ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+

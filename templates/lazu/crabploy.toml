@@ -1,0 +1,88 @@
+# lazu: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "lazu"
+
+[services.lazu]
+image = "ghcr.io/lazu-ai/lazu/frontend:v0.7.304"
+depends_on = [ "lazu-backend" ]
+domain = "${DOMAIN}"
+port = 80
+health = "/readyz"
+
+[services.lazu-backend]
+image = "ghcr.io/lazu-ai/lazu/api:v0.7.304"
+command = [ "--log-dir", "/data/logs" ]
+depends_on = [ "lazu-redis", "lazu-postgres", "lazu-telemetry" ]
+volumes = [ "lazu-backend-data:/data" ]
+
+[services.lazu-backend.env]
+DATABASE_URL = "postgresql://lazu:${POSTGRES_PASSWORD}@lazu-postgres:5432/lazu_app?sslmode=disable"
+TELEMETRY_DATABASE_URL = "postgresql://lazu:${POSTGRES_PASSWORD}@lazu-telemetry:5432/lazu_telemetry?sslmode=disable"
+REDIS_CONN_STRING = "redis://default:${REDIS_PASSWORD}@lazu-redis:6379/0"
+PROCESS_ROLE = "api"
+LAZU_RUN_MIGRATIONS_ON_START = "true"
+LAZU_BOOTSTRAP_LEDGER_ON_START = "true"
+ROOT_USERNAME = "root"
+ROOT_PASSWORD = "${ROOT_PASSWORD}"
+SESSION_SECRET = "${SESSION_SECRET}"
+CRYPTO_SECRET = "${CRYPTO_SECRET}"
+FRONTEND_BASE_URL = "https://${DOMAIN}"
+LOG_LEVEL = "warn"
+ACCESS_LOG = "false"
+GORM_LOG_LEVEL = "error"
+ERROR_LOG_ENABLED = "true"
+TZ = "UTC"
+GOMEMLIMIT = "384MiB"
+GOGC = "50"
+
+[services.lazu-jobs]
+image = "ghcr.io/lazu-ai/lazu/api:v0.7.304"
+entrypoint = [ "/entrypoint.sh", "/worker" ]
+depends_on = [ "lazu-backend" ]
+volumes = [ "lazu-backend-data:/data" ]
+
+[services.lazu-jobs.env]
+DATABASE_URL = "postgresql://lazu:${POSTGRES_PASSWORD}@lazu-postgres:5432/lazu_app?sslmode=disable"
+TELEMETRY_DATABASE_URL = "postgresql://lazu:${POSTGRES_PASSWORD}@lazu-telemetry:5432/lazu_telemetry?sslmode=disable"
+REDIS_CONN_STRING = "redis://default:${REDIS_PASSWORD}@lazu-redis:6379/0"
+PROCESS_ROLE = "worker"
+LAZU_MIGRATION_MODE = "validate"
+SESSION_SECRET = "${SESSION_SECRET}"
+CRYPTO_SECRET = "${CRYPTO_SECRET}"
+LOG_LEVEL = "warn"
+GORM_LOG_LEVEL = "error"
+TRENDING_CACHE_WARMER_BASE_URL = "http://lazu-backend:3000"
+GOMEMLIMIT = "128MiB"
+GOGC = "50"
+
+[services.lazu-redis]
+image = "redis:7-alpine"
+command = [ "redis-server", "--requirepass", "${REDIS_PASSWORD}", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction", "--appendonly", "yes", "--appendfsync", "everysec" ]
+volumes = [ "lazu-redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.lazu-postgres]
+image = "postgres:16-alpine"
+volumes = [ "lazu-postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.lazu-postgres.env]
+POSTGRES_USER = "lazu"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "lazu_app"
+
+[services.lazu-telemetry]
+image = "postgres:16-alpine"
+volumes = [ "lazu-telemetry-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.lazu-telemetry.env]
+POSTGRES_USER = "lazu"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "lazu_telemetry"
+

@@ -1,0 +1,7 @@
+{
+  "id": "cloudcommander",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/cloudcommander"
+  }
+}

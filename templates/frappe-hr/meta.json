@@ -1,0 +1,7 @@
+{
+  "id": "frappe-hr",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/frappe-hr"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "castopod",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/castopod"
+  }
+}

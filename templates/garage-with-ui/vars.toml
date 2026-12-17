@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+ADMIN_TOKEN = "base64:32"
+METRICS_TOKEN = "base64:32"
+INLINE_HASH_64 = "hash:64"
+

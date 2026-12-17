@@ -1,0 +1,104 @@
+# ente: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "ente"
+
+[services.museum]
+image = "ghcr.io/ente/server:c2e571c599222ef6f8349dcc638bf23e0d885e21"
+entrypoint = [ "/bin/sh", "-c" ]
+command = [ "set -e\nif [ ! -f /config/keys.env ]; then\n  {\n    echo \"export ENTE_KEY_ENCRYPTION=$$(head -c 32 /dev/urandom | base64 | tr -d '\\n')\"\n    echo \"export ENTE_KEY_HASH=$$(head -c 64 /dev/urandom | base64 | tr -d '\\n')\"\n    echo \"export ENTE_JWT_SECRET=$$(head -c 32 /dev/urandom | base64 | tr -d '\\n' | tr '+/' '-_')\"\n  } > /config/keys.env\nfi\n. /config/keys.env\nexec ./museum\n" ]
+depends_on = [ "postgres", "s3-init" ]
+volumes = [ "museum-data:/data", "museum-config:/config" ]
+domain = "${API_DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.museum.env]
+ENTE_HTTP_USE_TLS = "false"
+ENTE_DB_HOST = "postgres"
+ENTE_DB_PORT = "5432"
+ENTE_DB_NAME = "ente_db"
+ENTE_DB_USER = "ente"
+ENTE_DB_PASSWORD = "${DB_PASSWORD}"
+ENTE_PHOTOS_ORIGIN = "https://${DOMAIN}"
+ENTE_APPS_PUBLIC_ALBUMS = "https://${ALBUMS_DOMAIN}"
+ENTE_APPS_ACCOUNTS = "https://${DOMAIN}"
+ENTE_APPS_CAST = "https://${DOMAIN}"
+ENTE_S3_B2_EU_CEN_ENDPOINT = "https://${S3_DOMAIN}"
+ENTE_S3_B2_EU_CEN_REGION = "us-east-1"
+ENTE_S3_B2_EU_CEN_KEY = "enteadmin"
+ENTE_S3_B2_EU_CEN_SECRET = "${MINIO_PASSWORD}"
+ENTE_S3_B2_EU_CEN_BUCKET = "b2-eu-cen"
+ENTE_S3_B2_EU_CEN_USE_PATH_STYLE_URLS = "true"
+ENTE_S3_B2_EU_CEN_ARE_LOCAL_BUCKETS = "true"
+ENTE_S3_WASABI_EU_CENTRAL_2_V3_ENDPOINT = "https://${S3_DOMAIN}"
+ENTE_S3_WASABI_EU_CENTRAL_2_V3_REGION = "us-east-1"
+ENTE_S3_WASABI_EU_CENTRAL_2_V3_KEY = "enteadmin"
+ENTE_S3_WASABI_EU_CENTRAL_2_V3_SECRET = "${MINIO_PASSWORD}"
+ENTE_S3_WASABI_EU_CENTRAL_2_V3_BUCKET = "wasabi-eu-central-2-v3"
+ENTE_S3_WASABI_EU_CENTRAL_2_V3_USE_PATH_STYLE_URLS = "true"
+ENTE_S3_WASABI_EU_CENTRAL_2_V3_ARE_LOCAL_BUCKETS = "true"
+ENTE_S3_SCW_EU_FR_V3_ENDPOINT = "https://${S3_DOMAIN}"
+ENTE_S3_SCW_EU_FR_V3_REGION = "us-east-1"
+ENTE_S3_SCW_EU_FR_V3_KEY = "enteadmin"
+ENTE_S3_SCW_EU_FR_V3_SECRET = "${MINIO_PASSWORD}"
+ENTE_S3_SCW_EU_FR_V3_BUCKET = "scw-eu-fr-v3"
+ENTE_S3_SCW_EU_FR_V3_USE_PATH_STYLE_URLS = "true"
+ENTE_S3_SCW_EU_FR_V3_ARE_LOCAL_BUCKETS = "true"
+
+[services.ente]
+image = "ghcr.io/ente/web:b665538f70621797702313cabff0db989081eeab"
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+depends_on = [ "postgres" ]
+
+[services.ente.env]
+ENTE_API_ORIGIN = "https://${API_DOMAIN}"
+ENTE_ALBUMS_ORIGIN = "https://${ALBUMS_DOMAIN}"
+
+[services.albums]
+image = "ghcr.io/ente/web:b665538f70621797702313cabff0db989081eeab"
+domain = "${ALBUMS_DOMAIN}"
+port = 3002
+health = "tcp"
+depends_on = [ "postgres" ]
+
+[services.albums.env]
+ENTE_API_ORIGIN = "https://${API_DOMAIN}"
+ENTE_ALBUMS_ORIGIN = "https://${ALBUMS_DOMAIN}"
+ENTE_PHOTOS_ORIGIN = "https://${DOMAIN}"
+
+[services.postgres]
+image = "postgres:15"
+volumes = [ "pg-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_USER = "ente"
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_DB = "ente_db"
+
+[services.s3]
+image = "chrislusf/seaweedfs:4.52"
+entrypoint = [ "/bin/sh", "-ec" ]
+command = [ "mkdir -p /etc/seaweedfs\nprintf '{\"identities\":[{\"name\":\"ente\",\"credentials\":[{\"accessKey\":\"enteadmin\",\"secretKey\":\"%s\"}],\"actions\":[\"Admin\",\"Read\",\"Write\",\"List\",\"Tagging\"]}]}' \"$${S3_SECRET}\" > /etc/seaweedfs/s3.json\nexec weed server -dir=/storage -ip.bind=0.0.0.0 -master.volumeSizeLimitMB=1024 -volume.max=0 -s3 -s3.port=9000 -s3.config=/etc/seaweedfs/s3.json\n" ]
+volumes = [ "s3-data:/storage" ]
+domain = "${S3_DOMAIN}"
+port = 9000
+health = "/healthz"
+depends_on = [ "postgres" ]
+
+[services.s3.env]
+S3_SECRET = "${MINIO_PASSWORD}"
+
+[services.s3-init]
+image = "amazon/aws-cli:2.42.6"
+entrypoint = [ "sh", "-c", "for b in b2-eu-cen wasabi-eu-central-2-v3 scw-eu-fr-v3; do aws --endpoint-url http://s3:9000 s3api head-bucket --bucket $$b 2>/dev/null || aws --endpoint-url http://s3:9000 s3 mb s3://$$b || exit 1; done; aws --endpoint-url http://s3:9000 s3 ls" ]
+depends_on = [ "s3" ]
+
+[services.s3-init.env]
+AWS_ACCESS_KEY_ID = "enteadmin"
+AWS_SECRET_ACCESS_KEY = "${MINIO_PASSWORD}"
+AWS_DEFAULT_REGION = "us-east-1"
+

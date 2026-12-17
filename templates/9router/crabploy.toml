@@ -1,0 +1,29 @@
+# 9router: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "9router"
+
+[services.9router]
+image = "decolua/9router:0.5.59"
+depends_on = [ "headroom" ]
+volumes = [ "9router-data:/app/data" ]
+domain = "${DOMAIN}"
+port = 20128
+health = "/api/health"
+
+[services.9router.env]
+DATA_DIR = "/app/data"
+PORT = "20128"
+HOSTNAME = "0.0.0.0"
+NODE_ENV = "production"
+JWT_SECRET = "${JWT_SECRET}"
+INITIAL_PASSWORD = "${INITIAL_PASSWORD}"
+API_KEY_SECRET = "${API_KEY_SECRET}"
+MACHINE_ID_SALT = "${MACHINE_ID_SALT}"
+BASE_URL = "https://${DOMAIN}"
+NEXT_PUBLIC_BASE_URL = "https://${DOMAIN}"
+HEADROOM_URL = "http://headroom:8787"
+AUTH_COOKIE_SECURE = "true"
+REQUIRE_API_KEY = "true"
+
+[services.headroom]
+image = "ghcr.io/chopratejas/headroom:0.6.7"
+

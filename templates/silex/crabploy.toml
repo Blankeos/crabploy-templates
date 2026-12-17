@@ -1,0 +1,16 @@
+# silex: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "silex"
+image = "silexlabs/silex:3.7.0"
+volumes = [ "silex-storage:/silex/silex/storage", "silex-hosting:/silex/silex/hosting" ]
+domain = "${DOMAIN}"
+port = 6805
+health = "tcp"
+
+[env]
+SILEX_URL = "https://${DOMAIN}"
+SILEX_SESSION_SECRET = "${SESSION_SECRET}"
+STORAGE_CONNECTORS = "fs"
+HOSTING_CONNECTORS = "fs,download"
+SILEX_FS_ROOT = "/silex/silex/storage"
+SILEX_FS_HOSTING_ROOT = "/silex/silex/hosting"
+

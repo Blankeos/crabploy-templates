@@ -1,0 +1,7 @@
+{
+  "id": "lobe-chat",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/lobe-chat"
+  }
+}

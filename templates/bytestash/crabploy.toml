@@ -1,0 +1,17 @@
+# bytestash: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "bytestash"
+image = "ghcr.io/jordan-dalby/bytestash:1.5.6"
+volumes = [ "snippets:/data/snippets" ]
+domain = "${DOMAIN}"
+port = 5000
+health = "tcp"
+
+[env]
+JWT_SECRET = "${JWT_SECRET}"
+TOKEN_EXPIRY = "24h"
+ALLOW_NEW_ACCOUNTS = "true"
+DEBUG = "true"
+DISABLE_ACCOUNTS = "false"
+DISABLE_INTERNAL_ACCOUNTS = "false"
+OIDC_ENABLED = "false"
+

@@ -1,0 +1,7 @@
+{
+  "id": "mautic",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/mautic"
+  }
+}

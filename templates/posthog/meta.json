@@ -1,0 +1,7 @@
+{
+  "id": "posthog",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/posthog"
+  }
+}

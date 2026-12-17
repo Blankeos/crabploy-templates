@@ -1,0 +1,7 @@
+{
+  "id": "inkvoice",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/inkvoice"
+  }
+}

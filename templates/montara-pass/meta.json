@@ -1,0 +1,7 @@
+{
+  "id": "montara-pass",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/montara-pass"
+  }
+}

@@ -1,0 +1,8 @@
+# homebridge: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "homebridge"
+image = "homebridge/homebridge:latest"
+volumes = [ "volumes-homebridge:/homebridge" ]
+domain = "${DOMAIN}"
+port = 8581
+health = "tcp"
+

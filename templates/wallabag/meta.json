@@ -1,0 +1,7 @@
+{
+  "id": "wallabag",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/wallabag"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "radarr",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/radarr"
+  }
+}

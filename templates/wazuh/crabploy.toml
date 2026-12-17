@@ -1,0 +1,67 @@
+# wazuh: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "wazuh"
+
+[services.wazuh-certs]
+image = "wazuh/wazuh-certs-generator:0.0.4"
+entrypoint = [ "/bin/bash", "-c" ]
+command = [ "set -e\nif [ ! -f /certificates/wazuh.indexer.pem ]; then\n  bash /entrypoint.sh\nfi\n# entrypoint.sh exits 0 even when the cert tool fails\ntest -f /certificates/wazuh.indexer.pem\n# The generator leaves the directory root-only (500); the indexer and\n# dashboard run as uid 1000 and must be able to traverse it.\nchmod 755 /certificates\n" ]
+volumes = [ "wazuh-certs:/certificates", "./files/certs.yml:/config/certs.yml:ro" ]
+
+[services.wazuh-certs.env]
+CERT_TOOL_VERSION = "4.14"
+
+[services.wazuh-indexer-init]
+image = "wazuh/wazuh-indexer:4.14.8"
+entrypoint = [ "/bin/bash", "-c" ]
+command = [ "set -e\nSEC=/usr/share/wazuh-indexer/config/opensearch-security\n[ -f \"$$SEC/.dokploy-users\" ] && exit 0\nexport JAVA_HOME=/usr/share/wazuh-indexer/jdk\nHASH=/usr/share/wazuh-indexer/plugins/opensearch-security/tools/hash.sh\nADMIN_HASH=$$(bash $$HASH -p \"$$INDEXER_PASSWORD\" | tail -1)\nKIBANA_HASH=$$(bash $$HASH -p \"$$DASHBOARD_PASSWORD\" | tail -1)\ncat > \"$$SEC/internal_users.yml\" <<EOF\n---\n_meta:\n  type: \"internalusers\"\n  config_version: 2\nadmin:\n  hash: \"$$ADMIN_HASH\"\n  reserved: true\n  backend_roles:\n  - \"admin\"\n  description: \"Admin user\"\nkibanaserver:\n  hash: \"$$KIBANA_HASH\"\n  reserved: true\n  description: \"Wazuh dashboard server user\"\nEOF\ntouch \"$$SEC/.dokploy-users\"\n" ]
+volumes = [ "wazuh-indexer-security:/usr/share/wazuh-indexer/config/opensearch-security" ]
+
+[services.wazuh-indexer-init.env]
+INDEXER_PASSWORD = "${INDEXER_PASSWORD}"
+DASHBOARD_PASSWORD = "${DASHBOARD_PASSWORD}"
+
+[services."wazuh.indexer"]
+image = "wazuh/wazuh-indexer:4.14.8"
+depends_on = [ "wazuh-certs", "wazuh-indexer-init" ]
+volumes = [ "wazuh-indexer-data:/var/lib/wazuh-indexer", "wazuh-certs:/usr/share/wazuh-indexer/config/certs:ro", "wazuh-indexer-security:/usr/share/wazuh-indexer/config/opensearch-security", "./files/wazuh-indexer.yml:/usr/share/wazuh-indexer/config/opensearch.yml" ]
+port = 9200
+health = "/"
+
+[services."wazuh.indexer".env]
+OPENSEARCH_JAVA_OPTS = "-Xms1g -Xmx1g"
+
+[services."wazuh.manager"]
+image = "wazuh/wazuh-manager:4.14.8"
+depends_on = [ "wazuh.indexer" ]
+volumes = [ "wazuh-api-configuration:/var/ossec/api/configuration", "wazuh-etc:/var/ossec/etc", "wazuh-logs:/var/ossec/logs", "wazuh-queue:/var/ossec/queue", "wazuh-var-multigroups:/var/ossec/var/multigroups", "wazuh-integrations:/var/ossec/integrations", "wazuh-active-response:/var/ossec/active-response/bin", "wazuh-agentless:/var/ossec/agentless", "wazuh-wodles:/var/ossec/wodles", "filebeat-etc:/etc/filebeat", "filebeat-var:/var/lib/filebeat", "wazuh-certs:/etc/ssl/wazuh:ro", "./files/ossec.conf:/wazuh-config-mount/etc/ossec.conf" ]
+port = 55000
+health = "tcp"
+
+[services."wazuh.manager".env]
+INDEXER_URL = "https://wazuh.indexer:9200"
+INDEXER_USERNAME = "admin"
+INDEXER_PASSWORD = "${INDEXER_PASSWORD}"
+FILEBEAT_SSL_VERIFICATION_MODE = "full"
+SSL_CERTIFICATE_AUTHORITIES = "/etc/ssl/wazuh/root-ca-manager.pem"
+SSL_CERTIFICATE = "/etc/ssl/wazuh/wazuh.manager.pem"
+SSL_KEY = "/etc/ssl/wazuh/wazuh.manager-key.pem"
+API_USERNAME = "wazuh-wui"
+API_PASSWORD = "${API_PASSWORD}"
+
+[services.wazuh]
+image = "wazuh/wazuh-dashboard:4.14.8"
+depends_on = [ "wazuh.indexer", "wazuh.manager" ]
+volumes = [ "wazuh-certs:/usr/share/wazuh-dashboard/certs:ro", "./files/opensearch_dashboards.yml:/usr/share/wazuh-dashboard/config/opensearch_dashboards.yml", "./files/wazuh.yml:/usr/share/wazuh-dashboard/data/wazuh/config/wazuh.yml", "wazuh-dashboard-config:/usr/share/wazuh-dashboard/data/wazuh/config", "wazuh-dashboard-custom:/usr/share/wazuh-dashboard/plugins/wazuh/public/assets/custom" ]
+domain = "${DOMAIN}"
+port = 5601
+health = "tcp"
+
+[services.wazuh.env]
+INDEXER_USERNAME = "admin"
+INDEXER_PASSWORD = "${INDEXER_PASSWORD}"
+WAZUH_API_URL = "https://wazuh.manager"
+DASHBOARD_USERNAME = "kibanaserver"
+DASHBOARD_PASSWORD = "${DASHBOARD_PASSWORD}"
+API_USERNAME = "wazuh-wui"
+API_PASSWORD = "${API_PASSWORD}"
+

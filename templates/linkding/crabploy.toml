@@ -1,0 +1,8 @@
+# linkding: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "linkding"
+image = "sissbruecker/linkding:latest"
+volumes = [ "linkding-data:/etc/linkding/data" ]
+domain = "${DOMAIN}"
+port = 9090
+health = "tcp"
+

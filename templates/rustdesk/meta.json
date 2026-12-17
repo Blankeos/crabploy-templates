@@ -1,0 +1,7 @@
+{
+  "id": "rustdesk",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/rustdesk"
+  }
+}

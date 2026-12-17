@@ -1,0 +1,7 @@
+{
+  "id": "superset",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/superset"
+  }
+}

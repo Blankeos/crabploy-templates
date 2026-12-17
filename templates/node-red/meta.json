@@ -1,0 +1,7 @@
+{
+  "id": "node-red",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/node-red"
+  }
+}

@@ -1,0 +1,9 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+ROOT_PASSWORD = "password:32"
+DATABASE_PASSWORD = "password:32"
+SECURITY_SALT = "base64:32"
+

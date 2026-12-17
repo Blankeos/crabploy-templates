@@ -1,0 +1,37 @@
+# misaka-danmu-server: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "misaka-danmu-server"
+
+[services.postgres]
+image = "postgres:18"
+volumes = [ "postgres-data:/var/lib/postgresql" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_PASSWORD = "${DB_PASSWORD}"
+POSTGRES_USER = "danmuapi"
+POSTGRES_DB = "danmuapi"
+TZ = "Asia/Shanghai"
+
+[services.danmu-app]
+image = "l429609201/misaka_danmu_server:latest"
+depends_on = [ "postgres" ]
+volumes = [ "danmu-config:/app/config" ]
+domain = "${DOMAIN}"
+port = 7768
+health = "tcp"
+
+[services.danmu-app.env]
+PUID = "1000"
+PGID = "1000"
+UMASK = "0022"
+TZ = "Asia/Shanghai"
+DANMUAPI_DATABASE__TYPE = "postgresql"
+DANMUAPI_DATABASE__HOST = "postgres"
+DANMUAPI_DATABASE__PORT = "5432"
+DANMUAPI_DATABASE__NAME = "danmuapi"
+DANMUAPI_DATABASE__USER = "danmuapi"
+DANMUAPI_DATABASE__PASSWORD = "${DB_PASSWORD}"
+DANMUAPI_ADMIN__INITIAL_USER = "admin"
+

@@ -1,0 +1,8 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[generate]
+SESSION_KEY = "base64:64"
+FORM_ENCRYPTION_KEY = "base64:64"
+

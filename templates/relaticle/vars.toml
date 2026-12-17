@@ -1,0 +1,40 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.ANTHROPIC_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OLLAMA_BASE_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OLLAMA_MODEL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.OPENAI_API_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.REVERB_APP_SECRET]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SELF_HOSTED_AI_KEY]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SELF_HOSTED_AI_MODELS]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[inputs.SELF_HOSTED_AI_URL]
+description = "Value expected by the template; left empty if unset"
+required = false
+
+[generate]
+DB_PASSWORD = "password:32"
+INLINE_BASE64_32 = "base64:32"
+

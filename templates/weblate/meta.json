@@ -1,0 +1,7 @@
+{
+  "id": "weblate",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/weblate"
+  }
+}

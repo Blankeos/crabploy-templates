@@ -1,0 +1,10 @@
+# tailscale-exitnode: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "tailscale-exitnode"
+image = "tailscale/tailscale:latest"
+volumes = [ "tailscale_exitnode_data:/var/lib/tailscale" ]
+
+[env]
+TS_EXTRA_ARGS = "--advertise-exit-node"
+TS_STATE_DIR = "/var/lib/tailscale"
+TS_USERSPACE = "true"
+

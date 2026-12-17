@@ -1,0 +1,7 @@
+{
+  "id": "soft-serve",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/soft-serve"
+  }
+}

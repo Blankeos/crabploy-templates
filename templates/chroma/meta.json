@@ -1,0 +1,7 @@
+{
+  "id": "chroma",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/chroma"
+  }
+}

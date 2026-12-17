@@ -1,0 +1,7 @@
+{
+  "id": "pingvin-share",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/pingvin-share"
+  }
+}

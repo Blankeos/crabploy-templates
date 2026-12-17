@@ -1,0 +1,7 @@
+{
+  "id": "grist",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/grist"
+  }
+}

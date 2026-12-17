@@ -1,0 +1,7 @@
+{
+  "id": "senddock",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/senddock"
+  }
+}

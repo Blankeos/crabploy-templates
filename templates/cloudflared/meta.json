@@ -1,0 +1,7 @@
+{
+  "id": "cloudflared",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/cloudflared"
+  }
+}

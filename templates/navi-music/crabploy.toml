@@ -1,0 +1,19 @@
+# navi-music: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "navi-music"
+
+[services.navi-music]
+image = "ghcr.io/andre-carbajal/navimusic:4.3.0"
+entrypoint = [ "sh", "-c", "java $$JAVA_OPTS -jar /app/NaviMusic.jar nogui --spring.profiles.active=prod; code=$$?; if [ \"$$code\" -eq 0 ]; then echo \"NaviMusic is idle. Set DISCORD_TOKEN and required YouTube credentials in the Environment tab, then redeploy.\"; tail -f /dev/null; fi; exit $$code" ]
+depends_on = [ "yt-cipher" ]
+
+[services.navi-music.env]
+YOUTUBE_CIPHER_URL = "http://yt-cipher:8001"
+YOUTUBE_CIPHER_PASSWORD = "${INLINE_PASSWORD_32}"
+
+[services.yt-cipher]
+image = "ghcr.io/kikkia/yt-cipher:master@sha256:4c5ec381ff57336cfc24822d2b526a5ad7cd0171f61065a1bbc87bb736842449"
+
+[services.yt-cipher.env]
+OVERRIDE_PLAYER_VARIANT = "IAS"
+API_TOKEN = "${INLINE_PASSWORD_32}"
+

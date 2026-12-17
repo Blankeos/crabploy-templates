@@ -1,0 +1,8 @@
+# adguardhome: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "adguardhome"
+image = "adguard/adguardhome:latest"
+volumes = [ "adguardhome-work:/opt/adguardhome/work", "adguardhome-conf:/opt/adguardhome/conf" ]
+domain = "${DOMAIN}"
+port = 3000
+health = "tcp"
+

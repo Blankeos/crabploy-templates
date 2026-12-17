@@ -1,0 +1,7 @@
+{
+  "id": "hivemq-ce",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/hivemq-ce"
+  }
+}

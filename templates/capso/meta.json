@@ -1,0 +1,7 @@
+{
+  "id": "capso",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/capso"
+  }
+}

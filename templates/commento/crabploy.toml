@@ -1,0 +1,24 @@
+# commento: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "commento"
+
+[services.commento]
+image = "registry.gitlab.com/commento/commento:v1.8.0"
+depends_on = [ "postgres" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.commento.env]
+COMMENTO_ORIGIN = "https://${DOMAIN}"
+COMMENTO_POSTGRES = "postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/postgres?sslmode=disable"
+
+[services.postgres]
+image = "postgres:11"
+volumes = [ "postgres-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.postgres.env]
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+

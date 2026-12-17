@@ -1,0 +1,175 @@
+# peerdb: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "peerdb"
+
+[services.catalog]
+image = "postgres:18-alpine@sha256:eca6fb2d91fda290eb8cfb8ba53dd0dcbf3508a08011e30adb039ea7c8e1e9f2"
+command = [ "-c", "config_file=/etc/postgresql.conf" ]
+volumes = [ "pgdata:/var/lib/postgresql/data", "./files/postgresql.conf:/etc/postgresql.conf", "./files/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.catalog.env]
+PGUSER = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "postgres"
+POSTGRES_INITDB_ARGS = "--locale=C.UTF-8"
+
+[services.temporal]
+image = "temporalio/auto-setup:1.29@sha256:5b3502a3b685f9eff1b925af90c57c9e3dbeccbef367cc28a2a9712c63379312"
+depends_on = [ "catalog" ]
+volumes = [ "./files/temporal-dynamicconfig:/etc/temporal/config/dynamicconfig" ]
+port = 7233
+health = "tcp"
+
+[services.temporal.env]
+DB = "postgres12"
+DB_PORT = "5432"
+POSTGRES_USER = "postgres"
+POSTGRES_PWD = "${POSTGRES_PASSWORD}"
+POSTGRES_SEEDS = "catalog"
+DYNAMIC_CONFIG_FILE_PATH = "config/dynamicconfig/production-sql.yaml"
+
+[services.temporal-admin-tools]
+image = "temporalio/admin-tools:1.25.2-tctl-1.18.1-cli-1.1.1@sha256:da0c7a7982b571857173ab8f058e7f139b3054800abb4dcb100445d29a563ee8"
+entrypoint = [ "sh", "/etc/temporal/entrypoint.sh" ]
+depends_on = [ "temporal" ]
+volumes = [ "./files/scripts/mirror-name-search.sh:/etc/temporal/entrypoint.sh" ]
+
+[services.temporal-admin-tools.env]
+TEMPORAL_ADDRESS = "temporal:7233"
+TEMPORAL_CLI_ADDRESS = "temporal:7233"
+TEMPORAL_CLI_SHOW_STACKS = "1"
+
+[services.temporal-ui]
+image = "temporalio/ui:2.43.3@sha256:31f0d8c1ed0bfc49c9c20ea9613ee9dd5c52f5f989bacb8a30210f847028e9cd"
+depends_on = [ "temporal" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "tcp"
+
+[services.temporal-ui.env]
+TEMPORAL_ADDRESS = "temporal:7233"
+TEMPORAL_CORS_ORIGINS = "http://localhost:3000"
+TEMPORAL_CSRF_COOKIE_INSECURE = "true"
+
+[services.flow-api]
+image = "ghcr.io/peerdb-io/flow-api:stable-v0.35.5"
+depends_on = [ "temporal-admin-tools" ]
+port = 8112
+health = "tcp"
+
+[services.flow-api.env]
+PEERDB_CATALOG_HOST = "catalog"
+PEERDB_CATALOG_PORT = "5432"
+PEERDB_CATALOG_USER = "postgres"
+PEERDB_CATALOG_PASSWORD = "${POSTGRES_PASSWORD}"
+PEERDB_CATALOG_DATABASE = "postgres"
+TEMPORAL_HOST_PORT = "temporal:7233"
+TEMPORAL_CLIENT_CERT = "${TEMPORAL_CLIENT_CERT}"
+TEMPORAL_CLIENT_KEY = "${TEMPORAL_CLIENT_KEY}"
+PEERDB_TEMPORAL_NAMESPACE = "default"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_ACCESS_KEY_ID = "_peerdb_minioadmin"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_SECRET_ACCESS_KEY = "${MINIO_ROOT_PASSWORD}"
+MINIO_ROOT_USER = "_peerdb_minioadmin"
+MINIO_ROOT_PASSWORD = "${MINIO_ROOT_PASSWORD}"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_REGION = "us-east-1"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_ENDPOINT_URL_S3 = "http://minio:9000"
+PEERDB_CLICKHOUSE_AWS_S3_BUCKET_NAME = "peerdbbucket"
+
+[services.flow-snapshot-worker]
+image = "ghcr.io/peerdb-io/flow-snapshot-worker:stable-v0.35.5"
+depends_on = [ "temporal-admin-tools" ]
+
+[services.flow-snapshot-worker.env]
+PEERDB_CATALOG_HOST = "catalog"
+PEERDB_CATALOG_PORT = "5432"
+PEERDB_CATALOG_USER = "postgres"
+PEERDB_CATALOG_PASSWORD = "${POSTGRES_PASSWORD}"
+PEERDB_CATALOG_DATABASE = "postgres"
+TEMPORAL_HOST_PORT = "temporal:7233"
+TEMPORAL_CLIENT_CERT = "${TEMPORAL_CLIENT_CERT}"
+TEMPORAL_CLIENT_KEY = "${TEMPORAL_CLIENT_KEY}"
+PEERDB_TEMPORAL_NAMESPACE = "default"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_ACCESS_KEY_ID = "_peerdb_minioadmin"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_SECRET_ACCESS_KEY = "${MINIO_ROOT_PASSWORD}"
+MINIO_ROOT_USER = "_peerdb_minioadmin"
+MINIO_ROOT_PASSWORD = "${MINIO_ROOT_PASSWORD}"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_REGION = "us-east-1"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_ENDPOINT_URL_S3 = "http://minio:9000"
+PEERDB_CLICKHOUSE_AWS_S3_BUCKET_NAME = "peerdbbucket"
+
+[services.flow-worker]
+image = "ghcr.io/peerdb-io/flow-worker:stable-v0.35.5"
+depends_on = [ "temporal-admin-tools" ]
+
+[services.flow-worker.env]
+PEERDB_CATALOG_HOST = "catalog"
+PEERDB_CATALOG_PORT = "5432"
+PEERDB_CATALOG_USER = "postgres"
+PEERDB_CATALOG_PASSWORD = "${POSTGRES_PASSWORD}"
+PEERDB_CATALOG_DATABASE = "postgres"
+TEMPORAL_HOST_PORT = "temporal:7233"
+TEMPORAL_CLIENT_CERT = "${TEMPORAL_CLIENT_CERT}"
+TEMPORAL_CLIENT_KEY = "${TEMPORAL_CLIENT_KEY}"
+PEERDB_TEMPORAL_NAMESPACE = "default"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_ACCESS_KEY_ID = "_peerdb_minioadmin"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_SECRET_ACCESS_KEY = "${MINIO_ROOT_PASSWORD}"
+MINIO_ROOT_USER = "_peerdb_minioadmin"
+MINIO_ROOT_PASSWORD = "${MINIO_ROOT_PASSWORD}"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_REGION = "us-east-1"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_ENDPOINT_URL_S3 = "http://minio:9000"
+PEERDB_CLICKHOUSE_AWS_S3_BUCKET_NAME = "peerdbbucket"
+
+[services.peerdb]
+image = "ghcr.io/peerdb-io/peerdb-server:stable-v0.35.5"
+depends_on = [ "catalog" ]
+port = 9900
+health = "tcp"
+
+[services.peerdb.env]
+PEERDB_CATALOG_HOST = "catalog"
+PEERDB_CATALOG_PORT = "5432"
+PEERDB_CATALOG_USER = "postgres"
+PEERDB_CATALOG_PASSWORD = "${POSTGRES_PASSWORD}"
+PEERDB_CATALOG_DATABASE = "postgres"
+PEERDB_PASSWORD = "${PEERDB_PASSWORD}"
+PEERDB_FLOW_SERVER_ADDRESS = "grpc://flow-api:8112"
+RUST_LOG = "info"
+RUST_BACKTRACE = "1"
+
+[services.peerdb-ui]
+image = "ghcr.io/peerdb-io/peerdb-ui:stable-v0.35.5"
+depends_on = [ "flow-api" ]
+port = 3000
+health = "tcp"
+
+[services.peerdb-ui.env]
+PEERDB_CATALOG_HOST = "catalog"
+PEERDB_CATALOG_PORT = "5432"
+PEERDB_CATALOG_USER = "postgres"
+PEERDB_CATALOG_PASSWORD = "${POSTGRES_PASSWORD}"
+PEERDB_CATALOG_DATABASE = "postgres"
+DATABASE_URL = "postgres://postgres:${POSTGRES_PASSWORD}@catalog:5432/postgres"
+PEERDB_FLOW_SERVER_HTTP = "http://flow-api:8113"
+NEXTAUTH_SECRET = "${NEXTAUTH_SECRET}"
+NEXTAUTH_URL = "http://localhost:3000"
+PEERDB_EXPERIMENTAL_ENABLE_SCRIPTING = "true"
+
+[services.minio]
+image = "minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e"
+entrypoint = [ "/bin/sh", "-c", " minio server /data --console-address=:9001 & sleep 2; mc alias set myminiopeerdb http://minio:9000 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD; mc mb myminiopeerdb/$$PEERDB_CLICKHOUSE_AWS_S3_BUCKET_NAME; wait " ]
+volumes = [ "minio-data:/data" ]
+port = 9000
+health = "/minio/health/live"
+depends_on = [ "catalog" ]
+
+[services.minio.env]
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_ACCESS_KEY_ID = "_peerdb_minioadmin"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_SECRET_ACCESS_KEY = "${MINIO_ROOT_PASSWORD}"
+MINIO_ROOT_USER = "_peerdb_minioadmin"
+MINIO_ROOT_PASSWORD = "${MINIO_ROOT_PASSWORD}"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_REGION = "us-east-1"
+PEERDB_CLICKHOUSE_AWS_CREDENTIALS_AWS_ENDPOINT_URL_S3 = "http://minio:9000"
+PEERDB_CLICKHOUSE_AWS_S3_BUCKET_NAME = "peerdbbucket"
+

@@ -1,0 +1,16 @@
+# cloud9: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "cloud9"
+image = "lscr.io/linuxserver/cloud9:1.29.2"
+volumes = [ "code:/code" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
+[env]
+PUID = "1000"
+PGID = "1000"
+TZ = "Europe/London"
+GITURL = "https://github.com/linuxserver/docker-cloud9.git"
+USERNAME = "user"
+PASSWORD = "${PASSWORD}"
+

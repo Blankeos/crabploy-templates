@@ -1,0 +1,7 @@
+{
+  "id": "cryptgeon",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/cryptgeon"
+  }
+}

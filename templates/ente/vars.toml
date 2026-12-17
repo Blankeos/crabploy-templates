@@ -1,0 +1,20 @@
+[inputs.DOMAIN]
+description = "Public hostname the app is served on (DNS must point at the server)"
+required = true
+
+[inputs.API_DOMAIN]
+description = "Public hostname for api_domain (DNS must point at the server)"
+required = true
+
+[inputs.ALBUMS_DOMAIN]
+description = "Public hostname for albums_domain (DNS must point at the server)"
+required = true
+
+[inputs.S3_DOMAIN]
+description = "Public hostname for s3_domain (DNS must point at the server)"
+required = true
+
+[generate]
+DB_PASSWORD = "password:32"
+MINIO_PASSWORD = "password:32"
+

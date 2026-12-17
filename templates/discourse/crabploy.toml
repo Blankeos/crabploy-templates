@@ -1,0 +1,43 @@
+# discourse: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "discourse"
+
+[services.discourse-db]
+image = "pgvector/pgvector:pg16"
+volumes = [ "discourse-postgresql-data:/var/lib/postgresql/data" ]
+port = 5432
+kind = "database"
+health = "tcp"
+
+[services.discourse-db.env]
+POSTGRES_USER = "discourse"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
+POSTGRES_DB = "discourse"
+
+[services.discourse-redis]
+image = "redis:7-alpine"
+command = [ "redis-server", "--requirepass", "${REDIS_PASSWORD}" ]
+volumes = [ "discourse-redis-data:/data" ]
+port = 6379
+kind = "database"
+health = "tcp"
+
+[services.discourse-app]
+image = "discourse/discourse:2026.1.4"
+depends_on = [ "discourse-db", "discourse-redis" ]
+volumes = [ "discourse-data:/shared" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+
+[services.discourse-app.env]
+DISCOURSE_HOSTNAME = "${DOMAIN}"
+DISCOURSE_DB_HOST = "discourse-db"
+DISCOURSE_DB_PORT = "5432"
+DISCOURSE_DB_USERNAME = "discourse"
+DISCOURSE_DB_PASSWORD = "${POSTGRES_PASSWORD}"
+DISCOURSE_DB_NAME = "discourse"
+DISCOURSE_REDIS_HOST = "discourse-redis"
+DISCOURSE_REDIS_PORT = "6379"
+DISCOURSE_REDIS_PASSWORD = "${REDIS_PASSWORD}"
+DISCOURSE_DEVELOPER_EMAILS = "admin@${DOMAIN}"
+

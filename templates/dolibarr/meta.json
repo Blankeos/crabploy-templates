@@ -1,0 +1,7 @@
+{
+  "id": "dolibarr",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/dolibarr"
+  }
+}

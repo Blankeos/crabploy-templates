@@ -1,0 +1,7 @@
+{
+  "id": "ollama-chat-tone",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/ollama-chat-tone"
+  }
+}

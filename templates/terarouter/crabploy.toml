@@ -1,0 +1,39 @@
+# terarouter: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "terarouter"
+
+[services.terarouter]
+image = "ghcr.io/montara-project/tera-router:v1.23.0"
+depends_on = [ "headroom" ]
+volumes = [ "terarouter-data:/app/data" ]
+domain = "${DOMAIN}"
+port = 8080
+health = "/health"
+
+[services.terarouter.env]
+ENV = "production"
+DEBUG = "false"
+MACHINE_ID = "8080"
+APP_SECRET = "${APP_SECRET}"
+APP_NAME = "tera-router-server"
+ADMIN_EMAIL = "admin@${DOMAIN}"
+ADMIN_PASSWORD = "${ADMIN_PASSWORD}"
+TRUSTED_PROXIES = "10.0.1.0/24,173.245.48.0/20,103.21.244.0/22,103.22.200.0/22,103.31.4.0/22,141.101.64.0/18,108.162.192.0/18,190.93.240.0/20,188.114.96.0/20,197.234.240.0/22,198.41.128.0/17,162.158.0.0/15,104.16.0.0/13,104.24.0.0/14,172.64.0.0/13,131.0.72.0/22,2400:cb00::/32,2606:4700::/32,2803:f800::/32,2405:b500::/32,2405:8100::/32,2a06:98c0::/29,2c0f:f248::/32"
+CORS_ALLOWED_ORIGINS = "https://${DOMAIN}"
+API_URL = "https://${DOMAIN}"
+DATABASE_PATH = "/app/data/terarouter.db"
+MIGRATE_ON_BOOT = "true"
+SEED_ON_BOOT = "true"
+HEADROOM_URL = "http://headroom:8787"
+HEADROOM_PROXY_TOKEN = "${HEADROOM_PROXY_TOKEN}"
+
+[services.headroom]
+image = "ghcr.io/headroomlabs-ai/headroom:0.41.0"
+
+[services.headroom.env]
+HEADROOM_HOST = "0.0.0.0"
+HEADROOM_PORT = "8787"
+HEADROOM_COMPRESS_ALLOW_REMOTE = "1"
+HEADROOM_PROXY_TOKEN = "${HEADROOM_PROXY_TOKEN}"
+HEADROOM_DISABLE_KOMPRESS = "1"
+HEADROOM_DISABLE_KOMPRESS_FALLBACK = "1"
+

@@ -1,0 +1,7 @@
+{
+  "id": "frappe-lms",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/frappe-lms"
+  }
+}

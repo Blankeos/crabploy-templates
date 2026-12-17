@@ -1,0 +1,7 @@
+{
+  "id": "etherpad",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/etherpad"
+  }
+}

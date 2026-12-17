@@ -1,0 +1,14 @@
+# emdash: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "emdash"
+image = "emdash-emdash"
+volumes = [ "emdash-data:/app/data", "emdash-uploads:/app/uploads" ]
+domain = "${DOMAIN}"
+port = 4321
+health = "/_emdash/api/setup/status"
+
+[env]
+EMDASH_SITE_URL = "https://${DOMAIN}"
+EMDASH_TRUSTED_PROXY_HEADERS = "x-forwarded-for"
+HOST = "0.0.0.0"
+PORT = "4321"
+

@@ -1,0 +1,7 @@
+{
+  "id": "keycloak",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/keycloak"
+  }
+}

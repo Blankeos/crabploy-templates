@@ -1,0 +1,7 @@
+{
+  "id": "anubis",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/anubis"
+  }
+}

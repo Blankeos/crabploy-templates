@@ -1,0 +1,21 @@
+# glpi: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "glpi"
+
+[services.glpi-mysql]
+image = "mysql:9.1.0"
+volumes = [ "glpi-mysql-data:/var/lib/mysql" ]
+port = 3306
+kind = "database"
+health = "tcp"
+
+[services.glpi-web]
+image = "elestio/glpi:10.0.16"
+volumes = [ "etc-timezone:/etc/timezone:ro", "etc-localtime:/etc/localtime:ro", "glpi-www-data:/var/www/html/glpi" ]
+domain = "${DOMAIN}"
+port = 80
+health = "tcp"
+depends_on = [ "glpi-mysql" ]
+
+[services.glpi-web.env]
+TIMEZONE = "Europe/Brussels"
+

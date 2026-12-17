@@ -1,0 +1,13 @@
+# netdata: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "netdata"
+image = "netdata/netdata:latest"
+volumes = [ "netdata-config:/etc/netdata", "netdata-lib:/var/lib/netdata", "netdata-cache:/var/cache/netdata", "etc-passwd:/host/etc/passwd:ro", "etc-group:/host/etc/group:ro", "proc:/host/proc:ro", "sys:/host/sys:ro", "etc-os-release:/host/etc/os-release:ro" ]
+domain = "${DOMAIN}"
+port = 19999
+health = "tcp"
+
+[env]
+NETDATA_CLAIM_TOKEN = "${NETDATA_CLAIM_TOKEN:-}"
+NETDATA_CLAIM_URL = "${NETDATA_CLAIM_URL:-}"
+NETDATA_CLAIM_ROOMS = "${NETDATA_CLAIM_ROOMS:-}"
+

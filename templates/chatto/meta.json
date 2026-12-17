@@ -1,0 +1,7 @@
+{
+  "id": "chatto",
+  "source": {
+    "repo": "Dokploy/templates",
+    "path": "blueprints/chatto"
+  }
+}

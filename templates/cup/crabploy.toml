@@ -1,0 +1,8 @@
+# cup: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
+name = "cup"
+image = "ghcr.io/sergi0g/cup:latest"
+command = [ "serve" ]
+domain = "${DOMAIN}"
+port = 8000
+health = "tcp"
+
