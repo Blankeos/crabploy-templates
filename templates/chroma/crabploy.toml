@@ -2,6 +2,7 @@
 name = "chroma"
 image = "chromadb/chroma:1.5.6"
 volumes = [ "chroma-data:/data" ]
+port = 8000
 health = "tcp"
 
 [env]

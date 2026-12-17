@@ -188,6 +188,7 @@ NEXT_PUBLIC_COLLECTOR_URL = "https://${COLLECTOR_DOMAIN}"
 image = "caddy:2-alpine"
 depends_on = [ "web", "api", "collector", "realtime" ]
 volumes = [ "./files/Caddyfile:/etc/caddy/Caddyfile:ro" ]
+port = 80
 health = "tcp"
 
 [services.edge.env]

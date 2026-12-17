@@ -17,6 +17,7 @@ image = "netbirdio/netbird-server:0.83.2"
 command = [ "--config", "/etc/netbird/config.yaml" ]
 depends_on = [ "config-init" ]
 volumes = [ "netbird_data:/var/lib/netbird", "cfg:/etc/netbird" ]
+port = 80
 health = "tcp"
 
 [services.netbird-server.env]

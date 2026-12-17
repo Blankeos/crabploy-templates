@@ -19,6 +19,7 @@ POSTGRES_HOST_AUTH_METHOD = "trust"
 image = "xsshunter-xsshunterexpress-service"
 depends_on = [ "xsshunterexpress-db" ]
 volumes = [ "payload_images:/app/payload-fire-images" ]
+port = 8080
 health = "tcp"
 
 [services.xsshunterexpress-service.env]

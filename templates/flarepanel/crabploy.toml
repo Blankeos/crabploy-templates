@@ -51,6 +51,7 @@ ALLOW_INVITATION = "true"
 image = "ghcr.io/flarepanel-dev/flarepanel-api:1.0.0"
 depends_on = [ "migrate", "redis", "redpanda" ]
 volumes = [ "app-data:/data" ]
+port = 3000
 health = "/healthcheck"
 
 [services.app.env]

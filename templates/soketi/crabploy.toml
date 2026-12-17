@@ -1,6 +1,7 @@
 # soketi: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
 name = "soketi"
 image = "quay.io/soketi/soketi:1.6.1-16-debian"
+port = 6001
 health = "tcp"
 
 [env]

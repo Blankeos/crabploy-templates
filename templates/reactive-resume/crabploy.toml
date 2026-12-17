@@ -17,6 +17,7 @@ POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 image = "minio/minio:latest"
 command = [ "server", "/data" ]
 volumes = [ "minio_data:/data" ]
+port = 9000
 health = "/minio/health/live"
 depends_on = [ "postgres" ]
 

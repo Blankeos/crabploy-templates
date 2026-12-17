@@ -2,6 +2,7 @@
 name = "gel"
 image = "geldata/gel:6"
 volumes = [ "gel-data:/var/lib/gel/data" ]
+port = 5656
 health = "tcp"
 
 [env]

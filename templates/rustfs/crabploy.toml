@@ -3,6 +3,7 @@ name = "rustfs"
 image = "rustfs/rustfs:latest"
 command = [ "/data" ]
 volumes = [ "rustfs-data:/data" ]
+port = 9001
 health = "/health"
 
 [env]

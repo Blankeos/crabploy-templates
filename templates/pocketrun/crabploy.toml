@@ -15,6 +15,7 @@ LINKS_URL = "https://${LINKS_DOMAIN}"
 [services.pocketrun-api]
 image = "odutradev/pocketrun-api:1.8.0"
 depends_on = [ "mongo" ]
+port = 80
 health = "tcp"
 
 [services.pocketrun-api.env]

@@ -2,6 +2,7 @@
 name = "autobase"
 image = "autobase/console:2.11.0"
 volumes = [ "console_postgres:/var/lib/postgresql", "dbdesk_studio_data:/opt/dbdesk-studio", "tmp-ansible:/tmp/ansible" ]
+port = 80
 health = "tcp"
 
 [env]

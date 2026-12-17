@@ -346,6 +346,8 @@ export function translate(input: Input): Result {
       o.port = routes[0].port;
     } else if (routes.length) {
       o.routes = routes.map((r) => (r.path ? { host: r.host, path: r.path, port: r.port } : { host: r.host, port: r.port }));
+      // the service's own port (used by its health check) is the port of its first route
+      if (routes[0].port != null) o.port = routes[0].port;
     } else {
       const p = exposed ?? IMAGE_PORTS[base];
       if (p != null) o.port = p;

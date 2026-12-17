@@ -22,6 +22,7 @@ SOCKET_SERVER_URL = "http://realtime:3002"
 [services.realtime]
 image = "ghcr.io/simstudioai/realtime:latest"
 depends_on = [ "db" ]
+port = 3002
 health = "/health"
 
 [services.realtime.env]

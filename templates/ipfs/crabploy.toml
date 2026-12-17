@@ -2,6 +2,7 @@
 name = "ipfs"
 image = "ipfs/kubo:latest"
 volumes = [ "ipfs_data:/data/ipfs", "ipfs_staging:/export" ]
+port = 8080
 health = "tcp"
 
 [env]

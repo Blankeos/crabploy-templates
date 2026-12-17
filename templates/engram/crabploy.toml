@@ -17,6 +17,7 @@ POSTGRES_DB = "engram_cloud"
 image = "ghcr.io/gentleman-programming/engram:1.16.3"
 command = [ "cloud", "serve" ]
 depends_on = [ "postgres" ]
+port = 8080
 health = "tcp"
 
 [services.engram.env]

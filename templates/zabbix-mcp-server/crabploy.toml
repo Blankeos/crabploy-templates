@@ -2,6 +2,7 @@
 name = "zabbix-mcp-server"
 image = "ghcr.io/initmax/zabbix-mcp-server:1.48"
 volumes = [ "zabbix-mcp-config:/etc/zabbix-mcp" ]
+port = 8080
 health = "tcp"
 
 [env]

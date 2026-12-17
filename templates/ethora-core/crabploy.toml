@@ -69,6 +69,7 @@ image = "centrifugo/centrifugo:v6"
 command = [ "centrifugo", "-c", "/ethora/config/centrifugo/config.json" ]
 depends_on = [ "config" ]
 volumes = [ "config:/ethora/config:ro" ]
+port = 8000
 health = "/health"
 
 [[services.centrifugo.routes]]
@@ -81,6 +82,7 @@ image = "docker.io/dappros/ethora-xmpp:2610"
 entrypoint = [ "/bin/sh", "/ethora/scripts/xmpp-start.sh" ]
 depends_on = [ "config", "mysql" ]
 volumes = [ "config:/ethora/config:ro", "./files/scripts:/ethora/scripts:ro" ]
+port = 5280
 health = "tcp"
 
 [services.xmpp.env]

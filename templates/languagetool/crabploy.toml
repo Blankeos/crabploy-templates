@@ -1,6 +1,7 @@
 # languagetool: generated from the Dokploy template by crabploy-templates. Do not edit by hand.
 name = "languagetool"
 image = "collabora/languagetool:6.6"
+port = 8010
 health = "tcp"
 
 [[routes]]

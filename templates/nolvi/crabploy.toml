@@ -70,6 +70,7 @@ depends_on = [ "postgres" ]
 image = "caddy:2.10"
 depends_on = [ "api", "web", "portal" ]
 volumes = [ "./files/Caddyfile:/etc/caddy/Caddyfile:ro" ]
+port = 80
 health = "tcp"
 
 [[services.caddy.routes]]

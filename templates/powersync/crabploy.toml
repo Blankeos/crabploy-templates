@@ -19,6 +19,7 @@ image = "journeyapps/powersync-service:1.21.0"
 command = [ "start", "-r", "unified" ]
 depends_on = [ "postgres" ]
 volumes = [ "./files/powersync.yaml:/config/powersync.yaml:ro" ]
+port = 8080
 health = "tcp"
 
 [services.powersync.env]

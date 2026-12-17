@@ -16,6 +16,7 @@ POSTGRES_DB = "stackframe"
 [services.stack-auth]
 image = "stackauth/server:latest"
 depends_on = [ "stack-auth-db" ]
+port = 8102
 health = "tcp"
 
 [services.stack-auth.env]

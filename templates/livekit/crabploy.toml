@@ -6,6 +6,7 @@ image = "livekit/livekit-server:v1.9.0"
 command = [ "--config", "/etc/livekit.yaml" ]
 depends_on = [ "redis" ]
 volumes = [ "./files/livekit.yaml:/etc/livekit.yaml" ]
+port = 7880
 health = "/"
 
 [[services.livekit.routes]]

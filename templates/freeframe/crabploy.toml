@@ -41,6 +41,7 @@ MINIO_ROOT_PASSWORD = "${S3_SECRET_KEY}"
 image = "ghcr.io/techiebutler/freeframe-api:1.22.0"
 command = [ "sh", "-c", "cd /workspace/apps/api && alembic upgrade head && cd /workspace && gunicorn apps.api.main:app -w $${API_WORKERS:-4} -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 120 --graceful-timeout 30 --access-logfile -" ]
 depends_on = [ "freeframe-postgres", "freeframe-redis", "freeframe-silo" ]
+port = 8000
 health = "/health"
 
 [services.freeframe-api.env]

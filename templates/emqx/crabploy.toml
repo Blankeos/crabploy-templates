@@ -2,6 +2,7 @@
 name = "emqx"
 image = "emqx/emqx-enterprise:6.0.1"
 volumes = [ "emqx_data:/opt/emqx/data", "emqx_log:/opt/emqx/log" ]
+port = 18083
 health = "tcp"
 
 [env]

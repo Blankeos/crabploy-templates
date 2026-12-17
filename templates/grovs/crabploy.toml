@@ -115,6 +115,7 @@ image = "ghcr.io/grovs-io/backend:2.3.1"
 command = [ "bundle", "exec", "puma", "-b", "tcp://0.0.0.0:3000" ]
 depends_on = [ "migrate" ]
 volumes = [ "storage:/app/storage" ]
+port = 3000
 health = "/up"
 
 [services.web.env]

@@ -3,6 +3,7 @@ name = "minio"
 image = "pgsty/minio:RELEASE.2026-06-18T00-00-00Z"
 command = [ "server", "/data", "--console-address", ":9001" ]
 volumes = [ "minio-data:/data" ]
+port = 9001
 health = "/minio/health/live"
 
 [env]

@@ -2,6 +2,7 @@
 name = "rabbitmq"
 image = "rabbitmq:4.1-management"
 volumes = [ "rabbitmq-data:/var/lib/rabbitmq" ]
+port = 15672
 health = "tcp"
 
 [env]

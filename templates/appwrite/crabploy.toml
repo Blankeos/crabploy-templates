@@ -5,6 +5,7 @@ name = "appwrite"
 image = "appwrite/appwrite:2.8.0"
 depends_on = [ "redis", "postgresql", "appwrite-geo", "appwrite-autogravity", "appwrite-exiftool" ]
 volumes = [ "appwrite-uploads:/storage/uploads", "appwrite-imports:/storage/imports", "appwrite-cache:/storage/cache", "appwrite-config:/storage/config", "appwrite-certificates:/storage/certificates", "appwrite-functions:/storage/functions", "appwrite-sites:/storage/sites", "appwrite-builds:/storage/builds", "appwrite-videos:/storage/videos", "appwrite-videos-tmp:/storage/videos-tmp" ]
+port = 80
 health = "/v1/health/version"
 
 [services.appwrite.env]
@@ -147,6 +148,7 @@ port = 80
 
 [services.appwrite-console]
 image = "appwrite/new:1.2.401-self-hosted"
+port = 3000
 health = "tcp"
 depends_on = [ "clickhouse", "postgresql", "redis", "mariadb", "mongodb" ]
 
@@ -168,6 +170,7 @@ port = 3000
 image = "appwrite/appwrite:2.8.0"
 entrypoint = [ "realtime" ]
 depends_on = [ "redis", "postgresql" ]
+port = 80
 health = "tcp"
 
 [services.appwrite-realtime.env]

@@ -38,6 +38,7 @@ MYSQL_ROOT_HOST = "%"
 image = "quay.io/minio/minio:RELEASE.2025-05-24T17-08-30Z"
 command = [ "server", "/bitnami/minio/data", "--address", ":3902", "--console-address", ":3903" ]
 volumes = [ "minio-data:/bitnami/minio/data", "minio-certs:/certs" ]
+port = 3902
 health = "/minio/health/ready"
 depends_on = [ "ps-mysql" ]
 

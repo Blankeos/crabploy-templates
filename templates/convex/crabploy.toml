@@ -4,6 +4,7 @@ name = "convex"
 [services.backend]
 image = "ghcr.io/convex/convex-backend:72ce13c379fe6dbdfc305bc8ad699c5663c68c2a"
 volumes = [ "data:/convex/data" ]
+port = 3210
 health = "/version"
 
 [services.backend.env]

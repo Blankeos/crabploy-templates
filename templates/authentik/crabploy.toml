@@ -18,6 +18,7 @@ image = "ghcr.io/goauthentik/server:2026.8.2"
 command = [ "server" ]
 depends_on = [ "postgresql" ]
 volumes = [ "data:/data", "custom-templates:/templates" ]
+port = 9000
 health = "tcp"
 
 [services.server.env]

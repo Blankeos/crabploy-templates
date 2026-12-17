@@ -16,6 +16,7 @@ POSTGRES_DB = "peppermint"
 [services.peppermint-app]
 image = "pepperlabs/peppermint:latest"
 depends_on = [ "peppermint-postgres" ]
+port = 3000
 health = "tcp"
 
 [services.peppermint-app.env]
