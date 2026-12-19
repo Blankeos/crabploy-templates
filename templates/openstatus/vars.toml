@@ -6,6 +6,10 @@ required = true
 description = "Public hostname for status_page_domain (DNS must point at the server)"
 required = true
 
+[inputs.UPSTASH_REDIS_REST_TOKEN]
+description = "Your own UPSTASH_REDIS_REST_TOKEN, if you use that service"
+required = false
+
 [generate]
 AUTH_SECRET = "base64:32"
 CRON_SECRET = "password:32"

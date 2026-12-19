@@ -5,4 +5,8 @@ required = true
 [generate]
 SECRET_KEY = "password:64"
 SALT_KEYS = "hash:32"
+POSTGRES_PASSWORD = "password:32"
+CLICKHOUSE_API_PASSWORD = "password:32"
+CLICKHOUSE_APP_PASSWORD = "password:32"
+OBJECT_STORAGE_SECRET_ACCESS_KEY = "password:28"
 

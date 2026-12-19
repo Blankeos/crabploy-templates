@@ -4,4 +4,5 @@ required = true
 
 [generate]
 INLINE_PASSWORD_36 = "password:36"
+NEXTAUTH_SECRET = "password:32"
 

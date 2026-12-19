@@ -23,6 +23,6 @@ health = "tcp"
 [services.db.env]
 MYSQL_DATABASE = "typecho"
 MYSQL_USER = "typecho"
-MYSQL_PASSWORD = "typecho_password"
-MYSQL_ROOT_PASSWORD = "root_password"
+MYSQL_PASSWORD = "${MYSQL_PASSWORD}"
+MYSQL_ROOT_PASSWORD = "${MYSQL_ROOT_PASSWORD}"
 

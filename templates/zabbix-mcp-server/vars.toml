@@ -6,6 +6,10 @@ required = true
 description = "Public hostname for admin_domain (DNS must point at the server)"
 required = true
 
+[inputs.ZABBIX_API_TOKEN]
+description = "Your own ZABBIX_API_TOKEN, if you use that service"
+required = false
+
 [generate]
 INLINE_PASSWORD_48 = "password:48"
 

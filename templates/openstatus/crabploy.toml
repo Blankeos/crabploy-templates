@@ -50,7 +50,7 @@ SELF_HOST = "true"
 FLY_REGION = "self-hosted"
 TINYBIRD_NOOP = "true"
 UPSTASH_REDIS_REST_URL = "http://localhost:6379"
-UPSTASH_REDIS_REST_TOKEN = "placeholder"
+UPSTASH_REDIS_REST_TOKEN = "${UPSTASH_REDIS_REST_TOKEN:-}"
 
 [services.dashboard]
 image = "ghcr.io/openstatushq/openstatus-dashboard:e1a9825"
@@ -71,7 +71,7 @@ NEXT_PUBLIC_URL = "https://${DOMAIN}"
 CRON_SECRET = "${CRON_SECRET}"
 TINYBIRD_NOOP = "true"
 UPSTASH_REDIS_REST_URL = "http://localhost:6379"
-UPSTASH_REDIS_REST_TOKEN = "placeholder"
+UPSTASH_REDIS_REST_TOKEN = "${UPSTASH_REDIS_REST_TOKEN:-}"
 
 [services.status-page]
 image = "ghcr.io/openstatushq/openstatus-status-page:e1a9825"

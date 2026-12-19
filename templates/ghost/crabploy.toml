@@ -13,7 +13,7 @@ depends_on = [ "db" ]
 database__client = "mysql"
 database__connection__host = "db"
 database__connection__user = "root"
-database__connection__password = "example"
+database__connection__password = "${DATABASE_CONNECTION_PASSWORD}"
 database__connection__database = "ghost"
 url = "https://${DOMAIN}"
 
@@ -25,5 +25,5 @@ kind = "database"
 health = "tcp"
 
 [services.db.env]
-MYSQL_ROOT_PASSWORD = "example"
+MYSQL_ROOT_PASSWORD = "${DATABASE_CONNECTION_PASSWORD}"
 

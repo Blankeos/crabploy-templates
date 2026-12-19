@@ -9,7 +9,7 @@ kind = "database"
 health = "tcp"
 
 [services.plausible_db.env]
-POSTGRES_PASSWORD = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 
 [services.plausible_events_db]
 image = "clickhouse/clickhouse-server:24.12-alpine"

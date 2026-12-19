@@ -3,4 +3,6 @@ description = "Public hostname the app is served on (DNS must point at the serve
 required = true
 
 [generate]
+GEOSERVER_ADMIN_PASSWORD = "password:16"
+POSTGRES_PASSWORD = "password:32"
 

@@ -11,7 +11,7 @@ health = "tcp"
 
 [services.mixpost.env]
 APP_NAME = "Mixpost"
-APP_KEY = "base64:ygtEUxD0fB3vUchihbUYqUzN57rfNi9ER5alJ98dWiA="
+APP_KEY = "base64:${APP_KEY}"
 APP_DEBUG = "false"
 APP_DOMAIN = "${DOMAIN}"
 APP_URL = "https://${DOMAIN}"

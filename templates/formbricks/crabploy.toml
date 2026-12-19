@@ -9,7 +9,7 @@ kind = "database"
 health = "tcp"
 
 [services.postgres.env]
-POSTGRES_PASSWORD = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 
 [services.formbricks]
 image = "ghcr.io/formbricks/formbricks:v3.1.5"
@@ -22,7 +22,7 @@ health = "tcp"
 [services.formbricks.env]
 WEBAPP_URL = "https://${DOMAIN}"
 NEXTAUTH_URL = "https://${DOMAIN}"
-DATABASE_URL = "postgresql://postgres:postgres@postgres:5432/formbricks?schema=public"
+DATABASE_URL = "postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/formbricks?schema=public"
 NEXTAUTH_SECRET = "${SECRET_BASE}"
 ENCRYPTION_KEY = "${ENCRYPTION_KEY}"
 CRON_SECRET = "${CRON_SECRET}"

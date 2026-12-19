@@ -6,4 +6,5 @@ required = true
 LOGIN_PASSWORD = "password:8"
 DB_PASSWORD = "password:16"
 REDIS_PASSWORD = "password:16"
+API_KEY = "password:32"
 

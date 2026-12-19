@@ -21,5 +21,6 @@ Status: **manual**
 - [note] `cron` healthcheck: command-style healthcheck dropped; a TCP check on the port is used
 - [manual] `workload-launcher` env_file: env_file ../files/config/airbyte.env is not provided by the template
 - [note] `workload-launcher` healthcheck: command-style healthcheck dropped; a TCP check on the port is used
+- [note] fixed-secret: the fixed value of AIRBYTE_DUMMY_SECRET is generated per deploy instead (password:32)
 
 Not deployed: this template has only been converted and validated. It has no deployment evidence.

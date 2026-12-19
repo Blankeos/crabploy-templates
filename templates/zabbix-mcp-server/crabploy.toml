@@ -7,7 +7,7 @@ health = "tcp"
 
 [env]
 ZABBIX_URL = "https://zabbix.example.com"
-ZABBIX_API_TOKEN = "change-me"
+ZABBIX_API_TOKEN = "${ZABBIX_API_TOKEN:-}"
 ZABBIX_READ_ONLY = "true"
 MCP_AUTH_TOKEN = "${INLINE_PASSWORD_48}"
 MCP_PUBLIC_URL = "https://${DOMAIN}"

@@ -2,10 +2,19 @@
 description = "Public hostname the app is served on (DNS must point at the server)"
 required = true
 
+[inputs.TOLGEE_MACHINE_TRANSLATION_GOOGLE_API_KEY]
+description = "Your own TOLGEE_MACHINE_TRANSLATION_GOOGLE_API_KEY, if you use that service"
+required = false
+
+[inputs.TOLGEE_SMTP_PASSWORD]
+description = "Your own TOLGEE_SMTP_PASSWORD, if you use that service"
+required = false
+
 [inputs.TOLGEE_HOST]
 description = "Value expected by the template; left empty if unset"
 required = false
 
 [generate]
 JWT_SECRET = "base64:32"
+TOLGEE_AUTHENTICATION_INITIAL_PASSWORD = "password:32"
 

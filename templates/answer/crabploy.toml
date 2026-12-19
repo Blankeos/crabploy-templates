@@ -19,5 +19,5 @@ health = "tcp"
 [services.db.env]
 POSTGRES_DB = "answer"
 POSTGRES_USER = "postgres"
-POSTGRES_PASSWORD = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 

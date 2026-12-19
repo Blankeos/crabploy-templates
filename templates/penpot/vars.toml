@@ -11,4 +11,5 @@ description = "Value expected by the template; left empty if unset"
 required = false
 
 [generate]
+PENPOT_DATABASE_PASSWORD = "password:32"
 

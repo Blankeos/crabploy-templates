@@ -11,7 +11,7 @@ health = "tcp"
 
 [services.geoserver.env]
 GEOSERVER_ADMIN_USER = "admin"
-GEOSERVER_ADMIN_PASSWORD = "geoserver_secure"
+GEOSERVER_ADMIN_PASSWORD = "${GEOSERVER_ADMIN_PASSWORD}"
 INITIAL_MEMORY = "2G"
 MAXIMUM_MEMORY = "4G"
 
@@ -24,6 +24,6 @@ health = "tcp"
 
 [services.db.env]
 POSTGRES_USER = "postgres"
-POSTGRES_PASSWORD = "postgres_secure"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 POSTGRES_DB = "gis"
 

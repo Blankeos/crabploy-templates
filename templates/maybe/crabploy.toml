@@ -10,7 +10,7 @@ port = 3000
 health = "tcp"
 
 [services.app.env]
-DATABASE_URL = "postgresql://maybe:maybe@db:5432/maybe"
+DATABASE_URL = "postgresql://maybe:${POSTGRES_PASSWORD}@db:5432/maybe"
 SECRET_KEY_BASE = "${SECRET_KEY_BASE}"
 SELF_HOSTED = "true"
 SYNTH_API_KEY = "${SYNTH_API_KEY}"
@@ -28,5 +28,5 @@ health = "tcp"
 [services.db.env]
 POSTGRES_DB = "maybe"
 POSTGRES_USER = "maybe"
-POSTGRES_PASSWORD = "maybe"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 

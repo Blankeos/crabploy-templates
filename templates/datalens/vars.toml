@@ -3,4 +3,7 @@ description = "Public hostname the app is served on (DNS must point at the serve
 required = true
 
 [generate]
+POSTGRES_PASSWORD = "password:32"
+DL_CRY_KEY_VAL_ID_KEY_1 = "base64:32"
+US_MASTER_TOKEN = "password:20"
 

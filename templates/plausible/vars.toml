@@ -5,4 +5,5 @@ required = true
 [generate]
 SECRET_BASE = "base64:64"
 TOTP_KEY = "base64:32"
+POSTGRES_PASSWORD = "password:32"
 

@@ -5,4 +5,5 @@ required = true
 [generate]
 POSTGRES_PASSWORD = "password:32"
 ZITADEL_MASTERKEY = "password:32"
+ZITADEL_FIRSTINSTANCE_ORG_HUMAN_PASSWORD = "password:24"
 

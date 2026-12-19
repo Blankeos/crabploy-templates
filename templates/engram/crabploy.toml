@@ -10,7 +10,7 @@ health = "tcp"
 
 [services.postgres.env]
 POSTGRES_USER = "engram"
-POSTGRES_PASSWORD = "engram"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 POSTGRES_DB = "engram_cloud"
 
 [services.engram]
@@ -21,7 +21,7 @@ port = 8080
 health = "tcp"
 
 [services.engram.env]
-ENGRAM_DATABASE_URL = "postgres://engram:engram@postgres:5432/engram_cloud?sslmode=disable"
+ENGRAM_DATABASE_URL = "postgres://engram:${POSTGRES_PASSWORD}@postgres:5432/engram_cloud?sslmode=disable"
 ENGRAM_JWT_SECRET = "${JWT_SECRET}"
 ENGRAM_CLOUD_TOKEN = "${CLOUD_TOKEN}"
 ENGRAM_CLOUD_ADMIN = "${ADMIN_TOKEN}"

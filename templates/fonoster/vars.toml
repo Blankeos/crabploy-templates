@@ -2,6 +2,10 @@
 description = "Public hostname the app is served on (DNS must point at the server)"
 required = true
 
+[inputs.APISERVER_SMTP_AUTH_PASS]
+description = "Your own APISERVER_SMTP_AUTH_PASS, if you use that service"
+required = false
+
 [generate]
 DASHBOARD_SESSION_SECRET = "password:64"
 ARI_SECRET = "password:32"

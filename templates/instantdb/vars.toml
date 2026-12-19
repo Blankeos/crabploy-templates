@@ -2,6 +2,10 @@
 description = "Public hostname the app is served on (DNS must point at the server)"
 required = true
 
+[inputs.AWS_SECRET_ACCESS_KEY]
+description = "Your own AWS_SECRET_ACCESS_KEY, if you use that service"
+required = false
+
 [generate]
 POSTGRES_PASSWORD = "password:32"
 

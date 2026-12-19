@@ -4,4 +4,5 @@ required = true
 
 [generate]
 SERVICE_HASH = "hash:32"
+POSTGRES_PASSWORD = "password:32"
 

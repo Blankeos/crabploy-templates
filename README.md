@@ -52,6 +52,12 @@ templates/<id>/
   REPORT.md        status, and every workaround or thing that needs a human
 ```
 
+Every deploy gets its own secrets: `crabploy env init` creates each `[generate]` value once and keeps it
+(`password:N`, `base64:N`, `base64url:N`, `hash:N`, `uuid`, and `jwt:SECRET:{payload}` for a token signed
+with another generated secret). Sample passwords and keys from the source templates become generated
+values, and keys for outside services (an OpenAI or Stripe key, SMTP) become optional inputs.
+`validate` fails if a fixed secret value would ship.
+
 ## Try it
 
 Requires [bun](https://bun.sh). Clone the Dokploy templates into a **fresh empty directory** and point the

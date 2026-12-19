@@ -1,0 +1,8 @@
+# Reviewed findings that are not secrets of a deploy (see src/fixed-secrets.ts EXCEPTIONS)
+# Airbyte's own public telemetry key, the same for every install
+templates/airbyte/files/config/airbyte.env:generic-api-key:82
+# image references, not keys
+templates/cap-captcha/crabploy.toml:generic-api-key:17
+templates/keyzori/crabploy.toml:generic-api-key:5
+# an encrypted sample value the app ships and decrypts itself
+templates/ethora-core/files/templates/backend.env.template:generic-api-key:156

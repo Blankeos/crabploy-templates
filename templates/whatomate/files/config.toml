@@ -16,7 +16,7 @@ allowed_origins = ""
 host = "db"
 port = 5432
 user = "whatomate"
-password = "whatomate"
+password = "${POSTGRES_PASSWORD}"
 name = "whatomate"
 ssl_mode = "disable"
 max_open_conns = 25
@@ -47,5 +47,5 @@ base_url = "https://graph.facebook.com"
 
 [default_admin]
 email = "admin@admin.com"
-password = "admin"
+password = "${PASSWORD}"
 full_name = "Admin"

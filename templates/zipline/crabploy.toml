@@ -10,7 +10,7 @@ health = "tcp"
 
 [services.postgres.env]
 POSTGRES_USER = "postgres"
-POSTGRES_PASSWORD = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 POSTGRES_DATABASE = "postgres"
 
 [services.zipline]
@@ -26,7 +26,7 @@ CORE_RETURN_HTTPS = "false"
 CORE_SECRET = "${SECRET_BASE}"
 CORE_HOSTNAME = "0.0.0.0"
 CORE_PORT = "3000"
-DATABASE_URL = "postgres://postgres:postgres@postgres/postgres"
+DATABASE_URL = "postgres://postgres:${POSTGRES_PASSWORD}@postgres/postgres"
 CORE_LOGGER = "true"
 DATASOURCE_TYPE = "local"
 DATASOURCE_LOCAL_DIRECTORY = "./uploads"

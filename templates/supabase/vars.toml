@@ -2,14 +2,6 @@
 description = "Public hostname the app is served on (DNS must point at the server)"
 required = true
 
-[inputs.anon_key]
-description = "Value expected by the template; left empty if unset"
-required = false
-
-[inputs.service_role_key]
-description = "Value expected by the template; left empty if unset"
-required = false
-
 [generate]
 POSTGRES_PASSWORD = "password:32"
 DASHBOARD_PASSWORD = "password:32"
@@ -21,6 +13,8 @@ VAULT_ENC_KEY = "password:32"
 REALTIME_DB_ENC_KEY = "hash:16"
 JWT_SECRET = "password:32"
 POOLER_TENANT_ID = "uuid"
+ANON_KEY = "jwt:JWT_SECRET:{\"role\":\"anon\",\"iss\":\"supabase\"}"
+SERVICE_ROLE_KEY = "jwt:JWT_SECRET:{\"role\":\"service_role\",\"iss\":\"supabase\"}"
 INLINE_HASH_22 = "hash:22"
 INLINE_HASH_8 = "hash:8"
 

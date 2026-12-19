@@ -4,4 +4,5 @@ required = true
 
 [generate]
 MX_PASSWORD = "password:32"
+APP_KEY = "base64:32"
 

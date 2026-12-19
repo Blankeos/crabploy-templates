@@ -4,4 +4,6 @@ required = true
 
 [generate]
 DB_PASSWORD = "password"
+LANGFLOW_SUPERUSER_PASSWORD = "password:32"
+LANGFLOW_SECRET_KEY = "base64url:32"
 

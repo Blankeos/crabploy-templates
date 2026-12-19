@@ -4,4 +4,5 @@ required = true
 
 [generate]
 JWT_SECRET = "password:32"
+POSTGRES_PASSWORD = "password:32"
 

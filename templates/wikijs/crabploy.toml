@@ -13,7 +13,7 @@ DB_TYPE = "postgres"
 DB_HOST = "db"
 DB_PORT = "5432"
 DB_USER = "wikijs"
-DB_PASS = "wikijsrocks"
+DB_PASS = "${DB_PASS}"
 DB_NAME = "wiki"
 
 [services.db]
@@ -25,6 +25,6 @@ health = "tcp"
 
 [services.db.env]
 POSTGRES_USER = "wikijs"
-POSTGRES_PASSWORD = "wikijsrocks"
+POSTGRES_PASSWORD = "${DB_PASS}"
 POSTGRES_DB = "wiki"
 

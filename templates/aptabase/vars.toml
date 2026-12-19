@@ -4,4 +4,5 @@ required = true
 
 [generate]
 AUTH_SECRET = "base64:32"
+POSTGRES_PASSWORD = "password:32"
 

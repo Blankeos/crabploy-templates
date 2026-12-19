@@ -5,4 +5,5 @@ required = true
 [generate]
 LEAKA_PASSWORD = "password:24"
 INLINE_PASSWORD_43 = "password:43"
+POSTGRES_PASSWORD = "password:32"
 

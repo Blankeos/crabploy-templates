@@ -18,6 +18,10 @@ required = true
 description = "Public hostname for minio_domain (DNS must point at the server)"
 required = true
 
+[inputs.AWS_SES_SECRET_ACCESS_KEY]
+description = "Your own AWS_SES_SECRET_ACCESS_KEY, if you use that service"
+required = false
+
 [inputs.SES_CONFIGURATION_SET_NO_TRACKING]
 description = "Value expected by the template; left empty if unset"
 required = false

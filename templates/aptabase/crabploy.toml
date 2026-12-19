@@ -10,7 +10,7 @@ health = "tcp"
 
 [services.aptabase_db.env]
 POSTGRES_USER = "aptabase"
-POSTGRES_PASSWORD = "sTr0NGp4ssw0rd"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 
 [services.aptabase_events_db]
 image = "clickhouse/clickhouse-server:23.8.16.16-alpine"
@@ -21,7 +21,7 @@ health = "/"
 
 [services.aptabase_events_db.env]
 CLICKHOUSE_USER = "aptabase"
-CLICKHOUSE_PASSWORD = "sTr0NGp4ssw0rd"
+CLICKHOUSE_PASSWORD = "${POSTGRES_PASSWORD}"
 
 [services.aptabase]
 image = "ghcr.io/aptabase/aptabase:main"

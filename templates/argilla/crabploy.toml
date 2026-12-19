@@ -16,7 +16,7 @@ ARGILLA_DATABASE_URL = "postgresql+asyncpg://postgres:${DB_PASSWORD}@argilla-db:
 ARGILLA_REDIS_URL = "redis://:${REDIS_PASSWORD}@argilla-redis:6379/0"
 USERNAME = "admin"
 PASSWORD = "${LOGIN_PASSWORD}"
-API_KEY = "argilla.apikey"
+API_KEY = "${API_KEY}"
 WORKSPACE = "default"
 
 [services.argilla-worker]

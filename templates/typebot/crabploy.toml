@@ -11,7 +11,7 @@ health = "tcp"
 [services.typebot-db.env]
 POSTGRES_USER = "typebot"
 POSTGRES_DB = "typebot"
-POSTGRES_PASSWORD = "typebot"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 
 [services.typebot-builder]
 image = "baptistearno/typebot-builder:2.27"
@@ -22,7 +22,7 @@ health = "tcp"
 
 [services.typebot-builder.env]
 ENCRYPTION_SECRET = "${ENCRYPTION_SECRET}"
-DATABASE_URL = "postgresql://typebot:typebot@typebot-db:5432/typebot"
+DATABASE_URL = "postgresql://typebot:${POSTGRES_PASSWORD}@typebot-db:5432/typebot"
 NEXTAUTH_URL = "https://${DOMAIN}"
 NEXT_PUBLIC_VIEWER_URL = "https://${VIEWER_DOMAIN}"
 ADMIN_EMAIL = "typebot@example.com"
@@ -30,7 +30,7 @@ SMTP_HOST = "'Fill'"
 SMTP_PORT = "25"
 NEXT_PUBLIC_SMTP_FROM = "typebot@example.com"
 SMTP_USERNAME = "'Fill'"
-SMTP_PASSWORD = "'Fill'"
+SMTP_PASSWORD = "${SMTP_PASSWORD:-}"
 DEFAULT_WORKSPACE_PLAN = "UNLIMITED"
 
 [services.typebot-viewer]
@@ -42,7 +42,7 @@ depends_on = [ "typebot-db" ]
 
 [services.typebot-viewer.env]
 ENCRYPTION_SECRET = "${ENCRYPTION_SECRET}"
-DATABASE_URL = "postgresql://typebot:typebot@typebot-db:5432/typebot"
+DATABASE_URL = "postgresql://typebot:${POSTGRES_PASSWORD}@typebot-db:5432/typebot"
 NEXTAUTH_URL = "https://${DOMAIN}"
 NEXT_PUBLIC_VIEWER_URL = "https://${VIEWER_DOMAIN}"
 ADMIN_EMAIL = "typebot@example.com"
@@ -50,6 +50,6 @@ SMTP_HOST = "'Fill'"
 SMTP_PORT = "25"
 NEXT_PUBLIC_SMTP_FROM = "typebot@example.com"
 SMTP_USERNAME = "'Fill'"
-SMTP_PASSWORD = "'Fill'"
+SMTP_PASSWORD = "${SMTP_PASSWORD:-}"
 DEFAULT_WORKSPACE_PLAN = "UNLIMITED"
 

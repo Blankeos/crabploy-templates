@@ -2,6 +2,16 @@
 description = "Public hostname the app is served on (DNS must point at the server)"
 required = true
 
+[inputs.AWS_SECRET_KEY]
+description = "Your own AWS_SECRET_KEY, if you use that service"
+required = false
+
+[inputs.GITHUB_SECRET]
+description = "Your own GITHUB_SECRET, if you use that service"
+required = false
+
 [generate]
 SECRET_BASE = "base64:64"
+POSTGRES_PASSWORD = "password:32"
+MINIO_ROOT_PASSWORD = "password:32"
 

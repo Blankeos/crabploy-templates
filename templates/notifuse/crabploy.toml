@@ -11,7 +11,7 @@ health = "tcp"
 [services.db.env]
 POSTGRES_DB = "postgres"
 POSTGRES_USER = "postgres"
-POSTGRES_PASSWORD = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 
 [services.notifuse]
 image = "notifuse/notifuse:latest"
@@ -27,7 +27,7 @@ API_ENDPOINT = "https://${DOMAIN}"
 DB_HOST = "db"
 DB_PORT = "5432"
 DB_USER = "postgres"
-DB_PASSWORD = "postgres"
+DB_PASSWORD = "${POSTGRES_PASSWORD}"
 DB_PREFIX = "notifuse"
 DB_NAME = "postgres"
 DB_SSLMODE = "disable"

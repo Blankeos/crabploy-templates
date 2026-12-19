@@ -11,7 +11,7 @@ health = "tcp"
 [services.postgres.env]
 POSTGRES_DB = "kestra"
 POSTGRES_USER = "kestra"
-POSTGRES_PASSWORD = "k3str4"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 
 [services.kestra]
 image = "kestra/kestra:latest"

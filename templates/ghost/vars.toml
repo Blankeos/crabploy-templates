@@ -3,4 +3,5 @@ description = "Public hostname the app is served on (DNS must point at the serve
 required = true
 
 [generate]
+DATABASE_CONNECTION_PASSWORD = "password:32"
 

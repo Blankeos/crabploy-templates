@@ -16,7 +16,7 @@ FORGEJO__database__DB_TYPE = "postgres"
 FORGEJO__database__HOST = "db:5432"
 FORGEJO__database__NAME = "forgejo"
 FORGEJO__database__USER = "forgejo"
-FORGEJO__database__PASSWD = "forgejo"
+FORGEJO__database__PASSWD = "${FORGEJO_DATABASE_PASSWD}"
 FORGEJO__server__DOMAIN = "${DOMAIN}"
 FORGEJO__server__SSH_DOMAIN = "${DOMAIN}"
 FORGEJO__server__ROOT_URL = "https://${DOMAIN}/"
@@ -30,6 +30,6 @@ health = "tcp"
 
 [services.db.env]
 POSTGRES_USER = "forgejo"
-POSTGRES_PASSWORD = "forgejo"
+POSTGRES_PASSWORD = "${FORGEJO_DATABASE_PASSWD}"
 POSTGRES_DB = "forgejo"
 

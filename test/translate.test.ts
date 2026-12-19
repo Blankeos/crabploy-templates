@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { createHmac } from "node:crypto";
 import { parse as parseToml } from "smol-toml";
 import { translate, shlex } from "../src/translate";
 import { validateTemplate } from "../src/validate";
@@ -294,5 +295,82 @@ describe("translate: slow starts", () => {
   test("a short start_period keeps the server default", () => {
     const r = translate({ id: "app", compose: `services:\n  app:\n    image: app:1\n    expose: [80]\n    healthcheck:\n      test: ["CMD", "true"]\n      start_period: 30s\n` });
     expect(cfgOf(r).services.app.health_timeout).toBeUndefined();
+  });
+});
+
+describe("translate: fixed sample secrets", () => {
+  test("a fixed database password is generated per deploy, in the env and in connection URLs", () => {
+    const r = translate({
+      id: "shop",
+      compose: `services:\n  db:\n    image: postgres:17\n    environment:\n      POSTGRES_USER: postgres\n      POSTGRES_PASSWORD: postgres\n  web:\n    image: shop:1\n    environment:\n      DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres\n`,
+    });
+    const c = cfgOf(r);
+    expect(c.services.db.env.POSTGRES_PASSWORD).toBe("${POSTGRES_PASSWORD}");
+    expect(c.services.db.env.POSTGRES_USER).toBe("postgres");
+    expect(c.services.web.env.DATABASE_URL).toBe("postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/postgres");
+    expect(varsOf(r).generate.POSTGRES_PASSWORD).toBe("password:32");
+    expect(validateTemplate(materialize(r.files))).toEqual([]);
+  });
+
+  test("a key keeps the shape the app expects", () => {
+    const r = translate({
+      id: "keys",
+      compose: `services:\n  app:\n    image: app:1\n    environment:\n      CREDS_KEY: f34be427ebb29de8d88c107a715460196d8e2f0c3a7b9e1d2c4f6a8b0c2e4f6a\n      APP_KEY: base64:ygtEUxD0fB3vUchihbUYqUzN57rfNi9ERfDEdjE0aQk=\n      LANGFLOW_SECRET_KEY: PP_G4Gwm1lOkyG8r8N0LrdlpWXZ7Tyq5CVyfBquuw-A=\n      DB_ENC_KEY: supabaserealtime\n`,
+    });
+    const g = varsOf(r).generate;
+    expect(g.CREDS_KEY).toBe("hash:64");
+    expect(cfgOf(r).services.app.env.APP_KEY).toBe("base64:${APP_KEY}");
+    expect(g.APP_KEY).toBe("base64:32");
+    expect(g.LANGFLOW_SECRET_KEY).toBe("base64url:32");
+    expect(g.DB_ENC_KEY).toBe("password:16");
+  });
+
+  test("a credential for an outside service becomes an optional input, and settings stay", () => {
+    const r = translate({
+      id: "chat",
+      compose: `services:\n  app:\n    image: chat:1\n    environment:\n      OPENAI_API_KEY: sk-xxxx\n      NEXTAUTH_SECRET: your_secure_key\n      S3_ACCESS_KEY: admin\n      PASSWORD_HASH_ROUNDS: "12"\n`,
+    });
+    const env = cfgOf(r).services.app.env;
+    expect(env.OPENAI_API_KEY).toBe("${OPENAI_API_KEY:-}");
+    expect(varsOf(r).inputs.OPENAI_API_KEY.required).toBe(false);
+    expect(env.NEXTAUTH_SECRET).toBe("${NEXTAUTH_SECRET}");
+    expect(env.S3_ACCESS_KEY).toBe("admin"); // an access key id is a user name
+    expect(env.PASSWORD_HASH_ROUNDS).toBe("12");
+  });
+
+  test("a demo token signed with a fixed secret is signed again from the generated secret", () => {
+    const secret = "your-super-secret-jwt-token-with-at-least-32-characters-long";
+    const enc = (o: unknown) => Buffer.from(JSON.stringify(o)).toString("base64url");
+    const signing = `${enc({ alg: "HS256", typ: "JWT" })}.${enc({ role: "anon", iss: "demo", iat: 1, exp: 2 })}`;
+    const token = `${signing}.${createHmac("sha256", secret).update(signing).digest("base64url")}`;
+    const r = translate({
+      id: "auth",
+      compose: `services:\n  app:\n    image: auth:1\n    environment:\n      JWT_SECRET: ${secret}\n      ANON_KEY: ${token}\n`,
+    });
+    const g = varsOf(r).generate;
+    expect(cfgOf(r).services.app.env.ANON_KEY).toBe("${ANON_JWT}");
+    expect(g.ANON_JWT).toBe('jwt:JWT_SECRET:{"role":"anon","iss":"demo"}');
+    // and the env builder signs it with the secret it wrote next to it
+    const env = Object.fromEntries(buildEnv(r.files["vars.toml"], { DOMAIN: "auth.example.com" }).trim().split("\n").map((l) => l.split("=").map((x) => x.replace(/^'|'$/g, ""))));
+    const [h, p, s] = env.ANON_JWT.split(".");
+    expect(createHmac("sha256", env.JWT_SECRET).update(`${h}.${p}`).digest("base64url")).toBe(s);
+  });
+
+  test("Dokploy's signed-token helper becomes a jwt generator", () => {
+    const r = translate({
+      id: "supa",
+      compose: `services:\n  app:\n    image: supa:1\n    environment:\n      ANON: \${anon_key}\n`,
+      templateToml: `[variables]\njwt_secret = "\${password:32}"\nanon_payload = """{\n  "role": "anon",\n  "exp": \${timestamps:2030-01-01T00:00:00Z}\n}\n"""\nanon_key = "\${jwt:jwt_secret:anon_payload}"\n[config]\nenv = ["X=1"]\n`,
+    });
+    expect(varsOf(r).generate.ANON_KEY).toBe('jwt:JWT_SECRET:{"role":"anon"}');
+    expect(r.warnings.some((w) => w.code === "unsupported-jwt")).toBe(false);
+  });
+
+  test("validation fails when a fixed secret ships", () => {
+    const dir = materialize({
+      "crabploy.toml": `name = "x"\nimage = "x:1"\n[env]\nPOSTGRES_PASSWORD = "postgres"\n`,
+      "vars.toml": "",
+    });
+    expect(validateTemplate(dir).some((i) => i.message.includes("fixed secret values"))).toBe(true);
   });
 });

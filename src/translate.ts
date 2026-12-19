@@ -8,6 +8,7 @@
 import { parse as parseYaml } from "yaml";
 import { parse as parseToml, stringify as toToml } from "smol-toml";
 import { refs, splitColon, strings } from "./refs";
+import { replaceFixedSecrets } from "./fixed-secrets";
 
 export type Level = "note" | "partial" | "manual";
 export interface Warning {
@@ -159,6 +160,21 @@ export function translate(input: Input): Result {
       secretVars.set(k, upper(k));
       generate[upper(k)] = "password:64";
       continue;
+    }
+    const signed = spec.split(":");
+    if (signed[0] === "jwt" && signed.length === 3 && signed[1] in rawVars && signed[2] in rawVars) {
+      // `${jwt:secret_var:payload_var}`: a token signed with another generated secret, made once at
+      // install time by `crabploy env init` (generator `jwt:SECRET:{payload}`)
+      const text = rawVars[signed[2]].replace(/"(exp|iat)"\s*:\s*\$\{[^}]*\}\s*,?/g, "").replace(/,\s*}/, "}");
+      let claims: Record<string, unknown> | null = null;
+      try { claims = JSON.parse(text); } catch { claims = null; }
+      if (claims && typeof claims === "object") {
+        delete claims.exp;
+        delete claims.iat;
+        secretVars.set(k, upper(k));
+        generate[upper(k)] = `jwt:${upper(signed[1])}:${JSON.stringify(claims)}`;
+        continue;
+      }
     }
     if (spec.startsWith("jwt") && jwtLen == null) { warn("manual", "unsupported-jwt", `variable ${k} uses the jwt helper to sign a token, which has no generator yet`); continue; }
     secretVars.set(k, upper(k));
@@ -466,6 +482,12 @@ export function translate(input: Input): Result {
 
   // unreferenced mounted files are still shipped (harmless, may be used through directory mounts)
   for (const m of mounts) if (!usedMounts.has(m.rel)) files[`files/${m.rel}`] = m.content;
+
+  // ---- fixed sample secrets become generated ones (or optional inputs for outside services) ----
+  for (const c of replaceFixedSecrets(id, out, files, generate, inputs)) {
+    if (c.kind === "generate") warn("note", "fixed-secret", `the fixed value of ${c.name} is generated per deploy instead (${c.spec})`);
+    else warn("note", "own-credential", `${c.name} is a credential for an outside service; it is an optional input instead of the sample value`);
+  }
 
   // ---- variables used but never defined -----------------------------------------------------
   for (const str of strings(out)) {

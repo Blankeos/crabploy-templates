@@ -6,6 +6,11 @@ required = true
 description = "Public hostname for viewer_domain (DNS must point at the server)"
 required = true
 
+[inputs.SMTP_PASSWORD]
+description = "Your own SMTP_PASSWORD, if you use that service"
+required = false
+
 [generate]
 ENCRYPTION_SECRET = "base64:24"
+POSTGRES_PASSWORD = "password:32"
 

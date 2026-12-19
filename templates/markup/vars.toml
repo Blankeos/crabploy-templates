@@ -2,6 +2,10 @@
 description = "Public hostname the app is served on (DNS must point at the server)"
 required = true
 
+[inputs.WORKOS_API_KEY]
+description = "Your own WORKOS_API_KEY, if you use that service"
+required = false
+
 [generate]
 POSTGRES_PASSWORD = "password:32"
 COOKIE_PASSWORD = "password:32"

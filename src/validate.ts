@@ -1,15 +1,16 @@
 // Offline validator for the DRAFT native template format (see GAPS.md for the proposed schema).
 // It stands in for a future `crabploy validate` command so conversions can be checked without a server.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { parse as parseToml } from "smol-toml";
 import { refs, splitColon, strings } from "./refs";
+import { EXCEPTIONS, findFixedSecrets } from "./fixed-secrets";
 
 export interface Issue { level: "error" | "warning"; where: string; message: string }
 
 const NAME = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/;
 const SVC = /^[a-z0-9][a-z0-9_-]*$/;
-const GEN = /^(password|base64|hash|uuid)(:\d+)?$/;
+const GEN = /^((password|base64|base64url|hash|uuid)(:\d+)?|jwt:[A-Z0-9_]+:\{.*\})$/;
 const KINDS = new Set(["app", "database"]);
 
 export function validateTemplate(dir: string): Issue[] {
@@ -44,7 +45,8 @@ export function validateTemplate(dir: string): Issue[] {
     for (const k of Object.keys(vars.inputs ?? {})) defined.add(k);
     for (const [k, spec] of Object.entries<any>(vars.generate ?? {})) {
       defined.add(k);
-      if (typeof spec !== "string" || !GEN.test(spec)) err("vars.toml", `generate.${k}: unknown generator "${spec}" (use password|base64|hash|uuid with optional :length)`);
+      if (typeof spec !== "string" || !GEN.test(spec)) err("vars.toml", `generate.${k}: unknown generator "${spec}" (use password|base64|base64url|hash|uuid with optional :length, or jwt:SECRET:{payload})`);
+      else if (spec.startsWith("jwt:") && !(spec.split(":")[1] in (vars.generate ?? {}))) err("vars.toml", `generate.${k}: it is signed with ${spec.split(":")[1]}, which is not generated`);
     }
   }
 
@@ -102,5 +104,18 @@ export function validateTemplate(dir: string): Issue[] {
   };
   for (const n of names) visit(n, []);
   if (cfg.name && vars && !(vars.inputs && "DOMAIN" in vars.inputs) && JSON.stringify(cfg).includes("${DOMAIN}")) err("vars.toml", "DOMAIN is used but not declared in [inputs]");
+  // every deploy gets its own secrets: no fixed sample value may ship
+  const keep = (EXCEPTIONS[basename(dir)] ?? EXCEPTIONS[typeof cfg.name === "string" ? cfg.name : ""])?.keep ?? {};
+  const shipped = (rel: string): string[] => {
+    const p = join(dir, rel);
+    if (!existsSync(p)) return [];
+    if (statSync(p).isFile()) return [rel];
+    return readdirSync(p).flatMap((f) => shipped(join(rel, f)));
+  };
+  for (const rel of ["crabploy.toml", ...shipped("files")]) {
+    if (/\.(png|jpe?g|gif|ico|woff2?|ttf|zip|gz)$/i.test(rel)) continue;
+    const fixed = findFixedSecrets(readFileSync(join(dir, rel), "utf8"), keep);
+    if (fixed.length) err(rel, `fixed secret values ship with the template: ${fixed.join(", ")} (generate them in vars.toml)`);
+  }
   return issues;
 }

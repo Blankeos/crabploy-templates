@@ -10,6 +10,10 @@ required = true
 description = "Public hostname for ws_domain (DNS must point at the server)"
 required = true
 
+[inputs.AWS_SECRET_ACCESS_KEY]
+description = "Your own AWS_SECRET_ACCESS_KEY, if you use that service"
+required = false
+
 [generate]
 JWT_SECRET = "password:64"
 STORE_ENCRYPTION_KEY = "password:32"

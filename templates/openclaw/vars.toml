@@ -2,6 +2,10 @@
 description = "Public hostname the app is served on (DNS must point at the server)"
 required = true
 
+[inputs.OPENROUTER_API_KEY]
+description = "Your own OPENROUTER_API_KEY, if you use that service"
+required = false
+
 [inputs.AI_GATEWAY_API_KEY]
 description = "Value expected by the template; left empty if unset"
 required = false

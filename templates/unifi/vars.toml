@@ -3,4 +3,5 @@ description = "Public hostname the app is served on (DNS must point at the serve
 required = true
 
 [generate]
+MONGO_PASS = "password:32"
 

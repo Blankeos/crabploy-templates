@@ -10,7 +10,7 @@ health = "tcp"
 
 [services.usesend-db-prod.env]
 POSTGRES_USER = "postgres"
-POSTGRES_PASSWORD = "postgres"
+POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}"
 POSTGRES_DB = "usesend"
 
 [services.usesend-redis-prod]
@@ -32,7 +32,7 @@ depends_on = [ "usesend-db-prod", "usesend-redis-prod" ]
 
 [services.usesend-storage-prod.env]
 MINIO_ROOT_USER = "usesend"
-MINIO_ROOT_PASSWORD = "password"
+MINIO_ROOT_PASSWORD = "${MINIO_ROOT_PASSWORD}"
 
 [services.usesend]
 image = "usesend/usesend:latest"
@@ -43,14 +43,14 @@ health = "tcp"
 
 [services.usesend.env]
 PORT = "${PORT:-3000}"
-DATABASE_URL = "postgresql://postgres:postgres@usesend-db-prod:5432/usesend"
+DATABASE_URL = "postgresql://postgres:${POSTGRES_PASSWORD}@usesend-db-prod:5432/usesend"
 NEXTAUTH_URL = "http://localhost:3000"
 NEXTAUTH_SECRET = "${SECRET_BASE}"
 AWS_DEFAULT_REGION = "us-east-1"
-AWS_SECRET_KEY = "'Fill'"
+AWS_SECRET_KEY = "${AWS_SECRET_KEY:-}"
 AWS_ACCESS_KEY = "'Fill'"
 GITHUB_ID = "'Fill'"
-GITHUB_SECRET = "'Fill'"
+GITHUB_SECRET = "${GITHUB_SECRET:-}"
 REDIS_URL = "redis://usesend-redis-prod:6379"
 NEXT_PUBLIC_IS_CLOUD = "${NEXT_PUBLIC_IS_CLOUD:-false}"
 API_RATE_LIMIT = "1"

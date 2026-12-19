@@ -10,6 +10,10 @@ required = true
 description = "Public hostname for supabase_domain (DNS must point at the server)"
 required = true
 
+[inputs.PLATINUM_API_KEY]
+description = "Your own PLATINUM_API_KEY, if you use that service"
+required = false
+
 [generate]
 POSTGRES_PASSWORD = "password:64"
 JWT_SECRET = "password:128"

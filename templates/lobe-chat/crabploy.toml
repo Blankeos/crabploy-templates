@@ -6,7 +6,7 @@ port = 3210
 health = "tcp"
 
 [env]
-OPENAI_API_KEY = "sk-xxxx"
+OPENAI_API_KEY = "${OPENAI_API_KEY:-}"
 OPENAI_PROXY_URL = "https://api-proxy.com/v1"
 ACCESS_CODE = "lobe66"
 
