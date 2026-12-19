@@ -83,17 +83,14 @@ files by hand, as the next conversion overwrites them. Deploying is done with th
 (see [DEPLOY-RESULTS.md](DEPLOY-RESULTS.md)). A template is only called working after a deploy that answered requests;
 conversion and a dry run are never enough.
 
-## Publishing (plan)
+## Keeping templates current
 
-This repository is `Blankeos/crabploy-templates`. It is private for now and meant to become public (MIT, `NOTICE` kept).
+`UPSTREAM` records the Dokploy commit the templates were converted from. To update, re-run the converter on a fresh clone of
+`Dokploy/templates` (see above), review new warning codes and any template that moves out of `ok`, and update `UPSTREAM`.
 
-1. Done: the repo exists and this history is pushed.
-2. Record the upstream commit in `UPSTREAM`. A weekly scheduled workflow clones `Dokploy/templates` into a clean directory, runs the
-   converter, and opens a pull request with the diff and the new coverage numbers. A human reviews new warning codes and any
-   template that moves out of `ok`.
-3. CI runs `bun test`, the offline validator, and the engine dry run against the latest Crabploy release.
-4. A template gets a `tested` badge only through a recorded deploy (as in DEPLOY-RESULTS.md); the badge never comes from conversion.
-5. `crabploy` can fetch a template by name from the repo once the CLI has a `templates` command; that is a separate engine task.
+Planned: a weekly workflow that does this and opens a pull request, and CI that runs `bun test`, the offline validator and the
+engine dry run. A template gets a `tested` badge only through a recorded deploy (see DEPLOY-RESULTS.md), never from conversion
+alone.
 
 ## Limits
 
