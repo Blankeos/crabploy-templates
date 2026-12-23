@@ -9,7 +9,8 @@
     "test": "bun test",
     "typecheck": "tsc --noEmit",
     "convert": "bun run src/cli.ts convert",
-    "validate": "bun run src/cli.ts validate"
+    "validate": "bun run src/cli.ts validate",
+    "index": "bun run src/cli.ts index"
   },
   "dependencies": {
     "smol-toml": "^1.9.1",

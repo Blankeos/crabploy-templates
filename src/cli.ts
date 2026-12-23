@@ -1,13 +1,15 @@
 #!/usr/bin/env bun
 // crabploy-templates CLI
-//   convert <dokploy-blueprints-dir> <out-dir> [--only a,b,c] [--meta <meta.json>]
+//   convert <dokploy-blueprints-dir> <out-dir> [--only a,b,c]
 //   validate <templates-dir | template-dir>
 //   gen-env <template-dir> --domain <host> [--set KEY=VALUE ...]
+//   index <out-dir>          the index the crabploy CLI and the docs gallery read
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import { translate, type Result } from "./translate";
 import { validateTemplate } from "./validate";
 import { buildEnv } from "./secrets";
+import { buildIndex, commitsOf } from "./index";
 
 const args = process.argv.slice(2);
 const cmd = args.shift();
@@ -39,17 +41,16 @@ function isTemplateDir(d: string) {
   return existsSync(join(d, "crabploy.toml"));
 }
 
-function loadMeta(path?: string): Record<string, any> {
-  if (!path || !existsSync(path)) return {};
-  const list = JSON.parse(readFileSync(path, "utf8")) as any[];
-  return Object.fromEntries(list.map((e) => [e.id, e]));
+/** Dokploy keeps each template's name, description and tags in its own meta.json. */
+function loadMeta(dir: string): Record<string, unknown> | undefined {
+  const p = join(dir, "meta.json");
+  return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : undefined;
 }
 
 if (cmd === "convert") {
   const [src, out] = positional();
-  if (!src || !out) { console.error("usage: convert <dokploy-blueprints-dir> <out-dir> [--only a,b] [--meta meta.json]"); process.exit(2); }
+  if (!src || !out) { console.error("usage: convert <dokploy-blueprints-dir> <out-dir> [--only a,b]"); process.exit(2); }
   const only = flag("--only")?.split(",");
-  const meta = loadMeta(flag("--meta") ?? join(resolve(src, ".."), "meta.json"));
   const ids = (only ?? readdirSync(src)).filter((d) => existsSync(join(src, d, "docker-compose.yml"))).sort();
   const tally = { ok: 0, partial: 0, manual: 0, failed: 0 };
   const rows: string[] = [];
@@ -59,7 +60,7 @@ if (cmd === "convert") {
     try {
       const compose = readFileSync(join(src, id, "docker-compose.yml"), "utf8");
       const tp = join(src, id, "template.toml");
-      const r = translate({ id, compose, templateToml: existsSync(tp) ? readFileSync(tp, "utf8") : undefined, meta: meta[id] });
+      const r = translate({ id, compose, templateToml: existsSync(tp) ? readFileSync(tp, "utf8") : undefined, meta: loadMeta(join(src, id)) });
       writeResult(out, r);
       tally[r.status]++;
       for (const w of r.warnings) {
@@ -117,7 +118,15 @@ if (cmd === "convert") {
     if (i > 0) provided[kv.slice(0, i)] = kv.slice(i + 1);
   }
   process.stdout.write(buildEnv(readFileSync(join(dir, "vars.toml"), "utf8"), provided));
+} else if (cmd === "index") {
+  const [out] = positional();
+  if (!out) { console.error("usage: index <out-dir>"); process.exit(2); }
+  const repo = join(import.meta.dir, "..");
+  const files = buildIndex(join(repo, "templates"), readFileSync(join(repo, "DEPLOY-RESULTS.md"), "utf8"), commitsOf(repo));
+  mkdirSync(join(out, "templates"), { recursive: true });
+  for (const [rel, text] of Object.entries(files)) writeFileSync(join(out, rel), text);
+  console.log(`${Object.keys(files).length - 1} templates indexed in ${out}`);
 } else {
-  console.error("usage: crabploy-templates <convert|validate|gen-env> ...");
+  console.error("usage: crabploy-templates <convert|validate|gen-env|index> ...");
   process.exit(2);
 }
