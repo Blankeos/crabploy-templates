@@ -17,7 +17,7 @@ cd directus && crabploy deploy
 ```
 
 No clone: it downloads that one folder, checks each file, and writes `.env` with your inputs and freshly generated
-secrets. Use `--set DOMAIN=auto` for a generated address; any other domain needs a DNS record pointing at the server.
+secrets. `DOMAIN` needs a DNS record pointing at the server.
 
 ```sh
 crabploy template ls postgres     # search
