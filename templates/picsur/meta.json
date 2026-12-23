@@ -1,5 +1,19 @@
 {
   "id": "picsur",
+  "name": "Picsur",
+  "version": "latest",
+  "description": "Picsur is a simple, self-hosted image hosting service with an admin interface and Postgres backend.",
+  "links": {
+    "github": "https://github.com/CaramelFur/picsur",
+    "website": "https://github.com/CaramelFur/picsur",
+    "docs": "https://github.com/CaramelFur/picsur#readme"
+  },
+  "tags": [
+    "image-hosting",
+    "media",
+    "self-hosted",
+    "postgres"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/picsur"

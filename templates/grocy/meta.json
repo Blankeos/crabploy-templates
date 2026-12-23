@@ -1,5 +1,18 @@
 {
   "id": "grocy",
+  "name": "Grocy",
+  "version": "4.7.1",
+  "description": "Grocy is a web-based self-hosted groceries and household management solution — stock tracking with barcode scanning, meal planning, recipes, chores and battery tracking for your home.",
+  "links": {
+    "docs": "https://grocy.info",
+    "github": "https://github.com/grocy/grocy",
+    "website": "https://grocy.info"
+  },
+  "tags": [
+    "home",
+    "groceries",
+    "inventory"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/grocy"

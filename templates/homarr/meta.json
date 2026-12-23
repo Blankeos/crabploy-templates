@@ -1,5 +1,17 @@
 {
   "id": "homarr",
+  "name": "Homarr",
+  "version": "latest",
+  "description": "Homarr is a dashboard for organizing and accessing all your apps from one place. Self-host it on your own server with Dokploy, which deploys Homarr as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/homarr-labs/homarr",
+    "docs": "https://homarr.dev/docs/getting-started/installation/docker",
+    "website": "https://homarr.dev/"
+  },
+  "tags": [
+    "dashboard",
+    "monitoring"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/homarr"

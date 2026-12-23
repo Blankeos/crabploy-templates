@@ -1,5 +1,18 @@
 {
   "id": "wikijs",
+  "name": "Wiki.js",
+  "version": "2.5",
+  "description": "The most powerful and extensible open source Wiki software.",
+  "links": {
+    "github": "https://github.com/requarks/wiki",
+    "website": "https://js.wiki/",
+    "docs": "https://docs.requarks.io/"
+  },
+  "tags": [
+    "knowledge-base",
+    "self-hosted",
+    "documentation"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/wikijs"

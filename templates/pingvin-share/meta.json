@@ -1,5 +1,18 @@
 {
   "id": "pingvin-share",
+  "name": "Pingvin Share",
+  "version": "v1.13.0",
+  "description": "Pingvin Share is a self-hosted file sharing platform — a private WeTransfer alternative: upload files and share them with a link, optional password, expiry date and download limits.",
+  "links": {
+    "docs": "https://stonith404.github.io/pingvin-share/",
+    "github": "https://github.com/stonith404/pingvin-share",
+    "website": "https://stonith404.github.io/pingvin-share/"
+  },
+  "tags": [
+    "files",
+    "sharing",
+    "upload"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/pingvin-share"

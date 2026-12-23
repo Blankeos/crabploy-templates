@@ -1,5 +1,19 @@
 {
   "id": "wizarr",
+  "name": "Wizarr",
+  "version": "2026.12.0",
+  "description": "Invitation and user onboarding manager for Plex, Jellyfin and Emby media servers.",
+  "links": {
+    "docs": "",
+    "github": "https://github.com/wizarrrr/wizarr",
+    "website": ""
+  },
+  "tags": [
+    "media",
+    "invitations",
+    "plex",
+    "jellyfin"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/wizarr"

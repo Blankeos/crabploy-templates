@@ -1,5 +1,19 @@
 {
   "id": "snipe-it",
+  "name": "Snipe-IT",
+  "version": "v8.5.0",
+  "description": "Snipe-IT is an open-source IT asset management system for tracking hardware, software licenses, and more. Self-host it on your own server with Dokploy, which deploys Snipe-IT as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/grokability/snipe-it",
+    "website": "https://snipeitapp.com/",
+    "docs": "https://snipe-it.readme.io/docs"
+  },
+  "tags": [
+    "asset-management",
+    "inventory",
+    "business",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/snipe-it"

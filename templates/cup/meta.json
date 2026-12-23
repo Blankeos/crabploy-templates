@@ -1,5 +1,20 @@
 {
   "id": "cup",
+  "name": "Cup",
+  "version": "latest",
+  "description": "Cup is a self-hosted Docker container management UI.",
+  "links": {
+    "github": "https://github.com/sergi0g/cup",
+    "website": "https://cup.sergi0g.dev/",
+    "docs": "https://cup.sergi0g.dev/docs"
+  },
+  "tags": [
+    "docker",
+    "container",
+    "management",
+    "ui",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/cup"

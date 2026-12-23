@@ -1,5 +1,17 @@
 {
   "id": "crowdsec",
+  "name": "Crowdsec",
+  "version": "latest",
+  "description": "CrowdSec provides open source solution for detecting and blocking malicious IPs, safeguarding both infrastructure and application security.",
+  "links": {
+    "github": "https://github.com/crowdsecurity/crowdsec",
+    "website": "https://crowdsec.net/",
+    "docs": "https://docs.crowdsec.net"
+  },
+  "tags": [
+    "security",
+    "firewall"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/crowdsec"

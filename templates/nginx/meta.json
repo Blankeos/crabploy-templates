@@ -1,5 +1,16 @@
 {
   "id": "nginx",
+  "name": "Nginx",
+  "version": "latest",
+  "description": "Nginx is a high-performance web server and reverse proxy. Self-host it on your own server with Dokploy, which deploys Nginx as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/nginx/nginx",
+    "website": "https://nginx.org/",
+    "docs": "https://nginx.org/en/docs/"
+  },
+  "tags": [
+    "webserver"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/nginx"

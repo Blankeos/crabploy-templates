@@ -1,5 +1,19 @@
 {
   "id": "palworld",
+  "name": "Palworld",
+  "version": "2.8.1",
+  "description": "A Palworld dedicated server in Docker: host a persistent multiplayer world for up to 32 players, with automatic game updates on boot, scheduled backups, RCON and a REST API for administration. Self-host it with Dokploy using the thijsvanloef palworld-server-docker image.",
+  "links": {
+    "docs": "https://palworld-server-docker.loef.dev/",
+    "github": "https://github.com/thijsvanloef/palworld-server-docker",
+    "website": "https://www.pocketpair.jp/palworld"
+  },
+  "tags": [
+    "gaming",
+    "game-server",
+    "multiplayer",
+    "survival"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/palworld"

@@ -1,5 +1,17 @@
 {
   "id": "linkding",
+  "name": "Linkding",
+  "version": "latest",
+  "description": "Linkding is a self-hosted bookmark manager with a clean and simple interface.",
+  "links": {
+    "github": "https://github.com/sissbruecker/linkding",
+    "website": "https://linkding.link/",
+    "docs": "https://github.com/sissbruecker/linkding/tree/master/docs"
+  },
+  "tags": [
+    "bookmark-manager",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/linkding"

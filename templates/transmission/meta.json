@@ -1,5 +1,18 @@
 {
   "id": "transmission",
+  "name": "Transmission",
+  "version": "4.0.6",
+  "description": "Transmission is a fast, easy and free BitTorrent client with a clean web interface - download and seed torrents from any browser, with a daemon that runs quietly in the background.",
+  "links": {
+    "docs": "https://github.com/linuxserver/docker-transmission",
+    "github": "https://github.com/transmission/transmission",
+    "website": "https://transmissionbt.com/"
+  },
+  "tags": [
+    "torrent",
+    "download",
+    "bittorrent"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/transmission"

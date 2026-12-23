@@ -1,5 +1,19 @@
 {
   "id": "zeqqat",
+  "name": "Zeqqat",
+  "version": "latest",
+  "description": "Give AI agents access to your Dokploy without handing them your API key. Per-tool permissions, team roles and a full log of every call.",
+  "links": {
+    "github": "https://github.com/zeqqat/zeqqat",
+    "website": "https://zeqqat.com",
+    "docs": "https://zeqqat.com/docs/self-host"
+  },
+  "tags": [
+    "ai",
+    "mcp",
+    "devops",
+    "security"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/zeqqat"

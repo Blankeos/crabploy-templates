@@ -1,5 +1,17 @@
 {
   "id": "anubis",
+  "name": "Anubis",
+  "version": "latest",
+  "description": "Anubis is a bot protector, It will block bots from accessing your website.",
+  "links": {
+    "github": "https://github.com/TecharoHQ/anubis",
+    "website": "https://anubis.techaro.lol",
+    "docs": "https://anubis.techaro.lol/docs/"
+  },
+  "tags": [
+    "self-hosted",
+    "bot-protection"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/anubis"

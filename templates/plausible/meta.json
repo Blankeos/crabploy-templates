@@ -1,5 +1,16 @@
 {
   "id": "plausible",
+  "name": "Plausible",
+  "version": "v3.2.1",
+  "description": "Plausible is an open-source, lightweight, and privacy-friendly web analytics tool. Self-host it on your own server with Dokploy, which deploys Plausible as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/plausible/plausible",
+    "website": "https://plausible.io/",
+    "docs": "https://plausible.io/docs"
+  },
+  "tags": [
+    "analytics"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/plausible"

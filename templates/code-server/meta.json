@@ -1,5 +1,19 @@
 {
   "id": "code-server",
+  "name": "code-server",
+  "version": "4.121.0",
+  "description": "code-server is a version of VS Code that runs in your browser. Self-host it on your own server with Dokploy, which deploys code-server as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/coder/code-server",
+    "website": "https://coder.com/docs/code-server",
+    "docs": "https://coder.com/docs/code-server"
+  },
+  "tags": [
+    "ide",
+    "development",
+    "vscode",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/code-server"

@@ -1,5 +1,22 @@
 {
   "id": "authentik",
+  "name": "Authentik",
+  "version": "2026.8.2",
+  "description": "Authentik is an identity provider for single sign-on (SSO) authorization and authentication, with support for SAML, OAuth2, OIDC, and more. Self-host it on your own server with Dokploy, which deploys Authentik as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/goauthentik/authentik",
+    "website": "https://goauthentik.io/",
+    "docs": "https://goauthentik.io/docs/"
+  },
+  "tags": [
+    "authentication",
+    "identity",
+    "sso",
+    "oidc",
+    "saml",
+    "oauth2",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/authentik"

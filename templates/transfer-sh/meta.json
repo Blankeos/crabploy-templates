@@ -1,5 +1,17 @@
 {
   "id": "transfer-sh",
+  "name": "Transfer.sh",
+  "version": "1.7.0",
+  "description": "Transfer.sh is easy file sharing from the command line and the web: upload a file and get a shareable download link. Uploaded files are stored in a persistent volume.",
+  "links": {
+    "docs": "",
+    "github": "https://github.com/dutchcoders/transfer.sh",
+    "website": "https://transfer.sh"
+  },
+  "tags": [
+    "file-sharing",
+    "upload"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/transfer-sh"

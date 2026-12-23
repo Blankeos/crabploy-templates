@@ -1,5 +1,18 @@
 {
   "id": "dockge",
+  "name": "Dockge",
+  "version": "1",
+  "description": "Dockge is a web interface for managing Docker Compose stacks. Self-host it on your own server with Dokploy, which deploys Dockge as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/louislam/dockge",
+    "website": "https://dockge.kuma.pet/",
+    "docs": "https://github.com/louislam/dockge"
+  },
+  "tags": [
+    "docker",
+    "compose",
+    "management"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/dockge"

@@ -1,5 +1,19 @@
 {
   "id": "castopod",
+  "name": "Castopod",
+  "version": "1.15.7",
+  "description": "Castopod is a free, open-source podcast hosting platform made for podcasters who want to engage and interact with their audience: publish episodes, follow download analytics, and federate with the Fediverse over ActivityPub, with Podcasting 2.0 features built in.",
+  "links": {
+    "docs": "https://docs.castopod.org",
+    "github": "https://github.com/ad-aures/castopod",
+    "website": "https://castopod.org"
+  },
+  "tags": [
+    "podcast",
+    "media",
+    "fediverse",
+    "publishing"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/castopod"

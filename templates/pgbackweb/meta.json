@@ -1,5 +1,19 @@
 {
   "id": "pgbackweb",
+  "name": "PG Back Web",
+  "version": "0.5.2",
+  "description": "PG Back Web is an open-source PostgreSQL backup manager with a user-friendly web interface: scheduled backups powered by pg_dump, local and S3 destinations, execution logs, instant download and restore, database health checks and webhooks.",
+  "links": {
+    "docs": "https://github.com/eduardolat/pgbackweb#readme",
+    "github": "https://github.com/eduardolat/pgbackweb",
+    "website": "https://github.com/eduardolat/pgbackweb"
+  },
+  "tags": [
+    "database",
+    "postgresql",
+    "backup",
+    "devops"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/pgbackweb"

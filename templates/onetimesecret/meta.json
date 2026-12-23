@@ -1,5 +1,19 @@
 {
   "id": "onetimesecret",
+  "name": "One Time Secret",
+  "version": "latest",
+  "description": "Share sensitive information securely with self-destructing links that are only viewable once.",
+  "links": {
+    "github": "https://github.com/onetimesecret/onetimesecret",
+    "website": "https://onetimesecret.com",
+    "docs": "https://docs.onetimesecret.com"
+  },
+  "tags": [
+    "auth",
+    "password",
+    "secret",
+    "secure"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/onetimesecret"

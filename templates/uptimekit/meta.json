@@ -1,5 +1,19 @@
 {
   "id": "uptimekit",
+  "name": "Uptimekit",
+  "version": "5.2.1",
+  "description": "The modern open-source status page and monitoring solution.",
+  "links": {
+    "github": "https://github.com/uptimekit/uptimekit",
+    "website": "https://uptimekit.dev/",
+    "docs": "https://docs.uptimekit.dev/"
+  },
+  "tags": [
+    "monitoring",
+    "uptime",
+    "status-page",
+    "distributed"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/uptimekit"

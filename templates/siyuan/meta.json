@@ -1,5 +1,19 @@
 {
   "id": "siyuan",
+  "name": "SiYuan",
+  "version": "3.8.12",
+  "description": "SiYuan is a privacy-first, self-hosted personal knowledge management system: block-based notes with bidirectional links, a visual graph, flashcards and rich export — your own local-first notebook, synced through your server.",
+  "links": {
+    "docs": "https://siyuan.io",
+    "github": "https://github.com/siyuan-note/siyuan",
+    "website": "https://siyuan.io"
+  },
+  "tags": [
+    "notes",
+    "knowledge-management",
+    "productivity",
+    "pkm"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/siyuan"

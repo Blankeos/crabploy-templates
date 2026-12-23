@@ -1,5 +1,18 @@
 {
   "id": "marblesend",
+  "name": "MarbleSend Community",
+  "version": "1.10.7",
+  "description": "Self-hosted email marketing: contacts and groups, email design, campaigns sent through your own SMTP service, opens and clicks.",
+  "links": {
+    "github": "https://github.com/marblesend/marblesend",
+    "website": "https://marblesend.com/",
+    "docs": "https://marblesend.com/en/docs/"
+  },
+  "tags": [
+    "email",
+    "newsletter",
+    "marketing"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/marblesend"

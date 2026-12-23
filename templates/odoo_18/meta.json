@@ -1,5 +1,16 @@
 {
   "id": "odoo-18",
+  "name": "Odoo",
+  "version": "18.0",
+  "description": "Odoo is a free and open source business management software that helps you manage your company's operations.",
+  "links": {
+    "github": "https://github.com/odoo/odoo",
+    "website": "https://odoo.com/",
+    "docs": "https://www.odoo.com/documentation/"
+  },
+  "tags": [
+    "erp"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/odoo_18"

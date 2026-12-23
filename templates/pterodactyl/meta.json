@@ -1,5 +1,18 @@
 {
   "id": "pterodactyl",
+  "name": "Pterodactyl",
+  "version": "v2.0.0",
+  "description": "A free, open-source game server management panel.",
+  "links": {
+    "github": "https://github.com/pterodactyl/panel",
+    "website": "https://pterodactyl.io",
+    "docs": "https://pterodactyl.io/project/introduction.html"
+  },
+  "tags": [
+    "self-hosted",
+    "open-source",
+    "management"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/pterodactyl"

@@ -1,5 +1,18 @@
 {
   "id": "metube",
+  "name": "MeTube",
+  "version": "latest",
+  "description": "MeTube is a web-based YouTube downloader that allows downloading videos and audio using yt-dlp.",
+  "links": {
+    "github": "https://github.com/alexta69/metube",
+    "website": "https://github.com/alexta69/metube",
+    "docs": "https://github.com/alexta69/metube/wiki"
+  },
+  "tags": [
+    "downloader",
+    "youtube",
+    "media"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/metube"

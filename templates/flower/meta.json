@@ -1,5 +1,18 @@
 {
   "id": "flower",
+  "name": "Flower",
+  "version": "2.2.0",
+  "description": "Real-time monitor and web admin for Celery task queues.",
+  "links": {
+    "docs": "https://flower.readthedocs.io",
+    "github": "https://github.com/mher/flower",
+    "website": ""
+  },
+  "tags": [
+    "celery",
+    "monitoring",
+    "tasks"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/flower"

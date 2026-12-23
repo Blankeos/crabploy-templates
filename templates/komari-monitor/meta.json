@@ -1,5 +1,17 @@
 {
   "id": "komari-monitor",
+  "name": "Komari Monitor",
+  "version": "latest",
+  "description": "A lightweight, self-hosted server monitoring tool for tracking server performance.",
+  "links": {
+    "github": "https://github.com/komari-monitor/komari",
+    "website": "https://github.com/komari-monitor/komari",
+    "docs": "https://github.com/komari-monitor/komari#readme"
+  },
+  "tags": [
+    "monitoring",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/komari-monitor"

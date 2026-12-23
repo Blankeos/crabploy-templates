@@ -1,5 +1,18 @@
 {
   "id": "radarr",
+  "name": "Radarr",
+  "version": "7.0.3",
+  "description": "Radarr is a movie collection manager for Usenet and BitTorrent users — it monitors RSS feeds for new releases of your wanted movies and grabs, sorts and renames them for your media server.",
+  "links": {
+    "docs": "https://wiki.servarr.com/radarr",
+    "github": "https://github.com/Radarr/Radarr",
+    "website": "https://radarr.video"
+  },
+  "tags": [
+    "media",
+    "movies",
+    "automation"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/radarr"

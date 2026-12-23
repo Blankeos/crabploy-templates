@@ -1,5 +1,18 @@
 {
   "id": "termix",
+  "name": "Termix",
+  "version": "26.11.1",
+  "description": "Termix is a self-hosted, plugin-based server management platform — SSH terminal, tunneling, file management and host monitoring for all your servers, right from the browser.",
+  "links": {
+    "docs": "https://docs.termix.site",
+    "github": "https://github.com/Termix-SSH/Termix",
+    "website": "https://termix.site/"
+  },
+  "tags": [
+    "ssh",
+    "devops",
+    "terminal"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/termix"

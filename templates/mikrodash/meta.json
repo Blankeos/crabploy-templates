@@ -1,5 +1,18 @@
 {
   "id": "mikrodash",
+  "name": "MikroDash",
+  "version": "0.9.4",
+  "description": "Real-time command center for MikroTik RouterOS v7: live CPU, traffic, wireless and client monitoring.",
+  "links": {
+    "docs": "",
+    "github": "https://github.com/SecOps-7/MikroDash",
+    "website": ""
+  },
+  "tags": [
+    "networking",
+    "mikrotik",
+    "monitoring"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/mikrodash"

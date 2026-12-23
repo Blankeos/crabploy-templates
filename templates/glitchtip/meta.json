@@ -1,5 +1,16 @@
 {
   "id": "glitchtip",
+  "name": "Glitchtip",
+  "version": "7.0",
+  "description": "Glitchtip is simple, open source error tracking",
+  "links": {
+    "github": "https://gitlab.com/glitchtip/",
+    "website": "https://glitchtip.com/",
+    "docs": "https://glitchtip.com/documentation"
+  },
+  "tags": [
+    "hosting"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/glitchtip"

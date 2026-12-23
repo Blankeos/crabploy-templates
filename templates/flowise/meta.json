@@ -1,5 +1,19 @@
 {
   "id": "flowise",
+  "name": "Flowise",
+  "version": "latest",
+  "description": "Flowise is an open-source UI visual tool to build and run LLM-powered applications.",
+  "links": {
+    "github": "https://github.com/FlowiseAI/Flowise",
+    "website": "https://flowiseai.com/",
+    "docs": "https://docs.flowiseai.com/"
+  },
+  "tags": [
+    "ai",
+    "llm",
+    "workflow",
+    "automation"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/flowise"

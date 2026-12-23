@@ -1,5 +1,17 @@
 {
   "id": "bookstack",
+  "name": "BookStack",
+  "version": "24.12.1",
+  "description": "BookStack is a wiki platform for organizing documentation. Self-host it on your own server with Dokploy, which deploys BookStack as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/BookStackApp/BookStack",
+    "website": "https://www.bookstackapp.com",
+    "docs": "https://www.bookstackapp.com/docs"
+  },
+  "tags": [
+    "documentation",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/bookstack"

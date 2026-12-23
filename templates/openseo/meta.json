@@ -1,5 +1,18 @@
 {
   "id": "openseo",
+  "name": "OpenSEO",
+  "version": "0.1.6",
+  "description": "OpenSEO is an open source, self-hosted alternative to Semrush and Ahrefs for keyword research, rank tracking, backlinks, and site audits.",
+  "links": {
+    "github": "https://github.com/every-app/open-seo",
+    "website": "https://openseo.so",
+    "docs": "https://openseo.so/docs/self-hosting"
+  },
+  "tags": [
+    "seo",
+    "analytics",
+    "marketing"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/openseo"

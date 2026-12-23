@@ -1,5 +1,18 @@
 {
   "id": "firefly-iii",
+  "name": "Firefly III",
+  "version": "6.6.3",
+  "description": "Firefly III is a personal finance manager for tracking budgets and expenses. Self-host it on your own server with Dokploy, which deploys Firefly III as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/firefly-iii/firefly-iii",
+    "website": "https://www.firefly-iii.org/",
+    "docs": "https://docs.firefly-iii.org/"
+  },
+  "tags": [
+    "finance",
+    "budgeting",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/firefly-iii"

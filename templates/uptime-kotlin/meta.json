@@ -1,5 +1,16 @@
 {
   "id": "uptime-kotlin",
+  "name": "Uptime Kotlin",
+  "version": "1.5.0",
+  "description": "Uptime Kotlin is an open-source monitoring tool that tracks the uptime of your websites and services. Self-host it on your own server with Dokploy, which deploys Uptime Kotlin as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/TheoMeunier/uptime-kotlin",
+    "website": "https://uptime-kotlin.com/",
+    "docs": "https://uptime-kotlin.com/docs"
+  },
+  "tags": [
+    "monitoring"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/uptime-kotlin"

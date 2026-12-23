@@ -1,5 +1,17 @@
 {
   "id": "metabase",
+  "name": "Metabase",
+  "version": "v0.63.18",
+  "description": "Metabase is an open-source business intelligence tool for exploring and visualizing data. Self-host it on your own server with Dokploy, which deploys Metabase as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/metabase/metabase",
+    "website": "https://www.metabase.com/",
+    "docs": "https://www.metabase.com/docs/"
+  },
+  "tags": [
+    "database",
+    "dashboard"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/metabase"

@@ -1,5 +1,18 @@
 {
   "id": "reelsaw",
+  "name": "Reelsaw",
+  "version": "v0.18.2",
+  "description": "Reelsaw is a self-hosted, AI-powered video clipper: paste a YouTube link or upload a video and it transcribes it, asks a language model for the most clippable moments, reframes the speaker into vertical 9:16 with face tracking, cuts fillers and burns in word-highlight captions. Open source (AGPL-3.0), any model provider (OpenAI, Anthropic, Google, Groq, Deepgram, or a local Ollama and Whisper), and an MCP server so agents can drive it. Deploy it on Dokploy with Docker Compose and a Postgres database in a few clicks.",
+  "links": {
+    "github": "https://github.com/osbytes/reelsaw",
+    "website": "https://reelsaw.com",
+    "docs": "https://github.com/osbytes/reelsaw#readme"
+  },
+  "tags": [
+    "video",
+    "ai",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/reelsaw"

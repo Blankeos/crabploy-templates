@@ -1,5 +1,18 @@
 {
   "id": "mosquitto",
+  "name": "Eclipse Mosquitto",
+  "version": "2.1.2",
+  "description": "A lightweight, open-source MQTT broker for IoT and home automation with persistent messaging and WebSocket support.",
+  "links": {
+    "github": "https://github.com/eclipse-mosquitto/mosquitto",
+    "website": "https://mosquitto.org/",
+    "docs": "https://mosquitto.org/documentation/"
+  },
+  "tags": [
+    "broker",
+    "iot",
+    "mqtt"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/mosquitto"

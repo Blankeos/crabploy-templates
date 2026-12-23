@@ -1,5 +1,18 @@
 {
   "id": "kanboard",
+  "name": "Kanboard",
+  "version": "v1.2.58",
+  "description": "Kanboard is a free and open-source Kanban project management software — visual boards, swimlanes, task automation and no bloat, focused on simplicity and minimalism.",
+  "links": {
+    "docs": "https://docs.kanboard.org",
+    "github": "https://github.com/kanboard/kanboard",
+    "website": "https://kanboard.org"
+  },
+  "tags": [
+    "productivity",
+    "kanban",
+    "projects"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/kanboard"

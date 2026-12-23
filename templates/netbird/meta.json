@@ -1,5 +1,19 @@
 {
   "id": "netbird",
+  "name": "NetBird",
+  "version": "0.83.2",
+  "description": "NetBird is an open-source, WireGuard-based overlay network that connects devices, servers and containers into one private mesh — this template runs the self-hosted management server (with its embedded Dex identity provider) and the web dashboard on a single domain.",
+  "links": {
+    "docs": "https://docs.netbird.io",
+    "github": "https://github.com/netbirdio/netbird",
+    "website": "https://netbird.io"
+  },
+  "tags": [
+    "networking",
+    "vpn",
+    "wireguard",
+    "security"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/netbird"

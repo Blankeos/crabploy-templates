@@ -1,5 +1,19 @@
 {
   "id": "unstructured",
+  "name": "Unstructured",
+  "version": "0.1.16",
+  "description": "Unstructured is an open-source ETL tool that converts complex documents (PDF, HTML, Word, Excel, images and 50+ other file types) into clean, structured JSON for language models. This template deploys the official Unstructured API server for document parsing.",
+  "links": {
+    "docs": "https://docs.unstructured.io",
+    "github": "https://github.com/Unstructured-IO/unstructured",
+    "website": "https://unstructured.io"
+  },
+  "tags": [
+    "ai",
+    "documents",
+    "etl",
+    "api"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/unstructured"

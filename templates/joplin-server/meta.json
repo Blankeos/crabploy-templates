@@ -1,5 +1,18 @@
 {
   "id": "joplin-server",
+  "name": "Joplin Server",
+  "version": "3.7.1",
+  "description": "Joplin Server is the sync backend for the Joplin note-taking app. Self-host it on your own server with Dokploy, which deploys Joplin Server as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/laurent22/joplin",
+    "website": "https://joplinapp.org/",
+    "docs": "https://github.com/laurent22/joplin/tree/dev/packages/server"
+  },
+  "tags": [
+    "notes",
+    "sync",
+    "productivity"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/joplin-server"

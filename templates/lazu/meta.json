@@ -1,5 +1,19 @@
 {
   "id": "lazu",
+  "name": "Lazu",
+  "version": "v0.7.304",
+  "description": "Lazu is an open-source AI gateway in Go with a double-entry billing ledger, per-key hard spend caps, and multi-provider routing for OpenAI, Anthropic, Gemini, and video generation APIs.",
+  "links": {
+    "docs": "https://lazu.ai/docs",
+    "github": "https://github.com/lazu-ai/lazu",
+    "website": "https://lazu.ai"
+  },
+  "tags": [
+    "ai",
+    "llm",
+    "gateway",
+    "api"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/lazu"

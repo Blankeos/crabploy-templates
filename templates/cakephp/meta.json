@@ -1,5 +1,19 @@
 {
   "id": "cakephp",
+  "name": "CakePHP 5",
+  "version": "1.0.0",
+  "description": "CakePHP 5 starter app running on the themusicdev/php-apache 8.5 Apache + PHP runtime image, backed by MariaDB. Fork the starter repo, build your app, and deploy it on Dokploy in a few clicks.",
+  "links": {
+    "github": "https://github.com/TheMusicDev/cakephp-hello",
+    "website": "https://cakephp.org/",
+    "docs": "https://book.cakephp.org/5/en/index.html"
+  },
+  "tags": [
+    "php",
+    "framework",
+    "cakephp",
+    "website"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/cakephp"

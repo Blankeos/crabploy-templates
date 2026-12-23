@@ -1,5 +1,18 @@
 {
   "id": "letterfeed",
+  "name": "Letterfeed",
+  "version": "latest",
+  "description": "Convert email newsletters into RSS feeds",
+  "links": {
+    "github": "https://github.com/leonmuscoden/letterfeed",
+    "website": "https://github.com/leonmuscoden/letterfeed",
+    "docs": "https://github.com/leonmuscoden/letterfeed"
+  },
+  "tags": [
+    "email",
+    "self-hosted",
+    "productivity"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/letterfeed"

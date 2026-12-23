@@ -1,5 +1,18 @@
 {
   "id": "dozzle",
+  "name": "Dozzle",
+  "version": "latest",
+  "description": "Dozzle is a real-time log viewer for Docker containers. Self-host it on your own server with Dokploy, which deploys Dozzle as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/amir20/dozzle",
+    "website": "https://dozzle.dev",
+    "docs": "https://dozzle.dev/guide/what-is-dozzle"
+  },
+  "tags": [
+    "monitoring",
+    "logs",
+    "docker"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/dozzle"

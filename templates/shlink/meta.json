@@ -1,5 +1,18 @@
 {
   "id": "shlink",
+  "name": "Shlink",
+  "version": "stable",
+  "description": "URL shortener that can be used to serve shortened URLs under your own domain.",
+  "links": {
+    "github": "https://github.com/shlinkio/shlink",
+    "website": "https://shlink.io",
+    "docs": "https://shlink.io/documentation"
+  },
+  "tags": [
+    "sharing",
+    "shortener",
+    "url"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/shlink"

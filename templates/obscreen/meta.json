@@ -1,5 +1,18 @@
 {
   "id": "obscreen",
+  "name": "Obscreen",
+  "version": "v2026.12.13",
+  "description": "A self-hosted digital signage platform to manage playlists and display images, videos, and web pages on TVs, computers, tablets, or any browser.",
+  "links": {
+    "github": "https://github.com/obscreen/obscreen",
+    "website": "https://obscreen.com/",
+    "docs": "https://docs.obscreen.com/"
+  },
+  "tags": [
+    "digital-signage",
+    "media",
+    "display"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/obscreen"

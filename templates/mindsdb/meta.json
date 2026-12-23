@@ -1,5 +1,18 @@
 {
   "id": "mindsdb",
+  "name": "MindsDB",
+  "version": "26.1.0",
+  "description": "MindsDB turns databases and apps into AI knowledge bases — connect your data sources, then ask questions and build AI agents over them with SQL and a built-in editor.",
+  "links": {
+    "docs": "https://docs.mindsdb.com",
+    "github": "https://github.com/mindsdb/mindshub",
+    "website": "https://mindsdb.com"
+  },
+  "tags": [
+    "ai",
+    "database",
+    "machine-learning"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/mindsdb"

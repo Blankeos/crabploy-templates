@@ -1,5 +1,18 @@
 {
   "id": "misaka-danmu-server",
+  "name": "Misaka Danmu Server",
+  "version": "latest",
+  "description": "A self-hosted danmaku (bullet comments) server for live streaming and video platforms.",
+  "links": {
+    "github": "https://github.com/l429609201/misaka_danmu_server",
+    "website": "https://github.com/l429609201/misaka_danmu_server",
+    "docs": "https://github.com/l429609201/misaka_danmu_server#readme"
+  },
+  "tags": [
+    "streaming",
+    "danmaku",
+    "live"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/misaka-danmu-server"

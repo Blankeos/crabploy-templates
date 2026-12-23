@@ -1,5 +1,19 @@
 {
   "id": "excaliself",
+  "name": "Excaliself",
+  "version": "0.15.1",
+  "description": "Self-hosted Excalidraw for you and your team: an open-source alternative to Excalidraw+. Shared drawings, folders, live collaboration, comments and SSO, stored in Postgres.",
+  "links": {
+    "github": "https://github.com/maciekzygmunt/excaliself",
+    "website": "https://excaliself.com/",
+    "docs": "https://excaliself.com/docs/"
+  },
+  "tags": [
+    "whiteboard",
+    "diagrams",
+    "collaboration",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/excaliself"

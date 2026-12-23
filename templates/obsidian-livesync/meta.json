@@ -1,5 +1,18 @@
 {
   "id": "obsidian-livesync",
+  "name": "Obsidian LiveSync",
+  "version": "latest",
+  "description": "Obsidian LiveSync with CouchDB for real-time note synchronization.",
+  "links": {
+    "github": "https://github.com/vrtmrz/obsidian-livesync",
+    "website": "https://obsidian.md/sync",
+    "docs": "https://docs.couchdb.apache.org/"
+  },
+  "tags": [
+    "database",
+    "sync",
+    "obsidian"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/obsidian-livesync"

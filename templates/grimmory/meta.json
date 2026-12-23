@@ -1,5 +1,20 @@
 {
   "id": "grimmory",
+  "name": "Grimmory",
+  "version": "3.5.1",
+  "description": "Grimmory is a self-hosted digital library for your ebooks, comics, and audiobooks, with smart shelves, metadata lookup, a built-in reader, BookDrop imports, and Kobo, KOReader and OPDS sync, backed by a MariaDB database.",
+  "links": {
+    "docs": "https://grimmory.org/docs",
+    "github": "https://github.com/grimmory-tools/grimmory",
+    "website": "https://grimmory.org"
+  },
+  "tags": [
+    "books",
+    "library",
+    "ebooks",
+    "comics",
+    "mariadb"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/grimmory"

@@ -1,5 +1,17 @@
 {
   "id": "conduit",
+  "name": "Conduit",
+  "version": "v0.9.0",
+  "description": "Conduit is a simple, fast and reliable chat server powered by Matrix",
+  "links": {
+    "github": "https://gitlab.com/famedly/conduit",
+    "website": "https://conduit.rs/",
+    "docs": "https://docs.conduit.rs/"
+  },
+  "tags": [
+    "matrix",
+    "communication"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/conduit"

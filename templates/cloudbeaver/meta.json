@@ -1,5 +1,18 @@
 {
   "id": "cloudbeaver",
+  "name": "CloudBeaver",
+  "version": "26.2.5",
+  "description": "CloudBeaver Community is a free, open-source web database manager from the DBeaver team. Connect to PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, ClickHouse and many other databases right from the browser: browse schemas, view and edit data, and run SQL queries.",
+  "links": {
+    "docs": "https://cloudbeaver.io/docs/",
+    "github": "https://github.com/dbeaver/cloudbeaver",
+    "website": "https://cloudbeaver.io"
+  },
+  "tags": [
+    "database",
+    "sql",
+    "admin"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/cloudbeaver"

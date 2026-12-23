@@ -1,5 +1,18 @@
 {
   "id": "dumbdrop",
+  "name": "DumbDrop",
+  "version": "latest",
+  "description": "DumbDrop is a simple, self-hosted file sharing service with no database or authentication required.",
+  "links": {
+    "github": "https://github.com/dumbwareio/dumbdrop",
+    "website": "https://dumbware.io/DumbDrop/",
+    "docs": "https://github.com/dumbwareio/dumbdrop"
+  },
+  "tags": [
+    "file-sharing",
+    "self-hosted",
+    "simple"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/dumbdrop"

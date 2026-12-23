@@ -1,5 +1,20 @@
 {
   "id": "akaunting",
+  "name": "Akaunting",
+  "version": "latest",
+  "description": "Akaunting is a self-hosted, open-source accounting app for small businesses.",
+  "links": {
+    "github": "https://github.com/akaunting/akaunting",
+    "website": "https://akaunting.com",
+    "docs": "https://akaunting.com/docs"
+  },
+  "tags": [
+    "finance",
+    "accounting",
+    "php",
+    "mariadb",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/akaunting"

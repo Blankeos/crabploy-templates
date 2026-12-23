@@ -1,5 +1,21 @@
 {
   "id": "container-monitoring",
+  "name": "Container Monitoring",
+  "version": "13.2.4",
+  "description": "Per-container and host monitoring with cAdvisor, node-exporter, Prometheus and Grafana. Ships two ready dashboards: a cluster overview and a container detail view with project/container filters.",
+  "links": {
+    "github": "https://github.com/google/cadvisor",
+    "website": "https://prometheus.io/",
+    "docs": "https://prometheus.io/docs/introduction/overview/"
+  },
+  "tags": [
+    "monitoring",
+    "observability",
+    "metrics",
+    "prometheus",
+    "grafana",
+    "docker"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/container-monitoring"

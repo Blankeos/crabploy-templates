@@ -1,5 +1,17 @@
 {
   "id": "drizzle-gateway",
+  "name": "drizzle gateway",
+  "version": "latest",
+  "description": "Drizzle Gateway is a self-hosted database gateway that allows you to connect to your databases from anywhere.",
+  "links": {
+    "github": "",
+    "website": "https://gateway.drizzle.team/",
+    "docs": "https://gateway.drizzle.team/docs/railway"
+  },
+  "tags": [
+    "database",
+    "gateway"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/drizzle-gateway"

@@ -1,5 +1,17 @@
 {
   "id": "scrutiny",
+  "name": "Scrutiny",
+  "version": "v0.8.3-omnibus",
+  "description": "Hard Drive S.M.A.R.T Monitoring, Historical Trends & Real World Failure Thresholds",
+  "links": {
+    "github": "https://github.com/AnalogJ/scrutiny/",
+    "website": "",
+    "docs": ""
+  },
+  "tags": [
+    "monitoring",
+    "nas"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/scrutiny"

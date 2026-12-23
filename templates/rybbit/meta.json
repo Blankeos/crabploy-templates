@@ -1,5 +1,16 @@
 {
   "id": "rybbit",
+  "name": "Rybbit",
+  "version": "v2.7.0",
+  "description": "Open-source and privacy-friendly alternative to Google Analytics that is 10x more intuitive",
+  "links": {
+    "github": "https://github.com/rybbit-io/rybbit",
+    "website": "https://rybbit.io",
+    "docs": "https://www.rybbit.io/docs"
+  },
+  "tags": [
+    "analytics"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/rybbit"

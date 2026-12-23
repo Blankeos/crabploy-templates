@@ -1,5 +1,18 @@
 {
   "id": "ente",
+  "name": "Ente Photos",
+  "version": "c2e571c",
+  "description": "Ente Photos is an end-to-end encrypted, open-source alternative to Google Photos and iCloud — back up, organize and share your photos and videos with encryption only you control.",
+  "links": {
+    "docs": "https://ente.io/help",
+    "github": "https://github.com/ente-io/ente",
+    "website": "https://ente.io"
+  },
+  "tags": [
+    "photos",
+    "privacy",
+    "backup"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/ente"

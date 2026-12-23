@@ -1,5 +1,20 @@
 {
   "id": "nolvi",
+  "name": "Nolvi",
+  "version": "1.4.0",
+  "description": "Self-hosted workspace for agencies and freelancers: CRM, proposals with e-signature, projects, time tracking and Factur-X invoicing.",
+  "links": {
+    "github": "https://github.com/nolvihq/nolvi",
+    "website": "https://nolvi.solidscale.tech",
+    "docs": "https://github.com/nolvihq/nolvi/blob/main/docs/self-hosting.md"
+  },
+  "tags": [
+    "crm",
+    "finance",
+    "project-management",
+    "business",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/nolvi"

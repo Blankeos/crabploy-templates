@@ -1,5 +1,19 @@
 {
   "id": "airbyte",
+  "name": "Airbyte",
+  "version": "2.2.0",
+  "description": "Open-source data movement for ELT pipelines and AI agents.",
+  "links": {
+    "github": "https://github.com/airbytehq/airbyte",
+    "website": "https://airbyte.com",
+    "docs": "https://docs.airbyte.com"
+  },
+  "tags": [
+    "analytics",
+    "data",
+    "elt",
+    "pipeline"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/airbyte"

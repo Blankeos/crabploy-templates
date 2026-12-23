@@ -1,5 +1,19 @@
 {
   "id": "almyty",
+  "name": "almyty",
+  "version": "0.2.59",
+  "description": "Open platform for building, deploying, and running AI agents. Build your team's AI assistant with the models and tools you choose, then use it in Slack, web chat or your application.",
+  "links": {
+    "github": "https://github.com/almyty-inc/almyty",
+    "website": "https://almyty.com",
+    "docs": "https://docs.almyty.com/self-hosting"
+  },
+  "tags": [
+    "ai",
+    "agents",
+    "self-hosted",
+    "open-source"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/almyty"

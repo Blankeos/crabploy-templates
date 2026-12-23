@@ -1,5 +1,18 @@
 {
   "id": "heimdall",
+  "name": "Heimdall",
+  "version": "2.8.4",
+  "description": "Heimdall is an application dashboard and launcher for your self-hosted services: organise links into a clean start page with icons, categories, search and optional per-app status pings.",
+  "links": {
+    "docs": "https://docs.linuxserver.io/images/docker-heimdall",
+    "github": "https://github.com/linuxserver/Heimdall",
+    "website": "https://heimdall.site"
+  },
+  "tags": [
+    "dashboard",
+    "homelab",
+    "launcher"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/heimdall"

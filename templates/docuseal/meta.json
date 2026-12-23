@@ -1,5 +1,16 @@
 {
   "id": "docuseal",
+  "name": "Docuseal",
+  "version": "latest",
+  "description": "Docuseal is a self-hosted document management system.",
+  "links": {
+    "github": "https://github.com/docusealco/docuseal",
+    "website": "https://www.docuseal.com/",
+    "docs": "https://www.docuseal.com/"
+  },
+  "tags": [
+    "document-signing"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/docuseal"

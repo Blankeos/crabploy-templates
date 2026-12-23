@@ -1,5 +1,17 @@
 {
   "id": "infisical",
+  "name": "Infisical",
+  "version": "0.162.6",
+  "description": "All-in-one platform to securely manage application configuration and secrets across your team and infrastructure.",
+  "links": {
+    "github": "https://github.com/Infisical/infisical",
+    "website": "https://infisical.com/",
+    "docs": "https://infisical.com/docs/documentation/getting-started/introduction"
+  },
+  "tags": [
+    "self-hosted",
+    "open-source"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/infisical"

@@ -1,5 +1,19 @@
 {
   "id": "vikunja",
+  "name": "Vikunja",
+  "version": "0.23.0",
+  "description": "Vikunja is an open-source to-do list and task management app. Self-host it on your own server with Dokploy, which deploys Vikunja as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/go-vikunja/vikunja",
+    "website": "https://vikunja.io/",
+    "docs": "https://vikunja.io/docs/"
+  },
+  "tags": [
+    "productivity",
+    "tasks",
+    "self-hosted",
+    "project-management"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/vikunja"

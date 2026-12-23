@@ -1,5 +1,20 @@
 {
   "id": "openinary",
+  "name": "Openinary",
+  "version": "latest",
+  "description": "Openinary is a self-hosted Cloudinary alternative.",
+  "links": {
+    "github": "https://github.com/openinary/openinary",
+    "website": "https://openinary.dev",
+    "docs": "https://docs.openinary.dev"
+  },
+  "tags": [
+    "media",
+    "images",
+    "videos",
+    "cloudinary-alternative",
+    "developer-tools"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/openinary"

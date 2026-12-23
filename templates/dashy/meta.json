@@ -1,5 +1,19 @@
 {
   "id": "dashy",
+  "name": "Dashy",
+  "version": "latest",
+  "description": "Dashy is a customizable dashboard for organizing your apps and services. Self-host it on your own server with Dokploy, which deploys Dashy as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/Lissy93/dashy",
+    "website": "https://dashy.to/",
+    "docs": "https://github.com/Lissy93/dashy/tree/master/docs"
+  },
+  "tags": [
+    "dashboard",
+    "monitoring",
+    "self-hosted",
+    "homelab"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/dashy"

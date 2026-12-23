@@ -1,5 +1,16 @@
 {
   "id": "vaultwarden",
+  "name": "Vaultwarden",
+  "version": "1.37.5",
+  "description": "Vaultwarden is a lightweight password manager that works with Bitwarden apps. Self-host it on your own server with Dokploy, which deploys Vaultwarden as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/dani-garcia/vaultwarden",
+    "website": "",
+    "docs": "https://github.com/dani-garcia/vaultwarden/wiki"
+  },
+  "tags": [
+    "open-source"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/vaultwarden"

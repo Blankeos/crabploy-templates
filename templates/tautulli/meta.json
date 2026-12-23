@@ -1,5 +1,18 @@
 {
   "id": "tautulli",
+  "name": "Tautulli",
+  "version": "v2.19.1",
+  "description": "Tautulli is a monitoring and tracking tool for Plex Media Server — watch statistics, history, graphs and custom notifications for everything your Plex server streams.",
+  "links": {
+    "docs": "https://docs.tautulli.com",
+    "github": "https://github.com/Tautulli/Tautulli",
+    "website": "https://tautulli.com"
+  },
+  "tags": [
+    "media",
+    "plex",
+    "monitoring"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/tautulli"
