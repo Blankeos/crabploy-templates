@@ -8,4 +8,4 @@ Status: **ok**
 - [note] own-credential: SMTP_PASSWORD is a credential for an outside service; it is an optional input instead of the sample value
 - [note] `minio` inferred-depends-on: no depends_on in the source; postgres, valkey added so the database starts first
 
-Not deployed: this template has only been converted and validated. It has no deployment evidence.
+This is about the conversion only. Templates that were also deployed for real are listed in DEPLOY-RESULTS.md.

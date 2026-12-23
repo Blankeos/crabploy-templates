@@ -16,4 +16,4 @@ Status: **manual**
 - [note] fixed-secret: the fixed value of SERVICE_ROLE_JWT is generated per deploy instead (jwt:AUTH_JWT_SECRET:{"role":"service_role","iss":"supabase-demo"})
 - [note] `imgproxy` inferred-depends-on: no depends_on in the source; db added so the database starts first
 
-Not deployed: this template has only been converted and validated. It has no deployment evidence.
+This is about the conversion only. Templates that were also deployed for real are listed in DEPLOY-RESULTS.md.

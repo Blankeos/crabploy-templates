@@ -7,4 +7,4 @@ Status: **ok**
 - [note] fixed-secret: the fixed value of APP_KEY is generated per deploy instead (base64:32)
 - [note] `mysql` inferred-depends-on: no depends_on in the source; redis added so the database starts first
 
-Not deployed: this template has only been converted and validated. It has no deployment evidence.
+This is about the conversion only. Templates that were also deployed for real are listed in DEPLOY-RESULTS.md.

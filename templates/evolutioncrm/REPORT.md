@@ -8,4 +8,4 @@ Status: **partial**
 - [note] `evo-bot-runtime` inferred-depends-on: no depends_on in the source; postgres, redis added so the database starts first
 - [note] `evo-crm-frontend` inferred-depends-on: no depends_on in the source; postgres, redis added so the database starts first
 
-Not deployed: this template has only been converted and validated. It has no deployment evidence.
+This is about the conversion only. Templates that were also deployed for real are listed in DEPLOY-RESULTS.md.

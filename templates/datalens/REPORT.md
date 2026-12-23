@@ -8,4 +8,4 @@ Status: **ok**
 - [note] fixed-secret: the fixed value of DL_CRY_KEY_VAL_ID_KEY_1 is generated per deploy instead (base64:32)
 - [note] fixed-secret: the fixed value of US_MASTER_TOKEN is generated per deploy instead (password:20)
 
-Not deployed: this template has only been converted and validated. It has no deployment evidence.
+This is about the conversion only. Templates that were also deployed for real are listed in DEPLOY-RESULTS.md.

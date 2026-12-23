@@ -6,4 +6,4 @@ Status: **partial**
 - [note] `mongodb` bitnami-legacy: docker.io/bitnami/mongodb:5.0 is no longer published; docker.io/bitnamilegacy/mongodb:5.0 is used (Bitnami's legacy repository, no further updates)
 - [partial] unset-vars: 2 variables have no value in template.toml and become optional inputs: DEPLOY_PLATFORM, REG_TOKEN
 
-Not deployed: this template has only been converted and validated. It has no deployment evidence.
+This is about the conversion only. Templates that were also deployed for real are listed in DEPLOY-RESULTS.md.

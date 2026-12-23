@@ -7,4 +7,4 @@ Status: **ok**
 - [note] fixed-secret: the fixed value of CREDS_IV is generated per deploy instead (hash:32)
 - [note] `meilisearch` inferred-depends-on: no depends_on in the source; mongodb, vectordb added so the database starts first
 
-Not deployed: this template has only been converted and validated. It has no deployment evidence.
+This is about the conversion only. Templates that were also deployed for real are listed in DEPLOY-RESULTS.md.
