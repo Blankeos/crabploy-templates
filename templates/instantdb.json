@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "instantdb",
+ "name": "InstantDB",
+ "description": "InstantDB is a real-time database server that provides instant data synchronization…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "AWS_SECRET_ACCESS_KEY",
+   "description": "Your own AWS_SECRET_ACCESS_KEY, if you use that service",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 380,
+   "sha256": "4abd2d2b5a3367718b7f5d80002881e1ae417769c872f82a70f49bd092049cc1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1140,
+   "sha256": "c65d62567d06724a372cdcb4caaea3d338a7d744fb49de2d0e54d2c8a76f82b8"
+  },
+  {
+   "path": "meta.json",
+   "size": 564,
+   "sha256": "a27af6fc92ec383c9aefe0dd4c1d6245a6ccfe8d464ece601c3444b6d699958b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 284,
+   "sha256": "154dafe7faf7c837c5c8ff9d115f7dfe3ef3e320107c2d0373a343bc5db4430f"
+  }
+ ]
+}

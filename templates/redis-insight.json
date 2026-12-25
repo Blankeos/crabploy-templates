@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "redis-insight",
+ "name": "Redis Insight",
+ "description": "Redis Insight is the official visual GUI for Redis by Redis - browse and edit keys,…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 263,
+   "sha256": "5f291fda243a8cb3af5ff86f29aa3d3c547c7d49053a98a11aa1c0409a1f2cb5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 245,
+   "sha256": "4afed84d98d7f687670808be7615c4beec91f5fe980fffe75c6de37418240a85"
+  },
+  {
+   "path": "meta.json",
+   "size": 595,
+   "sha256": "9341e4dd66449ddd38da81885da4a6e5b241195386f56cabe336c139de926aa6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

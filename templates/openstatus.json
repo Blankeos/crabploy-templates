@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "openstatus",
+ "name": "OpenStatus",
+ "description": "OpenStatus is an open-source synthetic monitoring platform with beautiful status…",
+ "category": "Monitoring",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "STATUS_PAGE_DOMAIN",
+   "description": "Public hostname for status_page_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "UPSTASH_REDIS_REST_TOKEN",
+   "description": "Your own UPSTASH_REDIS_REST_TOKEN, if you use that service",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 507,
+   "sha256": "704ccd3f2805408e5f378b43a1986d32bbc1be4b52c539247592bc87bd7f57ff"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2814,
+   "sha256": "166ecd8e7fd337371a3d0ba079083f5ebea1d7262cc3c640a905499ab133d514"
+  },
+  {
+   "path": "meta.json",
+   "size": 554,
+   "sha256": "26f9d65ba683371f0da1cddc9c3993cd0fbcd30f124b92324be5e59c8f159049"
+  },
+  {
+   "path": "vars.toml",
+   "size": 475,
+   "sha256": "56af66956a99f8366620ecd88b2d1c5f34af4ef362a84505463b1021c28cd548"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "linkding",
+ "name": "Linkding",
+ "description": "Linkding is a self-hosted bookmark manager with a clean and simple interface.",
+ "category": "Other",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "79325d671113b147747925ee9bb6ba8b398c3e897276a0ff8cb9c1ce92e84e4e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 247,
+   "sha256": "75673253f393f8d5bacd10a3f15345618fafc7a26883d973fd96a9f3e5e16f8b"
+  },
+  {
+   "path": "files/files/linkding-data",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "meta.json",
+   "size": 500,
+   "sha256": "054405c38884ab5740d7ce629c0a6a7175234884ec6c1e160b2481518f9df811"
+  },
+  {
+   "path": "vars.toml",
+   "size": 192,
+   "sha256": "1b8b0a8b9734375f8e2d943301702437c89004e1ed2b7b81bc9a20ff78dbeaa4"
+  }
+ ]
+}

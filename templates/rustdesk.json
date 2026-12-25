@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "rustdesk",
+ "name": "RustDesk",
+ "description": "RustDesk is a remote desktop tool and an open-source alternative to TeamViewer.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 485,
+   "sha256": "45e4c4f3389188298303bfb11c9d0ace571257283074080fe06e176853b5f37e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 423,
+   "sha256": "4cfe5888124e305d5697b26ce9f136ba97da22c2726ab5115bc4946faaa37d79"
+  },
+  {
+   "path": "meta.json",
+   "size": 605,
+   "sha256": "0756f10a98ec58f5de311514b3ec3b5763c7e3776aea33bfcfb32d989c4c3da8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "d7fd5ddbb1cf215a6a640c0de6da7bbb18c4923cf20f5b034601ef81c5cb71eb"
+  }
+ ]
+}

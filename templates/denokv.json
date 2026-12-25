@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "denokv",
+ "name": "Deno KV",
+ "description": "Deno KV is a self-hosted backend for Deno's built-in key-value database ACID…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "515b9167dc6fd289eee27ba6522f93f07d5d91da13caaa74254d8f2df6427f15"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 329,
+   "sha256": "5ea65ce2546dca27d8fde2737e6f587b418871cd5ed1901c553f703d7e974939"
+  },
+  {
+   "path": "meta.json",
+   "size": 623,
+   "sha256": "fcf953a38d64fd3361e573d70d4ac1c45e9d776ef4b7ded9e1a20869c8c492ef"
+  },
+  {
+   "path": "vars.toml",
+   "size": 158,
+   "sha256": "2952759defd25f90f17291659728dfe53266525567c8b58f82d1a69d1c84396a"
+  }
+ ]
+}

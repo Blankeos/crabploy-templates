@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "terarouter",
+ "name": "Tera Router",
+ "description": "Self-hosted AI router: a single OpenAI/Anthropic-compatible gateway in front of all…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 268,
+   "sha256": "31e7178853237d9d4754dbe989b92469c8dae9eb4a7fb056c37eff3d7b6bede0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1447,
+   "sha256": "e8a35195db281a6aaa0fb94cecc1a1c31a9a90cee6e3ed4d79311159f3fdee55"
+  },
+  {
+   "path": "meta.json",
+   "size": 585,
+   "sha256": "ae9d96b89f371a64f7c938d3f1f7cb448051175e51210ebd6601aaa8b8446235"
+  },
+  {
+   "path": "vars.toml",
+   "size": 220,
+   "sha256": "3e9ca7350b8ecab12fc9011a381e8a0df15adcacaa4b06b749e40dffdac83fdf"
+  }
+ ]
+}

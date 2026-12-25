@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "spacedrive",
+ "name": "Spacedrive",
+ "description": "Spacedrive is a cross-platform file manager.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 435,
+   "sha256": "af8cce64257602e286abda656e0951aa16d7183758d17b1920827467820ba2b9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 306,
+   "sha256": "011d40d20826cbb505b8877ea819c41560e30c139c1db3fd4a0259f784b9d0fe"
+  },
+  {
+   "path": "meta.json",
+   "size": 685,
+   "sha256": "c3943dcd021ea7f624779c039721f46966631fe1ffa004130017d1f1b45f2923"
+  },
+  {
+   "path": "vars.toml",
+   "size": 153,
+   "sha256": "86ba17c791d947f35839c74324e8fdee324d32e493e51e493fea932617cbbb6c"
+  }
+ ]
+}

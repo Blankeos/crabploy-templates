@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "pwpush",
+ "name": "Password Pusher",
+ "description": "Password Pusher is an application for securely sharing passwords and other sensitive…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "27f407df556fe1ba684d02a78265338a46958ee6dc2ce8420da2843381b2a1e5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 344,
+   "sha256": "33963e0c8fe9c7087e8d9ca2bda77724b9fe50f88fd70190b75cef8fc365d0ef"
+  },
+  {
+   "path": "meta.json",
+   "size": 581,
+   "sha256": "7993b04fe731ca513e27dc1f201a70fce92acc5dcdc013ce048b9abdf14faa0f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "605dc85737dc9df76af2fac0cdc1024c207fb3e8612e1553db83088776763909"
+  }
+ ]
+}

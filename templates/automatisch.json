@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "automatisch",
+ "name": "Automatisch",
+ "description": "Automatisch is a powerful, self-hosted workflow automation tool designed for…",
+ "category": "Automation",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "bc9f76b3ccabdb0bf80aca5afc9fa3c352ccad473c451bdbff97ad12062c047a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1879,
+   "sha256": "fcd6f762bdf578005ca69dd5b2a8af6cc316ca9a47d504ea148305aeea6dddfc"
+  },
+  {
+   "path": "meta.json",
+   "size": 692,
+   "sha256": "81ef2b80587ec48829f0b597edf70b67866ce5c5512b7599dc982183c2def5c3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 285,
+   "sha256": "de3b9a1a1918ff984764f4c1565be74b63678b594ba3ae7f2e9f7aa45ef104f8"
+  }
+ ]
+}

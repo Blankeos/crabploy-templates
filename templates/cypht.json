@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "cypht",
+ "name": "Cypht",
+ "description": "Lightweight open source webmail aggregator.",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "06f132c61396bd193ffbe38f0d4b7fe32904f56902693f1f5d98ec44f85b6712"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1398,
+   "sha256": "e2c5cc9c75f07a7f23c1cb7b2866d20634831198bc1140f85c0c7e5792537aef"
+  },
+  {
+   "path": "meta.json",
+   "size": 505,
+   "sha256": "a4c366011f046cfe394ae3fd12bfe27a4254c8b943052f5cf9a182492f90bce3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 219,
+   "sha256": "56e3028c0e74b34857253073f44f38bad5b3453edbe6cc2bbe72be9b500ec1a8"
+  }
+ ]
+}

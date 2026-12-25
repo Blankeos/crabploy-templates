@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "bytebase",
+ "name": "Bytebase",
+ "description": "Bytebase is a database management tool that allows you to manage your databases with ease.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "a74e3dd5eb36debc3aaae5ce9cc7d56c5070508315a390d67d49c87a474b2d64"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 638,
+   "sha256": "910fdabfdfaf3efbc14bbf920ae6d78797e9da59ed00cf7f5732f7c8af71ce16"
+  },
+  {
+   "path": "meta.json",
+   "size": 562,
+   "sha256": "96e76ed02808787fe4a14ef34cc70d7a23f8be5d79b611535f907c8920c3b4f1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "901968056890383c414724c1b890dcd9302df954089f39dd396162700e2cb7c4"
+  }
+ ]
+}

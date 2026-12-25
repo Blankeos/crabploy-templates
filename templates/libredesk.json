@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "libredesk",
+ "name": "Libredesk",
+ "description": "Open source, self-hosted customer support desk.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "2219b6b210ed3d7a58d164109d055a87110670cf91c4a9d04b91638f51dac73f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1025,
+   "sha256": "1db485800bf7237092e391f24a52c75ac658cba17d1f4ed272dfc3c2258ce761"
+  },
+  {
+   "path": "files/config.toml",
+   "size": 3683,
+   "sha256": "a2f043c0135875ae6a7ed30e8b80b9c57ee86c2c3aa21c9e7f5a3237f550f1f5"
+  },
+  {
+   "path": "meta.json",
+   "size": 463,
+   "sha256": "c09f731dca398b97a14192519bb9a2a2dd3bea78934d926ca240aea197f565b4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 202,
+   "sha256": "982b66d379f11b1696c7508aeab6612d66ad479da95167d9205c1a5f9cbf8f83"
+  }
+ ]
+}

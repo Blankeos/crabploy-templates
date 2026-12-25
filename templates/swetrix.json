@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "swetrix",
+ "name": "Swetrix",
+ "description": "Swetrix is an open-source, privacy-friendly and cookieless web analytics platform a…",
+ "category": "Analytics",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 463,
+   "sha256": "42790d492b23623b1cde25bb3f3b1b2ae0fba1b42e8ea71147ff4af1b19d810e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1366,
+   "sha256": "53fd02cf5922c730b01ae4f53a823ce5f31eff77c81efee28fe256f3a44f4df8"
+  },
+  {
+   "path": "meta.json",
+   "size": 611,
+   "sha256": "a6852be6edf479a2c5eb902b5bebb308f71fb6e12a26b7716112bb22cd918f4a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 226,
+   "sha256": "6515d15d5f7799de28de0c6e18e34e7992c1ce91c09a4273236a7b4d2a1afbed"
+  }
+ ]
+}

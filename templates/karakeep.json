@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "karakeep",
+ "name": "KaraKeep",
+ "description": "A self-hostable bookmark-everything app with AI-based automatic tagging and full text…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 352,
+   "sha256": "8d15f24cc5949ad307f480a7e011c5f9b9fd30953e3769fd77d8f004788940f3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 815,
+   "sha256": "4f6b6ad0ced12ffc9e743de7dd52997223952aae8a363d02845203d08bed9f47"
+  },
+  {
+   "path": "meta.json",
+   "size": 642,
+   "sha256": "383894722f3e27d360553c2ce838b8cbf1abc903b0f5ffca6ed7f5b896c2f6b1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 196,
+   "sha256": "8a4c61cb23d6fcae4909f5f43e0b22834def0281c44ebcfe35c9e8d06c258c58"
+  }
+ ]
+}

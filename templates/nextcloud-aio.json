@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "nextcloud-aio",
+ "name": "Nextcloud",
+ "description": "Nextcloud is a self-hosted file storage and sync platform with powerful collaboration…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "23dcf93d458be715cf197d258f8e3243dc9e6d625b8f635f1617cdc97620d2cd"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1242,
+   "sha256": "c68d67f209693b554cd0be5261ff8701c4ce0b9ac0112254d896dc9bce4ae0f5"
+  },
+  {
+   "path": "files/fix-nextcloud.sh",
+   "size": 4763,
+   "sha256": "d2de1f740472508ac1eea8ad2748aec4a37f4cad7ddfec63e697a5f201e4e985"
+  },
+  {
+   "path": "meta.json",
+   "size": 692,
+   "sha256": "5cf7ccdc87236a0fa739aa19578fa18187c090268db3067ddaf5fc11754075cd"
+  },
+  {
+   "path": "vars.toml",
+   "size": 190,
+   "sha256": "432ffd1f201c5e3ff017dd3a1180d306f771fda6850d8f40ce13da48bd1441b7"
+  }
+ ]
+}

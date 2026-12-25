@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kuzzle",
+ "name": "Kuzzle",
+ "description": "Kuzzle is an open-source backend for web, mobile and IoT apps with a document…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "092704ac420aa657ba54b960fa17fa4cb08259df815bff48ae8b6a4e6a1645a2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 896,
+   "sha256": "3a8aa627fba8127da7e879f66d987abe15c256e1ab03469bbe24a4bb7cfb61ca"
+  },
+  {
+   "path": "meta.json",
+   "size": 652,
+   "sha256": "732400a83ee9e4cd5d79a60929cdd96755df1d0ebe9227de02e07c32dd6de92c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

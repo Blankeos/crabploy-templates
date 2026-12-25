@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "komari-monitor",
+ "name": "Komari Monitor",
+ "description": "A lightweight, self-hosted server monitoring tool for tracking server performance.",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "ac30c55d69a85906fbcb7bc3e1b0f33215dc077a7052d056a71886dc75241b36"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 326,
+   "sha256": "1aad270f36eb5ffe813c8fc8156650a3e9cdb78dfd4120f3ddfce7f2115c12ec"
+  },
+  {
+   "path": "meta.json",
+   "size": 525,
+   "sha256": "f019c1fca6e7c25b560e8e3dd104dfab43a22a2d3eae0a5374c9c36639c6b8cc"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "9108097ac1380afd131af385779a96ee422fb6eed2f66c850528e1cb6979b9fa"
+  }
+ ]
+}

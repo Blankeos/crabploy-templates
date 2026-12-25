@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "privatepaste",
+ "name": "PrivatePaste",
+ "description": "Self-hosted clipboard sync: copy on one device, paste on your others, with an…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 261,
+   "sha256": "d72140e46a3086b28f045041810cb69b58e8ee6310140ec640c25a218a0f1102"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 422,
+   "sha256": "7bc5e317e0b102598607026c7f4ebd7b79035135e2a37ca25a049cfabcf9ee42"
+  },
+  {
+   "path": "meta.json",
+   "size": 642,
+   "sha256": "d69c043c79fc7a767ea0585a65a8fc124f36281fb7874567a3b16470d6de9414"
+  },
+  {
+   "path": "vars.toml",
+   "size": 181,
+   "sha256": "aaa27a1999b60dfaaccfac5a70cde4f638af61be1bca276f22ddfabf7edb8129"
+  }
+ ]
+}

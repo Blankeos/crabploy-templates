@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "lowcoder",
+ "name": "Lowcoder",
+ "description": "Rapid business App Builder for Everyone",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 265,
+   "sha256": "42a22f24448e3813ed16538b01434a12bee23eab2cd5161f13082111dc50026e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 975,
+   "sha256": "da528e8da07e71e13a3b8ada8634904e2ae8ebd2e071f623b492ed7f17c39281"
+  },
+  {
+   "path": "meta.json",
+   "size": 466,
+   "sha256": "e3045e021e4089ebe0d6df5a6bd8934e68ccfa960fc2de9ba208c0121e0d4914"
+  },
+  {
+   "path": "vars.toml",
+   "size": 224,
+   "sha256": "6011e036fd31669fe74ab561861494bd912d428ce26c80fe343050d11f45e730"
+  }
+ ]
+}

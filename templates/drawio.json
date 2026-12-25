@@ -1,0 +1,123 @@
+{
+ "version": 1,
+ "slug": "drawio",
+ "name": "draw.io",
+ "description": "draw.io is a configurable diagramming/whiteboarding visualization application.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "DRAWIO_CLOUD_CONVERT_APIKEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_CONFIG",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_CSP_HEADER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_GITLAB_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_GITLAB_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_GITLAB_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_GOOGLE_APP_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_GOOGLE_CLIENT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_GOOGLE_CLIENT_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_GOOGLE_VIEWER_APP_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_GOOGLE_VIEWER_CLIENT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_GOOGLE_VIEWER_CLIENT_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_LIGHTBOX_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_MSGRAPH_CLIENT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_MSGRAPH_CLIENT_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_MSGRAPH_TENANT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DRAWIO_VIEWER_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 536,
+   "sha256": "21f81b0642afcaf2498e03333eaf35dbc33e2a4999522333b00d5ad9a6875e0f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1794,
+   "sha256": "2fce3acb560a7db96cbf6aa8aab110c5668424d7d58834e178ad3d99c74b9d78"
+  },
+  {
+   "path": "meta.json",
+   "size": 449,
+   "sha256": "0b83d10f770bd98c47cb07ec624abaef9d8880addfceeca482404153422456ff"
+  },
+  {
+   "path": "vars.toml",
+   "size": 2144,
+   "sha256": "d241bf0c72e8367f68fa0a4dd641d5cccbe8989a4121f60dba55b313b51be183"
+  }
+ ]
+}

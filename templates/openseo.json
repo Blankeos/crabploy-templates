@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "openseo",
+ "name": "OpenSEO",
+ "description": "OpenSEO is an open source, self-hosted alternative to Semrush and Ahrefs for keyword…",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "b5a7a2d90b0520ebe611a4a15a1af0781144082323cce59ca862029d9cd1cd50"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 400,
+   "sha256": "54d5b0c4219d49dad587c1a360b63a65958d1a58687faed9372854818c3e20b0"
+  },
+  {
+   "path": "meta.json",
+   "size": 530,
+   "sha256": "37901c1f6c56c6b711d289a527e1b4980c70423d48c755e5c3c8a047dfc9223f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

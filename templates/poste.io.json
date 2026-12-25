@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "poste.io",
+ "name": "Poste.io",
+ "description": "Complete mail server solution with SMTP, IMAP, POP3, antispam, antivirus, web…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 439,
+   "sha256": "855cf1b256736456e846f7e0e68ae573ae556cfad56b61f17cc21203abe108d1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 306,
+   "sha256": "139ece7bc4cbb31b74a552c4f1dab11f25bfcc5606f6e228341d394493eca854"
+  },
+  {
+   "path": "meta.json",
+   "size": 628,
+   "sha256": "705124d6307d686b50a80c3575b2523173acf85d3f54effd472b826726a226bb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

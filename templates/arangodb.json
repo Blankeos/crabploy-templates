@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "arangodb",
+ "name": "ArangoDB",
+ "description": "ArangoDB is a native multi-model database with flexible data models for documents,…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "75ba442c65cde48059226785e19b9e80cf31e39a32b87360f127bc6c26b44ee7"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 276,
+   "sha256": "ece883fe7837a342c1a39e102e480220f14fceb329729f97d6144f791c679ebc"
+  },
+  {
+   "path": "meta.json",
+   "size": 614,
+   "sha256": "6f4c5200ebc2e068064a2252a51647b66c43483a593ea998f46333637ab7c5a8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "6eef9e5d970234ba667b6fbe38e087a4555e12cf15a9011a0b2a752a910b9128"
+  }
+ ]
+}

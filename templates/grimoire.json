@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "grimoire",
+ "name": "Grimoire",
+ "description": "Grimoire is a self-hosted bookmarking app designed for speed and simplicity.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "8f9b92bb683abe550969a15970523fd544d72474e5aa0e4c2ae7995b5f9411cf"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 237,
+   "sha256": "18b289ee37c02e3347ad2f176ad670def8ca5b9d3a2bfea5f100eb326fab69f7"
+  },
+  {
+   "path": "meta.json",
+   "size": 518,
+   "sha256": "eb35b32b0bc971c253875a74a6b639b4b511eb31770a700646cee3ee6d87ffb3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

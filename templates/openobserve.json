@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "openobserve",
+ "name": "Openobserve",
+ "description": "OpenObserve is a cloud-native observability platform that unifies logs, metrics, and…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "81a17ba1f002ad43463441b049a81e1292aef645e2a43c3df20cc27e0c9b981f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 357,
+   "sha256": "a1bf7deda1e589b8162d5687885e822cdba7c307207ae539cac3cdf291122d68"
+  },
+  {
+   "path": "meta.json",
+   "size": 591,
+   "sha256": "0bb3a0424475152fe56dfce8f7700ad3e8bd2d0c749ecf9a4a8a44f35d95c024"
+  },
+  {
+   "path": "vars.toml",
+   "size": 159,
+   "sha256": "997d7545dd825a3cf71cc287842e43028cbd63eaf77dad1a155aef546446c950"
+  }
+ ]
+}

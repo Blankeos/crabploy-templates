@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "newapi",
+ "name": "New API",
+ "description": "New API is an open-source AI gateway that unifies 40+ AI providers behind one…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "80d6b6dcf19f93357ddb103eb872c898c545c84f1f6c8a4852e4c09732b6c40b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 900,
+   "sha256": "20f107a6cf5578cc72371295d1fbfec0d13168b5f3aeef4b4f7c44a53e89b316"
+  },
+  {
+   "path": "meta.json",
+   "size": 570,
+   "sha256": "48b679fba43c6fa89389a4c6d39c9ebe205c2a7a5eaeaf4bc4ba8def9dfd585c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 184,
+   "sha256": "3d2024df1f3e73f6e3b29800e43efa6ab406477ba96f9538d91b52ad37c31584"
+  }
+ ]
+}

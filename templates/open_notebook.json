@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "open_notebook",
+ "name": "Open Notebook",
+ "description": "Open Notebook with SurrealDB for data storage and AI-powered features.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 482,
+   "sha256": "df02ff29b51ed1f6abfd468660b98a883648c70b2a63b89e26d56d5c11855d7b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 755,
+   "sha256": "ec32c7adc3c01b7a22c72e2470f58725d7230840e31e5a3a6d16511d3d66a942"
+  },
+  {
+   "path": "files/files/notebook_data",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "files/files/surreal_data",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "meta.json",
+   "size": 518,
+   "sha256": "d1ed108466ad947e68103412e657142842e21797148e777fce863bf48a0c46d8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 162,
+   "sha256": "3273e5c515d5311efd4a3d61409cca7e1e471419bca1fa40cc41b1bda36d82c9"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "creed",
+ "name": "Creed",
+ "description": "One personal context file every AI agent reads before answering and proposes updates…",
+ "category": "AI",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 367,
+   "sha256": "99ec6f76b4553186611a4e604acbebe915d542a9d3fc90b847b2dfd52a87279e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 392,
+   "sha256": "cfb67e88cbbe48c1b7191dd19f268d0e497a9580d771c243c239cb53d92d52a9"
+  },
+  {
+   "path": "files/README.md",
+   "size": 3165,
+   "sha256": "6b23771b2de807cc848bfd5caf2d9593a4c65c04268a0cfed39a5579c0edaa43"
+  },
+  {
+   "path": "meta.json",
+   "size": 561,
+   "sha256": "50fdcaee6065fcf01a227ad23de5a909a67af28a8b16bfb36942ea17033db213"
+  },
+  {
+   "path": "vars.toml",
+   "size": 167,
+   "sha256": "0ac52382795451e5ed8db4988d63dd4fe447ccc1431a0696572b86f37601a852"
+  }
+ ]
+}

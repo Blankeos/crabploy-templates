@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "serangkai",
+ "name": "Serangkai",
+ "description": "Serangkai is a self-hosted workspace where you and your AI agents publish reports,…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "59986385c775fdc38bdecdd13fdcfd6ef1dfe5c86c96d163304f1fd0e159b2bc"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 480,
+   "sha256": "751bebc365fe26cabc170a48c65efe23ea47964737d56f32c6277170881d0a14"
+  },
+  {
+   "path": "meta.json",
+   "size": 692,
+   "sha256": "6869e4d5fcfe8ecc5460ed1b9c9ff8296b75333501de597256b94e0867e945c3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 208,
+   "sha256": "8f4229cd8b7f3226689609de44b2168f93c0e129a756b9d38a33fef7137b2b1b"
+  }
+ ]
+}

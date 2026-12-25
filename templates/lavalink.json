@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "lavalink",
+ "name": "Lavalink",
+ "description": "Lavalink is an open source standalone audio sending node based on Lavaplayer.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 237,
+   "sha256": "6928482f36fb2e42b6a81c0ec6be73670448eb9c15db13c20cb79906a414956a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1069,
+   "sha256": "5601758b662b647d8e02838c49aae8cf17de0b857caa5fdc6ef0b7b11af19606"
+  },
+  {
+   "path": "files/application.yml",
+   "size": 3238,
+   "sha256": "cc362e2664f029e1a4e7d6664f48f0a886c9654fd8d563cdbe11f89586e05da9"
+  },
+  {
+   "path": "meta.json",
+   "size": 474,
+   "sha256": "1a4253a461d2af2505edd7fdbdf2c4c1b59e1e281ca8169bc5ab27e65cd200d7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 192,
+   "sha256": "07bac330e5e57307850f5bdbf9c5901488d36c96081b642da50773e07ad93f17"
+  }
+ ]
+}

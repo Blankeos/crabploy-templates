@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "slug": "silentsuite",
+ "name": "SilentSuite",
+ "description": "SilentSuite is an end-to-end encrypted calendar, contacts, tasks and notes suite: your…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 636,
+   "sha256": "ec68127024ff8e67df2bd58410b48b4d71e9bde871967a5ba0360beed4cd8350"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2368,
+   "sha256": "d69cd44a4f29369f084f3eccd874a259e1714624afed1b2ba6c949ff51dd15f4"
+  },
+  {
+   "path": "files/silentsuite/init.sh",
+   "size": 1195,
+   "sha256": "79834a7cef779497841afcb40dc354f67df07845f12347ba6510c8fa403817fc"
+  },
+  {
+   "path": "files/silentsuite/router.conf",
+   "size": 1118,
+   "sha256": "4bf4b3ce2f21c2e38f788a5009505a9bacd9170b3f68164aafa4a807d39140fb"
+  },
+  {
+   "path": "files/silentsuite/server-start.sh",
+   "size": 1324,
+   "sha256": "1205e5590fd2ae8f16dc7bdfb3f4e4ccbf01d0e0b2283ec65e97535e662c88b8"
+  },
+  {
+   "path": "meta.json",
+   "size": 764,
+   "sha256": "1e6c3f8e8b061fcc797b7e8835639704daae9d2c15ea13751ecdb88fb90498f9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 220,
+   "sha256": "3748ebe40a0f0ae5bc8edc20a53c80b44e0bcd8692699cfad933fbe7650a1a21"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "hivemq-ce",
+ "name": "HiveMQ Community Edition",
+ "description": "Open-source MQTT 3.x and MQTT 5 broker with persistent sessions, WebSocket transport,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 356,
+   "sha256": "ff8dee1c1287cb26fc7ccb94b03252fbfd4e2731cfeeda700053f9d1fd9a8dcb"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1181,
+   "sha256": "034c86b9d17aac9d511a1c311306509e494cfa91f138ba10bcfcd7fdb584a912"
+  },
+  {
+   "path": "files/hivemq-ce-init.sh",
+   "size": 2270,
+   "sha256": "fea91ffb843cef5680cbb4fd25b99ae61bd4adc6f338d33c552365edd47e8440"
+  },
+  {
+   "path": "meta.json",
+   "size": 567,
+   "sha256": "54e2db5b932c4b078598bbbf25d7bd0973e55fc7ba8538d23184f595e005944a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 159,
+   "sha256": "afe29bc8cf0b3f266abc8efd698862e88bb0622d4610ad167c131cc3baa9d1b2"
+  }
+ ]
+}

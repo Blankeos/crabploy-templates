@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "lodestone",
+ "name": "Lodestone",
+ "description": "A free, open source server hosting tool for Minecraft and other multiplayers games.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 442,
+   "sha256": "6e0e59c03e9aedfaec27cc7e14a5f5cde8768bef27fe72d3811e48f7ec95039e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 397,
+   "sha256": "0bd29f32563e137e7e21632556eda06d1d5853df0b75a4c1825580a03a4b3008"
+  },
+  {
+   "path": "meta.json",
+   "size": 503,
+   "sha256": "88dcb970a11cc263b3bebbb13f2ebaaf00aae1243ba1d7e2c35f18ef24344f3a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

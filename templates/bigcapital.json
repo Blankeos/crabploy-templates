@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "bigcapital",
+ "name": "BigCapital",
+ "description": "BigCapital is a great open source alternative to QuickBooks.",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 379,
+   "sha256": "62e0163b734f688489b93399ac362ede481c8b141d04a02bfbf8125e8b0aa95f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2036,
+   "sha256": "c0637475b17da656062d94a9cc63c1fd679220d4c77d107ae1cdb1f6b1b279c6"
+  },
+  {
+   "path": "meta.json",
+   "size": 606,
+   "sha256": "d7cb0a452e98894cacbb3f161bc1bf6ff3b78e8e4f387e333e5a974aa5b40a70"
+  },
+  {
+   "path": "vars.toml",
+   "size": 252,
+   "sha256": "3af155d14875276c4e5d5d737d9d8c31d63335727d5edfa8a6ee94b2341539fc"
+  }
+ ]
+}

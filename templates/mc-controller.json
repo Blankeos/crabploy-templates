@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "mc-controller",
+ "name": "MC Controller",
+ "description": "A self-hosted Minecraft control panel for creating and managing multiple Vanilla,…",
+ "category": "Other",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 378,
+   "sha256": "b0b8b2adf8ef41fb7bd7d193bf17163ac207a822184a761628c0961d520b7b48"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 574,
+   "sha256": "ea696cc6731a4dfa5f4aacf16f31f837d2592db254b432d9754067d4ea03155e"
+  },
+  {
+   "path": "meta.json",
+   "size": 562,
+   "sha256": "dd1c1dd58d0346a6bed57cf5a24653468d7ef13ec8a24dbc7a3cc7f5bc1d8998"
+  },
+  {
+   "path": "vars.toml",
+   "size": 152,
+   "sha256": "56442c2fc0e33d48ce8a6499babd31c72a6cac70df19e704ae80e0fb960e8f79"
+  }
+ ]
+}

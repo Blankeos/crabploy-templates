@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "blinko",
+ "name": "Blinko",
+ "description": "Blinko is a modern web application for managing and organizing your digital content…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "cae84a1c8a5fdb2c450d8b7b9731a503ac26a2201e9b1003305032be8556e71f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 808,
+   "sha256": "f41aa37796a3a9d0031d4217a7458786e1446351c5a999103f0f2d17cba3796a"
+  },
+  {
+   "path": "meta.json",
+   "size": 507,
+   "sha256": "62415a5b97bc6a43499af587d4731f8b5bf60816443dc8a9eff51c8699f1db02"
+  },
+  {
+   "path": "vars.toml",
+   "size": 195,
+   "sha256": "68b65c49cda4bc9e5059b62577a6f69351fdcc5e4cd36a4f6e2dc5e28756356b"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "soketi",
+ "name": "Soketi",
+ "description": "Soketi is your simple, fast, and resilient open-source WebSockets server.",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "METRICS_DOMAIN",
+   "description": "Public hostname for metrics_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "3a321bca56e08342553ce6dfa500a0826b07885804ff4cd18ff07381c3f0180d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 383,
+   "sha256": "1249389a41f8a8134211a137f5827defcae6890060e1bb68ea92a238c2c913e4"
+  },
+  {
+   "path": "meta.json",
+   "size": 418,
+   "sha256": "1ef915af724e95b73285d5da7afba8f05fb1271658104929ff60107cc16b9ca6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 252,
+   "sha256": "8437b9fd25c50363f153d91fd63f57d219433d8a46da6da5611e5547ec941793"
+  }
+ ]
+}

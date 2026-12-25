@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "engram",
+ "name": "Engram",
+ "description": "Persistent memory for AI coding agents self-hosted Engram Cloud sync server with a web…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 355,
+   "sha256": "703d423509bd5edcec8acab28e961ddcc62a556ce22dfad91b564f0f48b7f579"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 947,
+   "sha256": "af973c84e3436e985bb7639661e6d8b1e950d0f3c4a17c665de8c04595bb3388"
+  },
+  {
+   "path": "meta.json",
+   "size": 557,
+   "sha256": "33a408fa9254074d75ff5acd6a0514cae8be903cd894617199a5ef0f20d71087"
+  },
+  {
+   "path": "vars.toml",
+   "size": 246,
+   "sha256": "cc5e518ab810b60daa3f55f63a4e55d01fb12863d4bed215f6d831089b32afb5"
+  }
+ ]
+}

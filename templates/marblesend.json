@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "marblesend",
+ "name": "MarbleSend Community",
+ "description": "Self-hosted email marketing: contacts and groups, email design, campaigns sent through…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "bf6ab9f2b64e02aa9590223a16b855c2acf393e1de9bf6d93b61e33872b8df99"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 971,
+   "sha256": "4e5d78b8e95cb267a627edf83c6bc4f2ae232c756d6999a77bf3a581b860575d"
+  },
+  {
+   "path": "meta.json",
+   "size": 546,
+   "sha256": "78dc3e9e3f90b6f3a90ff81630f4b6ce44bae5e9ed53019f3d9dfcae3ddb863b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 185,
+   "sha256": "246d67151693c447f7fd2d47a82e2f70021a0cb9a85016886f84393da2ed0e8c"
+  }
+ ]
+}

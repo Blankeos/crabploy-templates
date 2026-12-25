@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "owncloud-infinite-scale",
+ "name": "ownCloud Infinite Scale",
+ "description": "ownCloud Infinite Scale is a modern file sync and share platform with WebDAV and…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 267,
+   "sha256": "a15f1a380fa2a1cfd91308f5f90336369f638f6ec38fd53dfdbb85ca225ea7f3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1144,
+   "sha256": "6977a8cf6195499f650d4506d2ec501cf9c1a212063e0033e3c8bff88de0cfa6"
+  },
+  {
+   "path": "files/README.md",
+   "size": 941,
+   "sha256": "6f4dedbc7e063a2bb7ed39bb1c3f38ce408cc3fa065f472ef4e4e3a33cb42f09"
+  },
+  {
+   "path": "files/etc/nginx/conf.d/default.conf",
+   "size": 648,
+   "sha256": "dd6b01f9744eff3c2f293d5e58ee5ecea62e6a86ff30d03df7f45f453905b8fb"
+  },
+  {
+   "path": "meta.json",
+   "size": 590,
+   "sha256": "1bcdfb8eceda7f77e3e6914ad58958f7925a214a410e91c6a761815f5b2476af"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "0b3fa08d44a108e7994731c69612f24ec45a2d0673ac59a70ee5cea2fea3de24"
+  }
+ ]
+}

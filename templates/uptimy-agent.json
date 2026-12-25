@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "uptimy-agent",
+ "name": "Uptimy Agent",
+ "description": "Uptimy Agent is a lightweight, open-source uptime monitor with a status page: HTTP,…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 261,
+   "sha256": "eb9870c9feda4c1922ebb0bcd43398b11c12bde07687c5ded8c4a5ef9c246604"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 313,
+   "sha256": "243195dccb894abf94bb291515f83c8066dc614db7d8e68aeb57df0aa634377c"
+  },
+  {
+   "path": "meta.json",
+   "size": 683,
+   "sha256": "0cdfa9f0a112d64424633d5e617b42e875ecd847ecfc1659c6d7f34ae76b0165"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "ec45604f2346bf68cb9be8ca5d5e77d283481ea8297db7b17d55195bf72c1721"
+  }
+ ]
+}

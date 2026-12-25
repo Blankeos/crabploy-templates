@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "feedbacks",
+ "name": "Feedbacks",
+ "description": "Self-hosted website feedback, browser evidence and MCP handoff for coding assistants.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 368,
+   "sha256": "7dc46bcff612db935f03f4cf66612e2da4527b7d995d69ac391ddd7f33f8ed29"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3446,
+   "sha256": "7ba28613aee6ee803902bf1538f4159f981c5ef71a62fa2616c9175fed7d2cea"
+  },
+  {
+   "path": "meta.json",
+   "size": 593,
+   "sha256": "d66c5697df98a9643058fbeb7c89f5d7c5f8ad6dd7689a502e5a2108f474a99f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 236,
+   "sha256": "cf920a3a62ba2a16c1858c2296e7adebec79f2f09d8ce7d61890a215befa4457"
+  }
+ ]
+}

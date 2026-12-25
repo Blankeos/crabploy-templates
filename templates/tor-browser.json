@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "tor-browser",
+ "name": "Tor Browser",
+ "description": "A Dockerized Tor Browser accessible via web VNC and VNC client.",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "3d9d484a777489fb6fa00d34f15425c446c6cff54127fb57c40bfdd5539b1127"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 295,
+   "sha256": "8dfc04716cc3ac2274c6e1e42859f1abc0961fc3e405f11925dba09daa87468b"
+  },
+  {
+   "path": "meta.json",
+   "size": 518,
+   "sha256": "a4d72e668c6b624eff3636734ed19d1433bfcc9a6c60f071fd2b41e72ed3887c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

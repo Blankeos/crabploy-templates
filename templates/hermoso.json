@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "hermoso",
+ "name": "Hermoso",
+ "description": "Open-source AI marketing platform.",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "dcc23de14aba9120d6c80dda53662a4534ff355aa54552024f0ce04cd723f6b8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 402,
+   "sha256": "474cd5041823658ab234775f7329e73ac7febb25b953cadd39aab743cb280db7"
+  },
+  {
+   "path": "meta.json",
+   "size": 589,
+   "sha256": "84f6dc8d7c7dfe4925d902a0fed76a14c5ae56ecd7ea58ab046f0b650651cec9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 181,
+   "sha256": "37b9a5fe8c486928562ce778842d8b684efc27396bd2b3215f6458ecc338f299"
+  }
+ ]
+}

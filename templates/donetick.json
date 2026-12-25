@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "donetick",
+ "name": "Donetick",
+ "description": "A chore and task manager for households with recurring tasks and points.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "cd2c2ed9df22633313fb5e48ee5300d18c00358e5eb67a0d4950172d3e3135e0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 444,
+   "sha256": "7e41cc062f1a2f2755c347abf33c9656b72903b1df0de2426054a2d20c7ba425"
+  },
+  {
+   "path": "meta.json",
+   "size": 433,
+   "sha256": "f61000875ccc99c031ec4f2c0a73810fe56516ea741ce757f5ca61c68ae8f992"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "1398e625c6798ce2cdba2bf391dbebd9916cc2f8f811b290699ed3cf53b0dd18"
+  }
+ ]
+}

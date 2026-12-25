@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "puppetflow-postgres",
+ "name": "Puppetflow with Postgres",
+ "description": "A self-hosted browser automation platform for building, running, and monitoring…",
+ "category": "Automation",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "STREAM_DOMAIN",
+   "description": "Public hostname for stream_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 394,
+   "sha256": "571f61d1775ecfe2209f58f2f050b0a75dffd77d410e0b492e43d112401f84b9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 7712,
+   "sha256": "d6558c9c3be6d31f503f8c904d270998272886515e5cf533ece33028b3d4aec8"
+  },
+  {
+   "path": "meta.json",
+   "size": 596,
+   "sha256": "d2c117401e67161d768e2906bfe2b2a17d6091d350be49bce939c03e15e92ffc"
+  },
+  {
+   "path": "vars.toml",
+   "size": 389,
+   "sha256": "656d1ce32182bf0bab88a64161f92b6cd5e01042bc50111e3828cc49ca3a6ef8"
+  }
+ ]
+}

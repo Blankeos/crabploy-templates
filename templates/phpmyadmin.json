@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "phpmyadmin",
+ "name": "Phpmyadmin",
+ "description": "phpMyAdmin is an open-source web interface for managing MySQL and MariaDB databases.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "5970c2d46d9d607709561abb2e3a436d3af8b5223c2bf3e6464418d8fbf5e4b3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 674,
+   "sha256": "02e4d823d7bf8eef6cda9ca3a9b28d6633f28916531ec8030ed9bd2dd4b1e700"
+  },
+  {
+   "path": "meta.json",
+   "size": 581,
+   "sha256": "cba33c21f183daa2283c381bc75b7d9b76e842d9fee3292bad395ed6018c60cc"
+  },
+  {
+   "path": "vars.toml",
+   "size": 189,
+   "sha256": "576cd68db8134bafa6c2830175991adf87337ebe85cfa99d94736e981a88da1e"
+  }
+ ]
+}

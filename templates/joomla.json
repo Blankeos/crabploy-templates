@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "joomla",
+ "name": "Joomla",
+ "description": "Joomla is a flexible open-source content management system for building websites,…",
+ "category": "CMS",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "41da73f3725e1a4d8734ca5d18759b6c6dc25d6ce3e0ab8642c85040f0ca8a57"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 881,
+   "sha256": "23816796509566554e8535ab99672df440ad0b5016c5a876680ee59ea710157e"
+  },
+  {
+   "path": "files/README.md",
+   "size": 657,
+   "sha256": "d5095c464b4d3a0b8d87b3adff8584dbd1751397afe587e4056236777c1bb661"
+  },
+  {
+   "path": "meta.json",
+   "size": 513,
+   "sha256": "0e6974e9cd35bb12507962fdab7fea8afb157eda9dbe445d1191cc7b8e921ba9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 188,
+   "sha256": "f9e3fbc8f6cce3e7e4b2e8733229ed2e3dbf170caad6ef682a466063ca595df5"
+  }
+ ]
+}

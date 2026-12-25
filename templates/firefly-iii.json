@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "firefly-iii",
+ "name": "Firefly III",
+ "description": "Firefly III is a personal finance manager for tracking budgets and expenses.",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "17c69422597fba714bdf7368044d425b1f488a36513a1d870fd058fde67e4580"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1428,
+   "sha256": "784c82eacb7789dc816007dce924e420c74edfc44a037b765d528690cb3d674b"
+  },
+  {
+   "path": "meta.json",
+   "size": 612,
+   "sha256": "fa4e28e9795f4aa12a241d05cb5dc15fb4961741e130eff2edcae498a5c0ef0e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 202,
+   "sha256": "e502d5f0dff6227d7530238516c3db944a1f55c848206812bb31bf79e2ae1966"
+  }
+ ]
+}

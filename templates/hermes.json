@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "hermes",
+ "name": "Hermes",
+ "description": "Hermes is an open agent runtime from Nous Research, exposing an OpenAI-compatible…",
+ "category": "AI",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 383,
+   "sha256": "1984acb7d5dfcefd6ce3b9950f101eb24213beb8c155107f77f37a8b51e61398"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 554,
+   "sha256": "928eeb368b3bf5cb9f1fdcdf5924e6ffef2f0b203a72965706a76c52f98bcea7"
+  },
+  {
+   "path": "meta.json",
+   "size": 610,
+   "sha256": "4c4db52299138d99be881687c64b1d7970adf440c919b18f80a5e2d5a20c0991"
+  },
+  {
+   "path": "vars.toml",
+   "size": 217,
+   "sha256": "935d943d5a15199c54cae6fb2547383438d694c984d46290eb2d8e545fc2f883"
+  }
+ ]
+}

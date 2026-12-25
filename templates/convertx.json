@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "convertx",
+ "name": "ConvertX",
+ "description": "ConvertX is a service for converting media files, with optional user registration and…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "8484af0681113ca98fc0011b41602cdb65e2980dcb8c0ebffd3608643aca4360"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 418,
+   "sha256": "db28fc84d73a9942029dbac628ff27db0d300a904077214abbd768af027e26d9"
+  },
+  {
+   "path": "meta.json",
+   "size": 543,
+   "sha256": "39ecfe1a200b67743fc4994f320243fb56987ba4076dfbdd25cefa3c9bb97f1d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 152,
+   "sha256": "56442c2fc0e33d48ce8a6499babd31c72a6cac70df19e704ae80e0fb960e8f79"
+  }
+ ]
+}

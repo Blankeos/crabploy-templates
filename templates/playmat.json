@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "playmat",
+ "name": "Playmat",
+ "description": "Self-hosted web client and server for XMage, the open-source Magic: The Gathering…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "3c1c9fa4385e2cecdd2f0520c325ab48010a54dbc9e77501536c42da730cde92"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 419,
+   "sha256": "56ad2810931ac80c02e7f63b4a133caacc6795e544eb94b58827965eac5a67da"
+  },
+  {
+   "path": "meta.json",
+   "size": 612,
+   "sha256": "123db29eaa9fc11633ea1477735958a4106ccf29004899913972986a5cfd5823"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "ec45604f2346bf68cb9be8ca5d5e77d283481ea8297db7b17d55195bf72c1721"
+  }
+ ]
+}

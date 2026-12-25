@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "documenso",
+ "name": "Documenso",
+ "description": "Documenso is the open source alternative to DocuSign for signing documents digitally",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "NEXT_PRIVATE_SIGNING_LOCAL_FILE_PASSPHRASE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 504,
+   "sha256": "c3132bf06cdccd3ab292f860e3028cc964a5ab109d7c173415d6c8954ac72a8c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3897,
+   "sha256": "038072982d02fbae7f527a1035dcf028d6055469d8519af80dd5fb6e9a23da67"
+  },
+  {
+   "path": "meta.json",
+   "size": 459,
+   "sha256": "25139e3e84346d4773ac6841ced95de42a5e3a142ef396c461349d2f154d202b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 403,
+   "sha256": "cb7af382e714758e7d557ec48de05275c5f9bf981bf06300f5da93e3431c691f"
+  }
+ ]
+}

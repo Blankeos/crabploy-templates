@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "strapi",
+ "name": "Strapi",
+ "description": "Strapi is an open-source headless CMS for building APIs and managing content.",
+ "category": "CMS",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 149,
+   "sha256": "2854e08a0f2f02a5cc1ec1ef1036538bf0dfb11b17b541cca26de1f048b09b20"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 963,
+   "sha256": "b809b3de531a643d549e90f4f66475f74d96359ac9ed22d43cb46c3c09a6c831"
+  },
+  {
+   "path": "meta.json",
+   "size": 621,
+   "sha256": "fef051a2ed7e54d42c801e8786963026994d2943668fec3c6a8e88896a5960a0"
+  },
+  {
+   "path": "vars.toml",
+   "size": 223,
+   "sha256": "9dfd29c54ddf2f40277f0640bc358dc5a254429e901f78b8a8f236d9bef2ae94"
+  }
+ ]
+}

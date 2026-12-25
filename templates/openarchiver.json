@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "openarchiver",
+ "name": "Open Archiver",
+ "description": "Open Archiver is an open-source email archiving platform with full-text search,…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 505,
+   "sha256": "9e1c4bef2414fbe4e1797260579647efb84c3f024a31820c2b3ef65ded3f80c6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1711,
+   "sha256": "3e1cc900d7eded1cdb8f679097ef5e481265b7a2b6510d933bcca53d6aeb2b8c"
+  },
+  {
+   "path": "meta.json",
+   "size": 665,
+   "sha256": "398a11c4c1d2fd0ad637425729c60bb71bb7b5e0006200c73de499a0141309a7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 279,
+   "sha256": "7c12bb863cf39a4ef32c822b461b136b867bbeca97f2244fdba0f346cae10dc8"
+  }
+ ]
+}

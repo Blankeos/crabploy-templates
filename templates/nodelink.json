@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "nodelink",
+ "name": "NodeLink",
+ "description": "NodeLink is a lightweight Lavalink-compatible audio server built in Node.js for…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "750267f9e160789d3833d6d36626c093970591828ffe1aaa80610e9e062af42b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 631,
+   "sha256": "8f31bcb1fb03b7ba796e15baf5c2589d1970326713ee4882d705871e0e2da37f"
+  },
+  {
+   "path": "files/README.md",
+   "size": 864,
+   "sha256": "7b7a5bd1c39f0dd46734b0cda45ee0526996ab8abebb6f397dec45b7f3120a46"
+  },
+  {
+   "path": "meta.json",
+   "size": 550,
+   "sha256": "31542c76795d8d6868654770ff2ed4ca2d1f1659e045cfe156ed28c6a83b4c74"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "e519d8eebaf5eed03558a402304cb31adcd8005b644fab7b0067c6fdea01488e"
+  }
+ ]
+}

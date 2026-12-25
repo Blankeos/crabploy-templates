@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "zabbix-mcp-server",
+ "name": "Zabbix MCP Server",
+ "description": "MCP server that gives AI assistants the complete Zabbix API: hosts, triggers,…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "ADMIN_DOMAIN",
+   "description": "Public hostname for admin_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "ZABBIX_API_TOKEN",
+   "description": "Your own ZABBIX_API_TOKEN, if you use that service",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 405,
+   "sha256": "239bf30959e5106b811477fd96f9fb2e540ff6d0d0cbfafe1de8657325a33d78"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 543,
+   "sha256": "5732d24e184042f6af2461233666d251653187892927f0d95497247d6b2a4ae0"
+  },
+  {
+   "path": "meta.json",
+   "size": 747,
+   "sha256": "eca72096822c865fc952d8d8b06dc546b4a520cbfd1ba6885c7d7089bd7b470d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 394,
+   "sha256": "d988fea9086be741ba9b1b62c27aa5d383046fcd29d4e14f13d47243fc2f43f8"
+  }
+ ]
+}

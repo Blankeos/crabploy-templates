@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "budibase",
+ "name": "Budibase",
+ "description": "Budibase is an open-source low-code platform that saves engineers 100s of hours…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "3a8991ca28c4db2e31eb38b38c20d545439d796e3803b7e7ca75df58a1b54661"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2850,
+   "sha256": "8ba3595c1a7288e589c55be24849f3189152876dc1d5d15c17cc727a657d33a1"
+  },
+  {
+   "path": "meta.json",
+   "size": 549,
+   "sha256": "3cb7a73b781f9aa70fca1c8494aaf3f8cea3b8c3000981f40d8758489888b2a2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 377,
+   "sha256": "21cb219706a38fed6d23a19ee3ddad0af9ad2f76268bbd1a03b0692e4debaf4c"
+  }
+ ]
+}

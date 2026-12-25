@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "calibre-web",
+ "name": "Calibre-Web",
+ "description": "Calibre-Web is a web interface for browsing, reading, and downloading ebooks from a…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "2899f96b6eae93fc517703c2340eb35c89c3e6a9ba400652e87372095431baa9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 410,
+   "sha256": "270b468d925587b457756add4be485e98df1bb21b86d9cd7bc888c293c69b05e"
+  },
+  {
+   "path": "files/startup-scripts/metadata-db-generator.sh",
+   "size": 612,
+   "sha256": "8d6030683a15baff3da4daa0717b4793fa68c81e4978f6f42ac8ea7e8940cf27"
+  },
+  {
+   "path": "meta.json",
+   "size": 670,
+   "sha256": "f1b40524c13d3e9493cc7f721015f06c6e8808534db6f8630557aaa0dfcdea9b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "akaunting",
+ "name": "Akaunting",
+ "description": "Akaunting is a self-hosted, open-source accounting app for small businesses.",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "f06826ce51a850dd59d684ea1af1e797ac911358c7a674a3dd078b52faa78acc"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 942,
+   "sha256": "988564b2100d514b73f6d6925b9f6ddd73d6db37f2c6a6eb5ce43984f96b4684"
+  },
+  {
+   "path": "meta.json",
+   "size": 503,
+   "sha256": "bce70dddcfeaa65921c49df41fa84af6048ce5818b9e2019f419c6b6439dad7e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 216,
+   "sha256": "fee7b91e848bd70902da1693f3d96bf7a7daa7c6d5820f14423f3f364c86cad3"
+  }
+ ]
+}

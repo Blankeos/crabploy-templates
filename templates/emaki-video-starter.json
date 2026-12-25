@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "emaki-video-starter",
+ "name": "Seedance 2.5 Video Generator",
+ "description": "One-page text-to-video and image-to-video web app on the Seedance 2.5 API from emaki.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 162,
+   "sha256": "f60dc5771854f148309dfd18283919a49ed613ca4d2af42cddae6ee4de89d05f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 318,
+   "sha256": "aec2f5a4c6c502a410d79b5988a13a895c08e46b597dc1d2a975fb9238b9a4ca"
+  },
+  {
+   "path": "meta.json",
+   "size": 656,
+   "sha256": "526456c516658ee26312d4cf968608f86588e8f28aa49575961680793a192f6a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "09732ab138075e481deb3846ce1b02f5535c8ec257d32199e8de65898a7d6330"
+  }
+ ]
+}

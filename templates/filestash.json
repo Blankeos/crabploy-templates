@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "filestash",
+ "name": "Filestash",
+ "description": "Filestash is the enterprise-grade file manager connecting your storage with your…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "7fb352137a8534d446393dd87c507d44e13919ba90ef68f6d8fc4ebe4e639535"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 944,
+   "sha256": "445958554fe1a30457290f1f249d212f549f12f7286df41406534755fdca16ed"
+  },
+  {
+   "path": "meta.json",
+   "size": 545,
+   "sha256": "4f56f37f297e8dd933e8623ea2e9b4a492ae722ef9cf4f15b341295b12ac5822"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

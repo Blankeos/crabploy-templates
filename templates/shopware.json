@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "shopware",
+ "name": "Shopware",
+ "description": "One-click Shopware 6 blueprint with bundled MySQL, Redis, bootstrap, init, worker, and…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "a1d80a309d5e4319dbdf68bc6271edf83735a6e94744bd30b51b153927f25a84"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 15805,
+   "sha256": "4918928709271b7afa236999b0ca7b7a444b6d74713728071dcd526a38a1542a"
+  },
+  {
+   "path": "meta.json",
+   "size": 527,
+   "sha256": "0ced9a803c1ec8a5783b073a6868a3842d5517ccc70c9342f0a761c05c64c534"
+  },
+  {
+   "path": "vars.toml",
+   "size": 304,
+   "sha256": "0af65b5ec2a4793a4ce6c5013f141ef63c392e7c50e37d7585474b57a4dea2fc"
+  }
+ ]
+}

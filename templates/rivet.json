@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "rivet",
+ "name": "Rivet",
+ "description": "Rivet is an open-source orchestrator for stateful, long-lived Actors - the self-hosted…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 148,
+   "sha256": "35d9291a7ebc37893ab3690775aa2d8b5d2ab85648b274b57c232a36fe14b531"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 309,
+   "sha256": "cc7c49249ddc66f096d5df5e1a5a2c53b2e7fdefaf9e7194d959c81e7406a8b7"
+  },
+  {
+   "path": "meta.json",
+   "size": 589,
+   "sha256": "3eadf63740f573c08adf015f972b5c3f742dc473f71708cad1977918cc00eb54"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "e796404e55765131007c6596be095fc5e69c074a67b233b0fb67716718ca08f4"
+  }
+ ]
+}

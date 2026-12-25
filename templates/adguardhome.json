@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "adguardhome",
+ "name": "AdGuard Home",
+ "description": "AdGuard Home is a network-wide ad and tracker blocker.",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "0184f2a68858e0ac5ceedc9d5e59df8cb8297dc745b03fe68d34ec8a930808df"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 299,
+   "sha256": "f0e9ce5117690ddaae9592f74af5a41a90cfad7fcd066854cf3645ce9253654b"
+  },
+  {
+   "path": "meta.json",
+   "size": 612,
+   "sha256": "ae0162bde3068fb03b6a54e8f630be023fa74b4e98d3b6897d0724eb61579e1d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

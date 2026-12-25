@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "linkwarden",
+ "name": "Linkwarden",
+ "description": "Linkwarden is an open-source bookmark manager for saving, organizing, and archiving links.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 153,
+   "sha256": "625e365079220e22734859bb0eeade7a3df3bb42eefddce1b403aa25caedcb03"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 811,
+   "sha256": "799ad3fe2076ee19a3eecd63e309977c8b9c5fefbfb6a425f340d12c5e041849"
+  },
+  {
+   "path": "meta.json",
+   "size": 600,
+   "sha256": "c8942c7c8a3bbef3346d6007fb697ddc18babd381046359dc8f876fbc3f2c85e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 186,
+   "sha256": "9b2a8ad0daa14f201762931c4cf9592d9e31f7faeddb17b8b63a6573f37c3c0e"
+  }
+ ]
+}

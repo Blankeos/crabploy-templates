@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "orbit",
+ "name": "Orbit by Noveum",
+ "description": "Open-source task management with issues, projects, sprints, docs, files, realtime…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "STORAGE_DOMAIN",
+   "description": "Public hostname for storage_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 465,
+   "sha256": "f793fd85215c873a361a728dc69a62a87ecda1b5bb2397c90e98bd1c158c20ef"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 5940,
+   "sha256": "d584b024d3d1d5f1c4782570f9da10c0b98e41c454a88b5b359d6094534bcf07"
+  },
+  {
+   "path": "meta.json",
+   "size": 605,
+   "sha256": "405097cdb6cd0708ab0b63c781d8659bd63286854a41318ea07fe16a9af677be"
+  },
+  {
+   "path": "vars.toml",
+   "size": 373,
+   "sha256": "c98af258517094288f6c4c38be15f31f4d8ce7929a66942da1327db2948eddb5"
+  }
+ ]
+}

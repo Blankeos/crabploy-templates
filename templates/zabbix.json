@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "zabbix",
+ "name": "Zabbix",
+ "description": "Zabbix is an open-source enterprise-grade monitoring platform for networks, servers,…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 496,
+   "sha256": "7564ca0227efc67dbef492c86dc38d7f15f3b6ab7a00e48daf50b326a9a20076"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1681,
+   "sha256": "be365dd373737a2188be9656862ef2b1e0bcc31ed82948c0ab3e940342395339"
+  },
+  {
+   "path": "meta.json",
+   "size": 672,
+   "sha256": "0d5d814fa40d7be211d44ae700086a7a9bbe10c65b5befd5aad7f9cfbb4af0be"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "4adacbcb0e7854c8b5af264fbfb7ece956da4ac0a927997a2a908ce46d97b5ff"
+  }
+ ]
+}

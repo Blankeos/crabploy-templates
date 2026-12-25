@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "arche",
+ "name": "Arche",
+ "description": "Arche is a self-hosted AI workspace platform that spawns per-user OpenCode coding…",
+ "category": "AI",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1155,
+   "sha256": "0d05388082713a7382f728c9ee8948fed445b7ff47b3261820eb1d42639fc645"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1864,
+   "sha256": "0edf07ab4fb82468bf945eb363484cddbba85322a8d41268f08fac8c597c0c56"
+  },
+  {
+   "path": "meta.json",
+   "size": 852,
+   "sha256": "65c621b6a71ce4a5b7e0749a7a0c652437abb80c0fb0560c17f5e70fb3115dc3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 364,
+   "sha256": "4c73f7c8801a04e95e85bd1837606e22c205c0b416698688f067cd8fbb81bf13"
+  }
+ ]
+}

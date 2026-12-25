@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "dufs",
+ "name": "Dufs",
+ "description": "Dufs is a single-binary file server written in Rust - serve and browse files over HTTP…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "2516870fb276a21372537953285597d4799cbdfad37ad746eb34a24b70377a43"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 293,
+   "sha256": "a132974b35e7a7e86fccea4025b9519efbb3c7899fa0534d1cc44289900e0af5"
+  },
+  {
+   "path": "meta.json",
+   "size": 492,
+   "sha256": "93f1b2e84cab7a01630cb2d638d9ed0f224f36057280dbad4d30c858b7bd6ed1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "ec45604f2346bf68cb9be8ca5d5e77d283481ea8297db7b17d55195bf72c1721"
+  }
+ ]
+}

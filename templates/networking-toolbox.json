@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "networking-toolbox",
+ "name": "Networking Toolbox",
+ "description": "A collection of handy networking utilities by Lissy93, packaged as a self-hostable web…",
+ "category": "Networking",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 161,
+   "sha256": "0873a742833defb82dd8a4ce3f88cb4a67a31a6a9274ca508961640e9179013f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 289,
+   "sha256": "f5de5372b2e5b55996f3f79fa5c722f3bc3504039ad244603eb117bd5f2b5254"
+  },
+  {
+   "path": "meta.json",
+   "size": 567,
+   "sha256": "8a6fedafbc538e0756639f6225acfadcbbc3397d51afbc455ad2e90bd7b968bb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

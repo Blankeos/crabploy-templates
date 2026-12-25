@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "doublezero",
+ "name": "Double Zero",
+ "description": "00 is a self hostable SES dashboard for sending and monitoring emails with AWS",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "AWS_SECRET_ACCESS_KEY",
+   "description": "Your own AWS_SECRET_ACCESS_KEY, if you use that service",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 396,
+   "sha256": "a7af5fc936e3533a2a25cae2e0206634a730f47f393402927592f69e0f542436"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 506,
+   "sha256": "16c21483c03c30237a34cda7aed2d6de57383c931ed2deacdb85cd1dd375b359"
+  },
+  {
+   "path": "meta.json",
+   "size": 433,
+   "sha256": "ce6dfdbd21be4640a514d2e26da97038f0b0cf61396ff4fe881c1154649c253c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 280,
+   "sha256": "9fd20f5aa466cc1bba8440dcd308a219e56b0d1efc974395676c394458f5b581"
+  }
+ ]
+}

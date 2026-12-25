@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "couchdb",
+ "name": "CouchDB",
+ "description": "CouchDB is a document-oriented NoSQL database that excels at replication and…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 150,
+   "sha256": "6f5bac2bd1e17d06f4a2d4ef74cb60e9a583f0a0647a47e0ee11f8024b1ddeca"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 292,
+   "sha256": "1f4e1d7c33dbc239cc6ccd126dd23f48fa2d6b196b530343517696881ad5e997"
+  },
+  {
+   "path": "meta.json",
+   "size": 480,
+   "sha256": "7fb272a9d5e9bd8b15d1e8fe8dc48f42e2f8c5093af23443667c75e87d1fba59"
+  },
+  {
+   "path": "vars.toml",
+   "size": 179,
+   "sha256": "504297f34a6eae31225466ee61804220f7b72845b34ccdb20f6d27e620a083f4"
+  }
+ ]
+}

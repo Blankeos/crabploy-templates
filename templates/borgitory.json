@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "borgitory",
+ "name": "Borgitory",
+ "description": "A web interface for managing BorgBackup archives.",
+ "category": "Storage",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 419,
+   "sha256": "50be8e8e87d8213abc8889fdb92c2bad7093e74eef92caf0bb0b35531edf7000"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 309,
+   "sha256": "8a4fc110ff9e833fad052f92075baf461b6b376baf80b593a0d54c8d6cf70bed"
+  },
+  {
+   "path": "meta.json",
+   "size": 559,
+   "sha256": "3492ffa17b1f97dc1b8d16fa64b2a73dcbab588d4e27835b82df203fd9536391"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

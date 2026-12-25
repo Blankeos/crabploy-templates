@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "statusnook",
+ "name": "Statusnook",
+ "description": "Statusnook is an open-source status page and monitoring tool - deploy a status page…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "56d5d24affd9cf57a8318b05deaea79f5fac8a70ff804ea6d04cb8140cfaa3a6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 344,
+   "sha256": "f31b447d3c4ce310e7dc6a75ad81ae8ffb755766a6a05bcf0506956aebdc2b09"
+  },
+  {
+   "path": "meta.json",
+   "size": 584,
+   "sha256": "52e6fde496d8cc4fba7910a2be100bc435ae7ee7a69c302514e27146827a477c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

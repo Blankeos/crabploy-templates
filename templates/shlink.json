@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "shlink",
+ "name": "Shlink",
+ "description": "URL shortener that can be used to serve shortened URLs under your own domain.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 149,
+   "sha256": "e44d1897e1306cd670111a01886e662dea6e4bc2cb05663b1a116af78ad49e5c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 604,
+   "sha256": "ed267ed8f36f259101263a451651ea7a7bd005df6c4a61aa186dcb6cbd6d111e"
+  },
+  {
+   "path": "meta.json",
+   "size": 457,
+   "sha256": "85196949f83f57b404830cb43e52df73b74f422f83b2ea0ca72f190687c47289"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "a690fe5a36fe24988c4949ad38ddeda7485df7c94b60f87b908e8aac46981319"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "matomo",
+ "name": "Matomo",
+ "description": "Matomo is an open-source web analytics platform that gives you full ownership of your…",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "4d4d6a61b385b97d3f2cb035d92e27782ab1dd0d084a654bc682477e2d27b844"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 750,
+   "sha256": "0a5da177c08ff09d8d0d91e5fb0f874978f40518ad5cb70efc32e64250f3e5ff"
+  },
+  {
+   "path": "meta.json",
+   "size": 605,
+   "sha256": "17b347335e19f5ab409b4a42f93adb387151559a19703d591ff62fafb6ef999b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 206,
+   "sha256": "9e6517bbffff6be8e930f06c5ccaf5057523d22e4557eb8d3bceb51cb4f62854"
+  }
+ ]
+}

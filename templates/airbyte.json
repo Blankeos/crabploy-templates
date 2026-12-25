@@ -1,0 +1,78 @@
+{
+ "version": 1,
+ "slug": "airbyte",
+ "name": "Airbyte",
+ "description": "Open-source data movement for ELT pipelines and AI agents.",
+ "category": "Analytics",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 2155,
+   "sha256": "f9cf0e2323add7c54c5e910140d85279ba081ca4f819c3eb6622b2e3c2410344"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 15882,
+   "sha256": "79c0ed025dbf56f2fcc6c3c0880c1e70ab77e342926032ec05d0873ff9bffd32"
+  },
+  {
+   "path": "files/config/airbyte.env",
+   "size": 4035,
+   "sha256": "a3b67b40526a3550042a832bde97fc5b25b81ce29d11b7b33015013b754fc34c"
+  },
+  {
+   "path": "files/config/docker-dns.Corefile",
+   "size": 72,
+   "sha256": "247c9fbb7ca0e66eeff056b51d53a36eaa369f0268101cbf1ee0c39069f47150"
+  },
+  {
+   "path": "files/config/k3s-resources.yaml",
+   "size": 5697,
+   "sha256": "a29c6fae342fc8a88ab29a32ffabe44f19db4a8d9c4033113f44fc02bbb0ef39"
+  },
+  {
+   "path": "files/config/temporal-dynamicconfig.yaml",
+   "size": 1058,
+   "sha256": "ee937cad1fc16203d385ab4f25b32be57a6c6c4236d445e2e88ae48951cd78fd"
+  },
+  {
+   "path": "files/scripts/bootstrap-k3s.sh",
+   "size": 2149,
+   "sha256": "b53379022e0204a715f7359f8ce9e632d061140d77db54834fa6d9ccff6d5d2a"
+  },
+  {
+   "path": "files/scripts/export-dataplane-credentials.sh",
+   "size": 1486,
+   "sha256": "262015154a82ca15aa8dd3589b5fd3438034fb429575cc296733bdfd7f0b55b0"
+  },
+  {
+   "path": "files/scripts/init-minio.sh",
+   "size": 376,
+   "sha256": "98b488482f636a3ec8a43f2ddbd35286a66812be3c24062ab7f7f609911b732b"
+  },
+  {
+   "path": "files/scripts/start-workload-launcher.sh",
+   "size": 498,
+   "sha256": "c97506c0f1a815bf8e5ea522251d18bb8687514e2a1f7739c0fc6e67dc9e862d"
+  },
+  {
+   "path": "meta.json",
+   "size": 450,
+   "sha256": "6ac3fae77285764a076f5b3ec64e636e7ccd11b694199714d15015243f75d950"
+  },
+  {
+   "path": "vars.toml",
+   "size": 404,
+   "sha256": "9ff3ae817516266cf0b9bc2fdb89971c2633aceeaa3837bc7a28d906b03214d7"
+  }
+ ]
+}

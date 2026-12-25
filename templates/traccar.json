@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "traccar",
+ "name": "Traccar",
+ "description": "Traccar is an open-source GPS tracking platform that supports 2,000+ tracker models…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "e9533f801093e8b18f7d372fe58d98a3373ea4fd07043dfde99997f601b1c517"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 255,
+   "sha256": "6df2a081b36a709588716305c79deec1170144f5982710b211bfaad5e5f79234"
+  },
+  {
+   "path": "meta.json",
+   "size": 569,
+   "sha256": "7004aa26a73acf40270852d8a4367ab6a22f454c5125061ca8fad8d2fbdb5d20"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

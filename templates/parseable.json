@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "parseable",
+ "name": "Parseable",
+ "description": "Fast observability and log analytics platform on object storage",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "05b07d690309801894358dd6246b9f98046e766659401074f18ab38d10fa6496"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 481,
+   "sha256": "0981663a3e01ce5e2ef17d6257d7e6e0573cd92cd085bf1a0cc9a4409e9a8c74"
+  },
+  {
+   "path": "meta.json",
+   "size": 494,
+   "sha256": "9dc060d697bc4dc258450e776a716ea4b7abb563ab8624336b539769175e5e1d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "9bab1b678f937fb100167c1a1da88872b59f905645176cf8b3f48a7436f20225"
+  }
+ ]
+}

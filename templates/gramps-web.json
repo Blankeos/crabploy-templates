@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "gramps-web",
+ "name": "Gramps Web",
+ "description": "Gramps Web is a self-hosted web interface for the Gramps genealogy system - build,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "358845cba0080a512a04479b9f15d3381b6216cae7ec2c27a5c726296fab355c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1854,
+   "sha256": "5b85b800563272bf82c021fbb276d4f7b1669378c62c035a7a22146d273d3bac"
+  },
+  {
+   "path": "meta.json",
+   "size": 611,
+   "sha256": "e1ea45aefa13d37d39ce313cf0ab693536bfd4b806b2e11c73aed50107e96ed3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "a3d77e40404e264ab5ded864aa8605e3f46afc8f9afc7834b65d956ec89ac161"
+  }
+ ]
+}

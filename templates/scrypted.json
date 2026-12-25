@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "scrypted",
+ "name": "Scrypted",
+ "description": "Scrypted is a home automation platform that integrates with various smart home devices…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "6a875d2a12618a73f99aedf8c34bca13beafc25576bef7d43ed4e12c851bab37"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 399,
+   "sha256": "2ce2660ab8eb12baa257c380b2d7520045682b34cffac4ef7db6d673f6501825"
+  },
+  {
+   "path": "files/files/scrypted-volume",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "meta.json",
+   "size": 557,
+   "sha256": "75dc229e0d40fb98c98c3e9756c765c630a4741b6369484631d86ede7dc774aa"
+  },
+  {
+   "path": "vars.toml",
+   "size": 183,
+   "sha256": "922f6708a9f62c1d3114ce053652edbcb747beb171aeca1177595be48194c340"
+  }
+ ]
+}

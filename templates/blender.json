@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "blender",
+ "name": "Blender",
+ "description": "Blender is a free and open-source 3D creation suite.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 305,
+   "sha256": "26bfec40823cdb31d0f09259de690f8849369546d4f4495cb01c2d0878a7e36c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 334,
+   "sha256": "21c113c9ec16dd747bb78c87d217a1dd170e5e279934d0d2f64a6ca2a09f2bc6"
+  },
+  {
+   "path": "meta.json",
+   "size": 617,
+   "sha256": "1de249c3f97957abd5e23834b1d7c9831aa405d144dd69d40df9e4f4263a3cd2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

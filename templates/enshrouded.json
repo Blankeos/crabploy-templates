@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "enshrouded",
+ "name": "Enshrouded",
+ "description": "Enshrouded steam dedicated server.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 316,
+   "sha256": "7299b1f0e8c9ec59601a4ac66ff734a1e075d8f3116f91b5b7037ae194a04d56"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 407,
+   "sha256": "4b578c42e1051efe0964dc3e122b6963ec5545bbec158ee11c1cac0d059da291"
+  },
+  {
+   "path": "meta.json",
+   "size": 361,
+   "sha256": "c1463cc9be353e06ad0ba4d4ab7cebc048e89731d10f6ba56c2e87ac7fae1730"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "4990438a9e35de37e0b4755db16fcf0dcf28542fcdf516d4b993bb3f655a1ddb"
+  }
+ ]
+}

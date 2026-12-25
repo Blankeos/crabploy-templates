@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "honcho",
+ "name": "Honcho",
+ "description": "Honcho is an open-source memory infrastructure for building stateful AI agents that…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "d6cf6cf8576e2ac61764f5cc19c851b8782dfcd688d02686cea581b8fed3bd56"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1405,
+   "sha256": "dcd13d4d623529c22b7a6c64f56381d70ecf0b9a6222eacd60fd2c1fe802fa66"
+  },
+  {
+   "path": "meta.json",
+   "size": 685,
+   "sha256": "eee8d34d8653d816ba278d0bd0fd421c51f2f240c952669bcf222299c7fd9fc1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "4cf688568c014130ca0c45ce08f6240d7003c13e2d4e6d50f9c82bf0abcbfb40"
+  }
+ ]
+}

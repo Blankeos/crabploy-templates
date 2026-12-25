@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "thingsboard",
+ "name": "ThingsBoard",
+ "description": "ThingsBoard is an open-source IoT platform for device management, data collection,…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 362,
+   "sha256": "6ce7d6218b72886128cdac39711e9010a2ce7b8114dbeb386005334d023dbdd1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1749,
+   "sha256": "f8caa8d0a856bb4a14cf76ea4cad2d493afb215c0bc57c9d069372d89e1c2b37"
+  },
+  {
+   "path": "files/README.md",
+   "size": 933,
+   "sha256": "ec775bd6147d158bbf01f417159c40125665c2d13e636036ddd0a649f13ffc16"
+  },
+  {
+   "path": "meta.json",
+   "size": 564,
+   "sha256": "def58653e7ee87b48f7e1ac9c0d8844ac15927e707412b9b933677e6cc66b6d1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "4adacbcb0e7854c8b5af264fbfb7ece956da4ac0a927997a2a908ce46d97b5ff"
+  }
+ ]
+}

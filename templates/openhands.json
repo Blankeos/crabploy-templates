@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "openhands",
+ "name": "OpenHands",
+ "description": "OpenHands is an open-source platform for running and managing AI agents.",
+ "category": "AI",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 484,
+   "sha256": "8e44567198920d2bf4bef8b34ece38bde3a5da51dd4bc472f72021d600bcf9d1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 454,
+   "sha256": "9a3727e8bd37c0f5b4a5fefd3d4ea7f72e1d119db88d9c36e0edfaf479bdb27c"
+  },
+  {
+   "path": "files/.openhands/config.toml",
+   "size": 4341,
+   "sha256": "ad5ee53807fddd69ff2e9c3927f69cd261b60348c7b96efe5907e8b81b233af3"
+  },
+  {
+   "path": "meta.json",
+   "size": 507,
+   "sha256": "17e4c41391aa8735ffcb33a3405c635d0e689c3b2cd697f113045de33068e7ff"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "914b1b0276ba6b9622556466c5370a973e9f75645d2bb010e48ebf2760d349f9"
+  }
+ ]
+}

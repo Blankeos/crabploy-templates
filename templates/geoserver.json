@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "geoserver",
+ "name": "GeoServer & PostGIS",
+ "description": "An open-source server for sharing geospatial data, paired with a PostGIS database.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 474,
+   "sha256": "45a975ab6bba0e9759410e3e1de47abfc2b69825db68122ca51eda7496f99f38"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 709,
+   "sha256": "652a70126a416c65f5b2e3db3a7b66b72cf901119b9a0bc2f90d410971f9cd31"
+  },
+  {
+   "path": "meta.json",
+   "size": 744,
+   "sha256": "fce9b9ed0ab0c07ddc4a65f37f4c7494a73725e6cc6dfa43228ecf3be3c49965"
+  },
+  {
+   "path": "vars.toml",
+   "size": 204,
+   "sha256": "42fc8177248a45ed988a30772adc8d2a32e38515c8cefa38f7709cee89425cf8"
+  }
+ ]
+}

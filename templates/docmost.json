@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "docmost",
+ "name": "Docmost",
+ "description": "Docmost is a collaborative wiki and documentation tool.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "5e798820e9bd3e104d7433edc08d515f06a34bb59e14d81acba094777e2c0140"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 881,
+   "sha256": "7e0ecf2a29707e13f0977c9eaf8954030451e3fec291122ab6d9378867e99fae"
+  },
+  {
+   "path": "meta.json",
+   "size": 557,
+   "sha256": "783c90f8269e4738894a3da514dadcb51a9002c7d0a5ba6c6afd8cd816a358df"
+  },
+  {
+   "path": "vars.toml",
+   "size": 184,
+   "sha256": "399825c8186e21b9d0315622c7e5503d17aeb0cc0d704e7e38647f32f08ce92e"
+  }
+ ]
+}

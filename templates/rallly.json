@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "rallly",
+ "name": "Rallly",
+ "description": "Rallly is an open-source scheduling and collaboration tool for organizing events and…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 354,
+   "sha256": "0f76b734e35a4cb488913b5ccb991d3faa148c444f9af8d9fc9cb63efcdc31da"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1526,
+   "sha256": "a098f95c73d2918a4e0c713951c40bd14a90107bb64f4801c68c0c11ff2f832a"
+  },
+  {
+   "path": "meta.json",
+   "size": 505,
+   "sha256": "9d254ee0d62627ca5d986e2bd8305d785c1aaf0c343ff22ef4194d7cbae28aa7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 262,
+   "sha256": "1b6da4c51c66d9e2f3bc9fd1ac9a9c5f37bff4bf8c83134cdc4cf9e75f820a70"
+  }
+ ]
+}

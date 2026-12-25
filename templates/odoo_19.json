@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "odoo_19",
+ "name": "Odoo",
+ "description": "Odoo is a suite of business management apps, including ERP, CRM, and accounting.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 344,
+   "sha256": "c235e6f02c3decdf149c418d2de00424d76065e5a88af3de6fe9b553dc789d47"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 623,
+   "sha256": "c91dfddb6dcf734470bd5bd842dc791dfe69cc76714c42474357a8632af053d5"
+  },
+  {
+   "path": "files/config/odoo.conf",
+   "size": 85,
+   "sha256": "76628e74e44a3c2add899b939c7cf270b1a12e32aaa920bbc3edcd83fe0fc7c2"
+  },
+  {
+   "path": "meta.json",
+   "size": 534,
+   "sha256": "19433ecb035fbd8e9e1cd2c27c9976b9e98978295c664ab20b9d94697712ef76"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "4b35a76e1850e5a6c39a258b0b92557eaa7871b8a4fd0bdd7fee569ecf37247a"
+  }
+ ]
+}

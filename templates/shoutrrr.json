@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "shoutrrr",
+ "name": "Shoutrrr",
+ "description": "Shoutrrr is an open source social media scheduler for drafting, scheduling, and…",
+ "category": "Analytics",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 233,
+   "sha256": "d2c769f01473171290ef6d5c4fe0ce7ce042de8c363994b4d7b7fa0c5de309d7"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1224,
+   "sha256": "7a5a4243f0bcada871cd41f3abe815d09cf55299dd36e019fe1b82148e4f3085"
+  },
+  {
+   "path": "meta.json",
+   "size": 551,
+   "sha256": "cd8400c38934d647185be983621bb007bd13b4af290ddfcc694a7721e1ef4f31"
+  },
+  {
+   "path": "vars.toml",
+   "size": 151,
+   "sha256": "c911d7b3f8f9d016fc907ede42fc73736d6ac52a7446ef8fefd1cafff9544a14"
+  }
+ ]
+}

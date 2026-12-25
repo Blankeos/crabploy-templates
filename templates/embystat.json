@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "embystat",
+ "name": "EmbyStat",
+ "description": "EmbyStat is a personal web server that calculates all kinds of statistics from your…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "b698c78f8f7d50461cb75d0e53463ea112390438b53205d59f60afa96383b203"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 261,
+   "sha256": "5f7534cdd5626d9e883ae2f1968bb04ec2a8b30f4e12a8768aeed0ec759ddea4"
+  },
+  {
+   "path": "meta.json",
+   "size": 588,
+   "sha256": "32d762ef0232fe06d77a7293663d96f964c451290eacc533cbe69f7661b7ff57"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

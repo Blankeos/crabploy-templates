@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "invoiceplane",
+ "name": "InvoicePlane",
+ "description": "Self-hosted invoicing app for quotes, invoices, clients and payments.",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 261,
+   "sha256": "ab9668773379296a41e11b757b039e1a1ec947ac71590ffac68a1ccc22f7dc56"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 827,
+   "sha256": "1545ba42495b2d9469622f22cfc442ea7ca7882417ac5e5a8bfe38868775eedc"
+  },
+  {
+   "path": "meta.json",
+   "size": 492,
+   "sha256": "65d707da6ec8e9425757374d22efa2b1603589ed0d271469ffc0530805617dd8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "7293a024f46ede335ee28ab44a27babc70a31803c8ec1b7c9013d72f2ca05e1f"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "ihatemoney",
+ "name": "I Hate Money",
+ "description": "I Hate Money is a web application for managing shared expenses among groups of people.",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "c612ae840b54febacff5cd1fb65313eed2d79f5f5362623f80d5f1b9f653a11f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 939,
+   "sha256": "dedf371b6e3e3d422305524a518543abda4fd09841321617919493abe26a1eb7"
+  },
+  {
+   "path": "meta.json",
+   "size": 672,
+   "sha256": "b1cb43a624b14e341d309b9643939b15c489866dd9787ec568c4bea29ad8a9a3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 217,
+   "sha256": "c856a33aa38dc3e7df2fd042aa2d2429a83ba156b1adfcf99d2448cb60a3c815"
+  }
+ ]
+}

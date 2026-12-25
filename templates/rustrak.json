@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "rustrak",
+ "name": "Rustrak",
+ "description": "Self-hosted error tracking compatible with Sentry SDKs.",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "847be4ae82b0f9d2c7053df5448bb16c317c7e3522df1c90fac1e2dcbd3969ae"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 407,
+   "sha256": "7b8ea67ca748e4469113afca7decee8aeb19af1368a5475a15d1cd059341386d"
+  },
+  {
+   "path": "meta.json",
+   "size": 633,
+   "sha256": "3be62c58c3d1d432ec73ce9655628d574e8ebb8145d43637026e1437676b07b8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 195,
+   "sha256": "fad5367a7b35fc3c05898728814efc6c5f78287b06949619e3aa6cb0f0e5f8b3"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "wanderer",
+ "name": "Wanderer",
+ "description": "Wanderer is a self-hosted mapping and geolocation platform powered by Meilisearch,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "e279060dedc34c8fb4c3b1b167e044c1ddce3a0cf7990e9a934d6d0ef55514f2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1325,
+   "sha256": "275c6a56352067920a5ad8472de1537ada4182ada1dc53131d083d5a58a06262"
+  },
+  {
+   "path": "meta.json",
+   "size": 533,
+   "sha256": "4d58d475d795af79c13ef055c571414d717b9601c4fde4f001687ae6751e1a21"
+  },
+  {
+   "path": "vars.toml",
+   "size": 225,
+   "sha256": "0f401b2c5e4242efc83ae577b7facf2ae8ace661664844a9f800733fb70c04f8"
+  }
+ ]
+}

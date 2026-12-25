@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "opensourcepos",
+ "name": "OpenSourcePOS",
+ "description": "OpenSourcePOS is a web-based point of sale system for managing sales, inventory,…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 263,
+   "sha256": "244187f50cc827b1cb74687b46e155a0d2ad41ca08e68d5f47c8b32639451ff1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 933,
+   "sha256": "c3b1dabc91b7904546415311580fc2eea79de1df3b248449245372520c53b0f3"
+  },
+  {
+   "path": "files/README.md",
+   "size": 946,
+   "sha256": "b8f8616c056cb5c09d00f9d5d9a1a0c3a360746457dc98f1c617d0ba373deda9"
+  },
+  {
+   "path": "meta.json",
+   "size": 591,
+   "sha256": "2a7d7151a019eb7dab5eb6ecfaf01ccdaf6e5ad3937e86e86625fd5ce391a108"
+  },
+  {
+   "path": "vars.toml",
+   "size": 196,
+   "sha256": "fe919de84a696e690598317d78578cd9586ead57fc230700fc0f6c6c678b28d2"
+  }
+ ]
+}

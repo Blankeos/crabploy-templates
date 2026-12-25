@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "netbird",
+ "name": "NetBird",
+ "description": "NetBird is an open-source, WireGuard-based overlay network that connects devices,…",
+ "category": "Networking",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 372,
+   "sha256": "8f74e06789e088c488f58e4658d1c09d71f035f6971fcb0a55b4bdbe6f0afd60"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2309,
+   "sha256": "e30bf67a527379cd34ff3c853ebab74b7b4b2bc38781ef489a3418964591a74f"
+  },
+  {
+   "path": "meta.json",
+   "size": 664,
+   "sha256": "48ad031618e1937751d5a8c92626c451441b4ec745d7f10e1c526fadbab57b2a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 205,
+   "sha256": "27fc4f6f599a59a8c7016b6fb918ac62b2621e89e3b7f58f585a94267ea5e6b0"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "chatwoot",
+ "name": "Chatwoot",
+ "description": "Chatwoot is an open-source customer support and engagement platform with a shared…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "d25125bd569ec186c3a98c2275cbd8698c1839a17e6861e118dc9931ce3acd81"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2374,
+   "sha256": "c180c6886610aebd8a3cc1f03174107245d4eb80389a7d93eaba44f92d133b34"
+  },
+  {
+   "path": "meta.json",
+   "size": 618,
+   "sha256": "e79b94272d171ed545ad850f7f36d07ba614321cdd343aaa87f7e78f2c5df525"
+  },
+  {
+   "path": "vars.toml",
+   "size": 216,
+   "sha256": "eaf38510092590c3f1a7681550397311484af8c8a783d250730b12bd570acaed"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "waxum",
+ "name": "Waxum",
+ "description": "Waxum is a WhatsApp REST API gateway written in Rust, shipped as a single native binary.",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "b4298b3290582089accf762aa20d8b4d7a5a8ebc73d74722f8f3c05c18cf2afe"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 381,
+   "sha256": "f745e7fcb8406d0230a1d49decfcc6078f1a4abf5e01c5fecc75c353e4c8e544"
+  },
+  {
+   "path": "meta.json",
+   "size": 799,
+   "sha256": "91d8895598e992c26685b1034aaf2859b32507ebfee4da2e8b31ab333b177f8d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 162,
+   "sha256": "dc0f4c4c88b4dceead9f2fffea0904f59f0df63e97a080da57334f754905fba5"
+  }
+ ]
+}

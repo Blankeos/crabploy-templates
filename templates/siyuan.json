@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "siyuan",
+ "name": "SiYuan",
+ "description": "SiYuan is a privacy-first, self-hosted personal knowledge management system:…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "5f0161d17f12978af9ccba8509eb6d6f8a556749014f34a7c2b510ff8df26103"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 368,
+   "sha256": "2e68a8f082fe93d4dae12823503c30a446a05e7b21d1e9f90572e80b975b15bf"
+  },
+  {
+   "path": "meta.json",
+   "size": 624,
+   "sha256": "6495440d49a13ca6e1f794552e473c677b4f99cfca5a7d6c004a28d618747adb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 162,
+   "sha256": "e909881da3ac2682ba1fb18ef19df40003135df782c2c2125301c5c6d98ed33f"
+  }
+ ]
+}

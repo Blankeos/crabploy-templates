@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "domain-locker",
+ "name": "Domain Locker",
+ "description": "Domain Locker is an open-source tool for tracking domain expirations and sending…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "dd432d43c5a9cce8af750bd2ec655573099f6d6532efd307dab6e97d898e1e5f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1096,
+   "sha256": "3e422f173aacc18df1cea203f26d437abed255900dffe66acfbdc7d9725eb168"
+  },
+  {
+   "path": "meta.json",
+   "size": 554,
+   "sha256": "e4c8259d881991f21195cbd3fe75bfbf4dd1a37a8d809596c518f030f6b62b2b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "9075c626637a28cd2736a580290705b04ed1508d69dd753368014f5e3f2178a3"
+  }
+ ]
+}

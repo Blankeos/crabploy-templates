@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "bugsink",
+ "name": "Bugsink",
+ "description": "Bugsink is a self-hosted Error Tracker.",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 150,
+   "sha256": "9198c9c89e9fc5404974dff33279f82a7744eb308b65f125c626cd8cc73ef06c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 715,
+   "sha256": "3fda5b46cdf3ef6c915c91268ceeb7bdc0f0e443d3f04c2739206358c054b113"
+  },
+  {
+   "path": "meta.json",
+   "size": 503,
+   "sha256": "ab0d5497e421e214049e0d6e392522980f0d44f2ed0a43d6d762559803703806"
+  },
+  {
+   "path": "vars.toml",
+   "size": 190,
+   "sha256": "d00bee5b902b7e8edbdc16db09a63e63e413007dd06eb597fc726c2f03d808dc"
+  }
+ ]
+}

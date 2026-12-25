@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "directory-lister",
+ "name": "Directory Lister",
+ "description": "Directory Lister is a simple PHP application that lists the contents of any…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 269,
+   "sha256": "d8534cc71d8c63734ee6ff1b86729cf5c93e38bd18246fb126f48454648deb6c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 266,
+   "sha256": "255cd54e29a931a0b404acdae1458911721d21c4023d2a496b206541d1f03788"
+  },
+  {
+   "path": "meta.json",
+   "size": 592,
+   "sha256": "1c435b5562ad0a840e69209d1f733867a2a1aa52f8e623089beda726fe4bbfd8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

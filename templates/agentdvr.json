@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "agentdvr",
+ "name": "Agent DVR",
+ "description": "Agent DVR is a comprehensive video surveillance software with motion detection,…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "8e19aa0d3ef309f84118182dbd184666a6b33ab0634eddd9fddf156160042cae"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 438,
+   "sha256": "87aab9e54cfe4f0a7b13fe9462a492e9851df2cafb32d0b31297cfc13f89b3bc"
+  },
+  {
+   "path": "meta.json",
+   "size": 593,
+   "sha256": "1c950cdcf066bc30a88a53db04da351001783a4c564e1057ed41316915c864a8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

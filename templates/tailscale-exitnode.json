@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "tailscale-exitnode",
+ "name": "Tailscale Exit nodes",
+ "description": "Tailscale ExitNode is a feature that lets you route your internet traffic through a…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 161,
+   "sha256": "c8649d76650a81cc8e9d16dfac354cb4e26a1194425362a16f38581f38966c3a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 332,
+   "sha256": "17257f8592eb1fda4a87b67b18aecca1f0ab4759bd91d3294a941b8ac545b8d9"
+  },
+  {
+   "path": "meta.json",
+   "size": 566,
+   "sha256": "03a66e85b824e6680f73f5e214908943548836d93c453f4693e4db7214d6f25b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

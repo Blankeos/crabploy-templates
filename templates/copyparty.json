@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "copyparty",
+ "name": "Copyparty",
+ "description": "Copyparty is a portable file server that turns almost any device into a file server…",
+ "category": "Storage",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 335,
+   "sha256": "d8fa718b500cddcb83ab43d430da075f710a7acce154ce9f24a9a071c03c0774"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 226,
+   "sha256": "33d579ed331a86d6569c09e3d901826d21b04e8a330c432ff488ebec44a9accd"
+  },
+  {
+   "path": "meta.json",
+   "size": 593,
+   "sha256": "17c7d317478003033004e3715838d02bb41eaf6c63887ef55bb3c59993d23c1f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "ec45604f2346bf68cb9be8ca5d5e77d283481ea8297db7b17d55195bf72c1721"
+  }
+ ]
+}

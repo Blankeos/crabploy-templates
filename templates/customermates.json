@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "customermates",
+ "name": "Customermates",
+ "description": "Customermates is a CRM for contacts, organizations, deals, services and tasks, with a…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 263,
+   "sha256": "d99d341f68cdd7352833e1e039a68cf11cfb76644557560a281d71bed47ddf28"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1121,
+   "sha256": "bf8ff5e352ba2bcc1e8f6272ef4cc827e33b55ac8ece948cf83ab63130eec91d"
+  },
+  {
+   "path": "meta.json",
+   "size": 656,
+   "sha256": "8db69e140d840d5afa2e67dd1062479440db5abad6cf1eee8dc8222cb73ba2fa"
+  },
+  {
+   "path": "vars.toml",
+   "size": 207,
+   "sha256": "406dcc73f5bd25913c652abf808a8db361bbf7f07337641a0ea751ff89fb1d1b"
+  }
+ ]
+}

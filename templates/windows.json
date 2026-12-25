@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "windows",
+ "name": "Windows (dockerized)",
+ "description": "Windows inside a Docker container.",
+ "category": "Other",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "KVM",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 510,
+   "sha256": "c68b95f234a133b6d1f88052696837cb0df12cdd190724b66d844e9672cdda3f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 267,
+   "sha256": "e7c791ebd4f7b6f5642d04d37fcadddf79c94b6226a68ec4ce83b2d23e7b3381"
+  },
+  {
+   "path": "meta.json",
+   "size": 452,
+   "sha256": "ce920b7f51db5b76209b7e80705ff92120cf98c4bc6c90014366dc991a9fa7e3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 228,
+   "sha256": "2910e64ad3b591165d771a77f8c7156de92b6664c73a2d167c1d924514bd6c39"
+  }
+ ]
+}

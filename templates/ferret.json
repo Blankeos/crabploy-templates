@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "ferret",
+ "name": "Ferret",
+ "description": "Self-hosted home inventory: find anything you own.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "b8ed207b9ff96c0fcd7941ebbadfee4ce1476d54d23b59a904ab3b16a14b52bb"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 313,
+   "sha256": "683e834abffe74e4b1ac1aa3e873e380e283033b8c43167acaabec73a45aefae"
+  },
+  {
+   "path": "meta.json",
+   "size": 660,
+   "sha256": "f60e707420728ab98a1b8476f3d880fafe99162cb66a8aeafe9c6b38f41a56cf"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

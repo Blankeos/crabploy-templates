@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "flowise",
+ "name": "Flowise",
+ "description": "Flowise is an open-source UI visual tool to build and run LLM-powered applications.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 150,
+   "sha256": "a7819ccd63b4c282d29c7114b425311c711c6aa6fe829593dcaa728569e77ff6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1083,
+   "sha256": "f60f35bb5ad31f3157240381a2902d0ab42d5f033d005bff8361167522b3cfdb"
+  },
+  {
+   "path": "meta.json",
+   "size": 481,
+   "sha256": "0fe5b1805637aab500d01f52a2b5eff8a08fe16d8286e8d1a16ec53b238b8600"
+  },
+  {
+   "path": "vars.toml",
+   "size": 222,
+   "sha256": "e010f5d03caa016e39e4f7655bb7620237ad7f478f9724b99d0912d96d17d833"
+  }
+ ]
+}

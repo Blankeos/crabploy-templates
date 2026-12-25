@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "ai-relay",
+ "name": "AI Relay",
+ "description": "Lightweight personal multi-relay AI API gateway uniting OpenAI , Claude , and Gemini…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "18a2226628ac1888c97cd1d621b8c45e6727f1da63d32a42e1fe3fb8af411255"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 493,
+   "sha256": "569f6f09e1f91baa0006aa7ec6c6d7595673ccff37c341f1a5790b554ca1ae6f"
+  },
+  {
+   "path": "meta.json",
+   "size": 672,
+   "sha256": "26b911fb133dbf8a030a50d8ff78340e080ba5a35fb9c869cd65ef22610c87b6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 191,
+   "sha256": "3c245082fdb062dd95b72fa9ae96d4136954384a32e3333b83bdaeb9e2a39a2f"
+  }
+ ]
+}

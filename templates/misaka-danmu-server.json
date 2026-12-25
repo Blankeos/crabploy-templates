@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "misaka-danmu-server",
+ "name": "Misaka Danmu Server",
+ "description": "A self-hosted danmaku server for live streaming and video platforms.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 265,
+   "sha256": "377d5bcf8a3295d0ac8e17a5f91e4c3b6b9fc915fa50ce734103a435e9d1f19b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 973,
+   "sha256": "0c25c5040a6b74de93485fb1843d76521599adbf5525384e51faa88885854370"
+  },
+  {
+   "path": "meta.json",
+   "size": 578,
+   "sha256": "efe67d5eb5e440a57b6fe2ad2594d1cce220e98a140e99f421b98113b221bcc3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "882bddd5325f4e26b81b5c34a2579ee15e12a72acfb0957f4ede22bf09a21db0"
+  }
+ ]
+}

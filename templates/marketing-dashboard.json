@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "marketing-dashboard",
+ "name": "Marketing Dashboard",
+ "description": "Self-hosted marketing operations dashboard for product-led growth, checkout analytics,…",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 162,
+   "sha256": "68ffd839b8d8b883615e57e049d59334c584b0c806b4e601da657469b21b7ce5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1376,
+   "sha256": "e0dd898456afa4f71c239fa8de517ffbf681b3c5f19704220763ccee23769505"
+  },
+  {
+   "path": "meta.json",
+   "size": 699,
+   "sha256": "3c2496d73b8607b716345426526875e7327dd001881c0830b9540aff7dee12e5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 194,
+   "sha256": "c9b63cad4856bc7a0c8efd22404ae9d5e1ce870cda3c8db300dc4a9d489c2f42"
+  }
+ ]
+}

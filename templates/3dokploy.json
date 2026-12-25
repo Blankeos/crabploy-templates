@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "3dokploy",
+ "name": "3Dokploy",
+ "description": "A live, isometric 3D view of your Dokploy: projects as buildings, services as racks,…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "3cd2136d1704a3f556577be0b8ba22e2d30f5962222e07a4b6584cc0c8e1baa6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 295,
+   "sha256": "f269f65ed465cf216cc1a645dbfdd65596e2b8639c0e63e8215c38ef82a21bc3"
+  },
+  {
+   "path": "meta.json",
+   "size": 540,
+   "sha256": "13157d6e127b976d4c5664bdd23274b1d2afb8d354696c1a440b4bf3109a9e93"
+  },
+  {
+   "path": "vars.toml",
+   "size": 159,
+   "sha256": "b56f2bdd82f5daa3b16a6ec83b5f944d8c6e1dd691462a90a1627438ea7669b5"
+  }
+ ]
+}

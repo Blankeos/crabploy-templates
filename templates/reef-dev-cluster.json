@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "reef-dev-cluster",
+ "name": "Reef Chain - Dev Cluster",
+ "description": "Self-contained Reef dev cluster with bootnode, validators, spec server, substrate RPC,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 622,
+   "sha256": "6205b77635f73f7553e55cba3ff265647271cc88e1a1146fc09cdb1cbdac8dad"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2413,
+   "sha256": "55ace4890a958bee342df20c36e5471e07749e19603c1aa1d601abae9842c4cf"
+  },
+  {
+   "path": "meta.json",
+   "size": 608,
+   "sha256": "a8885b6b047f24f7cebdd38ffdfbd52c527119669224b99511446041d09df9c0"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

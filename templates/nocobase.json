@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "nocobase",
+ "name": "NocoBase",
+ "description": "NocoBase is an open-source no-code / low-code development platform model your data,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "1c55f6f292a192e1fda16d83a3ed47db9cea50a3390f81dfa6744362fb6be76a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 915,
+   "sha256": "344a497f138765b9e0e986b797259327c8c96447eb564f09273f3895b6f3d70a"
+  },
+  {
+   "path": "meta.json",
+   "size": 560,
+   "sha256": "f27ee29854213d0ef9b7348b94ba55f2952a13108864ac430cfc6a6e48cc4f1c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 208,
+   "sha256": "3a77a4f84df2935780535dafa8a1bdb72a345bde850bce287ed1052ec09822d2"
+  }
+ ]
+}

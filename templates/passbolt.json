@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "passbolt",
+ "name": "Passbolt",
+ "description": "Passbolt is an open-source password manager built for teams.",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "51345c7f65783db38e0d9f808251d37867e804f39cef880d3dae540bcaaba6d8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1309,
+   "sha256": "ea01ef4c096889ede267ff830e77a4d00c35087bb432c4bc5343917786c36fa8"
+  },
+  {
+   "path": "meta.json",
+   "size": 617,
+   "sha256": "a57b70d336b498213517180d2daf885015588c39f6de94be9d2073544447fdbb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 217,
+   "sha256": "cb496edbe0e344718979a34cb13ff290d654250300da5a8c93743cbe0122f573"
+  }
+ ]
+}

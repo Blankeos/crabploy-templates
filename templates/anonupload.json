@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "anonupload",
+ "name": "AnonUpload",
+ "description": "AnonUpload is a secure, anonymous file sharing application that does not require a…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "6e894f758f9461d73196d4abce5b06580f0de5dd8e53f77acaed3f3467da474e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 361,
+   "sha256": "e20f39cac5c0db6aa7e225b11620b10f485a2849ba7e1bdd940c29b570493aa1"
+  },
+  {
+   "path": "meta.json",
+   "size": 612,
+   "sha256": "62ea9ae3b15c3bdc8c550d37ffb80168a8418d826011df3b27ae52de6137b809"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "9108097ac1380afd131af385779a96ee422fb6eed2f66c850528e1cb6979b9fa"
+  }
+ ]
+}

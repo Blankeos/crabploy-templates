@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "dexio",
+ "name": "Dexio",
+ "description": "One wiki for all your agents.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "4753ed3f170352aec10a2ebea838fed7dd5d11ca7d33e6120874b7a476d8e103"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 368,
+   "sha256": "bc19f561e4248d965e83e3b774578b048787ce972466174d0d074483bcabbeb1"
+  },
+  {
+   "path": "meta.json",
+   "size": 642,
+   "sha256": "59259bd2552b921a5d660e1eab8080a6a7d8f2ab790f12898557d765abae617e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "c0692406a2f2629128098bfaadce095482f3cd9a633587c491991c29c7e2eeb0"
+  }
+ ]
+}

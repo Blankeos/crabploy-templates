@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "imgproxy",
+ "name": "imgproxy",
+ "description": "imgproxy is a fast and secure image processing server, fronted by nginx with built-in…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 250,
+   "sha256": "03d8a56362706fb03d724337bf9920017c206466070503d5c321e33a5db5a5b8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2106,
+   "sha256": "e06960955f09c4d01934a6b54be57aed5ed02dc8d201b6f2b5a91743ee2589c7"
+  },
+  {
+   "path": "meta.json",
+   "size": 543,
+   "sha256": "af3b81455e33adf358ac3e5da76b96489edf2a2ccd06d1b740aaf663baf5aaf8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 182,
+   "sha256": "2b1e1b8150b0180999db8168625f4ceed6013a9b3b64ec9a2360c8bc8bb212fb"
+  }
+ ]
+}

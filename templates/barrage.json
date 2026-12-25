@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "barrage",
+ "name": "Barrage",
+ "description": "Barrage is a minimalistic Deluge WebUI app with full mobile support.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "37fa3a9703ff5f1812dfe0bc2a48299aa72a99b003ec7a784af267ccd80fee2f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 398,
+   "sha256": "5eb19f98b90e1e0e7653b22ec2e1eec108bb612395a7c743d821b69e21801b2d"
+  },
+  {
+   "path": "meta.json",
+   "size": 610,
+   "sha256": "40ee9096776d3e86b88f4cad9776fb36d78e29e8801add67b98ef1f1b72a3b9c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 189,
+   "sha256": "1bd94486c81cd121e1df6e5c5d723b8af4decdf0918bd78bd201ceaf9e12abcc"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "langflow",
+ "name": "Langflow",
+ "description": "Langflow is a low-code app builder for RAG and multi-agent AI applications.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 478,
+   "sha256": "7e35a5f2189d6419cd17a41cea86490344d9273206e225c6647c8568712d1c6a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1074,
+   "sha256": "d0f514bbddfc33c2b697a89c234ea6e4d671cb130ca0d348363a6ea40f3cb3c7"
+  },
+  {
+   "path": "meta.json",
+   "size": 509,
+   "sha256": "3093f4152848be88718dcffe21bb903f1f462a1b93de46fd691b9e43b46322c7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 235,
+   "sha256": "e1bbd76aa9b132a446a041fa90bde913f202d5e5d40572fdb46f21316329254e"
+  }
+ ]
+}

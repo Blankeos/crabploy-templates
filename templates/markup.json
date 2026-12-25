@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "markup",
+ "name": "Markup",
+ "description": "Markup is a fast, keyboard-first markdown workspace with live preview, graph view,…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "WORKOS_API_KEY",
+   "description": "Your own WORKOS_API_KEY, if you use that service",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 381,
+   "sha256": "00280ba7eeae580ff3b815dc6204d64e8e0f077efb197d4253a4c4df69977aa1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 885,
+   "sha256": "50bd79da1bebabee67406ea43fa1c46911f20e1950f38bc309c0c9c49243bbad"
+  },
+  {
+   "path": "meta.json",
+   "size": 568,
+   "sha256": "36cd4b7c8308c036d297a79b95f2f7f321484a951ee3448a814fe366674ce35a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 302,
+   "sha256": "f53174f8db2d6c7eb3f7b4694f3cfddf06a392aac3062eb309fce44200ea6fbb"
+  }
+ ]
+}

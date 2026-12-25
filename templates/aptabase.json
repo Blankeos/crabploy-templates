@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "aptabase",
+ "name": "Aptabase",
+ "description": "Aptabase is a self-hosted web analytics platform that lets you track website traffic…",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 551,
+   "sha256": "8505daf0d62af4c8a8e675422a30315f21eb0fa072458e97cd1caa965bf7a6c4"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1097,
+   "sha256": "ae5e73b2f773945d6edcfb379d6dfd314c27ac6be861b722b4b9b2d6cece6807"
+  },
+  {
+   "path": "meta.json",
+   "size": 513,
+   "sha256": "9d3c5b479376496b6c09361f955f5bd031eff7834feec0be5faa7512f57fb7f2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 189,
+   "sha256": "3bde7b661f272ace0e263acfc720c47e4a1941ec55dd407c21a1dd7e0c989571"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "erpnext",
+ "name": "ERPNext",
+ "description": "ERPNext is an ERP system for managing accounting, inventory, sales, and more.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1570,
+   "sha256": "d659b6500d98a2a61baa6c83db4cf3a47802369270ff962bdd3d38adf4680517"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 5449,
+   "sha256": "926aedae91f783f1d0ab43dc6301269c995e2f7d59cffbf17351b4eeb3bfdd79"
+  },
+  {
+   "path": "meta.json",
+   "size": 632,
+   "sha256": "cd8f6b5bf3ebf1ca9725b6723fce96c3300e5f2a8fe9c93a40b8f0941b64380b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 193,
+   "sha256": "e595fc38802aef7104a6bbe93832daa5813f10f364c4f80d5ddc64bea4aa23b0"
+  }
+ ]
+}

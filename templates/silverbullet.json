@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "silverbullet",
+ "name": "SilverBullet",
+ "description": "SilverBullet is a personal knowledge base and collaborative note-taking platform.",
+ "category": "Productivity",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 491,
+   "sha256": "194b488f885eebe0702a920cb9eed60bf76f8a589b2c28bb6ef32c8d70b4244f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 407,
+   "sha256": "f19f35b936f3bdca863d80c13ef3bb0cc0df090754640caf3fc63c2316f2849c"
+  },
+  {
+   "path": "meta.json",
+   "size": 518,
+   "sha256": "e79597d568fa60b4d99b0d094527f90761122d4746e6d0a4fb40a1c64c0aa009"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "7293a024f46ede335ee28ab44a27babc70a31803c8ec1b7c9013d72f2ca05e1f"
+  }
+ ]
+}

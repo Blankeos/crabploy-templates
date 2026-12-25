@@ -1,0 +1,153 @@
+{
+ "version": 1,
+ "slug": "cybedefend",
+ "name": "CybeDefend",
+ "description": "Open source application security platform: SAST, SCA, secrets, IaC and CI findings in…",
+ "category": "Security",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "STORAGE_DOMAIN",
+   "description": "Public hostname for storage_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "MCP_DOMAIN",
+   "description": "Public hostname for mcp_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "EMAIL_FROM",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "EMAIL_HOST",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "EMAIL_PASSWORD",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "EMAIL_PORT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "EMAIL_SECURE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "EMAIL_USER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GITHUB_APP_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GITHUB_CLIENT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GITHUB_CLIENT_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GITHUB_PRIVATE_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GITHUB_WEBHOOK_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GITLAB_APPLICATION_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GITLAB_APPLICATION_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "JIRA_CLIENT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "JIRA_CLIENT_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "LINEAR_CLIENT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "LINEAR_CLIENT_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "LINEAR_WEBHOOK_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SLACK_CLIENT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SLACK_CLIENT_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1583,
+   "sha256": "9492ca485594ef58c05207abe0e9784ab4bfbde8884785db7ecc81d39b7975dc"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 39107,
+   "sha256": "fc909f6e8de3bb7f99d227f20c62c02c076054e6387b2aab92ef41ae68604e01"
+  },
+  {
+   "path": "files/secret-key",
+   "size": 13,
+   "sha256": "4867eb3bb8e5b035e84333c8920649a0beafc060968b8f80bdf7c7aaedcde86e"
+  },
+  {
+   "path": "meta.json",
+   "size": 644,
+   "sha256": "bf7e90754df78bee58e25dae8817f8c4b76906677b61d6fce112353f2c2cea74"
+  },
+  {
+   "path": "vars.toml",
+   "size": 2663,
+   "sha256": "890842b05fdd9129b61384f2ff6c2b62aa0bbd842b421a7f0c8a6d6ca4cf8622"
+  }
+ ]
+}

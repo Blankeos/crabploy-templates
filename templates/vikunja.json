@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "vikunja",
+ "name": "Vikunja",
+ "description": "Vikunja is an open-source to-do list and task management app.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "VIKUNJA_PUBLIC_PORT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 507,
+   "sha256": "54d907f8039732768488e4ef438f4dfc99e0f9dbe67982994c94140a7882738a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 873,
+   "sha256": "15126835f66d69fc772bcb2eb027f02dcc578d09ae43e9d5c683ee2e331061b9"
+  },
+  {
+   "path": "meta.json",
+   "size": 590,
+   "sha256": "ddfa9ec2fec8f24e12f6a5a66983e8888e7a048a2fcb205918a87e8db3130f3c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 299,
+   "sha256": "a5a53bac28b1f1758e5d07c76c577107dad8a23e8c4db8a8eee9a8f2d1e3da64"
+  }
+ ]
+}

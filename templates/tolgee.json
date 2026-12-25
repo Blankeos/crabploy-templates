@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "slug": "tolgee",
+ "name": "Tolgee",
+ "description": "Developer & translator friendly web-based localization platform",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "TOLGEE_MACHINE_TRANSLATION_GOOGLE_API_KEY",
+   "description": "Your own TOLGEE_MACHINE_TRANSLATION_GOOGLE_API_KEY, if you use that service",
+   "required": false
+  },
+  {
+   "name": "TOLGEE_SMTP_PASSWORD",
+   "description": "Your own TOLGEE_SMTP_PASSWORD, if you use that service",
+   "required": false
+  },
+  {
+   "name": "TOLGEE_HOST",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 907,
+   "sha256": "c584e27e68112f505e5684d3f3f5ab5d7b5bdb7775328240efb5b0ef8c3c95f6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 870,
+   "sha256": "6a18fb329b09c482b2a9ec886d9d3ce2d93668d585476990a4ce2dc72c317aef"
+  },
+  {
+   "path": "meta.json",
+   "size": 473,
+   "sha256": "5f2c9fa0a351e3a1c7e9738000ee9c0bd6c09586d1b436e18ffe30037bfda267"
+  },
+  {
+   "path": "vars.toml",
+   "size": 596,
+   "sha256": "e58b093e78d7e89528abdc22d3fa48b4b2299931681506dea1491edaf4bce8ad"
+  }
+ ]
+}

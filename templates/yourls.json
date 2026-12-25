@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "yourls",
+ "name": "YOURLS",
+ "description": "YOURLS is a set of PHP scripts that will allow you to run your own URL shortening…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "0ce39e5e33d85e79ab47f5638e9cbce72f4db754c19bc9166b81379f70076edf"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 811,
+   "sha256": "ae34eab1b4423576357adc00d47d5a45140a83b274b2e7906c69388ed88d635a"
+  },
+  {
+   "path": "meta.json",
+   "size": 509,
+   "sha256": "70530211e34cc530ee32f15e03425e863d99f1613b46db3d5a13a0363d6c4ff2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 218,
+   "sha256": "4825bf29881ff341b08e73991a89919d2e83bb6a4e8a6dc516c5e26f914cc8a4"
+  }
+ ]
+}

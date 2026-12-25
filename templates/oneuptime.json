@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "oneuptime",
+ "name": "OneUptime",
+ "description": "OneUptime is an open-source observability platform: uptime monitoring, status pages,…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "e2f7b0b5da33191fdfaad24bf56fc96c423bdcea305b88fddfc211ddd2250200"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3230,
+   "sha256": "6b5e094c53adfbd02e3a52d57ab258da2d0d3a106a889e90c0e4d9e199fdbe07"
+  },
+  {
+   "path": "files/clickhouse/cluster.xml",
+   "size": 1735,
+   "sha256": "378ffbf33fb06418dc178d929bff68fdc6608d12cafe7014fe1f8d92032ea37e"
+  },
+  {
+   "path": "files/clickhouse/distributed-insert-tuning.xml",
+   "size": 620,
+   "sha256": "7e03dd76811f3ee8428eea3a3a5ac8f7405455b7e31cf3205a87abed01fac739"
+  },
+  {
+   "path": "meta.json",
+   "size": 629,
+   "sha256": "825966ede5f846200183ab16f97c252205451a7e02db734b96ab311ec42d38d6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 352,
+   "sha256": "9c363585e95f43c4792095d6174664c5a01147952d7a78d7ebf33378901c3b1a"
+  }
+ ]
+}

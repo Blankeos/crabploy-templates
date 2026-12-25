@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "lldap",
+ "name": "LLDAP",
+ "description": "LLDAP is a lightweight LDAP server for authentication - a simpler alternative to…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "caead0ab2ca3c71d36185131f8367c0e88747c74f5ddac58ca1ace06c6f48372"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 509,
+   "sha256": "5fdf9ab96c33f7e1141f545e85f4da9e63b41e5451d246e6caf71725ab59cab1"
+  },
+  {
+   "path": "meta.json",
+   "size": 492,
+   "sha256": "6898686242a0e12a3657f9f39f6b76d1e7137dd72ee42489a2d4e8f6524a5527"
+  },
+  {
+   "path": "vars.toml",
+   "size": 212,
+   "sha256": "0e9e8500177361ffff5081fed87c3b2b0619b33d864fccb9fec57f77d5621fbb"
+  }
+ ]
+}

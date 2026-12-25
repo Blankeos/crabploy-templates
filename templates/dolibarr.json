@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "dolibarr",
+ "name": "Dolibarr",
+ "description": "Dolibarr ERP & CRM is a modern software package that helps manage your organization's…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "8e740fde847d350b33f443f8998f64b2598a103e413de5572156ce957d8294a4"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 822,
+   "sha256": "ed422ce3f632f3110948cd7e0dab70c14b09b35fe3c89b3c1817353eb7c1c47b"
+  },
+  {
+   "path": "meta.json",
+   "size": 608,
+   "sha256": "62dc5d82b94d8bb8b1934ea2f48d1042e7018bdd805b9f41f0f83b8826f3296e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 221,
+   "sha256": "6fb6a5ab610e79692f44f54045b735ef40d582a373799b54265c37ec3d1bfcba"
+  }
+ ]
+}

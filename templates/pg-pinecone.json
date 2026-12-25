@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "pg-pinecone",
+ "name": "pg_pinecone",
+ "description": "PostgreSQL 18 with pg_pinecone.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 246,
+   "sha256": "03b4bf88a24172d2f52f423b46212902b433fccd67075a48c5bef4f299574083"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 657,
+   "sha256": "8d2f67a184048c9c74c7dd8f6035f683c287732bab093f04f3b8dacb6821c067"
+  },
+  {
+   "path": "meta.json",
+   "size": 548,
+   "sha256": "ffc08ea6de7865305b1657946d520ba24fc14a00b0ffed815085a2cf651c8c24"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "4adacbcb0e7854c8b5af264fbfb7ece956da4ac0a927997a2a908ce46d97b5ff"
+  }
+ ]
+}

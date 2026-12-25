@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "gitlab-ce",
+ "name": "GitLab CE",
+ "description": "GitLab CE is a platform for Git repositories, CI/CD, and project management.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 252,
+   "sha256": "e7057756e9f38dc28a6350e93b1c7416797d8fc619c9a6e8dc7b8e726c32f9fb"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 641,
+   "sha256": "1ec8a30386ae738b5db4503846e7480d25c8b63ee402a2c3d420144b3c11c41f"
+  },
+  {
+   "path": "meta.json",
+   "size": 613,
+   "sha256": "e6661691e618e04a4fbbb2bc43b4d4aebcad23d73a0080f0561bee3624b84446"
+  },
+  {
+   "path": "vars.toml",
+   "size": 166,
+   "sha256": "ebfea1f9c27943aed044a40f4d06cecf61bd4ccb32503378c233b759be3cf223"
+  }
+ ]
+}

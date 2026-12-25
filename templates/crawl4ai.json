@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "crawl4ai",
+ "name": "Crawl4AI",
+ "description": "Crawl4AI is a modern AI-powered web crawler with support for screenshots, PDFs,…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "f76593fb4d579e460923264d775d96c9d7cd5aeb9024bcea2aed642ed033d458"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 284,
+   "sha256": "206cf7c6870703a7e72492c858ad0609bbd495442946ec34a13fb756e95e2a1b"
+  },
+  {
+   "path": "meta.json",
+   "size": 632,
+   "sha256": "fcdd55740f1b69a59f6320dd37fd0a805d1c6bd2e3808984d842e557ee775b68"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "f830c669e50ddeb5444893b9b369bc1ceea30faac2c504a9b2823decda153f41"
+  }
+ ]
+}

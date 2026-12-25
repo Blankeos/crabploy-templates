@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "umami",
+ "name": "Umami",
+ "description": "Umami is a simple website analytics tool and an alternative to Google Analytics.",
+ "category": "Analytics",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 148,
+   "sha256": "5767eae65343415f2c864ef10109c9d4abdeaa732980cab2505bf19c8e2c95a1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 654,
+   "sha256": "15afa487327c20de994b5d172057ad6623ca00ee0e7dd6a7e9611092444fee9b"
+  },
+  {
+   "path": "meta.json",
+   "size": 536,
+   "sha256": "2b08a554c50996bb49aae7df5f99508e1db9f2cf4b9b74b6d50eb231c0bf26ba"
+  },
+  {
+   "path": "vars.toml",
+   "size": 195,
+   "sha256": "17f63c194c4126669d823b0f759961f2a79527d038374b88963119460aadc671"
+  }
+ ]
+}

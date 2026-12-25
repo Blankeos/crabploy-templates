@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "bookorbit",
+ "name": "BookOrbit",
+ "description": "BookOrbit is a self-hosted reading space to organize, track, and read your personal…",
+ "category": "Other",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 327,
+   "sha256": "d585d284ed5c12c54a16de93aefa6a02e1b7328a2eb7d0898be8da4a05483732"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1066,
+   "sha256": "06f6a3560eb12cd21a6893399d430607e0dc450a6292973aedb7639407eb7aa4"
+  },
+  {
+   "path": "meta.json",
+   "size": 566,
+   "sha256": "56f4dd506aece1e8696d8bf67c99ec4d0b6e02c7e3260b4452b9b1e0ac944948"
+  },
+  {
+   "path": "vars.toml",
+   "size": 218,
+   "sha256": "c3d04e118343af260295f5daef1f803b394957f496d926bc4d64e38930d94459"
+  }
+ ]
+}

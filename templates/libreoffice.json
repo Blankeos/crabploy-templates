@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "libreoffice",
+ "name": "LibreOffice",
+ "description": "LibreOffice is the free and open-source office suite Writer, Calc, Impress, Draw, Base…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "dca10db2f989e86885349a2dc3f6de8fcc96f56fdd50330a9f5df07a52088ea6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 331,
+   "sha256": "2cf337b4021fad51c7f92da03a6c174b0712afb5f7061fe7fa3eb99fd2a98848"
+  },
+  {
+   "path": "meta.json",
+   "size": 657,
+   "sha256": "86840d93af5ce0d762f91d2ce5638ec4dea0630f8efc1726509208a53510566f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "195c210d0e9de83b837addda3ab4ad8fc5cc9ba7f85932d704f0d49091e52da9"
+  }
+ ]
+}

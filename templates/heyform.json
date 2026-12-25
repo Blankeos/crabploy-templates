@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "heyform",
+ "name": "HeyForm",
+ "description": "Allows anyone to create engaging conversational forms for surveys, questionnaires,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 359,
+   "sha256": "018827e58df268bf693cc1b0f5c8005b5235c4b91d5f92b8f8b19b197be69695"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 966,
+   "sha256": "0849c5addec3bcc8543db75b3bbea6464dc27ddcee7e67cf9e6e9f628710c9c0"
+  },
+  {
+   "path": "meta.json",
+   "size": 538,
+   "sha256": "1942914c3d987f902ce8e7ec3f94e7ffbf2d5d196f2b1c17a31d91c109599da4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 189,
+   "sha256": "81f3cc1d82fb362d04dae1210f52aced678c844eeb6e419348f11763d7657bed"
+  }
+ ]
+}

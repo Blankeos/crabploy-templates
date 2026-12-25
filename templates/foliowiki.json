@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "foliowiki",
+ "name": "Folio Wiki",
+ "description": "Folio is a git-native collaborative wiki with a built-in AI assistant and an MCP…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 152,
+   "sha256": "bd89d878c731ffbb70bbb44261bbec3cf6811c70205b744b064e0dbb98f81143"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1126,
+   "sha256": "e8c07e0bb13b4e4e0adbfd57933dbb766c9780776071eadf5464ed2f7a2765f0"
+  },
+  {
+   "path": "meta.json",
+   "size": 679,
+   "sha256": "839d4cda1e5aa99d932ddf209364190d3fab59a553ba60cb5471b5e064bb6949"
+  },
+  {
+   "path": "vars.toml",
+   "size": 184,
+   "sha256": "38b75127096aa054f00b074351ee73915368f4a4c72cb52ca3e0eafac683ee83"
+  }
+ ]
+}

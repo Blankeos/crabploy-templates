@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "postiz",
+ "name": "Postiz",
+ "description": "Postiz is a modern, open-source platform for managing and publishing content across…",
+ "category": "CMS",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 353,
+   "sha256": "a7c06f7731d25aa737bc719ca14ffb2f63a144d15000fb1b89a53d50e8ee0936"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2565,
+   "sha256": "6ee29d3ea1e08d1bc6a0e67628dd1cbbcfc42ce2c0427d030314e0623193c1e5"
+  },
+  {
+   "path": "meta.json",
+   "size": 488,
+   "sha256": "ee9f47da5014f10ec378e6b2560d09fce0a1f7d9ba1843159bfa207c23959b7f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 210,
+   "sha256": "1e39aef720796aad538a4d8bfc107fee11a17bef8acaf8546be3bc434276df3f"
+  }
+ ]
+}

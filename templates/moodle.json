@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "moodle",
+ "name": "Moodle",
+ "description": "Moodle is the world's most popular open-source learning management system: build…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "71f0217890151b45c2e0508f5419a0c3df7aacdebfba5d10d63582d39b1e02b3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 784,
+   "sha256": "9cd7227db3985142bd1d1fb9efb5f5149f787262d1af70d93275a12f2c1e1b47"
+  },
+  {
+   "path": "meta.json",
+   "size": 586,
+   "sha256": "f637eb402647604cab1ceba5d45f3ea3997f8c3d5076dbec42034dabd2cbeaca"
+  },
+  {
+   "path": "vars.toml",
+   "size": 192,
+   "sha256": "a5f2e40e07b577dc29725929558178cdf1e70ff4331c23b7db707d86debd38b7"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "reelsaw",
+ "name": "Reelsaw",
+ "description": "Reelsaw is a self-hosted, AI-powered video clipper: paste a YouTube link or upload a…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 150,
+   "sha256": "e4bdd14a76df0b1429cc375086b918954aa17007f023e0a452592692d70e2a44"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 919,
+   "sha256": "963baba9ac084e0da4c3e318a33651cb3375db5155fa9be83598ecb9562d6933"
+  },
+  {
+   "path": "meta.json",
+   "size": 916,
+   "sha256": "cabcd500494c2076722f74165e34f6ed96cb8c068df79ea569832a270908bb14"
+  },
+  {
+   "path": "vars.toml",
+   "size": 195,
+   "sha256": "da3376835fe08356887b941339594453a5a0db706728e3e72047887818c245a3"
+  }
+ ]
+}

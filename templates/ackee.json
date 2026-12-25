@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "ackee",
+ "name": "Ackee",
+ "description": "Ackee is a self-hosted analytics tool for your website.",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 355,
+   "sha256": "a122a782fad1b6bfcd09cab69135de25219a1a8331b4176278cb33e9ae2f5306"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 630,
+   "sha256": "e608f79e26409e54cd8e65524f41ee0bdcc3a9703590039cf2c34803db4ed896"
+  },
+  {
+   "path": "meta.json",
+   "size": 444,
+   "sha256": "15ff736bba623d71c5b17e2bb247532cf9ad09882ab509e57f354692a51b6a69"
+  },
+  {
+   "path": "vars.toml",
+   "size": 203,
+   "sha256": "6fdfa1de5fdd7233452d8e5122d7ed7478c1aafb7c81ce424d8288d46cca4900"
+  }
+ ]
+}

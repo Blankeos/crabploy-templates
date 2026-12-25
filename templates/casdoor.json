@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "casdoor",
+ "name": "Casdoor",
+ "description": "An open-source UI-first Identity and Access Management / Single-Sign-On platform with…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 352,
+   "sha256": "06c5fdfad69ce383ef2649998362b26217823d398c4036a3e7283a01d110790d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 675,
+   "sha256": "3dd6b3e241d020b7bf218abc00b33a113af003450140c4df648e5e01ee10ba56"
+  },
+  {
+   "path": "files/app.conf",
+   "size": 905,
+   "sha256": "b9ce3fb7071d7c62081992ddafb202ca1ae9663981fc4106ad86e4e49e2d2f6a"
+  },
+  {
+   "path": "files/init_data.json",
+   "size": 11707,
+   "sha256": "6c88cf3c722a7c620fcd3f1678bba8312ed2b91cdb98655e76abe8e5a671324e"
+  },
+  {
+   "path": "meta.json",
+   "size": 691,
+   "sha256": "f6e54fda6fcddf8095f9f18e1dc54bb84dc2494604b0f9311b04d813d1c695f9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 250,
+   "sha256": "fa78ccf2daeaa9dd72c2e426b247443a29d019551486af6f8d15611d7e9e0638"
+  }
+ ]
+}

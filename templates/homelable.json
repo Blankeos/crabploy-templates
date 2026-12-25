@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "homelable",
+ "name": "Homelable",
+ "description": "Self-hosted homelab infrastructure visualisation, documentation, network scanning and…",
+ "category": "Monitoring",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 347,
+   "sha256": "3b5ab413b1302e618d61027cc7de49e5428a69917f66cba5798ca0aa7b689bc5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1181,
+   "sha256": "552a40eecefc8843c9f0f8c5f3b41960fd129919893883822f9932083fcaa82e"
+  },
+  {
+   "path": "meta.json",
+   "size": 570,
+   "sha256": "0e158cb12b372598f032902727a94a6f6f54cce67749855c50a9c33cf308c993"
+  },
+  {
+   "path": "vars.toml",
+   "size": 185,
+   "sha256": "54cd908ffac6222f9ba9ab7c68fefc2c0ed22d9bcf672b43df603c05825024e5"
+  }
+ ]
+}

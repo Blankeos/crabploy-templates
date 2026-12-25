@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "privatebin",
+ "name": "PrivateBin",
+ "description": "PrivateBin is a minimalist, open-source online pastebin where the server has zero…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "840791dec705ed67fe5935c481db089a3f6c30789e02af237602c0e1384edd79"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 249,
+   "sha256": "5d9714f396a79b33be552b28d447d9e37aefab2e2ceae5912fb3cc47ec268312"
+  },
+  {
+   "path": "meta.json",
+   "size": 540,
+   "sha256": "746c8e9230ee08c9b111f14939a684d868db6c669c25e414a3c6f90b778f180c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

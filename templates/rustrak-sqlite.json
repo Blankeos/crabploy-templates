@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "rustrak-sqlite",
+ "name": "Rustrak (Full Stack SQLite)",
+ "description": "Self-hosted error tracking compatible with Sentry SDKs.",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 380,
+   "sha256": "96e6ce76b9fb0633eb21300d3469591156d4146c964a9c11f9bb91d88ee7c532"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 707,
+   "sha256": "ac2e4b23667671890a43d5c453069d32f037cc7f1b51683b61cf2d0bee743847"
+  },
+  {
+   "path": "meta.json",
+   "size": 681,
+   "sha256": "6aca472a54243cda45084e17f4c45589919ad4fff3a1ef854497a68dae567ccd"
+  },
+  {
+   "path": "vars.toml",
+   "size": 310,
+   "sha256": "b995c1bf573dd748f32864bf9ef865d29044fe3dd65dcf40e358cb2fe094e217"
+  }
+ ]
+}

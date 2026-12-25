@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "codex-docs",
+ "name": "CodeX Docs",
+ "description": "CodeX is a comprehensive platform that brings together passionate engineers,…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 252,
+   "sha256": "9a1a962265c85e49a97be6a2064c003cf9144cf41b707468b868bbabd94431d5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 833,
+   "sha256": "2b678ba8906060250a80830ce71208d0994de4cce96fbf871202b49243cef55e"
+  },
+  {
+   "path": "files/docs-config.yaml",
+   "size": 222,
+   "sha256": "1244fb1f66dfb4477f3fa76eab01a104efd5e3edfe56f8c6c7cb42e404326c52"
+  },
+  {
+   "path": "meta.json",
+   "size": 606,
+   "sha256": "4392069df90174b79d89ee87fad354009185a9038a385154113ec3e732b6dbbd"
+  },
+  {
+   "path": "vars.toml",
+   "size": 218,
+   "sha256": "71ab26862b2119aeccdbf86412674b1a15e8572703d8cd8eac744fb4dc9406f8"
+  }
+ ]
+}

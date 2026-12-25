@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "browserless",
+ "name": "Browserless",
+ "description": "Browserless allows remote clients to connect and execute headless work, all inside of…",
+ "category": "Automation",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 154,
+   "sha256": "8e1c3bf8d895b01a6f4b03fb1a0cf81125a66230d5ac5ef5a64ee010b7ad3a4e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 251,
+   "sha256": "5ac0cebb674c62193e49f47a9f4616c836b5150bc3cd831037bd514d3e31db1b"
+  },
+  {
+   "path": "meta.json",
+   "size": 663,
+   "sha256": "86353faefaab41bcb36879edde6783474419b7b6cd4b41ad9b85e47880a5b208"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "9e7971f5b6977fdba1d634fab6280fff46a713a4ead4e98ed05fa1cc29c97e46"
+  }
+ ]
+}

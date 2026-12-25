@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "cachkey",
+ "name": "Cachkey",
+ "description": "Cachkey is an open-source, self-hosted manager for secrets and environment variables:…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "0e063e4ffdd37e69d7ec94381412cde67b85249ea3ae1cca48dc5be8db1543c9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1077,
+   "sha256": "4f51f68cc052a2006223afe58d8746b409e6459c23e1d4cf9c446a8d20d70ed3"
+  },
+  {
+   "path": "meta.json",
+   "size": 617,
+   "sha256": "067dea73fd4cf268e8d3313254ab38fef60ffb9c2f93475269c2456d589fd012"
+  },
+  {
+   "path": "vars.toml",
+   "size": 221,
+   "sha256": "286693f8722f217a62958bf32c8f59ec946ebc825b119529f370b1bce253ff92"
+  }
+ ]
+}

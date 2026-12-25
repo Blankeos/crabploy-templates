@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "classicpress",
+ "name": "ClassicPress",
+ "description": "ClassicPress is a community-led open source content management system for creators.",
+ "category": "CMS",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 261,
+   "sha256": "28df334630986e1a2773f65ff42295bf393b46601c12518aa411c322fd9adb98"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 739,
+   "sha256": "b6e9932d0ec7d8a882f4452186c99c81bf97d3ce17df68e11577e09f64c20495"
+  },
+  {
+   "path": "meta.json",
+   "size": 603,
+   "sha256": "8ee924a0fde20db7bdc416be14e480c9b5bd7e04c77bd7b7807572add77564a8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 190,
+   "sha256": "8b6e42c8b4263209e8af3e628bcde75994e4e05efc27ab08f8b536744f73768c"
+  }
+ ]
+}

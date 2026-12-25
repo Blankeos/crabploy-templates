@@ -1,0 +1,103 @@
+{
+ "version": 1,
+ "slug": "pre0.22.5-supabase",
+ "name": "SupaBase",
+ "description": "The open source Firebase alternative.",
+ "category": "Database",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1697,
+   "sha256": "4943ef7f98e3c509c207594b28ac5f9c80be7102cbfb5c4425391caf34dcd95f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 8609,
+   "sha256": "e70ff95c6ca8bb6cd0999af09f100d831ecf206a855ae35996c249fd1b8edccd"
+  },
+  {
+   "path": "files/volumes/api/kong.yml",
+   "size": 5461,
+   "sha256": "e30e333c471548c31ac0e961336ca0543d39d6c4c90baf1fba6a9b1608cc6c86"
+  },
+  {
+   "path": "files/volumes/db/_supabase.sql",
+   "size": 83,
+   "sha256": "9dce462adc04137d6afabcf28efa60a6c355270a4b32d7af58891ac4eb964c5f"
+  },
+  {
+   "path": "files/volumes/db/init/data.sql",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "files/volumes/db/jwt.sql",
+   "size": 207,
+   "sha256": "1cc94a4f16f6e2932b383cd68e211a96bcae298437ca4120d8a5106396c58465"
+  },
+  {
+   "path": "files/volumes/db/logs.sql",
+   "size": 144,
+   "sha256": "f0463ce5030907acef49326d2bffd36002df0718035071be7c99bd7fc897c63d"
+  },
+  {
+   "path": "files/volumes/db/pooler.sql",
+   "size": 144,
+   "sha256": "df97ebe148d94cfb92a5e37ebf972dfd496be195f0915ecf14396b2cf50efecb"
+  },
+  {
+   "path": "files/volumes/db/realtime.sql",
+   "size": 117,
+   "sha256": "7e9e442e7fc4dae05544c07b67bede37a00d84644304dfce4d937134cb4c8f88"
+  },
+  {
+   "path": "files/volumes/db/roles.sql",
+   "size": 379,
+   "sha256": "3ad717b225daa38aa982da26750f35641eb404e1eb5e69a763c22236ab96c1b2"
+  },
+  {
+   "path": "files/volumes/db/webhooks.sql",
+   "size": 8771,
+   "sha256": "b584aaaa0c393f27218f81e01e76e1d07d42f947083249adcd6097ad471cde62"
+  },
+  {
+   "path": "files/volumes/functions/hello/index.ts",
+   "size": 561,
+   "sha256": "ec8f4771c899a59464e4b091e40906f8217b34f4ab136c475da54525f04325a0"
+  },
+  {
+   "path": "files/volumes/functions/main/index.ts",
+   "size": 2617,
+   "sha256": "c0ea2ba6c68ae162f27516b384eaa722665e8b64df839f5a3e4901df55e47d1a"
+  },
+  {
+   "path": "files/volumes/logs/vector.yml",
+   "size": 7402,
+   "sha256": "e1f37461629af0339f9fa1a36a86e97c8455d2ed0d526be20f3312c79dd7f53d"
+  },
+  {
+   "path": "files/volumes/pooler/pooler.exs",
+   "size": 1068,
+   "sha256": "312e963efcfad533af647574692277c238937ec995907682063cfd026cd43234"
+  },
+  {
+   "path": "meta.json",
+   "size": 623,
+   "sha256": "5530dad1d0fe92bafaa38e03de4bb81d53003e4d165343d7ef8de5934d272625"
+  },
+  {
+   "path": "vars.toml",
+   "size": 549,
+   "sha256": "04e34f6d90acc8f58e9bb8701e6b9a8b3b98b730a19855f7b9b9b08ad9ccbd70"
+  }
+ ]
+}

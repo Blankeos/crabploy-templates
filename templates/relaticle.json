@@ -1,0 +1,78 @@
+{
+ "version": 1,
+ "slug": "relaticle",
+ "name": "Relaticle",
+ "description": "Open-source CRM your AI agents can read and update: companies, people, opportunities,…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "ANTHROPIC_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OLLAMA_BASE_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OLLAMA_MODEL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OPENAI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "REVERB_APP_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SELF_HOSTED_AI_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SELF_HOSTED_AI_MODELS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SELF_HOSTED_AI_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 716,
+   "sha256": "21bd9c9cb817361629f76c4d814896fd2f3a7ec3d570593a508f5194bb5471cf"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 7516,
+   "sha256": "e288272ed8bb3778140e2c5b71f351bd802e034da472a1035aa3c8db8cc1a08a"
+  },
+  {
+   "path": "meta.json",
+   "size": 510,
+   "sha256": "a1c614ab51e524ad0c510cea65e6a8d458de9c524716c530a718cd62c467532d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 1088,
+   "sha256": "d916fd85db458d81cb778ef262880c9fe2300b05d7c602ae81add3b5403c0e4e"
+  }
+ ]
+}

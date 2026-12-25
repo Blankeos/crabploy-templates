@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "pyrodactyl",
+ "name": "Pyrodactyl",
+ "description": "Pyrodactyl is the Pterodactyl-based game server panel that's faster, smaller, safer,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 370,
+   "sha256": "d069a8e89afa08dd30d19afe4ed566e7280a829ddd46977b54e72e642786e00c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1128,
+   "sha256": "d7b41b5099927373c0b87892d91a515c3740daaa4d347b1b2526a69694f97543"
+  },
+  {
+   "path": "meta.json",
+   "size": 527,
+   "sha256": "41021f5a24c3ff7a8c27276d3368136950a3d8e17872d5b07f94c241979ee8aa"
+  },
+  {
+   "path": "vars.toml",
+   "size": 215,
+   "sha256": "3e64ace88bb19b44a4118f6b9d54f397f9b4103d2fb61f2a7623272df3aa044e"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "calibre",
+ "name": "Calibre",
+ "description": "Calibre is a comprehensive e-book management tool designed to organize, convert, and…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "798e56a6f1d7f1e853fe11d8851bfbd8d6e01a10f7b31c79b7705e553eb72e0d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 314,
+   "sha256": "851dabbe197a35f1d0da9516bb3ebaf217950a08a138bd6482d518c33e75e31d"
+  },
+  {
+   "path": "meta.json",
+   "size": 601,
+   "sha256": "601ddced6589ba8367c052fd29c5e947f070bffc34a2d7a22628473f1096a611"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "195c210d0e9de83b837addda3ab4ad8fc5cc9ba7f85932d704f0d49091e52da9"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "datasette",
+ "name": "Datasette",
+ "description": "Datasette publishes SQLite databases as an explorable web app with a JSON API.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "93f8e8f7667f4cd230f7cf6b73ebf9db575ff3ac61a9b5c76147bd8389d9e4de"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 291,
+   "sha256": "1c8a507ba03241ca17cc7dba8966a95c3d1206868812ea99ca8d33887856ebbb"
+  },
+  {
+   "path": "meta.json",
+   "size": 607,
+   "sha256": "04d3193c833f444a03ca16f34db1c73ec65698bcf332fca0769569bf5cfaa5b6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

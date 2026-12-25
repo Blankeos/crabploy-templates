@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "azerothcore",
+ "name": "AzerothCore",
+ "description": "A modular open source World of Warcraft: Wrath of the Lich King 3.3.5a game server…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 622,
+   "sha256": "94cff36ad869384481fdc65330fce02192d33c2b078c92749b6d76c53e9e4911"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2973,
+   "sha256": "8096a84dd2ca0531f37371344861d21b71d2f733343b14b17b07368c3a646525"
+  },
+  {
+   "path": "meta.json",
+   "size": 536,
+   "sha256": "fd102f6f2054e1f301c2541d9ba529aed45758ca05a0c203c1ce8b79b7f5d7ea"
+  },
+  {
+   "path": "vars.toml",
+   "size": 165,
+   "sha256": "2cf5de23a185df2243b615a7147baef1f1db76168b691a739ae64c136326de0a"
+  }
+ ]
+}

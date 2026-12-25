@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "ntfy",
+ "name": "NTFY",
+ "description": "ntfy lets you send push notifications to your phone or desktop via scripts from any…",
+ "category": "Dev tools",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 147,
+   "sha256": "839834169683e9eef6a46665ed80e165639c7d87238d05f19b9403d00ddb59ba"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 358,
+   "sha256": "0a8e763f09516481f5b6c6d5450ed0ac046540ff511fafda1b066f0fa3e6b0e2"
+  },
+  {
+   "path": "files/server.yml",
+   "size": 21252,
+   "sha256": "20622f7016338c7c4c33c2cca50208ad55585c56962f93cdc9e3f69121aa1bea"
+  },
+  {
+   "path": "files/templates/myapp.yml",
+   "size": 307,
+   "sha256": "d3adf3a9ecc416884a39fde50ef493877fa4e9de2d68fbe7e026b6af1a5fafc7"
+  },
+  {
+   "path": "meta.json",
+   "size": 537,
+   "sha256": "827f31dff7f7a0c5d2d0414103c4303ab83c8283e0a8ee66c8b8c3e6c089f468"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "gatus",
+ "name": "Gatus",
+ "description": "Gatus is an automated service health dashboard for monitoring HTTP, DNS, TCP, ICMP,…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "11d72058a9ff461c65f1fb74dd7b76067a210efdce2c247fc58092a725fe981f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 269,
+   "sha256": "57d98305620db50ed6fc074b29d7431b3d4b3b89a45ee7cf42534a26eba5ef57"
+  },
+  {
+   "path": "files/config.yaml",
+   "size": 272,
+   "sha256": "b1d27d1c9177e6388b499210c8dce8b5597eb01f1e2ad3d7469a7a3c0a7942d3"
+  },
+  {
+   "path": "meta.json",
+   "size": 518,
+   "sha256": "a0f137022d56acc213de56b2ee696eb6900c465aace8b66a636f58eea403c76a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

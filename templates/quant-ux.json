@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "quant-ux",
+ "name": "Quant-UX",
+ "description": "Quant-UX is an open-source UX design and prototyping tool that allows you to create…",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "WS_DOMAIN",
+   "description": "Public hostname for ws_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 362,
+   "sha256": "d47c7abb7f2cf1e88be8ba305ce6e962789ae29f8d65a32d804c4ed0f173029e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1423,
+   "sha256": "347d7822b05d1ee161592923ff7b37aaaeb9780707cf1a2217b6d30cbbc62523"
+  },
+  {
+   "path": "meta.json",
+   "size": 591,
+   "sha256": "2d4ebcf053f849e8c889a9913a0d4d2767a208004f5b3a31f56e257ccb57103f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 309,
+   "sha256": "44bb8b4f314afd56cc84bfe66fcc1233fdb86b69bba4d47bb8fc9bb6a08cb4a3"
+  }
+ ]
+}

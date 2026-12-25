@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "tela",
+ "name": "tela",
+ "description": "Self-hostable, markdown-native team wiki with live collaboration, full-text and…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 585,
+   "sha256": "4bb0f7d52e255526d6b75031d30f96a3610acd560002b6c6aeb043612c98d72a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1419,
+   "sha256": "10d7b5b3185a10cf7fa281285b2b538a422ef53a39b85f0ff1c015335a4038b7"
+  },
+  {
+   "path": "meta.json",
+   "size": 649,
+   "sha256": "cef411a21984658e79746279723dbccc9db5b5c1c6ed59563353997fee7aeaaf"
+  },
+  {
+   "path": "vars.toml",
+   "size": 217,
+   "sha256": "9aa45147635b4759691fa8be43403ed96221778ade7a2dcc91fb79e786c91f64"
+  }
+ ]
+}

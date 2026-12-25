@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "unstructured",
+ "name": "Unstructured",
+ "description": "Unstructured is an open-source ETL tool that converts complex documents into clean,…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 261,
+   "sha256": "6af2cb69d052c4534652a5deb0eccdf242876761c4ae9b530ae52df1be6bea6c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 225,
+   "sha256": "b188e2b9a74b0a683ca44de09f2c32827a03fa4ad1a8df5ff969721d535f9449"
+  },
+  {
+   "path": "meta.json",
+   "size": 679,
+   "sha256": "0f7d8a5e29eaa43fa9f5f0e3ceebbc2e5ff6516644cba2d44bdd6a82da06ff4a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

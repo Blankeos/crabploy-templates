@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "obscreen",
+ "name": "Obscreen",
+ "description": "A self-hosted digital signage platform to manage playlists and display images, videos,…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "33eeda76b1ae24a7ca776b46a265fbd25754e76e6036a3e8200a60e171893368"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 487,
+   "sha256": "714c6c252c8255289dc913c716840223f48221d6099e8d18c033d3f5cefe784b"
+  },
+  {
+   "path": "meta.json",
+   "size": 544,
+   "sha256": "ff13352ce7282c4c6d8b260b3d0f87624855e06ecf0549a1cb57b006390c51bd"
+  },
+  {
+   "path": "vars.toml",
+   "size": 152,
+   "sha256": "cda87d45b18577ba438ae0d80bc1f4c1603845ac8e58f40eb52a693143d2010d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "directus",
+ "name": "Directus",
+ "description": "Directus is an open-source headless CMS that adds an API and admin app to your SQL…",
+ "category": "CMS",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "8636a85c0016dbce49a5194603313a398e4fdc12771a462a6ee4749828e04582"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1229,
+   "sha256": "7d88ac7ae682dfcdaa3c51970d057d77ed56aa54cdf7ae248c3f0d02ebd241e4"
+  },
+  {
+   "path": "meta.json",
+   "size": 560,
+   "sha256": "e11558af20f4060891aefcd73421bf8dcee16e9d1af80e22986f7f43aa630772"
+  },
+  {
+   "path": "vars.toml",
+   "size": 218,
+   "sha256": "42c4f63fe29355926728f1e614f075cb96b9a0039016151491fd9c8982486951"
+  }
+ ]
+}

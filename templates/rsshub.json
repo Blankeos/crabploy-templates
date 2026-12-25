@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "rsshub",
+ "name": "RSSHub",
+ "description": "RSSHub is the world's largest RSS network, consisting of over 5,000 global…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 300,
+   "sha256": "9db9ced8d24af6d45d133d49bf8ca1fc651ac999dc4490ff2dfe7731259d6320"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 590,
+   "sha256": "ee4d5a4acf8364fb062d7506737870eeae4f18123c4b0646e30e2496e8fe7e51"
+  },
+  {
+   "path": "meta.json",
+   "size": 639,
+   "sha256": "bfa98bb987fb56033e0d7962170d275b737ce740e4d8c35c65b8ffd400e00229"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

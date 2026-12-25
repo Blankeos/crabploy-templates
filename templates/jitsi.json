@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "jitsi",
+ "name": "Jitsi Meet",
+ "description": "Jitsi Meet is an open-source video conferencing platform for secure, self-hosted meetings.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "e1859a624be0ebeafa8b6a2953f1d718d989fcadc9311751461dede1256fd918"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2392,
+   "sha256": "981d24a918eee0d68d5c30318b0322a261e1913fcb085dd0546cb6d22e3ac5e4"
+  },
+  {
+   "path": "meta.json",
+   "size": 562,
+   "sha256": "91b57550631e103bdbe1cb0f3dc7adc36ce842668c3a69446cb2be66dc091036"
+  },
+  {
+   "path": "vars.toml",
+   "size": 240,
+   "sha256": "b03c72682971312c10ad6905323c0a2cc9359781afd2916a94a48236d6b87309"
+  }
+ ]
+}

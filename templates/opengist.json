@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "opengist",
+ "name": "OpenGist",
+ "description": "OpenGist is a self-hosted pastebin alternative.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "ab18ac6e93330c7eca09fc46503ba89cc00b408907e442dc5fe605eebc0a93ef"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 293,
+   "sha256": "f27d33188d8bb607fe2c3516c42f519540e6425f1ec85a6290e852ba072e88fa"
+  },
+  {
+   "path": "meta.json",
+   "size": 477,
+   "sha256": "e12c46e86223153cf11bd2fe5c53080ab0aea6e3f442a654aa0762a2a3463e66"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

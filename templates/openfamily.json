@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "openfamily",
+ "name": "OpenFamily",
+ "description": "Self-hosted family organizer with shared calendars, chores, shopping lists, recipes,…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "85f5302e9815e5f675e65767889b305597c493ed3b44b1184d4ebf14359294c5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 251,
+   "sha256": "0f54e3c5aab4444ea1264183f613f8ee025e3256c6a55cab82ddf74e82a6ec0d"
+  },
+  {
+   "path": "meta.json",
+   "size": 668,
+   "sha256": "a911e89c6342fe8031f80eee4e4f39ff62234ee50cc68f5152af723e0add2ab0"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

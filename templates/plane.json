@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "plane",
+ "name": "Plane",
+ "description": "Plane is a project management tool and an open-source alternative to Jira and Asana.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 387,
+   "sha256": "6c46edb15809beec213e798fe13fad5efb6e9292e11804d9533e5f1fa2233d89"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 7578,
+   "sha256": "5af524361658fdc7555d641f025d92e412bac5f6af642d65aaa6543992bcf422"
+  },
+  {
+   "path": "meta.json",
+   "size": 559,
+   "sha256": "62a16dc7439267e9dd7ba7ef3c7f2110ddf998cb253dfbe34e9a0a7c256e5f5d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 283,
+   "sha256": "40dd73cdbab26eae7ca40bf3ea7c02e241a086675328a67272026b640e2c4411"
+  }
+ ]
+}

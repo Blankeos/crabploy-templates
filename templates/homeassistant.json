@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "homeassistant",
+ "name": "Home Assistant",
+ "description": "Home Assistant is a home automation platform that makes sure you can control your…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 917,
+   "sha256": "d2c76127437d49b27a83d181216a5e6abf3d4435e48886e77cf2eff76546d2d7"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 545,
+   "sha256": "1be53cc147d17fbaf70d1737844d1430c4c207dba50eb44f9729e7a899c1db56"
+  },
+  {
+   "path": "files/automations.yaml",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "files/configuration.yaml",
+   "size": 433,
+   "sha256": "6fbbe38190db8ff2e3cc2a61b6703e277ea02ac182d8fb17a3bcea020117539c"
+  },
+  {
+   "path": "files/scenes.yaml",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "files/scripts.yaml",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "meta.json",
+   "size": 719,
+   "sha256": "903c9f2e971bca6e8772a486cc2484145ab75d437288101ccebc157f87e5f72b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

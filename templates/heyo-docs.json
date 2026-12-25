@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "heyo-docs",
+ "name": "Heyo Docs",
+ "description": "A themeable documentation toolkit for React Router, Next.js, and Astro with MDX…",
+ "category": "Productivity",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 265,
+   "sha256": "b57e5960f338cf8b21d1901d7a4dda81e896c080c13ceae48e3b9dcbb5342708"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 189,
+   "sha256": "d9d0fe58c4d4ed6df566f9d9a56a0e6773e794ba4f89c58c1dd5f2043f2716ff"
+  },
+  {
+   "path": "meta.json",
+   "size": 548,
+   "sha256": "bf1b702116d3e492d35cdd90128b49accd6c0b2928deef7b89e0654ff64118dc"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

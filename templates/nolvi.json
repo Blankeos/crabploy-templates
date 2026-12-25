@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "slug": "nolvi",
+ "name": "Nolvi",
+ "description": "Self-hosted workspace for agencies and freelancers: CRM, proposals with e-signature,…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "PORTAL_DOMAIN",
+   "description": "Public hostname for portal_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "STRIPE_SECRET_KEY",
+   "description": "Your own STRIPE_SECRET_KEY, if you use that service",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 834,
+   "sha256": "15408d2ddc5645d3a52c1f5862bd79c4c84fb6da8b524cf3d00c59fd2b457f5c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2652,
+   "sha256": "3e2d195cbf8f9c5ee25e2bda0a3afb104d89952c57932537004ad8527ec3377e"
+  },
+  {
+   "path": "files/Caddyfile",
+   "size": 636,
+   "sha256": "a16e04d48c54a4ce2121a8381a2fa28f1b85b84e3170f2fd2c8f9903cece4425"
+  },
+  {
+   "path": "meta.json",
+   "size": 594,
+   "sha256": "19584eb6063663bb11c0c9b459328a8f0b442458e0b5d21c6192e9651b2612ec"
+  },
+  {
+   "path": "vars.toml",
+   "size": 570,
+   "sha256": "582fbb4d99e082695c9f8a40f57ef0baf54209c4288fa6ef612ba232f3128932"
+  }
+ ]
+}

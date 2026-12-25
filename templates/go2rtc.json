@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "go2rtc",
+ "name": "go2rtc",
+ "description": "Ultimate camera streaming application with support for dozens formats and protocols.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "TZ",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 352,
+   "sha256": "caf2af22990da11f6872447dee3778013e2029c0f892221e9e59ef27d693d226"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 247,
+   "sha256": "d0555c4dba502168670a4a176ea8bf107e643195d3a7b7e222b0df7db07a7cf3"
+  },
+  {
+   "path": "meta.json",
+   "size": 476,
+   "sha256": "3c3a8aa83cafd99d9f097762d40495d662d600a585d1383224947c296b8dfe94"
+  },
+  {
+   "path": "vars.toml",
+   "size": 227,
+   "sha256": "d8c5446d39e2d4a76a9d12b89aabe2e1facc77bc4807339e7e57403959761cec"
+  }
+ ]
+}

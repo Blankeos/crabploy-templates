@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "linkace",
+ "name": "LinkAce",
+ "description": "A self-hosted bookmark archive with link monitoring and archiving.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "9cad21c7dd79170e5af6034fdca76802c2427bbf03a67b214153e4c22b5b058e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 867,
+   "sha256": "2b72c6fa760d1e717cb25cbaf1e2cd5d649b0c37b0007f9e92b2a0bc3d7bbee8"
+  },
+  {
+   "path": "meta.json",
+   "size": 452,
+   "sha256": "b4b7d5ad74ee37f22d60ef3e4f3d8960d950c53f9d32298a0a7142ecdb5935c5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 195,
+   "sha256": "70fe6265900bff6ff538d3b18ef5f350c54ec84e931c9d7acdcf228215bbfc9c"
+  }
+ ]
+}

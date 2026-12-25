@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "cryptgeon",
+ "name": "Cryptgeon",
+ "description": "Cryptgeon is a secure, end-to-end encrypted note and file sharing service inspired by…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "f878c780474e3ad4d5c2dcbffa7f6f502255da63407a758481d11283ec5b9358"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 446,
+   "sha256": "d9d249b41ff74e8d4c656e2d23b6ba163d009eb26306e593466b0a2f66913159"
+  },
+  {
+   "path": "meta.json",
+   "size": 627,
+   "sha256": "c22a79aee76620159a79bc211463a25a32a917573bc97220618a691c169c2a5b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

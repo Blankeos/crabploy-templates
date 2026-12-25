@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "openproject",
+ "name": "OpenProject",
+ "description": "OpenProject 17 slim: web, worker, cron, Postgres 17, memcached.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 154,
+   "sha256": "6a1531669ca8220203d2ca8ae1f635df559551085625bcdf0124be2b2c10fe9b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 6104,
+   "sha256": "1c0f8f5c24dbd5ce07e03b34c8090f04a7609e8ceacf130006a504b790fd76ce"
+  },
+  {
+   "path": "meta.json",
+   "size": 553,
+   "sha256": "89ae23b6c35fc41b598d9ed5ecf9aa714f70793c67800d9d518519edaa9bf655"
+  },
+  {
+   "path": "vars.toml",
+   "size": 193,
+   "sha256": "dee5e8f959e0c0b841d288e23e042d437fdd5049cfdab0f7ce8ca2e7987a5b95"
+  }
+ ]
+}

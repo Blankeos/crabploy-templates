@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kutt",
+ "name": "Kutt",
+ "description": "Kutt is a modern URL shortener with support for custom domains.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "57801284a3ea2406e72d5676e12c623f8bd919b525f1e177515bff991477df7f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 599,
+   "sha256": "f20f0d8b14962502cfae33a72efb6daf92b8162e4eeac74592608921ccf0fc04"
+  },
+  {
+   "path": "meta.json",
+   "size": 518,
+   "sha256": "d1d5033a72b520e445abee421a67eacae724ab34e17a6d7451cd86a5cd31d3b9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "2f8f7c075e5ce50dc0b63f66754c92c6baa26688851e2c8b4e2ddb8f95f5d974"
+  }
+ ]
+}

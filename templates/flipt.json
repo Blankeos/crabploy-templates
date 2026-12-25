@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "flipt",
+ "name": "Flipt",
+ "description": "Flipt is an open-source feature flag platform: manage flags, segments and rollouts…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "18c59caa567bd877872550bfa73d2f7a4488bdb527061c222b47442e9784b58b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 236,
+   "sha256": "09e710097cb00654f4babef94c6cb35c077ba79ec66424d8d9cbded27dfc9e2d"
+  },
+  {
+   "path": "meta.json",
+   "size": 576,
+   "sha256": "49a1ac6311c9e3a08a424e6b717f99705ef99e1d81a6f05977f4359d67d43a31"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

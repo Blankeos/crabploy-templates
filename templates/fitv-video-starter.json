@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "fitv-video-starter",
+ "name": "Free Image to Video Generator",
+ "description": "Free image to video AI with no daily cap: start with no sign-up, keep going on a free…",
+ "category": "AI",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 283,
+   "sha256": "f042b11fc5f14fdadd6801b86247b29d67be12333e05bb5af117002a48e3140f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 291,
+   "sha256": "86b205d7f594b789159c6123fc2b3a3c665916fef35d76784d8824cc422e68a2"
+  },
+  {
+   "path": "meta.json",
+   "size": 782,
+   "sha256": "7ece8ac52ae4fd93a43d927f471e2de30fcb134a576fdf36c620e80d2fff0dc9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "09732ab138075e481deb3846ce1b02f5535c8ec257d32199e8de65898a7d6330"
+  }
+ ]
+}

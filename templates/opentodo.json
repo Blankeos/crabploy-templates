@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "opentodo",
+ "name": "OpenTodo",
+ "description": "Open-source, local-first task manager.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 353,
+   "sha256": "ca0be356261869463ef884840ddfcc2dd668e6426e123c3a2ada61e8c14378fb"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 320,
+   "sha256": "71a1dee35573a8e259d5f820786395e31895f61bffff0aa3190e4cb7437aa318"
+  },
+  {
+   "path": "meta.json",
+   "size": 534,
+   "sha256": "4845ff0c1221526a96c300b1baa7174f12186b5a778da18f079b186fa3a37695"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "a8a87a32d669771a420da9803ad42a3dd6dc6c1249494e88e9a178d7dd28a92f"
+  }
+ ]
+}

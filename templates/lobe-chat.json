@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "lobe-chat",
+ "name": "Lobe Chat",
+ "description": "Lobe Chat - an open-source, modern-design AI chat framework.",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "OPENAI_API_KEY",
+   "description": "Your own OPENAI_API_KEY, if you use that service",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 387,
+   "sha256": "f2452a159f489aeec6e67b1c0ec5a7a16c4063911e0382bc5fe04c143bd5b7b8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 312,
+   "sha256": "c824914632857b2d35214f7ba1ceb918ca33aacc4c530c8982691157d46e6ca7"
+  },
+  {
+   "path": "meta.json",
+   "size": 477,
+   "sha256": "30e408b98487a91f03bff491b686d582000fbfb52934612ea867ae3a69e4b0c5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 236,
+   "sha256": "006c8675c1c5754880b24d0c22c97ca447e8884fc0cf0443a2cd01ed0972c219"
+  }
+ ]
+}

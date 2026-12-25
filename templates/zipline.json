@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "zipline",
+ "name": "Zipline",
+ "description": "A ShareX/file upload server that is easy to use, packed with features, and with an…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 357,
+   "sha256": "2abc2209d52fe958904396ca374b994dc620fa6a2ed4bf2328ddb5bda27a3646"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 862,
+   "sha256": "314f6dfc813b669e91889aa00fc679f2aff10c46e626549425c2d77dfb1aed69"
+  },
+  {
+   "path": "meta.json",
+   "size": 474,
+   "sha256": "758b5392d4e2b067cb438a8492d25a5b6387e26b654105eb13e3f2a6726eb8aa"
+  },
+  {
+   "path": "vars.toml",
+   "size": 189,
+   "sha256": "13a3738e52cccbc5aabc6a79298a99dac8693dd00af71538f90690f857ea6ed9"
+  }
+ ]
+}

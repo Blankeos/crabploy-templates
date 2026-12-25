@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "cloudcommander",
+ "name": "Cloud Commander",
+ "description": "Cloud Commander is a file manager for the web.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 578,
+   "sha256": "05273177ce76f71dbf841edac15058ca540bfecea6a42cf3a155cc09e5b8a35d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 366,
+   "sha256": "8b4f9d4600c829169095c05a5bd7b19c2cfb771ef838a5fc80e8d14d57e36738"
+  },
+  {
+   "path": "meta.json",
+   "size": 626,
+   "sha256": "122515bcad1cf8c0c652881c026ab2e28ef9a41c9ae5b4be54df5b050870279a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "195c210d0e9de83b837addda3ab4ad8fc5cc9ba7f85932d704f0d49091e52da9"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "erpnext-v16",
+ "name": "ERPNext",
+ "description": "100% Open Source and highly customizable ERP software.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1574,
+   "sha256": "f08180e72d78939331fcecd0e0e77d5f96e22171791c101c99a92d484af64e83"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 6018,
+   "sha256": "3fb132df071a2df1cb06a39f82c5fc97c7976a7fd1de7ac6fbdee1ad5a5b34d6"
+  },
+  {
+   "path": "meta.json",
+   "size": 512,
+   "sha256": "9450ba8c4baff9209dce20f798a6fa7879b518bdb48625573d11ac5b3cb79e03"
+  },
+  {
+   "path": "vars.toml",
+   "size": 193,
+   "sha256": "e595fc38802aef7104a6bbe93832daa5813f10f364c4f80d5ddc64bea4aa23b0"
+  }
+ ]
+}

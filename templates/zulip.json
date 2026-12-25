@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "zulip",
+ "name": "Zulip",
+ "description": "Open-source threaded team chat designed to keep team communication organized and…",
+ "category": "Messaging",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 501,
+   "sha256": "f5404350e0890353048aa959e9fd579f520972293b7f2baae26b9de0cb7b820e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2427,
+   "sha256": "6d1f51b16dd1c0507acefb22b133d0c7a9eea056c4673a5ccd81e6cf3ca8736f"
+  },
+  {
+   "path": "meta.json",
+   "size": 508,
+   "sha256": "1fd6f50e50aaf1f75aee3a4897a7479d9070642832fef23745c1d46772c0b0c6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 199,
+   "sha256": "ea5641c6906c2674f2051625918d3498bbb720a39d6f082cd5b98285fe6ff2d2"
+  }
+ ]
+}

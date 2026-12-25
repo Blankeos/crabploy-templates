@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "zitadel",
+ "name": "Zitadel",
+ "description": "Open-source identity and access management platform with multi-tenancy, OpenID…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 479,
+   "sha256": "1c7f6f680927284190bfede07f81a7cd8b209c8ffee95894ac74b6e7cb07afa3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1578,
+   "sha256": "14129a30c0c7761796821d0a5cf4283d1171015449ad02aea35fc07af569e37a"
+  },
+  {
+   "path": "meta.json",
+   "size": 606,
+   "sha256": "7852f2b5cc5401e99f686ae3501e52ea716f531546a98661492b14b620eaebd2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 254,
+   "sha256": "ed6c9baac88b3a5f50b967c5be3278bea1405c3caeacd95a9ce8a9c8f9d797bf"
+  }
+ ]
+}

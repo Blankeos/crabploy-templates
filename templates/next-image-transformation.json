@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "next-image-transformation",
+ "name": "Next Image Transformation",
+ "description": "Next Image Transformation is an open-source, self-hostable image optimization service…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 287,
+   "sha256": "81870d879a4c1624d1e1e4be2af191efdcf6df076ae57ee1af15ba905e6e16f7"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 625,
+   "sha256": "760df91f9851abb1fca25b192a2b86b4ce77139f404f798f5b54f29e33478fda"
+  },
+  {
+   "path": "meta.json",
+   "size": 788,
+   "sha256": "4ea98f8e0ec60728430f88e0997d143dc9c7a632e7e0ad43888732a61c4efcae"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "gathergate",
+ "name": "GatherGate",
+ "description": "Self-hosted, open-source client document collection portal with passwordless magic…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 153,
+   "sha256": "bf7903a0df1247ada1ce3c75c2903c3bc687921bbce62ceeb0464beed59e8afc"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 440,
+   "sha256": "ec6f95d25a235999b8e121f50663a896cbfc9f3829764ff511601160e0b0dfb5"
+  },
+  {
+   "path": "meta.json",
+   "size": 688,
+   "sha256": "5b2fe29070b6b5f8e76769ef61536d2fc15959318f79b96714e2a4b01d9a8df5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 152,
+   "sha256": "936af70c1d461b511accc7ae24dbfaf1a836aa4e7e6f9e2ca58caa846afd2dfa"
+  }
+ ]
+}

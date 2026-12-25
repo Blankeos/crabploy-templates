@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "dbgate",
+ "name": "DbGate",
+ "description": "DbGate is a modern web-based database manager for MySQL, PostgreSQL, SQL Server,…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "ac45ae2dae591aea11bb6b412692018efa9dec63e5fc4170b601a2c67a0637fc"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 282,
+   "sha256": "823056729a42905671806e3d1cfcebc9254e6c1aaaaaee292615c9a4f54b5632"
+  },
+  {
+   "path": "meta.json",
+   "size": 559,
+   "sha256": "7993881a67f1657009aa391ab84b8534f7884b688bc39ae6b435d57b0b21aa09"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "addc59818c34df63635e9d477b8bf8805db59c56fe48e839152f4bddd2417284"
+  }
+ ]
+}

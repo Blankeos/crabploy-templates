@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "obsidian-livesync",
+ "name": "Obsidian LiveSync",
+ "description": "Obsidian LiveSync with CouchDB for real-time note synchronization.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 160,
+   "sha256": "6ec25319bfef835fc6320e7c945a5927f965d0aa3fbabf18089335045beb885a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 381,
+   "sha256": "830b1eaa77fb3e91dd44861a9302339a6c98cab1f1591ea6c32b2ae1293660ac"
+  },
+  {
+   "path": "files/local.ini",
+   "size": 335,
+   "sha256": "604a76953a487d0601e59e0ac948f7542cd59679f52ba13c53b040cd97a6d3df"
+  },
+  {
+   "path": "meta.json",
+   "size": 497,
+   "sha256": "8394a6a45f9f64a1ff39eaf7cfad0b20b6e88e8e5889cc3e212922eb6d9eac27"
+  },
+  {
+   "path": "vars.toml",
+   "size": 162,
+   "sha256": "ea4169130826df73a16e9a2a5825ffa332cb1797ed423b38b0c8646463bfaf00"
+  }
+ ]
+}

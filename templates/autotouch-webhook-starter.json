@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "autotouch-webhook-starter",
+ "name": "Autotouch Webhook Starter",
+ "description": "Lightweight TypeScript inbound webhook receiver and B2B lead/company sync service for…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 287,
+   "sha256": "1419910cbc5b373fd32bd6dd242ccc1a1263f6e9ff969d97f74f6e488d8df9cb"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 375,
+   "sha256": "dc3b8903d8326e1a3634cf31b1e0b1770f988d1ea9f221648b3ca2b36c850984"
+  },
+  {
+   "path": "meta.json",
+   "size": 637,
+   "sha256": "0824edb5a9e6666e8327538ce72c44aacdfb65a999fd5b6db51d266ac854c715"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

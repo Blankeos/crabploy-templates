@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "gitea-mirror",
+ "name": "Gitea Mirror",
+ "description": "Gitea Mirror is a modern web app for automatically mirroring repositories from GitHub…",
+ "category": "Automation",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 155,
+   "sha256": "9d59c28918ebaa4cc260a912a27e670b566b03e8776982f940eb83a9da111332"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 453,
+   "sha256": "01af0cbe859761d281795c2d0bfa75130dc51b95a867a7418b3f92e02ca3985d"
+  },
+  {
+   "path": "meta.json",
+   "size": 889,
+   "sha256": "a1f77634cb862091a4ddd123dae3f40bc76210b0bb9a966b07ddcfdd8e5b3f45"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "1398e625c6798ce2cdba2bf391dbebd9916cc2f8f811b290699ed3cf53b0dd18"
+  }
+ ]
+}

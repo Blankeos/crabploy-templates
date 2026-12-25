@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "libredb-studio",
+ "name": "LibreDB Studio",
+ "description": "The open-source SQL IDE you host yourself.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 157,
+   "sha256": "dbceb6ac7278329cc62fa27d93378cba7d1ca06ccb1b0fec976bd6e15647d20c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 603,
+   "sha256": "385ec1de5aa50902702169f828d76e6b66d37571345eadb44d45281d049fd99d"
+  },
+  {
+   "path": "meta.json",
+   "size": 592,
+   "sha256": "68119e486115671b00ae98291967d7894dcdbe25f466ac6ade3dd53f759e1299"
+  },
+  {
+   "path": "vars.toml",
+   "size": 217,
+   "sha256": "fd0bd8d72a299bb28d1ac7f4a41f15f2a4cb9478f5d658e6ec99b24113441595"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "transfer-sh",
+ "name": "Transfer.sh",
+ "description": "Transfer.sh is easy file sharing from the command line and the web: upload a file and…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "a6771a4e38a28bed89bb937428bf87a100505a3cca4c1a8d711221148ae41a90"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 391,
+   "sha256": "46bf16e17560ca9bfc0b29877d69d01a74d2ee2417c111abd07a8314ebd76591"
+  },
+  {
+   "path": "meta.json",
+   "size": 530,
+   "sha256": "4509fa3088e9626b25e44452437f87b6b1f5b672c20ba7c492b02f61cf495183"
+  },
+  {
+   "path": "vars.toml",
+   "size": 159,
+   "sha256": "b56f2bdd82f5daa3b16a6ec83b5f944d8c6e1dd691462a90a1627438ea7669b5"
+  }
+ ]
+}

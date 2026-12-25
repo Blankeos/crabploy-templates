@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "gonic",
+ "name": "Gonic",
+ "description": "Lightweight Subsonic-compatible music streaming server with a web player.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "eb3367e9db5b9beeb54d8d616cc152f25bf2fb389f1d23bd9acce3ff8ef4aa3e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 705,
+   "sha256": "3136c0570201a29816c266ec2bbec85ca7a826cddf5e1161d0e6f6e67dccdcd4"
+  },
+  {
+   "path": "meta.json",
+   "size": 403,
+   "sha256": "53f0181c124fe3b9e0564e84b46ba63c4ed7fe267d18202af4ea4aa077af1b74"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

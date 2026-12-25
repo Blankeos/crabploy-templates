@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "limesurvey",
+ "name": "LimeSurvey",
+ "description": "LimeSurvey is an open-source research platform for building and running online surveys.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "af2cecfb3ef97dbe4341891d3d9e4254bce5a2966e73a57745643048aa2857c8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 967,
+   "sha256": "6b98be0c0f06755798c21a94c5dd7b9c33b9c6b36a924e3c2adef101b225be6d"
+  },
+  {
+   "path": "meta.json",
+   "size": 625,
+   "sha256": "9d01d8c87319906c903a7be75058659dbf91fea6e65107bd7097003094ae63c9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 232,
+   "sha256": "cbbfb65b09dd14dc2b39edfe0054ba49a14552b671982c7bc2cbb60e4fcb3b62"
+  }
+ ]
+}

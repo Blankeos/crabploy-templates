@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "invoiceshelf",
+ "name": "InvoiceShelf",
+ "description": "InvoiceShelf is a self-hosted open source invoicing system for freelancers and small…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 265,
+   "sha256": "17c139b767a6201365363aee01b6b4b7e8e42869ca1faf7218182f5d7f70d739"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1175,
+   "sha256": "cc648e073266d2858d114684f075a44e57c7315cd1171854a468d4a465782d2b"
+  },
+  {
+   "path": "meta.json",
+   "size": 534,
+   "sha256": "f3bf01b55c9a9ddf463b3934ae683985453966d573b77eea8b95dd81378f1413"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "483470b1e245e106fb5e91e243a8b5a12c13eaedb7ca1fcd992dbee3a7a65334"
+  }
+ ]
+}

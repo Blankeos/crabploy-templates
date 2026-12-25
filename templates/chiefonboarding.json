@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "chiefonboarding",
+ "name": "Chief-Onboarding",
+ "description": "Chief-Onboarding is a comprehensive, self-hosted onboarding and employee management…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 267,
+   "sha256": "49992b232f5e1898dfd3b8109290507ee847873ad5184341a511408869cde353"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 662,
+   "sha256": "e5f93fd8466490fab77192447c78d6ebb8835508e65b54b67738079233c4ba95"
+  },
+  {
+   "path": "meta.json",
+   "size": 673,
+   "sha256": "a4eca3ed73c3aa0e71d3190a69e356d073e863189d52c00aaeb5f98223fc775f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 184,
+   "sha256": "746f06d14b335763f1670a9b2d19c0e4d7e8230dd684572b63673430dd4d808c"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "version": 1,
+ "slug": "container-monitoring",
+ "name": "Container Monitoring",
+ "description": "Per-container and host monitoring with cAdvisor, node-exporter, Prometheus and Grafana.",
+ "category": "Monitoring",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1491,
+   "sha256": "1c7c83c336040ee76dd12f29369c34a56ef62cec254635e8c8e9c3dde18dbe79"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1561,
+   "sha256": "8da46a82170229ae1366528eb83bcc852a4beb53e54acc1dc64919a2ff71e9b6"
+  },
+  {
+   "path": "files/grafana/cluster-overview.json",
+   "size": 9987,
+   "sha256": "064b9971050dfcaa2e487e3470fe61f1b72cf22b8ccd55ebc640364b42a6f818"
+  },
+  {
+   "path": "files/grafana/container-detail.json",
+   "size": 10873,
+   "sha256": "aa44edb7945c3006ced47a1d89e3d335f14faf219f36021190a30103fb243c46"
+  },
+  {
+   "path": "files/grafana/dashboards.yml",
+   "size": 234,
+   "sha256": "d58c06b287aceb285484c47404da07630eab264f0ff67627083277b75b2ee14a"
+  },
+  {
+   "path": "files/grafana/datasources.yml",
+   "size": 179,
+   "sha256": "11ab38f35308237b03b7ceef561a52474ce9f8c20d185b444bf20a2c66a99a50"
+  },
+  {
+   "path": "files/prometheus.yml",
+   "size": 232,
+   "sha256": "7c1b1dc9f4ec50332d9632c94e576bf49a4a6d9e36787b745db5172a3115e3cf"
+  },
+  {
+   "path": "meta.json",
+   "size": 697,
+   "sha256": "d2b6775a6c99a6c47e35e6c1be16e500d764ab1a29f07fff252a2648e5e26230"
+  },
+  {
+   "path": "vars.toml",
+   "size": 168,
+   "sha256": "d66e7be83faeb7cb3f4a08026efe2b05d44f3ecff58eae7120c647981271c330"
+  }
+ ]
+}

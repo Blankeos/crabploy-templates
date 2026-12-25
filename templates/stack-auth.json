@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "stack-auth",
+ "name": "Stack Auth",
+ "description": "Open-source Auth0/Clerk alternative.",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "STACK_EMAIL_HOST",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 374,
+   "sha256": "b0031df2ddacf4816b7f31c859295123db7a747641d03ef8f5110d8dd09cdcb3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1362,
+   "sha256": "899c657384ca69c3105bd4f15a5acbf1e81bd7c94c77fd7e019109da28b3fcc4"
+  },
+  {
+   "path": "meta.json",
+   "size": 563,
+   "sha256": "0a04ab3391dd573f775b02462e048812c01a63622ccd0cf402251b93064d8d0b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 425,
+   "sha256": "0470081a31d80b42ec5f650ec8802e6675ca23dec9ead17b0480b4f546883a6a"
+  }
+ ]
+}

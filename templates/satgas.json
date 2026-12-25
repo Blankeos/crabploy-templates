@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "satgas",
+ "name": "Satgas",
+ "description": "Your own AI team, self-hosted.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "a6b782774bd7df898e18af26b88047ce6f272ebec60ffc5241a4684e1ea7e236"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 336,
+   "sha256": "1ca0a39ef341fbdd607261ac72cb04c84e641de02e8337e846e88c68df64c089"
+  },
+  {
+   "path": "meta.json",
+   "size": 633,
+   "sha256": "e116fa48767ae66ffb0ec063e2e455f1119776de99430ddb144b461860f3a6fe"
+  },
+  {
+   "path": "vars.toml",
+   "size": 159,
+   "sha256": "f44e8b418e83ad3fb0e6482c49bc5d9fbe3d21a794d8b09b8bf8adfd6abd7962"
+  }
+ ]
+}

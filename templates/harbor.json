@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "harbor",
+ "name": "Harbor",
+ "description": "Harbor is an open source container and OCI artifact registry with access control and…",
+ "category": "Security",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 2268,
+   "sha256": "454f47fa71427a5b4101b5a4a2dfe91a975c995dad2e184ce9d2eefd5ae42b5b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 5406,
+   "sha256": "e4e98258ec9152e7e8426f8c323d843a4ad065a2e94f7db0f7aa0f3cb25ee0e1"
+  },
+  {
+   "path": "meta.json",
+   "size": 498,
+   "sha256": "467b78197ab8169d9a0a69b5cc0084d225d2b1628749b2e2f650469de1a81030"
+  },
+  {
+   "path": "vars.toml",
+   "size": 209,
+   "sha256": "c87dd203aefa97a282a3f423c51aec2abafe9427ba60115ab21e9ece8bb31516"
+  }
+ ]
+}

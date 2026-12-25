@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "frappe-lms",
+ "name": "Frappe LMS",
+ "description": "Easy to use, open source learning management system to structure courses and reach out…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1573,
+   "sha256": "a09bef680468216961e595185e0dbb06645324190f42efd0946b058da6927b41"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 6593,
+   "sha256": "8f63f86824da76756c6b35ebddc9a6b8d28bbc9604dd430b093e2f77b5be518a"
+  },
+  {
+   "path": "meta.json",
+   "size": 557,
+   "sha256": "afe3bce2e6a96f50768d73439cf55166b78b0cd9843f8a2c2b7c135e60bda4d0"
+  },
+  {
+   "path": "vars.toml",
+   "size": 193,
+   "sha256": "e595fc38802aef7104a6bbe93832daa5813f10f364c4f80d5ddc64bea4aa23b0"
+  }
+ ]
+}

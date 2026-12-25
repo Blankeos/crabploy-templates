@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "wizarr",
+ "name": "Wizarr",
+ "description": "Invitation and user onboarding manager for Plex, Jellyfin and Emby media servers.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "218f1f57f71febbd79a6820f1dcf5b50e6fec7602ecfe66176656c3a9a4b3cd0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 350,
+   "sha256": "d1ee2c426edba3ef72d8eeb9f1f4e36cb695960ae5d6eb09ccde137b87b9fda2"
+  },
+  {
+   "path": "meta.json",
+   "size": 433,
+   "sha256": "44213cbb7c00475b0c25b0aeebd918a176a153a662a19c5943865cc7da877d21"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

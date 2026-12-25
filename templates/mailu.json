@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "mailu",
+ "name": "Mailu",
+ "description": "Full-featured open-source mail server as a set of Docker containers: SMTP , IMAP ,…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 148,
+   "sha256": "279b4214a4d3625d03ee7e2c5f2d9e8e17a1d56d793d4e821baa4ddd13a32603"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 5277,
+   "sha256": "3a1610ad2b3a8d413ad4432b34726cfbb832a5e8d06ab9249e3767a2c22e0217"
+  },
+  {
+   "path": "meta.json",
+   "size": 638,
+   "sha256": "21a0a4a640dce112e9a49b356f0a23db60dab1fdf0d2c3986cc2836705a0a817"
+  },
+  {
+   "path": "vars.toml",
+   "size": 187,
+   "sha256": "9f4a7cf8389529bd50342b661b14c68c49a1f54b0dedbec22f423af5030f1342"
+  }
+ ]
+}

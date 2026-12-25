@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "elastic-search",
+ "name": "Elasticsearch",
+ "description": "Elasticsearch is an open-source search and analytics engine, used for full-text search…",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 157,
+   "sha256": "15c127cbe420e07f351fa188e570e4b8c454cfe0ace75d25816e66a0cf744bf1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2105,
+   "sha256": "ea2e6726e69ecab8c82988e40807e2d99a84660078e55bc97cbcdc71291919fe"
+  },
+  {
+   "path": "meta.json",
+   "size": 593,
+   "sha256": "5157137f62be03d4c05f8bf2b7c2a4fcd1cf342051abcc08d32bc8684cb6684a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 456,
+   "sha256": "cc5cd4d0e6d884f8d7ff0b6e3ef9f204c942bcda00be91d1f7f4b0930595e6c7"
+  }
+ ]
+}

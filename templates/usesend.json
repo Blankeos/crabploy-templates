@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "usesend",
+ "name": "useSend",
+ "description": "Open source alternative to Resend, Sendgrid, Postmark etc.",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "AWS_SECRET_KEY",
+   "description": "Your own AWS_SECRET_KEY, if you use that service",
+   "required": false
+  },
+  {
+   "name": "GITHUB_SECRET",
+   "description": "Your own GITHUB_SECRET, if you use that service",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 881,
+   "sha256": "0f56342d92492990111d210a0c6438eb3466d4e2b12426798dde97e7559952d2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1654,
+   "sha256": "a75a2116b227a13deface09b6aa8441e7cd79f8da1e958c439722e4e270ec609"
+  },
+  {
+   "path": "meta.json",
+   "size": 473,
+   "sha256": "03e09e538045072bf73ab7f680719dca9e7848768e1fce8a1e16b2c10b79747d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 437,
+   "sha256": "a47066567babf01762e1f4afb7dff5af255639cb2e9ea19635704914080be142"
+  }
+ ]
+}

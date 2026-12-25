@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "seq",
+ "name": "Seq",
+ "description": "Seq is a self-hosted search, analysis, and alerting server for structured application…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 243,
+   "sha256": "c076e491262b1852d6bf9183d3aa191a7238f99f130b825aa12aa9a916c447b5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 325,
+   "sha256": "6ab43deef9d327d3823064471f69e9b2875ea571f29cbe2ed7488d6eb3c4ad50"
+  },
+  {
+   "path": "meta.json",
+   "size": 488,
+   "sha256": "02e00494e8111c23e75a02ccdc38cf522903afc72e375aba84caaa064f376a03"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "0b3fa08d44a108e7994731c69612f24ec45a2d0673ac59a70ee5cea2fea3de24"
+  }
+ ]
+}

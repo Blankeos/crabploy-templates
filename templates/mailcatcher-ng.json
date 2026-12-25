@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "mailcatcher-ng",
+ "name": "MailCatcher NG",
+ "description": "MailCatcher NG runs a super simple SMTP server which catches any message sent to it to…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 157,
+   "sha256": "32e235f38d8877b476cae0613eca167534593997a1b8110bb300e963c81dd7e2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 528,
+   "sha256": "13315302ac562705c7ac5a349fbfc4a3868e2ab5cc1b77a7742ab0e1caf71eb0"
+  },
+  {
+   "path": "meta.json",
+   "size": 667,
+   "sha256": "8b7eda9a0c9d128d0c3d5fdc894b6435c9e761811297c613363d8ac7415f6bde"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

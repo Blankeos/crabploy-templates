@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "senddock",
+ "name": "SendDock",
+ "description": "Open-source, self-hosted email marketing platform with BYO SMTP.",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "cff7c242eb93348657ddf01cdd0c78cae11c0eaeeb9c1c517eda1d2cbb3bd3fc"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 912,
+   "sha256": "6e04e13c0a75f855aa755e1982ae67d19353fd3d5ab0c97d3bd4ce9f463a1c4a"
+  },
+  {
+   "path": "meta.json",
+   "size": 556,
+   "sha256": "01bc833109a689bddba70d947c69744a362eb09f398b078f4364a33b070841f7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 190,
+   "sha256": "c4109805a86b7e7b5bdd2dba7efce734dfa2ef97cf774043d19385ae44d77dc2"
+  }
+ ]
+}

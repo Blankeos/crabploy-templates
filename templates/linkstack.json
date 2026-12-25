@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "linkstack",
+ "name": "LinkStack",
+ "description": "LinkStack is an open-source link-in-bio platform for sharing multiple links using a…",
+ "category": "CMS",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "ece521ff84d1543229a5cf3ab03e868dfe702f3cd3963d64bb970cd30d45bf1e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 692,
+   "sha256": "7f4cbe92ceac141be2d414239db927b46304facb503d041308b3bdd6077e03a9"
+  },
+  {
+   "path": "meta.json",
+   "size": 513,
+   "sha256": "003e082906717791e0f22e22e763c07e3999e81f62f652d558b2a51e6bf77950"
+  },
+  {
+   "path": "vars.toml",
+   "size": 165,
+   "sha256": "2cf5de23a185df2243b615a7147baef1f1db76168b691a739ae64c136326de0a"
+  }
+ ]
+}

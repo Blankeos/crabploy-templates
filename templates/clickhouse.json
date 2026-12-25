@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "clickhouse",
+ "name": "ClickHouse",
+ "description": "ClickHouse is a fast, open-source columnar database built for real-time analytics.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 153,
+   "sha256": "a6e8937585be39d8da53b6215a709fb96874ad8a946c7a7b4042b029f48685cd"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 389,
+   "sha256": "1401c4c13639e3dcbbbd2effcd0a9726c0ed9f48d64f65673eb0953faa5a9238"
+  },
+  {
+   "path": "meta.json",
+   "size": 638,
+   "sha256": "54cebcf0d588c0b87bb40be821bcd555bcb68d28deffdc93c45e0bfb70169143"
+  },
+  {
+   "path": "vars.toml",
+   "size": 165,
+   "sha256": "41551e180b577e3f02c28cc8a73d6f09c2f4cba0afff8c651d3d232a7d6aeef3"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "sonarqube",
+ "name": "SonarQube",
+ "description": "SonarQube is a self-hosted platform for continuous inspection of code quality and…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 301,
+   "sha256": "6b0c79162b72289cdfaa836b4f36922a3268c2f259e4afd9537a6ada0d5a36eb"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 778,
+   "sha256": "152ab30be5549d7ec86f77cd9ae2535b2b108398d14dd1ee30eff7ca895b5ff5"
+  },
+  {
+   "path": "meta.json",
+   "size": 689,
+   "sha256": "e2e4e56e5192e64d8e3701c938c5e0c84f7483f50fdafe0dea692c17d4b09902"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "882bddd5325f4e26b81b5c34a2579ee15e12a72acfb0957f4ede22bf09a21db0"
+  }
+ ]
+}

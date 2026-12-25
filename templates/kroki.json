@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kroki",
+ "name": "Kroki",
+ "description": "Kroki renders diagrams from text for many diagram languages through a web UI and an…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "cbac731ca223f8760370f87159cbe8b514582280491e1c37ec8e13073cff1ede"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 185,
+   "sha256": "7c6dcc7d54552259325d6607cd3a80d21aa36395ef33e5506e75c603a4fddd84"
+  },
+  {
+   "path": "meta.json",
+   "size": 545,
+   "sha256": "eccda0490231fd35a89fe12b50fccda2e14c95092ea50d6f84f66439957d9edf"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

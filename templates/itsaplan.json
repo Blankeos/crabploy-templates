@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "itsaplan",
+ "name": "It's a Plan",
+ "description": "It's a Plan is an open-source project management and issue tracking platform where…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "2e7634ddfed739774cfab8068532522110b3427f65de70709da172d71e2364e4"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3552,
+   "sha256": "78fee7fd60ed8057c5419be554084776cdfcac178f561698389beb5f9212a128"
+  },
+  {
+   "path": "meta.json",
+   "size": 565,
+   "sha256": "5d0a868c1959d1f38a41465fb6845cbe733fcd896a0ffec8ffdb0a3e2a04b79e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 248,
+   "sha256": "7c8afff1bb9ec2977d9bc0814608532e9fd4d52e8c848915ac33bd097f669ec6"
+  }
+ ]
+}

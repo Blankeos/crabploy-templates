@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kuukura",
+ "name": "kuukura",
+ "description": "kuukura is a self-hosted secrets vault for small teams: values are decrypted only on…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 350,
+   "sha256": "a5372c4f6ccbb5ee1364a32e6dc8db45154723e2aa3fb1a87486ed00360ba9d1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 469,
+   "sha256": "f7c21e806a1211dea5ea60294740a27d88b4d54e7cb644fbafc4934c154b3b69"
+  },
+  {
+   "path": "meta.json",
+   "size": 713,
+   "sha256": "11f659e029c7bf1edbf450908b769cd3ea357831e31bc28f8e7099ca4a4662af"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

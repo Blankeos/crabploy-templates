@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "electricsql",
+ "name": "ElectricSQL",
+ "description": "Electric is the real-time sync engine behind ElectricSQL: it streams changes out of…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "4e1ad9c1a50b51f65b8351403289fdb63af54ac88a9bf764166b3d8ed71a8ab8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 732,
+   "sha256": "3c1e98d71e6625300c242bb0af8b27ed89b9262799ffd9d629528fee8134e2a5"
+  },
+  {
+   "path": "meta.json",
+   "size": 622,
+   "sha256": "369cec41bace4ee8b4c59969b1eea3069ac016da468f4bf20241869c71118f1e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 189,
+   "sha256": "fc3562c954b975ce7645447e3b44d48aac59ab1465c491b2805ba1992565c7a2"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "version": 1,
+ "slug": "plunk",
+ "name": "Plunk",
+ "description": "Plunk is the open-source, affordable email platform that brings together marketing,…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "DASHBOARD_DOMAIN",
+   "description": "Public hostname for dashboard_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "LANDING_DOMAIN",
+   "description": "Public hostname for landing_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "WIKI_DOMAIN",
+   "description": "Public hostname for wiki_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "MINIO_DOMAIN",
+   "description": "Public hostname for minio_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "AWS_SES_SECRET_ACCESS_KEY",
+   "description": "Your own AWS_SES_SECRET_ACCESS_KEY, if you use that service",
+   "required": false
+  },
+  {
+   "name": "SES_CONFIGURATION_SET_NO_TRACKING",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 754,
+   "sha256": "164a35374e450c3e3bb77487e2dabad84593246ba97c2325d48df10f34397013"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2376,
+   "sha256": "52d107fb65a44a7bfff75cba11ff17a3143c6a1d1d66bba8ed1f5c60de5e5841"
+  },
+  {
+   "path": "meta.json",
+   "size": 556,
+   "sha256": "526f4329b6d702b01e9f728006e040ab5ebc9af24d63f5be5ecae2f42ad2e7c4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 970,
+   "sha256": "9f010c121d1d2f852a98a724c04f1e8a3450f4fd8171d4764d10353ccc544cad"
+  }
+ ]
+}

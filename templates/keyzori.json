@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "keyzori",
+ "name": "Keyzori",
+ "description": "Self-hosted software license server with customer management, device access controls,…",
+ "category": "Security",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 231,
+   "sha256": "ee2868098f3384338b90ab53c71ec222dae6f0215673db0e216360cc0dd62c4c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1004,
+   "sha256": "d97624d61294237b3c6f56cd904f887085c41c78ec22d6fdb9e175a49c41a980"
+  },
+  {
+   "path": "meta.json",
+   "size": 564,
+   "sha256": "e2ee1fcfbdae48e8fa498a00bc8691195c982a1cb6f13ba8269013a9338afca2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 181,
+   "sha256": "84a31d95f94cea128db5eaac8bf6ceebddcd39e1a33b78617e47daa7b7881d12"
+  }
+ ]
+}

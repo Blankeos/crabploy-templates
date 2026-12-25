@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "qbittorrent",
+ "name": "qBittorrent",
+ "description": "qBittorrent is an open-source BitTorrent client you can control from a web interface.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "10995a26af39e80b4c4e9b29d26b904a516c3ca8a7a755f08409f56035cbabbf"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 355,
+   "sha256": "bd7f5b4d0f60def7181fcdbbb34ef27d9356a964169279df51866159b352083a"
+  },
+  {
+   "path": "meta.json",
+   "size": 640,
+   "sha256": "c54804710109dfe29c3f40a1a17153bf98db5408f30691c8a7db018f47d46395"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

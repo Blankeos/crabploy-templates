@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "corsfix",
+ "name": "Corsfix",
+ "description": "Corsfix is an open source CORS proxy platform for fetching APIs from browser…",
+ "category": "Networking",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "PROXY_DOMAIN",
+   "description": "Public hostname for proxy_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 369,
+   "sha256": "dfa36a55a6192cf93f50e7456011e582109bb4284c00869d84e3845ae5e4f8fe"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1695,
+   "sha256": "d0e14795fed1895d5967305f217f38a9c7ee225abb18a4e1e1e584c2e13b5b93"
+  },
+  {
+   "path": "meta.json",
+   "size": 642,
+   "sha256": "a349433496d56806459f12dc31e847baff02759124c334115481a357e714dde9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 358,
+   "sha256": "f0adedcada196d5a8526ba464359f1d1a774f2229ec690bdb90fa0986d27463c"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "anythingllm",
+ "name": "AnythingLLM",
+ "description": "AnythingLLM is a private AI chat app for working with your own documents.",
+ "category": "AI",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 345,
+   "sha256": "24adbeebb56e31302d44b3d73985d845183ed8a549c48170d93d577088f5b13d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 294,
+   "sha256": "2f13b1ae2336e002a48c5acf51aa93d95e2420945cc07f66dec193dd00a54c85"
+  },
+  {
+   "path": "meta.json",
+   "size": 594,
+   "sha256": "9c63e1dd95d08393b40cf34c7649ecb9e6a6e88c2c26ecee6d80756def24ccf1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

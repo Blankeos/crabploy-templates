@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "wallabag",
+ "name": "wallabag",
+ "description": "wallabag is a self-hosted read-it-later application for saving, classifying, and…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "12a54acebce2eca0d4ea2499bad118d5fda94fc9c8adc70f2a6029462740cd11"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1369,
+   "sha256": "da180660b6f6c983c35060459c4825e3ff06bdfcefe9e22b5b87cfdec7644251"
+  },
+  {
+   "path": "meta.json",
+   "size": 518,
+   "sha256": "cc115241c0fb126557d3a18a901fe0376282e33e2f798addbb7bbe18793cd9ae"
+  },
+  {
+   "path": "vars.toml",
+   "size": 217,
+   "sha256": "30cc9c667f7379e8a6ad4c56ffdb5e1f4dfd64fd423196a2558236ac9b347cd7"
+  }
+ ]
+}

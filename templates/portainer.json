@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "portainer",
+ "name": "Portainer",
+ "description": "Portainer is a container management tool for deploying, troubleshooting, and securing…",
+ "category": "Monitoring",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 484,
+   "sha256": "f43da88721677a285fe567adc5661f35afb05d2a41c6342488ff83473544ed98"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 238,
+   "sha256": "e51dc5756ade4ab31ad45658ca051a59f0a7dc33892c7936aa3df1f38f22cb7c"
+  },
+  {
+   "path": "meta.json",
+   "size": 634,
+   "sha256": "ad579699a51b1ffc855e4d08f3bd5016da7e3e0b22caef5d1f0f6ce27653608b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "prozesswerk",
+ "name": "Prozesswerk",
+ "description": "Describe business processes in plain language and get editable BPMN 2.0 diagrams.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "056eda0ee5976497e650c295604c682eae04c10e9fe15ce420a03084ae95840e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 314,
+   "sha256": "a5b3dc90470e6b952549b605c8bada11e5810f20cc38b0d68745563d6837da7c"
+  },
+  {
+   "path": "meta.json",
+   "size": 571,
+   "sha256": "1b57ccec23b37a5980b630958c15883cdbebeec62abdaf17d32d6c2a08f075c4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "866dcfd2a71622a078bda217febe47838369e59dbf2cf9a3a8eafe086090a96f"
+  }
+ ]
+}

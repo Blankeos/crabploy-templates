@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "synapse",
+ "name": "Synapse",
+ "description": "Synapse is the reference homeserver implementation for Matrix, an open standard for…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 150,
+   "sha256": "3ee0bcea6e1d4d8b3299d75da56cb8ac75b734fa281a095fff8e6a80a6a9240f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1001,
+   "sha256": "0a347e8cf989b4cb3f16185335485a2d4fa40486013a149ac84d128eb298707f"
+  },
+  {
+   "path": "files/homeserver.yaml",
+   "size": 1268,
+   "sha256": "4312356637d8075f90401664bb9b507f06f18b12198a6f967489e942fb6fc86e"
+  },
+  {
+   "path": "files/log.config",
+   "size": 332,
+   "sha256": "c9564042cbf64a72ef9549b2f9d204467a2d45610373bdaa1598179dcffcba4c"
+  },
+  {
+   "path": "meta.json",
+   "size": 574,
+   "sha256": "bc810d6c66c2209001546a7d4a2f30705eed0c98a1388edeceb64fc5e9296ed8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 270,
+   "sha256": "fbf1052283dacdc1b63003f34f42701e93cd3d17fd158f89e6e7660951a0d1ab"
+  }
+ ]
+}

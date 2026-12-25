@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "openbao",
+ "name": "OpenBao",
+ "description": "OpenBao is an open-source, community-driven fork of HashiCorp Vault under the Linux…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 350,
+   "sha256": "6b379ccc99dd2d95a16099ce6aa3cc4b33dc8bc23920ac10bfba401c8ff75c1f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 358,
+   "sha256": "a29050beda57d7933e327c4378238e473c0736784e1de55527ba83d887885b2c"
+  },
+  {
+   "path": "files/config/openbao.hcl",
+   "size": 346,
+   "sha256": "8757777f2c214abff75ecede51d646ac4223feaec82b18cc488f5a4e27c77cb7"
+  },
+  {
+   "path": "meta.json",
+   "size": 776,
+   "sha256": "8ecd2741e3ff11dbd79c82139b54f39d194f6e23180633be16ac8e7a641af186"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

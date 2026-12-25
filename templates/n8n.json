@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "n8n",
+ "name": "n8n",
+ "description": "n8n is an open-source, low-code platform for automating workflows and integrations.",
+ "category": "Automation",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 243,
+   "sha256": "5bd82763bab3475c72ba0781ae822d4ebefb42ce38b126fce48afa3440b44fb3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 424,
+   "sha256": "8c7408befefb369c4525dfdf47bd4e2e330f5b5a8daa2d653c9be62e99d65b4d"
+  },
+  {
+   "path": "meta.json",
+   "size": 516,
+   "sha256": "b9e710caac14fe696c9601038805165e94e617fdcef5e06688ce48efc9120e66"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

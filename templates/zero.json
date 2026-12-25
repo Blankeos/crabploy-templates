@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "zero",
+ "name": "Zero",
+ "description": "Zero is a general-purpose sync engine for the web by Rocicorp.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "483f71b0d7571008656e0935bbc7292ff66c1943ef8200015221cf161d3cb420"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 892,
+   "sha256": "078cdc1b235ec0b2d8fcd63344ba441e39d75c7fbce32c911d0ecf6dce1eb925"
+  },
+  {
+   "path": "meta.json",
+   "size": 670,
+   "sha256": "167f95ce3e36c1aad5c629d4a88aaa0549fe70e783a32da737d272c7585160b5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 188,
+   "sha256": "748ff330e477becbfa2f75dae503452a312bf6f8155790fc86ef3d17abab7fd8"
+  }
+ ]
+}

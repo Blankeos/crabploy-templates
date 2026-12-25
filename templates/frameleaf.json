@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "frameleaf",
+ "name": "Frameleaf",
+ "description": "Frameleaf is a self-hosted photo and video library with native apps, private face and…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 365,
+   "sha256": "3a1bd519a3f76017ac5d969bf1e959db3317e3bed70d7af72c679aa2c72ebafe"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1367,
+   "sha256": "d4585335fd7eac63244a7476690c8ff5fefd9661dd4b1fb10fb26c0e611fb218"
+  },
+  {
+   "path": "meta.json",
+   "size": 693,
+   "sha256": "6040199560a4bfbfb88192ec3ee7fe03249b88421a173c716405fd5145f0782b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "4cf688568c014130ca0c45ce08f6240d7003c13e2d4e6d50f9c82bf0abcbfb40"
+  }
+ ]
+}

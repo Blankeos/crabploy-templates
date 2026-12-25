@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "affinepro",
+ "name": "Affine Pro",
+ "description": "AFFiNE is a workspace for notes, docs, and whiteboards, and an alternative to Notion.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "45905f9901feada405e9bead49743d878f1016fd101630fd32673693d6749f4b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1608,
+   "sha256": "8764e73e227385ebae59fc6d30f9d156a082d849d0651d70c5c44fcc8dc4ccb8"
+  },
+  {
+   "path": "meta.json",
+   "size": 629,
+   "sha256": "e48dc5d02a238452e546d4fec69a46335b6ddc610233c513ff6d60bbd13fbf14"
+  },
+  {
+   "path": "vars.toml",
+   "size": 194,
+   "sha256": "6edd74a494bb90a561f41586dc9e7b3128c488cc7375187315ae295fe16a9a8a"
+  }
+ ]
+}

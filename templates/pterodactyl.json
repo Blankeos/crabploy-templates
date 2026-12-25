@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "pterodactyl",
+ "name": "Pterodactyl",
+ "description": "A free, open-source game server management panel.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 371,
+   "sha256": "69b0ec47f86b9401718dfa182befded91b4159d2ddb732f90121e01950112585"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1172,
+   "sha256": "7fda7170991fd06ddad26f46ed66c22dfb9c868f9f89f638a4e7a5cf538f5a5d"
+  },
+  {
+   "path": "meta.json",
+   "size": 481,
+   "sha256": "70c1949de3b6c6d18efe1ce3b492a18f83d4490d458347fa571cbc0abd2368df"
+  },
+  {
+   "path": "vars.toml",
+   "size": 215,
+   "sha256": "3e64ace88bb19b44a4118f6b9d54f397f9b4103d2fb61f2a7623272df3aa044e"
+  }
+ ]
+}

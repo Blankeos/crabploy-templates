@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "navidrome",
+ "name": "Navidrome",
+ "description": "Navidrome is a modern music server and streamer compatible with Subsonic/Airsonic.",
+ "category": "Media",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "fe83b769f46161a081308533ac722eae8d1e1dd5f7db65fef2386f013d8dab8b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 338,
+   "sha256": "bb50fdcbc28b2f126339344ed0739f256f2c231c52d863c2d5a5be11caa49e24"
+  },
+  {
+   "path": "meta.json",
+   "size": 578,
+   "sha256": "2611bbe25fb213533f720255c80ad03b2cdaaa24ab7ee3afcd2e3b2b94fca9eb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

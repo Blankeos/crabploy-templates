@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "evershop",
+ "name": "Evershop",
+ "description": "Your All-in-One open source ecommerce solution.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 357,
+   "sha256": "f8e3ed01f6674cc60fe4661ba2b9341df0afb61e00c09f0e9854bcc54a39ace1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 644,
+   "sha256": "e6e1bc6c9c03964d841ef3550a1804fce00014fd788b9503bbcec6e9c3fe3fc5"
+  },
+  {
+   "path": "meta.json",
+   "size": 471,
+   "sha256": "95e0e27aed0aee87e060de620877d9d68922056cb75592d778e909a8ea974627"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "4cf688568c014130ca0c45ce08f6240d7003c13e2d4e6d50f9c82bf0abcbfb40"
+  }
+ ]
+}

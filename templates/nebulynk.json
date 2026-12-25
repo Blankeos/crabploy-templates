@@ -1,0 +1,68 @@
+{
+ "version": 1,
+ "slug": "nebulynk",
+ "name": "Nebulynk",
+ "description": "Nebulynk is a self-hosted collaboration platform for teams with real-time messaging,…",
+ "category": "Messaging",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "BACKEND_DOMAIN",
+   "description": "Public hostname for backend_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "LIVEKIT_DOMAIN",
+   "description": "Public hostname for livekit_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "GARAGE_DOMAIN",
+   "description": "Public hostname for garage_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1036,
+   "sha256": "01601abac0a5c132a9cd4bcb737ed5e2eeca513be193a81cc042c09d3cba82c2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 5180,
+   "sha256": "6b9cd494848f707284e39daeaccde1fd2ffe6234094b98bdae98b715684f9eaf"
+  },
+  {
+   "path": "files/garage.toml",
+   "size": 276,
+   "sha256": "8fc3405fe31ad1b06a50aa3df90c372dee3a57164a6ace09869ed04c9750ec7e"
+  },
+  {
+   "path": "files/livekit-egress.yaml",
+   "size": 273,
+   "sha256": "c117c8fa14eda728fbca2dac71dbcaa8655593d4e4c5cedbdf0d7c73aab55238"
+  },
+  {
+   "path": "files/livekit.yaml",
+   "size": 184,
+   "sha256": "7015cc364e945cda17d5b27cc6fb80a7e1c5867f0e6540f2a3ead30729f4f8e6"
+  },
+  {
+   "path": "meta.json",
+   "size": 796,
+   "sha256": "deec1cf270126e52600f6d24763aa2cd957fd06cf0c7acf4ceb47772eaa15f83"
+  },
+  {
+   "path": "vars.toml",
+   "size": 796,
+   "sha256": "21775eae44a446d5bcb0a2125a1495874eb7f64a67fbc21a4ec688911a355e1a"
+  }
+ ]
+}

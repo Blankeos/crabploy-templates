@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "budget-board",
+ "name": "Budget Board",
+ "description": "Self-hosted budgeting app with a web UI and a server backed by PostgreSQL.",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 268,
+   "sha256": "bb6e0fbfee1094d8da8449e62528ccc36eefcc8cfe01561d38736984e699e1cc"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1067,
+   "sha256": "2099ed58038869cf800e913adc2e65ee15f3ff86b1b57efdb6e7815b36b9860c"
+  },
+  {
+   "path": "meta.json",
+   "size": 513,
+   "sha256": "bfa9fa6cd604784ee0b296216453f91b4d4a22aab341d1d71530a97ed77d26e1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "4adacbcb0e7854c8b5af264fbfb7ece956da4ac0a927997a2a908ce46d97b5ff"
+  }
+ ]
+}

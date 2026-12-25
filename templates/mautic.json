@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "mautic",
+ "name": "Mautic",
+ "description": "Mautic is the world's largest open-source marketing automation project.",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "PMA_DOMAIN",
+   "description": "Public hostname for pma_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 522,
+   "sha256": "5eb7fb77b043a80e6f1ff44e9aa3e87a5575fa84d714f580e5858714b18054a8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2459,
+   "sha256": "78f3e234b601f668c79f157ebc8d3475eada0151f2bb1a1b2a3c394b4977af68"
+  },
+  {
+   "path": "meta.json",
+   "size": 647,
+   "sha256": "934f0dc7375e3ab39d556d678b9e98584476d645d88eba963f773004e841e30e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 302,
+   "sha256": "03f6b0bef74c1e970563b875e3c47fa303d229f360e71627d02c8e902e8fa146"
+  }
+ ]
+}

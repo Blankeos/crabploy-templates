@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "reactive-resume",
+ "name": "Reactive Resume",
+ "description": "A free and open-source resume builder that simplifies the process of creating,…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 478,
+   "sha256": "f0f8a417fd163bbead2756cf09c12ad30113ea2075baeaf5f26b0e18fdae1c7d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1801,
+   "sha256": "ac1fbd7c539152bb236a0e8d801337f0233fb36ea6cdb042a3ad94b62aeb04dd"
+  },
+  {
+   "path": "meta.json",
+   "size": 543,
+   "sha256": "24d692b82e82f68b38a04bb26b0caf943f05f75e2c9e8c92a7c1464b98ddb785"
+  },
+  {
+   "path": "vars.toml",
+   "size": 296,
+   "sha256": "1970a7c5c96eafbcfc6b0b7c8d3f49335522f69e0f72bd763a702a9f7feaee39"
+  }
+ ]
+}

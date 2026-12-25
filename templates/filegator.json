@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "filegator",
+ "name": "FileGator",
+ "description": "FileGator is a simple self-hosted web file manager with multi-user support.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "c11b4c4b2d16d1abb439e816c415eaf60545d882d64d0433664c1b6737ac40a4"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 314,
+   "sha256": "a7052a168bca5d894e5fff76451f9135730ae9b9e0e58730c4d7e7b0fddd560e"
+  },
+  {
+   "path": "meta.json",
+   "size": 476,
+   "sha256": "098ac137a2ebd683e15a8fb885c5e775719c4cbb23480e490883a8f5dbae7e8a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

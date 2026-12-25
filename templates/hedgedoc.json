@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "hedgedoc",
+ "name": "HedgeDoc",
+ "description": "HedgeDoc is a collaborative Markdown editor for teams that need real-time notes,…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "f8e7ddbea6f5f00f77af6388508af33dbf5627feef079289ae8b77af2bc009e8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 769,
+   "sha256": "c086e4d343c4c995acf74e3610ef472470e143c5c83777dfb7539c28f5d607e4"
+  },
+  {
+   "path": "meta.json",
+   "size": 545,
+   "sha256": "de479cb73e117ee76054da61f7c28c0e8794f94fca2f9ab752845796966176b5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "d746b6d5e362907e7803733ea0a7d323f1f793762e13874e33b5335b3af4a24f"
+  }
+ ]
+}

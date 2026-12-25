@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "logto",
+ "name": "Logto",
+ "description": "Logto is an open-source Identity and Access Management platform designed to streamline…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "ADMIN_DOMAIN",
+   "description": "Public hostname for admin_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "b0a0d4d8691c8264362f8920a5f15e7a7f891f93aea08366fdfbea4b0ea07358"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 928,
+   "sha256": "b3b86cd338a7d9cd8a3c4dbf66a984741c5a838b9734c4112f4a4ee4c1b30bbb"
+  },
+  {
+   "path": "meta.json",
+   "size": 538,
+   "sha256": "be72ab832cf166e777e4ab6fbf371947fc279438c8103f62e59a2c39588df2cc"
+  },
+  {
+   "path": "vars.toml",
+   "size": 282,
+   "sha256": "a271600251ce58782741e460fb212afba73bcb80f1f45e5510c0a7a04396156d"
+  }
+ ]
+}

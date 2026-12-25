@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "reef-keygen",
+ "name": "Reef Chain - Keys Generator",
+ "description": "Generates 3 Validators keys for a custom Reef Chain cluster",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "f737a54988ef00a7bba68124a5f2e47b094c0b710443e7dafcf3e1ee242a6a66"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1223,
+   "sha256": "53b6a0a6a3371b9329ec2bd01f696c43f0cbb1b9a14a3b4f19e81b91bf807e56"
+  },
+  {
+   "path": "meta.json",
+   "size": 544,
+   "sha256": "02bb427110ac94c6d4e0723a4c0f4138e52245472a601b62c812fc222773a878"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

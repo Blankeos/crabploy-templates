@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "anubis",
+ "name": "Anubis",
+ "description": "Anubis is a bot protector, It will block bots from accessing your website.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "a17304756404c91131557872d55506850ae62e7997fd7e8c4cb64660d8543597"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 399,
+   "sha256": "e3dd198e274d1cff5fdf55f7a76584fbb432f5770c9f378fea0cc80074e1aaea"
+  },
+  {
+   "path": "meta.json",
+   "size": 463,
+   "sha256": "2147135cf29585c8e626d56e462a81a2ee3b64f470b368bbeed724745354904b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

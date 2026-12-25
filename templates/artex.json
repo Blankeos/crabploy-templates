@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "artex",
+ "name": "ARTEX",
+ "description": "ARTEX is a self-hosted, AI-driven autonomous penetration testing platform - a planner…",
+ "category": "Security",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 845,
+   "sha256": "0c741f4fae262f306558a2f59be0d6c230d7dc296dfc13a3108300fd3a9b9dda"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1447,
+   "sha256": "b0177fa4f1cf7238bb12db8add5cff7e495b0293fb3116b86ccd9ce3695b2fd6"
+  },
+  {
+   "path": "meta.json",
+   "size": 671,
+   "sha256": "32aa3fc94c354651fd6b7c99fcd8ad3de5f49e261ed48e243ca2963e7befe807"
+  },
+  {
+   "path": "vars.toml",
+   "size": 192,
+   "sha256": "4672c130cc7220b89fa51ad819f7d2826253ee06d4bfcf5bb2e994063e470b1f"
+  }
+ ]
+}

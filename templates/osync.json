@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "osync",
+ "name": "Osync",
+ "description": "Osync is a self-hosted, end-to-end encrypted vault sync server for Obsidian.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "S3_DOMAIN",
+   "description": "Public hostname for s3_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 370,
+   "sha256": "119a8ef53fb3dc9d1aa9f5dbc3964107937079ea956ac181b5baaadf1c67fe49"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1944,
+   "sha256": "bffe4c761f11b550bba0052f7cc8f8109c6b6c229a39a5ba631438c4a294a430"
+  },
+  {
+   "path": "meta.json",
+   "size": 1110,
+   "sha256": "7f271b9a6595f863735b3bc5c33a9b5f3bacc0c67d258934e15e8e2027117ae1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 426,
+   "sha256": "19ac7bcf19400b438ba0405b35021fd1f31a8fbdaedeea2b77923f846b22b920"
+  }
+ ]
+}

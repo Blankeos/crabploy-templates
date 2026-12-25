@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "dumbassets",
+ "name": "DumbAssets",
+ "description": "DumbAssets is a simple, self-hosted asset tracking service with no database or…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "71bb5ef55427fad8ae5637f9050552d5fb913dbfa3e38c57626ce5364e81f3a4"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 244,
+   "sha256": "80afff93053885b9a7bc7ce4fb17cba987d1584248912e5ad2a0db3a13855446"
+  },
+  {
+   "path": "meta.json",
+   "size": 536,
+   "sha256": "37833cf3f39ce84c7cd6c90904ab9f9dd12c3e6178906e1947966299bda83ba0"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "25012b4b30c60d4c413bcfd7c033511e2e64f3d62e9ba20f69d92211b82929df"
+  }
+ ]
+}

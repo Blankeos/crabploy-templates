@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "hatchet",
+ "name": "Hatchet",
+ "description": "Hatchet is an open-source orchestration engine for background tasks, AI agents and…",
+ "category": "Automation",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "721730f26be7119a10b35974c674428d147a764fee5fb7f9af8f91f5a42cb3c6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 813,
+   "sha256": "8b424323e327a6b6e00412986c97da766821a2b9ef16e3b3c34137a5d5dbeb33"
+  },
+  {
+   "path": "meta.json",
+   "size": 630,
+   "sha256": "9d7a833ec36ded90f1bdcbfab573c4a546f3560113aed24d8fbcf004b6a5b079"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "4cf688568c014130ca0c45ce08f6240d7003c13e2d4e6d50f9c82bf0abcbfb40"
+  }
+ ]
+}

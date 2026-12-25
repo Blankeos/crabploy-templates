@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "nakama",
+ "name": "Nakama",
+ "description": "AI agent platform for teams: a shared workspace where agents get their own tools,…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 354,
+   "sha256": "0d0501f19680060ffb30ec71d75d2d02a04cfa967dd74e66d7835660f4d624b1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 543,
+   "sha256": "450cab6a30d5b0a2d804d346435ce52bc9c46484e1e1744b736f6917270a2c81"
+  },
+  {
+   "path": "meta.json",
+   "size": 577,
+   "sha256": "3b6ab9db8d759affe635c64a81a8aa32f865884b038842f3d7465f064a3f9443"
+  },
+  {
+   "path": "vars.toml",
+   "size": 162,
+   "sha256": "ebe5c8c3416ced79c759db21ae7c17f59fbc6c4608479c7df036cbc8ec279e40"
+  }
+ ]
+}

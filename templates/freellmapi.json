@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "freellmapi",
+ "name": "FreeLLMAPI",
+ "description": "FreeLLMAPI aggregates free tiers from 29 LLM providers into a single OpenAI-compatible…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 153,
+   "sha256": "f850a2d0d4060306c465f1e8bb75ee51ca46b2d9080516a91765d85ce20de5e0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 350,
+   "sha256": "54afedf0d7a13c51eb389ea861e69fcbc39206d14ddfd52ad4632814898f1d09"
+  },
+  {
+   "path": "meta.json",
+   "size": 667,
+   "sha256": "9e4994f6e5e48e3ac8fb8300b14bce469f2e4d255a3d638a5ba777c96d23aa50"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "fbf453712e3e9b46c0ab0d49365b04c261ebdf037d42d390d5d4268ba903b8b3"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "powersync",
+ "name": "PowerSync",
+ "description": "PowerSync is a sync engine for local-first apps.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "d746a05dfea4d8c2e6fc1c2e04c6bc1fb64680763242603b357e34d7e7bc7e0e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 951,
+   "sha256": "2c51f3666062c69083efc644c724b25b999a8717e5cc1672f13f28c14ab1563f"
+  },
+  {
+   "path": "files/init-powersync.sql",
+   "size": 453,
+   "sha256": "8a5d8a2fded7c856131a0bfa24423abd5290b43dd86c5b3c6492266a368eed22"
+  },
+  {
+   "path": "files/powersync.yaml",
+   "size": 1085,
+   "sha256": "9c322335a240eb48e697361c01d2953a3c452ad3d1db4a1e959bab01b1b3cd56"
+  },
+  {
+   "path": "meta.json",
+   "size": 576,
+   "sha256": "fa2371ee1a43f19c12bc57e164c240a34e739d0203b860c0f387078049b2cf90"
+  },
+  {
+   "path": "vars.toml",
+   "size": 216,
+   "sha256": "8f79238e06b481da565a653a1c267c36c427659316b759bb27beec77572b212d"
+  }
+ ]
+}

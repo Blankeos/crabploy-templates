@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "twenty",
+ "name": "Twenty CRM",
+ "description": "Twenty is a modern CRM and an open-source alternative to Salesforce.",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 292,
+   "sha256": "4d3f5503b5a40b5493f5affbc5148fbe0ba5af5562c096e7568bbe49ebe6cffa"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2053,
+   "sha256": "0e5015f167616b7a91ea24c51ea92a5b861c5ccb9edd45e33830b83efdde9000"
+  },
+  {
+   "path": "meta.json",
+   "size": 554,
+   "sha256": "0371bdf348e2817d45fbe2a51ea6f8f71dcd75692cf8e476c17f6ceb83df5162"
+  },
+  {
+   "path": "vars.toml",
+   "size": 179,
+   "sha256": "f0d0e251db928ebc1b5e65582720a284994ba1a6ad64e47da4caf7ccfd87b3c6"
+  }
+ ]
+}

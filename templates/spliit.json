@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "spliit",
+ "name": "Spliit",
+ "description": "Spliit is a lightweight, self-hosted alternative to Auth0 and Clerk.",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 446,
+   "sha256": "0e2b21d8c0940494c226265878982936acd6f21a54e7270c18576302c8f2ad4e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1223,
+   "sha256": "7fb6be497c291884d1b4513864ed1802a9b9597d6bd2227e0b97b619da3bf790"
+  },
+  {
+   "path": "meta.json",
+   "size": 703,
+   "sha256": "a5264d949d19fefac5eeb8f68f0569b0f967995543b72e7643b70ae63bf2b2f2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 153,
+   "sha256": "86ba17c791d947f35839c74324e8fdee324d32e493e51e493fea932617cbbb6c"
+  }
+ ]
+}

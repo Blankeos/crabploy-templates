@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "calcom",
+ "name": "Calcom",
+ "description": "Cal.com is a scheduling and booking tool and an alternative to Calendly.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "1bf1d5f6a7ce458c46ca4ee944e595aaac3f199abbd571c940aff1916b64d3eb"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2859,
+   "sha256": "cee29fa96d74905f1eda693ea5c7665e3aaf19ed165521c5b4323a9d76174a6c"
+  },
+  {
+   "path": "meta.json",
+   "size": 542,
+   "sha256": "5e84a8108e5983a1a3e2192fac5384111e9e3441017b1f380639e376a153a9eb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 450,
+   "sha256": "e1fd7dd1da6e2dc5c28cb9bd1c7d3b20f456a95291c260f459e5c933e45127e8"
+  }
+ ]
+}

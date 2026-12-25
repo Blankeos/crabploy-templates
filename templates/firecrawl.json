@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "firecrawl",
+ "name": "Firecrawl",
+ "description": "Production-ready, authenticated Firecrawl with persistent queues, browser rendering, a…",
+ "category": "Dev tools",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 849,
+   "sha256": "a1798b927d1a6ebd687f3691820855ced8843a0fdd53befa04e4fc085249ede0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 5143,
+   "sha256": "b82976f33a82bbb9619ac2e67f20c6e71ec70338bd8a9e9196cadf01857df9d7"
+  },
+  {
+   "path": "meta.json",
+   "size": 631,
+   "sha256": "5715463320659fca518ff05864bd69401fa611c23d314c7ad6fccd8c26fbda28"
+  },
+  {
+   "path": "vars.toml",
+   "size": 472,
+   "sha256": "6a1f2b5efc0c0fe382caeaa1d59ff3ce42683d363ed7739f6dce1f3d44b561fb"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "jellyfin",
+ "name": "jellyfin",
+ "description": "Jellyfin is a Free Software Media System that puts you in control of managing and…",
+ "category": "Media",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "04eb98a69ba2d293ede034ba26262c31318fb31d1532ecdb3f8a36a7547e78f7"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 310,
+   "sha256": "ec2da7928c421caa6cba61b292991c1323894f5205da2fff037a076f2ff55a07"
+  },
+  {
+   "path": "meta.json",
+   "size": 582,
+   "sha256": "caf3fac399cf9e010cc5446e7b1e7bc1aa77a621bd1529674db0f3b6a79d7015"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

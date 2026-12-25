@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "homebox",
+ "name": "Homebox",
+ "description": "Homebox is a self-hosted home inventory and organization app for tracking belongings,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "9c65da60f83f2c0ff91f959813468ab432969787cd753478b28f1bfa90c6a128"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 309,
+   "sha256": "c2c47d123ca492e8d8696992ebb0dd99c4d9436c7ddb929ba242f68da74f13fb"
+  },
+  {
+   "path": "meta.json",
+   "size": 528,
+   "sha256": "9ed46d7da3b042a86d75839c9ba3797c805947796f6fa49823755af02f368319"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "6e0f041a9fe11f470355141a431b4b586924290e5eb534f0101ff857acbd5bfc"
+  }
+ ]
+}

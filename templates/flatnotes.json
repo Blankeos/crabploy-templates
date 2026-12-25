@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "flatnotes",
+ "name": "Flatnotes",
+ "description": "A self-hosted, modern note-taking web app that saves your notes as plain text Markdown…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "3cadc85ac4e62704eee5dd28cf8f9a2d87c822bcc29e3f57f38df05c8056a0a2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 644,
+   "sha256": "ac8ad8f243b7882dd5fe77a4e686b39ca4b08c22ea20c3b7a44175ac0f4b0cf0"
+  },
+  {
+   "path": "meta.json",
+   "size": 517,
+   "sha256": "727def531883e07d5e8111e13697e73d30d3e695bdb944fb7b8d6a97f464269f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 181,
+   "sha256": "cc963a2a775e06cc7aae7fe4ec5cc468a7567451b1cea9931e75a9915d775803"
+  }
+ ]
+}

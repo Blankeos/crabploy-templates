@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "bluesky-pds",
+ "name": "Bluesky PDS",
+ "description": "Bluesky PDS is a personal data server for Bluesky.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "SERVICE_URL_PDS_3000",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 264,
+   "sha256": "478132274fc2e1e5db2a1333f2a77a2c58fd90a59079a4ed5fdbfbd728113394"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1493,
+   "sha256": "6305c312792eb0cc37672b62eeeb5a094dac20f878cd35c0b0de5c38b1dfde55"
+  },
+  {
+   "path": "meta.json",
+   "size": 472,
+   "sha256": "a7e5a8a6875aaba1a5e803f62c6c759637825d51db24dcd8edc429ece198c361"
+  },
+  {
+   "path": "vars.toml",
+   "size": 324,
+   "sha256": "1f729a2510937b22fde5b00305987d13ea0770463ed26621dff50139547fa272"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "oryx",
+ "name": "Oryx",
+ "description": "Oryx is an all-in-one, open-source video streaming server with a web console.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "bbb8a9bd541efae789da73f3488012d788e62ab9b98e50cbcd2fbb43c50c8d36"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 212,
+   "sha256": "550f2a47959d83a7b91cc20537d928e2ff3b3ffd3854cf4ed64aa6834402cf40"
+  },
+  {
+   "path": "meta.json",
+   "size": 786,
+   "sha256": "5b1de0d46f8626b1647d5f3360076b095657f17cc93d4e73f75faa9c4908ddbb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

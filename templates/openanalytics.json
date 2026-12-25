@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "openanalytics",
+ "name": "Open Analytics",
+ "description": "Open Analytics is an open-source, AI-native web analytics platform: realtime…",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "COLLECTOR_DOMAIN",
+   "description": "Public hostname for collector_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "REALTIME_DOMAIN",
+   "description": "Public hostname for realtime_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 610,
+   "sha256": "ceb9e4df0f0594377d6ab36b2e2110ee7ccaf66829d209587d2510dd9c11d8f3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 11261,
+   "sha256": "add9e6bb1c4c013df9b1308a8fb6050384e19bc2163f16b397434f527faccd45"
+  },
+  {
+   "path": "files/Caddyfile",
+   "size": 738,
+   "sha256": "4cec3cae9dfa58732a816040eb1809affd32e367a7edcceb2b5f5cfcfc043eae"
+  },
+  {
+   "path": "meta.json",
+   "size": 667,
+   "sha256": "40b1ff2088752f75229fe46214378751952e09ef17bf19953f34122047796550"
+  },
+  {
+   "path": "vars.toml",
+   "size": 928,
+   "sha256": "9b5d2a921c2f7795f2328596aa16fb6fae6e943aba8a7f76b13f43d5cacf7b99"
+  }
+ ]
+}

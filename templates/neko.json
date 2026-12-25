@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "neko",
+ "name": "Neko",
+ "description": "Neko is a self-hosted virtual browser that runs in Docker and allows you to share…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "6d02db15cdbdd48a36a6edb8279e0b64c6bf79d71e871d17bba8ecfa9f356896"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 195,
+   "sha256": "39dfaca9f80480049ae1cc31c1490db14a961de1e160e3e76f44186e657ecfb1"
+  },
+  {
+   "path": "meta.json",
+   "size": 506,
+   "sha256": "9ccc32ffd965f7b21410987116a10edd320014594a62a941d27c7b5b64316e36"
+  },
+  {
+   "path": "vars.toml",
+   "size": 190,
+   "sha256": "b18019fafbe70e8f9febb54f2c7028942d2dbde1cb3e0464082997287fc57218"
+  }
+ ]
+}

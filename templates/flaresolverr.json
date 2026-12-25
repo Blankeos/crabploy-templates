@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "flaresolverr",
+ "name": "FlareSolverr",
+ "description": "FlareSolverr is a proxy server to bypass Cloudflare and DDoS-GUARD protection.",
+ "category": "Networking",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 261,
+   "sha256": "d92b4547d99370fc058dd0f265f63f70fcef117469c4eb1e12c5f7d759d11e5e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 218,
+   "sha256": "95be2707fd53d4ad224076ad90c92d00a23e0391956ee867a76121ca3b2c73d9"
+  },
+  {
+   "path": "meta.json",
+   "size": 546,
+   "sha256": "97aae6c4b93db70c77985e6738a19521cf74c1e7f31bb776e3b852c56431c3f9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

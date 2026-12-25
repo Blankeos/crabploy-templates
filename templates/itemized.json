@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "itemized",
+ "name": "Itemized",
+ "description": "Self-hosted household inventory management, expiration tracking, barcode scanning,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "be5f7f270eb08848cbd1e8eff5085ca119ffaaf249e6cbb838fbd26e6baa181a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 314,
+   "sha256": "2b5335a17760b97531de856e4df0c32bf8db951cf7bcb43f9163cc03e04bf376"
+  },
+  {
+   "path": "meta.json",
+   "size": 568,
+   "sha256": "d86687edcb508e1b47f07c7610d042fe1010e571b80d460d58760032c59f6543"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

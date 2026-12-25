@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "gitea-postgres",
+ "name": "Gitea (PostgreSQL)",
+ "description": "Gitea is a lightweight Git service for hosting code repositories.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 157,
+   "sha256": "0efc7a6a87ae0c3bf5517ac605dc9bd9937d64deca9ff9cb0180bcdf51ca5543"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1051,
+   "sha256": "7cfe101445be09d2393cae00fee4d9b51ecc71caf85cc9658a48491cfe7ac88c"
+  },
+  {
+   "path": "meta.json",
+   "size": 612,
+   "sha256": "e65711045c7e9121fbdf9278d84561148e4a6513188664133c3435a3568e5e20"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "882bddd5325f4e26b81b5c34a2579ee15e12a72acfb0957f4ede22bf09a21db0"
+  }
+ ]
+}

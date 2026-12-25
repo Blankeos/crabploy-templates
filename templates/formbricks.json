@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "formbricks",
+ "name": "Formbricks",
+ "description": "Formbricks is an open-source survey platform for collecting user and customer feedback.",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 363,
+   "sha256": "c0fa69d7cc6ea0f7ec8b3c37f34eaa83bf71bd3ffdd3cc544814705c2727fac0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 920,
+   "sha256": "7c84c4bb5243ad373a8512ea42b9a9aec38f8c23c7cc15575216a3370b451e92"
+  },
+  {
+   "path": "meta.json",
+   "size": 590,
+   "sha256": "6c6197af90dec5cc4d06cd44a6733edc6cfae7671cd4b5fd6897716319f00a47"
+  },
+  {
+   "path": "vars.toml",
+   "size": 246,
+   "sha256": "66b2dc073bbc68ff35075f0d03dc5e67e77510634872b8c2d3905a87f8fcc252"
+  }
+ ]
+}

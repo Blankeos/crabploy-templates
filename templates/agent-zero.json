@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "agent-zero",
+ "name": "Agent Zero",
+ "description": "Agent Zero is an open-source autonomous AI agent framework with memory and tool use…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "bba9fc839e0e76a7b88e1b3a1a2ecce6169365589ecf83b347ffeb1312fb11c1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 299,
+   "sha256": "d48a39c33782e7f2d9b04faccce9f1db3c5c9b0c826e433985556b8400effb79"
+  },
+  {
+   "path": "meta.json",
+   "size": 499,
+   "sha256": "8611ffaf9b1368294ead96ad3e41089815e40fe903262d698543a93e7e8f0d8c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 159,
+   "sha256": "02184c28d1764e5fafb8d53463b041a0596e2c7d502ca231aab03c07c622cdcf"
+  }
+ ]
+}

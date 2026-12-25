@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "inngest",
+ "name": "Inngest",
+ "description": "Inngest is a developer platform for serverless event-driven workflows.",
+ "category": "Automation",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 208,
+   "sha256": "b7d9f4528182f9f748c7a2f321f4a3578bd3b6b775556a18c7802e29989a4718"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1721,
+   "sha256": "b8145fdb942bca21e29ca6287232ee5292a9110c1d037a4d97fe56e6c85d9ae9"
+  },
+  {
+   "path": "meta.json",
+   "size": 627,
+   "sha256": "3868a23513a0ef644d11f04448909f8a6616b3ccac9fcb41ac51ceeb927179a8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 209,
+   "sha256": "b383ac037b11e55b51d37157325e1a7a1e5ae1555a0ef9e57230accba25160a6"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "dossier",
+ "name": "Dossier",
+ "description": "Dossier is a personal job search app with a career profile, resume and cover letter…",
+ "category": "Productivity",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 231,
+   "sha256": "e3ae6675e67b65fc6ae17b7af1577d17bd709eaab0b6b92c02103cc7b61b9686"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1361,
+   "sha256": "8f31b9d3dc841094cc6e61329aefde67882093e5b2dca79b159939516f6ef093"
+  },
+  {
+   "path": "meta.json",
+   "size": 608,
+   "sha256": "56474e3de73ffd928bbbd18efc6b4df27aa78de3afb547d7edd17b7ded30a3b9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 217,
+   "sha256": "48c88a7f630753fde573f861c52c9968824656cc3fed5fcc5f4914a14fe75f72"
+  }
+ ]
+}

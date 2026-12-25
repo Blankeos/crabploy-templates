@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "babybuddy",
+ "name": "BabyBuddy",
+ "description": "BabyBuddy is a comprehensive, user-friendly platform designed to help parents and…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "14c5c6f00560e6c70e192d5418c40ce54cfa20b4a584d24b638b4ab0731400c3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 379,
+   "sha256": "4e674e269f400bd9db2926920ae7ecdc21d47650cabf03b958dafd7d3184b2f0"
+  },
+  {
+   "path": "meta.json",
+   "size": 648,
+   "sha256": "969e66becd9f521a4531917e5ef7ed7ef8e248234db67267c34d5521ca543a8e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "a3d77e40404e264ab5ded864aa8605e3f46afc8f9afc7834b65d956ec89ac161"
+  }
+ ]
+}

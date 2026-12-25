@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "dokploy-actions-runner",
+ "name": "GitHub Actions Runner",
+ "description": "Self-hosted GitHub Actions runner for repositories or organizations, with independent…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 268,
+   "sha256": "6dad1ac86887573cb8a8fc422199424373bbdce352794dcea9edef5e26f851ee"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3091,
+   "sha256": "5c1d62a57964d451136b8027097b7e7bea569328c514d413c2625133f88f051f"
+  },
+  {
+   "path": "meta.json",
+   "size": 730,
+   "sha256": "e20ac004b857de2f6d70da52dea35cfd7af8f8c16ed885f8b3acb629d436a911"
+  },
+  {
+   "path": "vars.toml",
+   "size": 150,
+   "sha256": "fca546a4bd323cf3943fb5ea74bf27bf0e24c2d6b2c86bb0142410dec003af3f"
+  }
+ ]
+}

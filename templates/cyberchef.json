@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "cyberchef",
+ "name": "CyberChef",
+ "description": "CyberChef is a web application for encryption, encoding, compression, and data…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "8bdec381e8cae09bc54c003e52aa6f9dff0a33a390213821a5a0a367b1e7c013"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 199,
+   "sha256": "2f3a59c505b525ccac0cc415ac2e3a67a0ab99912536c14dfb947b32095c9e84"
+  },
+  {
+   "path": "meta.json",
+   "size": 530,
+   "sha256": "51c99d8024aeb1afe6753479dc4c06fcadc5933c26c45e472f2f02d9ba48cb61"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

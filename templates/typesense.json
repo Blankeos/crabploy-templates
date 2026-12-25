@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "typesense",
+ "name": "Typesense",
+ "description": "Typesense is a fast, open-source search engine for building modern search experiences.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "11db82c9ff8c46905455aabc8902faffadefb130ef9fcd938abb47ad8bd7c413"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 333,
+   "sha256": "0441dde1a2aa2bd5fe92e263da7a734b068427be49420358be6967c5f5d3530b"
+  },
+  {
+   "path": "meta.json",
+   "size": 448,
+   "sha256": "f09c063e84cad4008776748d964914462667f915495ae442d0aa3606b16626d6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 153,
+   "sha256": "c34fdcc723f57e6b5b2997140979f969867f109ffda2612b6e504aaf518df19c"
+  }
+ ]
+}

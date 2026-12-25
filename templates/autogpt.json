@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "autogpt",
+ "name": "AutoGPT",
+ "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 295,
+   "sha256": "5ded4d79ed537898d14e01a729f38eb48c5844a8a4631b900be9c1106b81ed3d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 361,
+   "sha256": "f5764780e8d5c2dc8876139dfafddec6c60de1a18702d15e4a07b0fff32be794"
+  },
+  {
+   "path": "meta.json",
+   "size": 506,
+   "sha256": "4a4ff336f474789178289d2bb95fb3fb7b2356d9ab4f151f3c01367973d94302"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

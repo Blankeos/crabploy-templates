@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "nginx",
+ "name": "Nginx",
+ "description": "Nginx is a high-performance web server and reverse proxy.",
+ "category": "Other",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "31f341f152d709e4fa23d72025f66b7188125a17d590adb34d4294dcfe8d962c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 250,
+   "sha256": "df85cf427a3ec1bffda7fba152af35a8daacbb4ce3b469b422177566a3dbac00"
+  },
+  {
+   "path": "meta.json",
+   "size": 511,
+   "sha256": "22d68c107eff9d0c6ddf6ad1f574035ef4db5371b329e30d5480df675c8d2e9c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

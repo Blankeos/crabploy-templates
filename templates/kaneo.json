@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kaneo",
+ "name": "Kaneo",
+ "description": "Kaneo - an open source project management platform focused on simplicity and efficiency.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 148,
+   "sha256": "5f5b0e80a1f88dc91f1ba5731d2144746e3cac6f38a3861403f61616bf13ddc9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 701,
+   "sha256": "55e4a00b0cc2d14c8ddcaeb12b799448a3971edaf74ff70a76b71003212c89f4"
+  },
+  {
+   "path": "meta.json",
+   "size": 478,
+   "sha256": "c968fbda1912a4a468e2cab863453cf48cc2ec186ccfe6d941530e4ef4496155"
+  },
+  {
+   "path": "vars.toml",
+   "size": 187,
+   "sha256": "4f6c551f6d095edea35013863a1bea20f633b11a2219b6c721ab5b7b1236cef0"
+  }
+ ]
+}

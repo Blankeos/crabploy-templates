@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "zurg",
+ "name": "zurg",
+ "description": "zurg serves your Real-Debrid library as a WebDAV folder that Plex, Jellyfin, Emby and…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "59811eeaebbf4101ec018ccecee65cbb7612a86f7cefbaf7e1595dfdc3b74e00"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1252,
+   "sha256": "87a693bac4b8e7c0971a1ff587b0a52f8409db64a4fda23917c36044d772827d"
+  },
+  {
+   "path": "meta.json",
+   "size": 714,
+   "sha256": "e46a2ecfc4aa6e3aa27c216892310ca2e916d36fb2d1a14498447d230a09397b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "4b35a76e1850e5a6c39a258b0b92557eaa7871b8a4fd0bdd7fee569ecf37247a"
+  }
+ ]
+}

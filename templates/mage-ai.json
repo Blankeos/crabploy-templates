@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "mage-ai",
+ "name": "Mage AI",
+ "description": "Build, run, and manage data pipelines for integrating and transforming data.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 150,
+   "sha256": "c900a29efbffbdfe5778db0abfecf2d0287382841728f8bfd4f19d656dfc8a76"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 329,
+   "sha256": "c65579628fbb6e7ccdaa1b5839a09bc0246497236532d52bf89757cb12e000d6"
+  },
+  {
+   "path": "meta.json",
+   "size": 454,
+   "sha256": "04b6a49025bc44f6b79e9f242e8c6dd86912e7471e3b076c865a09873853f8b6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

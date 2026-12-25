@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "poke",
+ "name": "Poke",
+ "description": "Poke is an open-source, self-hosted alternative to YouTube.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "836ac5bbcb431d9888e369ac3f98d299f6c50bc4bd18c756aeca29a7af4d5cf8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 194,
+   "sha256": "f887c2f9d5f8d9a06b863cf69a3e39342566e0d1bbad6e79ee6008f8d340a205"
+  },
+  {
+   "path": "files/poketube/config.json",
+   "size": 48,
+   "sha256": "de430094ed0274109ac3fccaa6d91e31b8efe11fa33b139b489da797a62c24fa"
+  },
+  {
+   "path": "meta.json",
+   "size": 595,
+   "sha256": "20c0ca146e0a368ff14d2680f88a864191098025f99c24f8b5cf005dd372d443"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

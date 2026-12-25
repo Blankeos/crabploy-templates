@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "pastefy",
+ "name": "Pastefy",
+ "description": "Pastefy is an open-source pastebin with support for syntax highlighting and OAuth2…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "a493a448f312d9d754869d5d285da3507eeb77d9c787da98c434581e7c13948c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1407,
+   "sha256": "9cdbf6642da240a3cb2e2df9e8556899bfd9e5ecc782f03c23805f3d5a9f9aba"
+  },
+  {
+   "path": "meta.json",
+   "size": 525,
+   "sha256": "c6682fdec1992c9fefd56ee566ddd0f8afa3f39ae11af29c2379ac07d73f22ae"
+  },
+  {
+   "path": "vars.toml",
+   "size": 190,
+   "sha256": "59db4499f3f86992c0dcc4b405e59656cbed23afeae9f1093495d6715f955acf"
+  }
+ ]
+}

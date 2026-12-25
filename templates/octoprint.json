@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "octoprint",
+ "name": "OctoPrint",
+ "description": "OctoPrint is the web interface for your 3D printer control and monitor prints…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "32445c223af2f6410c6806e67996816cec8a7ccf63a0f4269a9db3f5aec7e072"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 258,
+   "sha256": "e5798ea89de1c4bd45f618116ebd589a9f299bdd815731d18a8cf2934803d44a"
+  },
+  {
+   "path": "meta.json",
+   "size": 588,
+   "sha256": "2c97abc19337214316411aa7bb5ccb445a51239ce875f0b385f0d3f1452dd361"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

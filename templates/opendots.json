@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "opendots",
+ "name": "OpenDots",
+ "description": "OpenDots is an open-source template from CopilotKit for always-on AI coworkers:…",
+ "category": "AI",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 503,
+   "sha256": "3c3d042d57477b3d3b09e466dd00958d35c0352fb71f06d05f2d8f9b5f125c24"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 736,
+   "sha256": "5f9a82858a5650f52234fc0689175f286a9c576a3ccd89d35d7759bcc00374d2"
+  },
+  {
+   "path": "meta.json",
+   "size": 732,
+   "sha256": "b1358092ff4376d5eaf6a1199b474613b2ea93ffccb7cbb7f24526e7aeea7b80"
+  },
+  {
+   "path": "vars.toml",
+   "size": 188,
+   "sha256": "75574105174d0df4b441776d75936eeec321c2385f7777325058a778d7c26195"
+  }
+ ]
+}

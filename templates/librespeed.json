@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "librespeed",
+ "name": "LibreSpeed",
+ "description": "LibreSpeed is a lightweight, self-hosted HTML5 speed test for measuring download,…",
+ "category": "Networking",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "98f57b2a230b001bf23960a6083168f36928b81c49a7983c9d016a2677a910c9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 366,
+   "sha256": "6759d5a7984bf83d70776062be16f66f11acbe62cca5bdd8850c5594c7e7e0e0"
+  },
+  {
+   "path": "meta.json",
+   "size": 579,
+   "sha256": "d2041913eb2b46c04313fbee992fc98a7795b8981c2c61f0a0e41acc732fd1d1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "4b35a76e1850e5a6c39a258b0b92557eaa7871b8a4fd0bdd7fee569ecf37247a"
+  }
+ ]
+}

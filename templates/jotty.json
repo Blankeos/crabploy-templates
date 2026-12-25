@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "jotty",
+ "name": "Jotty",
+ "description": "A minimalist self-hosted notes and checklists app with a clean web editor.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "e00bba181b10c18d5891ff72082fb41b396a379784d82b31e8dfb651eed7a067"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 694,
+   "sha256": "8022686e1c84a523ceda6b40b48e7a693b5fe650c63050997e1528daad71a4a1"
+  },
+  {
+   "path": "meta.json",
+   "size": 427,
+   "sha256": "e4d19ab7efde0aef1a13779a2361cb6ffa56dede6816e42338a8af3472374ee8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

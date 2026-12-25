@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "openlivery",
+ "name": "OpenLivery",
+ "description": "MIT-licensed WhatsApp AI agents for agencies, with separate client workspaces and…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 357,
+   "sha256": "e3494df2a5fe634b8a28adbbf15f34267cb38b800368f4833032124ba591a482"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1714,
+   "sha256": "5836b68c8b66955472d147825023542a4d1d0cb62f3264980ee2b668303eed10"
+  },
+  {
+   "path": "files/Caddyfile",
+   "size": 99,
+   "sha256": "38d6ecf949dcede1a40f2bac2db9f0c22e08907aaa4a242fe4d5c2d929123bbf"
+  },
+  {
+   "path": "meta.json",
+   "size": 580,
+   "sha256": "dd10b2b259b64e43e48678ebd51b8d7c97189e23700ad38334a79868be3074c4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 234,
+   "sha256": "37427d891e65501621f80936dc9bf5214ed1264d31d46c638ec25548213a3845"
+  }
+ ]
+}

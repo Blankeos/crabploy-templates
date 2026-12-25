@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "weblate",
+ "name": "Weblate",
+ "description": "Weblate is a libre web-based continuous localization platform with tight version…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "74c99bddcb7677f0f51c40aaf19e72f43fe2cda8a0155129eaccc964c552b169"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1367,
+   "sha256": "619dce94263333367e6b44a4c1cf6e97539a1168826cde168d19714dfdb93338"
+  },
+  {
+   "path": "meta.json",
+   "size": 653,
+   "sha256": "5ac4224c3113fbd570d9325398a474dfcd8777558d13e735a2033947a499e07f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 194,
+   "sha256": "7f9f200cd3253067904220b1f368b14e068ddff237188f2e076250d81ba62ec6"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "litellm",
+ "name": "LiteLLM",
+ "description": "LiteLLM is a lightweight OpenAI API-compatible proxy for managing multiple LLM…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "980d78ebdcdf0be0c8d49def3939ba9b3f6386f21e36bb115fdc71f524951266"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 790,
+   "sha256": "ec7d03beabf18962959356bc874675e22d1e82aca5727a17e22f8a9e15037362"
+  },
+  {
+   "path": "meta.json",
+   "size": 555,
+   "sha256": "47b75d3c411e42f4efd81ef94851a2a74d1520773bdbde7942bcf9ddf065fb34"
+  },
+  {
+   "path": "vars.toml",
+   "size": 226,
+   "sha256": "670e1629df72994c1835a7585bbe331f59b9aa48bee3683defe2e7b5cb9d3cad"
+  }
+ ]
+}

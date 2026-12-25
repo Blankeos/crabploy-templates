@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "puppetflow",
+ "name": "Puppetflow",
+ "description": "A self-hosted browser automation platform for building, running, and monitoring…",
+ "category": "Automation",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "STREAM_DOMAIN",
+   "description": "Public hostname for stream_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 375,
+   "sha256": "c554f74b074bf4f23d823301df890a5c6111f95258642c93084f873fcb9bd709"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 6969,
+   "sha256": "eba84d3e4c61ba4e15bcd82f9047b570b659a2dd4a46396910c7bf7e6fffb261"
+  },
+  {
+   "path": "meta.json",
+   "size": 533,
+   "sha256": "4803a08b319bbf0245a5380b9d84adfed4b1a213e4f6e005753dd8b512c5c5d1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 355,
+   "sha256": "039e222b2e1d74288e14a8c5d4ebfd79cc81a0bc4f342d050985361fc1bea094"
+  }
+ ]
+}

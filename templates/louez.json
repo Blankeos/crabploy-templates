@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "louez",
+ "name": "Louez",
+ "description": "Open-source equipment rental platform: a branded booking storefront with live…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 355,
+   "sha256": "ee920e783b49d7235b386b4a2c90232080319fdbd848737735c369c8c210613f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1300,
+   "sha256": "c30035a892b66d4ce5dbe2ea188d3976d682bf5210ef8d44c515020144bcea6f"
+  },
+  {
+   "path": "meta.json",
+   "size": 708,
+   "sha256": "df35e967c3a0d0932f07c5211baa56ec5cc15fff681633391278b999fff02fdb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "896a6a2dab8618496297176d4a60ae78e1905f15698c23a5b22962ae6ac4e73a"
+  }
+ ]
+}

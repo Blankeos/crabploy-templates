@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "dumbdrop",
+ "name": "DumbDrop",
+ "description": "DumbDrop is a simple, self-hosted file sharing service with no database or…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "5af47a9f060f70cbaf0bcaaaf3f33797d0a34b2d1d7d904bee3f9c9a436f205c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 242,
+   "sha256": "4fa38b469fbbeb062bf6731b297bb2084aa2d8854d3c48b256748a68e3da40cb"
+  },
+  {
+   "path": "meta.json",
+   "size": 518,
+   "sha256": "4b51626b3052a37b7ad16df814773883750c9722be80cfa3376ea391aff72651"
+  },
+  {
+   "path": "vars.toml",
+   "size": 162,
+   "sha256": "703d4dbad9898b75431f14e1d76064b61deb1bfa052c4d6b7f33705e4ff87f28"
+  }
+ ]
+}

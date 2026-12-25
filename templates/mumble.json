@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "mumble",
+ "name": "Mumble",
+ "description": "Mumble is an open-source, low-latency, high-quality voice chat software primarily…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 149,
+   "sha256": "ba07f9009726221e1a76c024284a37c5ba63a1978902e8f2435ac0019ba8454b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 377,
+   "sha256": "5bd84372ce106b60fb3f6b8f53a2182018a33e5b091a345243051c52cac5a776"
+  },
+  {
+   "path": "meta.json",
+   "size": 531,
+   "sha256": "39a746aa92c973ba85b78222fedf123517fc73051594b0e82a544e1e2653cb92"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "38e8d242d4cd5fbe917285b7b8aca5788663ceab1bb594f06cab6752dc73b79e"
+  }
+ ]
+}

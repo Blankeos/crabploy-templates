@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "sparkyfitness",
+ "name": "SparkyFitness",
+ "description": "SparkyFitness is a self-hosted fitness and nutrition tracker: log food, exercise, body…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 263,
+   "sha256": "fd334a1b8d94155f58afdc54186d3b9a0e9ca03c0198616afad3bdad9872516a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1422,
+   "sha256": "6f4618b8acac1960ac7081031b7db49a322338dc311cba77a4768f150df082a8"
+  },
+  {
+   "path": "meta.json",
+   "size": 670,
+   "sha256": "4bfbb8cce32a512bb68eff41e9b64e5c5e5c62e3f26a60b05678ef4cd0e42584"
+  },
+  {
+   "path": "vars.toml",
+   "size": 248,
+   "sha256": "4be89ab19ee66e8ea66b01f7907ee0e221d3b3c981517a5fe4dfe3f78fa23af5"
+  }
+ ]
+}

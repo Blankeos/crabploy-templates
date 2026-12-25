@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "penpot",
+ "name": "Penpot",
+ "description": "Penpot is the web-based open-source design tool that bridges the gap between designers…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "PENPOT_SMTP_PASSWORD",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PENPOT_SMTP_USERNAME",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 799,
+   "sha256": "313286c06d8868225976a4ad71a7e44e61e03118c97767f4e17fb0f84f7e0434"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2241,
+   "sha256": "8cc3560e01aff2d294f3d5c025cca4cc9ef018414b814b76dd6c74d5e90cb9a4"
+  },
+  {
+   "path": "meta.json",
+   "size": 466,
+   "sha256": "5f0699110c219347569ae6287eca34dda35faa58e4fbc8ea117dabc98006cea6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 402,
+   "sha256": "5ad6f273812f920a8b2b39980798cdc4a9f19e73c97edbc7d66a95d1a88f7483"
+  }
+ ]
+}

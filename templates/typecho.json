@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "typecho",
+ "name": "Typecho",
+ "description": "Typecho PHP ' \" \"",
+ "category": "CMS",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 462,
+   "sha256": "e1510ffc56cda90068363e4bccaf1991c369e8f521fd0fb05ae6d1e4496b3e97"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 615,
+   "sha256": "f1317ee4ffd72d0f208c43ead7ad8400b22485489bf7f9e690f37a82b2899e50"
+  },
+  {
+   "path": "meta.json",
+   "size": 594,
+   "sha256": "a91813392ff40ba02e69262b60ae5f1992f0fa5038432313075c38f24da5e34b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 254,
+   "sha256": "47d17877be6946fb864aafc40026803911970d4ee0d1e492434a02ff3fb895e8"
+  }
+ ]
+}

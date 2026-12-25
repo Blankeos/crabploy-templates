@@ -1,0 +1,1613 @@
+{
+ "version": 1,
+ "slug": "rakazo",
+ "name": "Rakazo",
+ "description": "Rakazo runs a team of persistent AI teammates, each with its own memory, routines,…",
+ "category": "AI",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "AI_GATEWAY_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ANALYTICS_HOST",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ANALYTICS_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ANALYTICS_PROVIDER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ANALYTICS_PSEUDONYM_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ANTHROPIC_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ANTHROPIC_AUTH_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ANTHROPIC_FEDERATION_RULE_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ANTHROPIC_IDENTITY_TOKEN_FILE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ANTHROPIC_OAUTH_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ANTHROPIC_ORGANIZATION_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ANTHROPIC_SERVICE_ACCOUNT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ANTHROPIC_WORKSPACE_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ANT_LING_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "API_PORT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "APNS_VOIP_BUNDLE_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "APNS_VOIP_ENVIRONMENT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "APNS_VOIP_KEY_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "APNS_VOIP_PRIVATE_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "APNS_VOIP_TEAM_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AUDIT_EVENT_RETENTION_DAYS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AUDIT_LOG_WEBHOOK_AUTHORIZATION",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AUDIT_LOG_WEBHOOK_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AUTH_RATE_LIMIT_ENABLED",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_ACCESS_KEY_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_BEARER_TOKEN_BEDROCK",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_CONTAINER_CREDENTIALS_FULL_URI",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_CONTAINER_CREDENTIALS_RELATIVE_URI",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_DEFAULT_REGION",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_KMS_ACCESS_KEY_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_KMS_KEY_ARN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_KMS_SECRET_ACCESS_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_PROFILE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_REGION",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_ROLE_ARN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_SECRET_ACCESS_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_SESSION_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_WEB_IDENTITY_TOKEN_FILE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AXIOM_DATASET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AXIOM_EDGE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AXIOM_EDGE_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AXIOM_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AZURE_OPENAI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "BASETEN_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "BETTER_AUTH_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "BOAT_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "BOAT_API_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "BOT_EMAIL_SMTP_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "BOXD_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "BOXD_ORG",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "BROWSER_PROVIDER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "CEREBRAS_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "CHAT_HISTORY_RETENTION_DAYS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "CLIENT_IP_HEADER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "CLOUDFLARE_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "COMPOSIO_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "COMPUTER_DEFAULT_MODE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "COMPUTER_MAX_ACTIVE_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "COMPUTER_MAX_ACTIVE_UNBILLED_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "COMPUTER_SETTINGS_ENABLED",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "COPILOT_GITHUB_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "CREATEOS_SANDBOX_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "CREATEOS_SANDBOX_BASE_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "CREATEOS_SANDBOX_ROOTFS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "CREATEOS_SANDBOX_SHAPE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "CRISP_WEBSITE_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DAYTONA_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DAYTONA_API_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DAYTONA_SNAPSHOT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DAYTONA_TARGET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DB_POOL_MAX",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DEEPSEEK_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DEPLOYMENT_VOICE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DUB_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "E2B_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "EMAIL_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "EMAIL_FROM",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "EMAIL_PROVIDER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "EMAIL_REPLY_TO",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ENCRYPTION_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ENCRYPTION_MASTER_KEYS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "EXPERIMENTS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "EXPO_ACCESS_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "FIREWORKS_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "FISH_ASR_MODEL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "FISH_TTS_MODEL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GCLOUD_PROJECT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GEMINI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GOOGLE_APPLICATION_CREDENTIALS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GOOGLE_CLOUD_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GOOGLE_CLOUD_LOCATION",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GOOGLE_CLOUD_PROJECT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GRAPHILE_LOGGER_DEBUG",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GRAPHILE_WORKER_CONCURRENCY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GROQ_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "HF_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INBOUND_EMAIL_DOMAIN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INBOUND_EMAIL_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INCUS_SANDBOX_CLIENT_CERT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INCUS_SANDBOX_CLIENT_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INCUS_SANDBOX_COMPUTER_IMAGE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INCUS_SANDBOX_CPU_LIMIT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INCUS_SANDBOX_MEMORY_LIMIT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INCUS_SANDBOX_PROCESS_LIMIT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INCUS_SANDBOX_PROJECT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INCUS_SANDBOX_SERVER_CERT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INCUS_SANDBOX_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INGRESS_PORT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INGRESS_PROVIDER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INGRESS_PUBLIC_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INSTABOX_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "INTEGRATIONS_CATALOG_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "KEENABLE_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "KIMI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "LARK_APP_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "LARK_APP_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "LARK_DOMAIN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "LARK_ENCRYPT_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "LARK_VERIFICATION_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "LOG_FORMAT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "LOG_LEVEL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MASTER_KEY_PROVIDER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MAX_ATTACHMENTS_PER_MESSAGE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MAX_TOOL_CALLS_PER_TURN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MAX_UPLOAD_SIZE_MB",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MCP_ALLOW_PRIVATE_ENDPOINT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MCP_DISCOVERY_TIMEOUT_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MCP_MAX_PAGES",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MCP_MAX_TOOLS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MCP_PACKAGES_DIR",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MCP_STDIO_ALLOWED_COMMANDS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MCP_STDIO_ENABLED",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MCP_STDIO_IDLE_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MCP_STDIO_INSTALL_TIMEOUT_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MCP_STDIO_STARTUP_TIMEOUT_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEDIA_GENERATION_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEDIA_GENERATION_BASE_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEDIA_GENERATION_IMAGE_MODEL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEDIA_GENERATION_PROVIDER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEDIA_GENERATION_VIDEO_MODEL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEETING_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEETING_CALENDAR_CLIENT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEETING_CALENDAR_CLIENT_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEETING_CALENDAR_WEBHOOK_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEETING_LIVE_VOICE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEETING_PROVIDER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEETING_PUBLIC_ORIGIN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEETING_REGION",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEETING_SIGNING_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEETING_SPACE_IDS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEETING_WEBHOOK_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MEETING_WEBHOOK_SIGNATURE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MESSAGING_OPEN_SIGNUP",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "META_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MINIMAX_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MINIMAX_CN_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MISTRAL_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MODEL_CONNECT_TIMEOUT_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MODEL_CREDIT_OFFERINGS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MODEL_STREAM_IDLE_TIMEOUT_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MODEL_STREAM_MAX_RETRIES",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MODEL_STREAM_TIMEOUT_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MOONSHOT_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "NOVITA_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "NVIDIA_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OBJECT_STORAGE_ACCESS_KEY_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OBJECT_STORAGE_AUTH",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OBJECT_STORAGE_BUCKET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OBJECT_STORAGE_CERTIFICATE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OBJECT_STORAGE_CLIENT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OBJECT_STORAGE_ENDPOINT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OBJECT_STORAGE_FEDERATED_TOKEN_FILE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OBJECT_STORAGE_PATH_STYLE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OBJECT_STORAGE_PREFIX",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OBJECT_STORAGE_PROTOCOL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OBJECT_STORAGE_REGION",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OBJECT_STORAGE_SECRET_ACCESS_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OBJECT_STORAGE_TENANT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OPENAI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OPENCODE_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OPENROUTER_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OTEL_CAPTURE_CONTENT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OTEL_EXPORTER_OTLP_ENDPOINT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OTEL_EXPORTER_OTLP_HEADERS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OTEL_EXPORTER_OTLP_TRACES_HEADERS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OTEL_SERVICE_NAME",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PAID_SERVICES_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PAID_SERVICES_BASE_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PAID_SERVICES_PROVIDER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PASSKEY_ANDROID_CERT_SHA256",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PASSKEY_APPLE_APP_IDS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PHONE_CALLS_ENABLED",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PHONE_CALL_COOLDOWN_MINUTES",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PHONE_CALL_RING_SECONDS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PHOTON_PROJECT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PHOTON_PROJECT_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PHOTON_WEBHOOK_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PIPEDREAM_CLIENT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PIPEDREAM_CLIENT_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PIPEDREAM_ENVIRONMENT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PIPEDREAM_PROJECT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PI_DEFAULT_CREDENTIALS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PI_DEFAULT_MODEL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PI_DEFAULT_PROVIDER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PI_SESSION_RECORDING",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "PRIVACY_POLICY_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "QWEN_TOKEN_PLAN_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "QWEN_TOKEN_PLAN_CN_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "QWEN_TOKEN_PLAN_INDIVIDUAL_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "QWEN_TOKEN_PLAN_INDIVIDUAL_CN_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "QWEN_TOKEN_PLAN_TEAM_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "QWEN_TOKEN_PLAN_TEAM_CN_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RADIUS_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAILWAY_API_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAILWAY_ENVIRONMENT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAILWAY_MAX_WORKSPACE_FILE_BYTES",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAILWAY_SANDBOX_REGION",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_ADMIN_EMAILS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_AUTO_REVIEW_MIN_CONFIDENCE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_AUTO_REVIEW_MODEL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_AUTO_REVIEW_PROVIDER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_AUTO_REVIEW_TIMEOUT_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_COMPUTER_PROXY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_EXTRA_AUTH_ORIGINS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_GIT_SHA",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_LIVE_MODEL_CATALOG",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_LOCAL_CONTEXT_WINDOW",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_LOCAL_MAX_TOKENS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_LOCAL_MODELS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_LOCAL_MODELS_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_LOCAL_MODELS_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_LOCAL_PROMPT_CACHE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_LOCAL_REASONING_MODELS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_LOCAL_TOKENS_PER_MINUTE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_LOCAL_VISION_MODELS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_MESSAGE_USER_MAX_CHARS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_MIN_CLIENT_BUILD",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_MODEL_PROVIDER_ALLOWLIST",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_NAV_LINKS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_OPENAI_COMPATIBLE_VISION_MODELS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_OPENAI_COMPAT_ALLOW_PUBLIC",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_OPENAI_COMPAT_PRIVATE_HOSTS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_PROXY_CONNECT_BY_HOSTNAME_HOSTS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_SECRETS_ALLOW_PRIVATE_HTTP",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RAKAZO_UPDATE_RESTART_SUPERVISOR",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "REALTIME_DATABASE_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RELEASE_WATCH_EVAL_MODEL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "RUN_DRAIN_ENABLED",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SANDBOX_COMMAND_TIMEOUT_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SANDBOX_IDLE_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SANDBOX_MAX_COMPUTERS_PER_USER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SANDBOX_TEMPLATE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SECURITY_EVENT_RETENTION_DAYS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SENDBLUE_API_KEY_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SENDBLUE_API_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SENDBLUE_PHONE_NUMBER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SENDBLUE_SIGNING_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SIGNUPS_ENABLED",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SIGNUP_ALLOWLIST",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SLACK_BOT_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SLACK_CLIENT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SLACK_CLIENT_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SLACK_RAKAZO_BOT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SLACK_SIGNING_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SMTP_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SPACE_TEARDOWN_TIMEOUT_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "STRIPE_PRICE_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "STRIPE_SECRET_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "STRIPE_WEBHOOK_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "STUCK_WORK_EXPIRE_AFTER_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "STUCK_WORK_NOTIFY_AFTER_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TAILSCALE_INGRESS_HOSTNAME",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TAILSCALE_INGRESS_SERVE_CONFIG",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TAILSCALE_INGRESS_SOCKET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TAILSCALE_INGRESS_TAILNET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TEACH_RECORDING_TTL_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TEAMS_APP_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TEAMS_APP_PASSWORD",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TEAMS_APP_TENANT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TEAM_CHAT_BOT_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TEAM_CHAT_JUDGE_MODEL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TEAM_CHAT_JUDGE_PROVIDER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TELEGRAM_BOT_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TELEGRAM_GROUPS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TELEGRAM_WEBHOOK_SECRET_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TICKET_BOARD_ENABLED",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TOGETHER_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TRUSTED_PROXIES",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TYPESAFE_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "UNATTENDED_APPROVAL_EXPIRE_AFTER_MS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "USER_DEVICES_ENABLED",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "VOICE_SUMMARY_MIN_CHARS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WEB_PROVIDER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WHATSAPP_ACCESS_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WHATSAPP_API_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WHATSAPP_APP_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WHATSAPP_BOT_USERNAME",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WHATSAPP_PHONE_NUMBER_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WHATSAPP_VERIFY_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WORKSPACE_SAVE_MAX_GB",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WUYING_ACCESS_KEY_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WUYING_ACCESS_KEY_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WUYING_DESKTOP_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WUYING_END_USER_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WUYING_MCP_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WUYING_MCP_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WUYING_REGION_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "XAI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "XIAOMI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "XIAOMI_TOKEN_PLAN_AMS_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "XIAOMI_TOKEN_PLAN_CN_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "XIAOMI_TOKEN_PLAN_SGP_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ZAI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ZAI_CODING_CN_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1017,
+   "sha256": "2d312612d25b1faf0652d198bc3f046ed856266d0edbd2b1639d261b1fad34c8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 43674,
+   "sha256": "54ee49bb4681d9cae2f2b0bccc0c39321693a84f23388ce9314966fc40c00587"
+  },
+  {
+   "path": "meta.json",
+   "size": 557,
+   "sha256": "888b0dd06035ff65dc41832cd3da42abe55fb6a4255386558cc7e616f59c776f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 36886,
+   "sha256": "eceb0ccaec3a84b55c145d46cecd7f7469cce44aa95571816d1eab3f919f72c4"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "chevereto",
+ "name": "Chevereto",
+ "description": "Chevereto is a powerful, self-hosted image and video hosting platform designed for…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "b2e81b372b648f6f169b4c4d3e988c88a3c9a7239c8b2ca785a7793ab2209fc6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 874,
+   "sha256": "32370d0579601305bc1b2fd604b8b16dab96aa38bc871cf8faded115751f9e69"
+  },
+  {
+   "path": "meta.json",
+   "size": 643,
+   "sha256": "5deec180f3b5487fd1e4c8e3cf00546ebc4fb40e6ab26594ad1d0dd0ccdcfa78"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "901968056890383c414724c1b890dcd9302df954089f39dd396162700e2cb7c4"
+  }
+ ]
+}

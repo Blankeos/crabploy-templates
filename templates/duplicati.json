@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "duplicati",
+ "name": "Duplicati",
+ "description": "Duplicati is a free, open-source backup solution that offers zero-trust, fully…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 152,
+   "sha256": "62d320ce1b3af376f2626724565daad2db63d53ff642bcf9e12a394bf23ef997"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 507,
+   "sha256": "ed9bd388a4a32c8a0783032457149005c72436c1a6f01a85a7d5bcf7d009f90f"
+  },
+  {
+   "path": "meta.json",
+   "size": 507,
+   "sha256": "ba4170c3d40e43b21335c65db1abaf53d6107bf07600f3d17b39675cf9d8ec6e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 199,
+   "sha256": "3734f0437a152ea8c9d5360cebd01073c388f001e24be8e850ad4b650607046f"
+  }
+ ]
+}

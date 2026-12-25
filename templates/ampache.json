@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "ampache",
+ "name": "Ampache",
+ "description": "Ampache is a web-based audio/video streaming application and file manager allowing you…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 442,
+   "sha256": "5cacba676430b4d1740cbbf9286e0f66be9f4690b81430e7726a9216d0e77921"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 304,
+   "sha256": "b1a56926c0b3ea726eb7408ebedb5ededaae66b787a6a76caf6f710a378b4fdb"
+  },
+  {
+   "path": "meta.json",
+   "size": 566,
+   "sha256": "7809c2b220e11aa05e3242f67ccf251772ea684cdd1c422c9af807146e76fd75"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

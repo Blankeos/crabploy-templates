@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "maintenant",
+ "name": "maintenant",
+ "description": "Self-hosted monitoring for Docker, Swarm and Kubernetes in a single Go binary that…",
+ "category": "Monitoring",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 841,
+   "sha256": "c4e5e055ec739f5ce26ac493a561543cf7d892eeadbe29b5fe4289cb5c21f729"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 956,
+   "sha256": "73b3621cc4f7383df76a2175df2d92f2c0c5775a5d99588367af9a0af6f76ebd"
+  },
+  {
+   "path": "files/default.conf",
+   "size": 620,
+   "sha256": "03d647b14b7a4809f77164d7b14394fa65a0a40643ac09f9ff06fe6929b2d0f3"
+  },
+  {
+   "path": "meta.json",
+   "size": 770,
+   "sha256": "61fbee1e7e678d021e223d0862c3e87fa4c4e54fdc07d21ae99dac3e92795577"
+  },
+  {
+   "path": "vars.toml",
+   "size": 159,
+   "sha256": "02184c28d1764e5fafb8d53463b041a0596e2c7d502ca231aab03c07c622cdcf"
+  }
+ ]
+}

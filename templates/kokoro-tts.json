@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "kokoro-tts",
+ "name": "Kokoro TTS",
+ "description": "Dockerized FastAPI wrapper for the Kokoro-82M text-to-speech model with multi-language…",
+ "category": "AI",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 267,
+   "sha256": "82eb5751b38ee3022cf350044d2f64494c034b5aac65cbd5ebeb6da721ce9217"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 342,
+   "sha256": "0aacfd13d36b1ce459f8387b37ea4bfcc2ae694e2b73311539d25c613550a493"
+  },
+  {
+   "path": "files/README.md",
+   "size": 1661,
+   "sha256": "8b173d7630d171041bee23c07a42bbe6ee547e9337a31779a3e0dc896e646d3d"
+  },
+  {
+   "path": "meta.json",
+   "size": 606,
+   "sha256": "da372bb008674d87ac7469d022177d447bd865864c3cf7081215096607633114"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

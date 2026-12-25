@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "2fauth",
+ "name": "2FAuth",
+ "description": "2FAuth is a self-hosted web app for managing two-factor authentication tokens:…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "81eeae1721f4a824002b82af9933255c7a747eca2d2ab1c190071511c2ef035c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 281,
+   "sha256": "d6350c5f1a23eae6dc37dc1a10e4695ea6b8457c133451a85b077d0d6c7e05dd"
+  },
+  {
+   "path": "meta.json",
+   "size": 555,
+   "sha256": "939efb9513a7d75e5378f23fb7f5842e7dbef844f3578d8b49db35c6b4f0ec28"
+  },
+  {
+   "path": "vars.toml",
+   "size": 153,
+   "sha256": "badec7aeecfc5413a76750a480bcdb3c016cc8c2b1b103ab2b7e30733818f717"
+  }
+ ]
+}

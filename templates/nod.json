@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "nod",
+ "name": "Nod",
+ "description": "Nod is n8n's open-source personal agent with its own computer: it works in its own…",
+ "category": "AI",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1386,
+   "sha256": "b40788a172b012e6eb59099b3ec2b344ebb4375f187af192a4f4d0c386c29b4d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1925,
+   "sha256": "916f1034bbf5277c3221d0cb4af1be168e6d10d019c72e1426690a4152b7ce1a"
+  },
+  {
+   "path": "meta.json",
+   "size": 656,
+   "sha256": "1834970769e0e2fe15d3ed40929a193033f7b4ca34e7d3279fb8260926bbdb47"
+  },
+  {
+   "path": "vars.toml",
+   "size": 208,
+   "sha256": "7597a58eaf309cbbfee608f3c88508227624bd1d8cf4d3c8baf358238f039b91"
+  }
+ ]
+}

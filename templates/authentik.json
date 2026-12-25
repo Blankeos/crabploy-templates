@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "authentik",
+ "name": "Authentik",
+ "description": "Authentik is an identity provider for single sign-on authorization and authentication,…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "MAIN_DOMAIN_1",
+   "description": "Public hostname for main_domain_1 (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 252,
+   "sha256": "80408c713cb1834c9e57c519be34db55236d13925e2351ada99b600c857fb6da"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1536,
+   "sha256": "243db08a685d655db8488bd4e1005a574cb10ef66f725356c1e9625643bf664d"
+  },
+  {
+   "path": "meta.json",
+   "size": 717,
+   "sha256": "de4797fe9956f178f3e0fbd77ef5e5c9d7d33b8ca53d8dc488f386e8f99a74af"
+  },
+  {
+   "path": "vars.toml",
+   "size": 320,
+   "sha256": "851413f53d7d270a70756d7f897fac380a5bf0a7fa119d5be0f3d9feebd91bfb"
+  }
+ ]
+}

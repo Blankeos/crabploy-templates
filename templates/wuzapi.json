@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "wuzapi",
+ "name": "WuzAPI",
+ "description": "A RESTful API service for WhatsApp with multiple device support and concurrent sessions.",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 256,
+   "sha256": "ed5882678550ae38f10c906f46bd5fc543c432cc734376245c0ca04c001ab886"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 721,
+   "sha256": "5d6fd11fc56033aa1102b4bfa403f3bd5485780726399aec1134bef506c83e61"
+  },
+  {
+   "path": "meta.json",
+   "size": 516,
+   "sha256": "8f1aa6c96a08a8c4acc8e789363661f2045d4df7bc3a45eaf6016b0d1f323061"
+  },
+  {
+   "path": "vars.toml",
+   "size": 216,
+   "sha256": "b1da43d8a270a97eb36449b9857678a8c6b9582fc3f403d865f248c835f31686"
+  }
+ ]
+}

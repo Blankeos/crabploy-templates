@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "mikrotik",
+ "name": "MikroTik RouterOS",
+ "description": "MikroTik RouterOS CHR running in a container routing and firewall managed with WinBox,…",
+ "category": "Networking",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 562,
+   "sha256": "2f321ce2b91c66bd84d4987b42c6226d539cb5756948a82efe6d6a1056ace58e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 303,
+   "sha256": "948649cad35b6ba2c7bfd9e3320c7b7bacc4a07d90ff37413e3aa34704457fd3"
+  },
+  {
+   "path": "meta.json",
+   "size": 569,
+   "sha256": "8660a1dbc5bdb499458143d40db7952ca2dad961cbdb3319343662f99bd48f5a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

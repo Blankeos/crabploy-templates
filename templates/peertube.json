@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "peertube",
+ "name": "PeerTube",
+ "description": "PeerTube is a decentralized, federated video platform host and share videos on your…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "1f617f761f2929bcb0c28ebb6260dea7f23b3c5560bb3b227f0519146a2f5bf6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1099,
+   "sha256": "64218051010223fbcac1ab851269decb1643755351f0eeadcdea23d903b6149d"
+  },
+  {
+   "path": "meta.json",
+   "size": 588,
+   "sha256": "cc3140f8b5d34ce8f201c5d60b5b619eb643aa756485f1a30073cb8dc359404b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 185,
+   "sha256": "55c3d21e221fc65006cfa4f5335476c5a9a46b6ecf6498b99ef852eb100eba9f"
+  }
+ ]
+}

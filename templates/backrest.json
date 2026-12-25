@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "backrest",
+ "name": "Backrest",
+ "description": "Backrest is a web-based backup solution powered by restic, offering an intuitive WebUI…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 413,
+   "sha256": "387119135678259295d7d87d277e90747664e111a039bebce5b1788eeca32dfa"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 448,
+   "sha256": "2dbd82c397d80b6b06e2a3d5d3654d5f1887d7246fe36da238d042b2b438da4b"
+  },
+  {
+   "path": "meta.json",
+   "size": 900,
+   "sha256": "1b05e8a2e958555f9ab314f54f31871d631128358fa34a2a37ca649ab37a0b4b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

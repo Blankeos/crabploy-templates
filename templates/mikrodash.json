@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "mikrodash",
+ "name": "MikroDash",
+ "description": "Real-time command center for MikroTik RouterOS v7: live CPU, traffic, wireless and…",
+ "category": "Networking",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "6d735ea246b777c848136e84145659cfb29f64fd63eaaa972abdf1fee81ea2e4"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 241,
+   "sha256": "161db32a82324662c78fac5335b7e89735f532eb6f30126939001fd38040e5bc"
+  },
+  {
+   "path": "meta.json",
+   "size": 453,
+   "sha256": "9562e00607be9b1820f13332609a4ba33b32fde710f099af016f057ff83a9090"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "dockge",
+ "name": "Dockge",
+ "description": "Dockge is a web interface for managing Docker Compose stacks.",
+ "category": "Dev tools",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 475,
+   "sha256": "bf6a380b06144bbdde5a468ebb4b6bfd5489a74aaf912fbf02569ef001982156"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 291,
+   "sha256": "058f8580d13f77d4d422513916744253fedc217d5455ed521633a8de62dfeb83"
+  },
+  {
+   "path": "meta.json",
+   "size": 562,
+   "sha256": "2275178138e0bbc031471420d20381e73490a503dcf9fbde7ba84b523566859a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

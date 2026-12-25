@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "papra",
+ "name": "Papra",
+ "description": "Papra is a self-hosted document archiving and sharing platform - store, organize, tag…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "78922bae50bfac149e7f9c5d01bce3edbfb3c43ae98f73f2701a5f87817970d5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 314,
+   "sha256": "4f49600cf716be51d9ddaa6a1d7ea020c24b9df1e74ab49b09729a3650aa0f53"
+  },
+  {
+   "path": "meta.json",
+   "size": 521,
+   "sha256": "25e647f714437c38975a03e213c12c4526aed0cf8cc9d8e3aad71528de40eb73"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "050666d0bd0c9e6f4d1907fe9f4d5002bc5c0eb7785626044487c09f94c6e7a6"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "opencloud",
+ "name": "OpenCloud",
+ "description": "Open source cloud platform for secure file sync, sharing, and content collaboration",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 152,
+   "sha256": "a0c1b98ed84259b0fc9018ae4f8b5ed163e42d2a09adb8aab4dcf05654ac712e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 596,
+   "sha256": "49e41b965c1e73ef4ff132d71da6de0850a5f488d53d55ecab615a4a76a2af9c"
+  },
+  {
+   "path": "meta.json",
+   "size": 491,
+   "sha256": "a68fc022b868a5ce995ee28e3dc07ee645caef82b4c5d2b36c4e8725443c65bc"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "0b3fa08d44a108e7994731c69612f24ec45a2d0673ac59a70ee5cea2fea3de24"
+  }
+ ]
+}

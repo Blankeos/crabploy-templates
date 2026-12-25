@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "cap-captcha",
+ "name": "Cap CAPTCHA",
+ "description": "Cap is a privacy-first, self-hosted CAPTCHA alternative - no puzzles, no tracking, no…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "644a0cc52ba2d9078ab94d80408a59c45a2f3e804fe640b805418764eb21a9e9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 626,
+   "sha256": "6bd3892bd099ff2f8c9d74316f7cd89e140a72d2f83901e506894ee1defcd003"
+  },
+  {
+   "path": "meta.json",
+   "size": 605,
+   "sha256": "77aab478c352f27581007871afdabd93a2436ebff9143fded5538fb8519f6632"
+  },
+  {
+   "path": "vars.toml",
+   "size": 155,
+   "sha256": "8627fccf9b59b20bf658d57e4519c9e960e45be4024c0c25db0aa266b9b7fdca"
+  }
+ ]
+}

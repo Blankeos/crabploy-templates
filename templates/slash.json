@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "slash",
+ "name": "Slash",
+ "description": "Slash is a modern, self-hosted bookmarking service and link shortener that helps you…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "c34ef3fe9b0a37a72c6217965c00cdeefe33f57fe7773dc8feb8f000ceb2b213"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 711,
+   "sha256": "c2e73670409f07a6960540d149bc7fdb87a40861ed678863341342cc85beef4a"
+  },
+  {
+   "path": "meta.json",
+   "size": 563,
+   "sha256": "3c54a7d6b04aeeb60456f27926ce557a1bcb15892686bad4a37c5060c5e370a3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "483470b1e245e106fb5e91e243a8b5a12c13eaedb7ca1fcd992dbee3a7a65334"
+  }
+ ]
+}

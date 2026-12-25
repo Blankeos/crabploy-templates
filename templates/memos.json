@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "memos",
+ "name": "Memos",
+ "description": "Memos is a self-hosted, open-source note-taking application that allows you to create,…",
+ "category": "Productivity",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "49d8fb99fbf6fcb68acad3dac1add3724b1484256ad9969ec5d8ca92b840cb88"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 274,
+   "sha256": "f75cc80862c08ec69acb824c8c894bf09ad9c9dcbb1773ebedb0e6268cb77f77"
+  },
+  {
+   "path": "meta.json",
+   "size": 595,
+   "sha256": "c4b3d350cf2358e8a09ab559528e4ff29ba1e86a0665ea31da9f650546d9bf11"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

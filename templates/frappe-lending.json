@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "frappe-lending",
+ "name": "Frappe Lending",
+ "description": "A comprehensive loan management system built on Frappe Framework.",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "NGINX_PID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1325,
+   "sha256": "e7aae06251c309ec9ea4c01b605d970c9e826727a00e516fbb829369eee9d2f8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 16387,
+   "sha256": "b546e1393b2a5cf788df5c7741c4e79141312bfd1dc54d6b2086423e37c84d86"
+  },
+  {
+   "path": "meta.json",
+   "size": 610,
+   "sha256": "7ed4abaf513c6846ec85334c0f6a61185deecd376c39bd9d1c5e21062013fbfb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 298,
+   "sha256": "4c327701c03386392569e91b86817ea119341d5aa7f62a863575d292f9aa2355"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "chibisafe",
+ "name": "Chibisafe",
+ "description": "A beautiful and performant vault to save all your files in the cloud.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 152,
+   "sha256": "bcc47c5faf9eca1b5381e8b556e9c778bce81998c8e76e8094ea300f2c826c94"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 613,
+   "sha256": "15ff33c2bf2f9da5a1cc7dc6e8fcde89aa761759e49b7b4d58bef91e4fd4261f"
+  },
+  {
+   "path": "files/Caddyfile",
+   "size": 711,
+   "sha256": "669bb36609521dd3ba88a46010934aa6c6c7dc2827c66ac0ba4903149b4ce031"
+  },
+  {
+   "path": "meta.json",
+   "size": 479,
+   "sha256": "1f0044c95ac7f93054f6d6d2f0e22ee854235fce5dfe704c91834b6cd9e20d8d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

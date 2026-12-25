@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "frappe-hr",
+ "name": "Frappe HR",
+ "description": "Feature rich HR & Payroll software.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1572,
+   "sha256": "7dc0406d92f6ff33bdbfc318dcc32f09b068709978e75e637760fa060288a4f3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 5400,
+   "sha256": "2214dd8f9619d6a37c9a3b9e68e2ea4766901091c49602d054ac864d9fb977ca"
+  },
+  {
+   "path": "meta.json",
+   "size": 499,
+   "sha256": "446b0ddb05136c0a267f9401b84d87bfe265a11de152c059664d55b7e63e96ed"
+  },
+  {
+   "path": "vars.toml",
+   "size": 193,
+   "sha256": "e595fc38802aef7104a6bbe93832daa5813f10f364c4f80d5ddc64bea4aa23b0"
+  }
+ ]
+}

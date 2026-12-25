@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "espocrm",
+ "name": "EspoCRM",
+ "description": "EspoCRM is a free, open-source CRM for managing all your company relationships:…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "e00e28d47feb5ca9c80b0b421f49beb9bcd0624ea73cbc38c52082ec21851679"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1052,
+   "sha256": "1817d023c102e96c195bdf177d2dac58f7cffb6ae684d57fe23faf04ccc501e0"
+  },
+  {
+   "path": "meta.json",
+   "size": 596,
+   "sha256": "1ec4ac76da89c619d1907e1b796406449cd63b78089b3f6472756642109f8c81"
+  },
+  {
+   "path": "vars.toml",
+   "size": 221,
+   "sha256": "6fb6a5ab610e79692f44f54045b735ef40d582a373799b54265c37ec3d1bfcba"
+  }
+ ]
+}

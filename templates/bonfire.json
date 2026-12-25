@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "bonfire",
+ "name": "Bonfire",
+ "description": "Federated social networking toolkit for communities: customizable digital spaces with…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "e47e6e8c43d1738cd84fa877104a14bf3d121fd56a104a262de5328d37410bdb"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1695,
+   "sha256": "08833624803ac56c4dc70dc119c5dce78682157e345efcde14385554e81ddccd"
+  },
+  {
+   "path": "meta.json",
+   "size": 564,
+   "sha256": "4dd324e40aba7f51e6f8ccdc4dfe306e878bc02caf6fc5d71ec2d3b2eb58265c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 320,
+   "sha256": "a6d621fd860bd807126141572e7a80d6e34926f7649f5528915b61117edd00e5"
+  }
+ ]
+}

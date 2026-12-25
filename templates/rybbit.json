@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "rybbit",
+ "name": "Rybbit",
+ "description": "Open-source and privacy-friendly alternative to Google Analytics that is 10x more…",
+ "category": "Analytics",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 256,
+   "sha256": "7ee962698321db0309562c437ad7bd42db7bb6097a629d7bb54a1ec3d9eb1a52"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2167,
+   "sha256": "6b5b5fd5514721173ccb0e5fcf9a3dd2b0cf74e6a14892a34bfb19a5f490d576"
+  },
+  {
+   "path": "files/clickhouse_config/enable_json.xml",
+   "size": 105,
+   "sha256": "fd7ea0ae603a672b0c26c1b65fa6dfc8a663058739279b98bd2a1a3a18dc7d4a"
+  },
+  {
+   "path": "files/clickhouse_config/logging_rules.xml",
+   "size": 484,
+   "sha256": "8845cea7e8a468b0e916307acb971a28e4d32979d7fe233578ac084597dc2e17"
+  },
+  {
+   "path": "files/clickhouse_config/network.xml",
+   "size": 66,
+   "sha256": "8fba0c4d96c8cef933b33ec80017e3024f19e1534a4cc5a2f91a69a81ae8fc12"
+  },
+  {
+   "path": "files/clickhouse_config/user_logging.xml",
+   "size": 254,
+   "sha256": "842dec5132b9a2ca14a5f814a0cf6b81ca9f7f4f57ae95798c5d86c6dc3c3883"
+  },
+  {
+   "path": "meta.json",
+   "size": 441,
+   "sha256": "57b36a2581a7f71a969b99fe6366a8418585c5c328b026c0f0add086942f9f55"
+  },
+  {
+   "path": "vars.toml",
+   "size": 263,
+   "sha256": "2e7d95ad91220d7ceaa8ce8dc24145e59f99aa302e48924923d775e02a7a2506"
+  }
+ ]
+}

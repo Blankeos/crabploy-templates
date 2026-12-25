@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "metabase",
+ "name": "Metabase",
+ "description": "Metabase is an open-source business intelligence tool for exploring and visualizing data.",
+ "category": "Database",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 318,
+   "sha256": "328c51905582b708c779b76803c88e1527bfece1590c7857b8d0bd25c4b748b0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 748,
+   "sha256": "2552bd9e8ce56130b3071bc92a1f7f87a9b3f09a85db65699c4da2a30c4174bb"
+  },
+  {
+   "path": "meta.json",
+   "size": 590,
+   "sha256": "678f44f634708aeb15807119ce3a210f1c4969882a324f205641b963c76c9ab7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "4adacbcb0e7854c8b5af264fbfb7ece956da4ac0a927997a2a908ce46d97b5ff"
+  }
+ ]
+}

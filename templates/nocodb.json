@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "nocodb",
+ "name": "NocoDB",
+ "description": "NocoDB is an open-source alternative to Airtable that turns your database into a smart…",
+ "category": "Database",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "78c5873d75deee4e68391057cb8cb53c7f59be6dc64e474e7290b7b8cced7827"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 621,
+   "sha256": "9848485f5d3fcf8620877667f6f39607224ba873c104e4cd25fdb4c9b99f99e2"
+  },
+  {
+   "path": "meta.json",
+   "size": 606,
+   "sha256": "9af24b77f07983e72bc56220bb8fd4fd70ce483abe26281edac68e3efee286c0"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "4adacbcb0e7854c8b5af264fbfb7ece956da4ac0a927997a2a908ce46d97b5ff"
+  }
+ ]
+}

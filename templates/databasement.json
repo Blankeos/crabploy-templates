@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "databasement",
+ "name": "Databasement",
+ "description": "Self-hosted database backup manager with a web UI.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 155,
+   "sha256": "48b4a548f76e1d4529e6c4bfda83f615da74f81cfd81fd1cf5ceb7549b862cd5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 497,
+   "sha256": "7ec67a2515cfa358fa59611f3a93dd3534ba93e56b67a469819de8f20132986e"
+  },
+  {
+   "path": "meta.json",
+   "size": 714,
+   "sha256": "1722bcf77ddfb7d6803f4027f2263bd7ec1432b93605b5d863f3f4dc632cc914"
+  },
+  {
+   "path": "vars.toml",
+   "size": 151,
+   "sha256": "c911d7b3f8f9d016fc907ede42fc73736d6ac52a7446ef8fefd1cafff9544a14"
+  }
+ ]
+}

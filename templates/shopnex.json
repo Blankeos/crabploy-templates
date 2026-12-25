@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "shopnex",
+ "name": "ShopNex",
+ "description": "Open-source ecommerce platform with an admin, hosted checkout, storefront and Stripe…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "STRIPE_DOMAIN",
+   "description": "Public hostname for stripe_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 574,
+   "sha256": "4df9fdab61518dbe8d3f105c97a02335884df9d48e1eae9c184eee4401a10383"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1178,
+   "sha256": "54107a59e88b575c1a31ec3fd162edf1313dbffdf321d75eec5cbb7db2670f34"
+  },
+  {
+   "path": "meta.json",
+   "size": 544,
+   "sha256": "a63e90342f14a08fd44f222422e51e7739c209d8b1b497042eafaa0eaaeb5bff"
+  },
+  {
+   "path": "vars.toml",
+   "size": 339,
+   "sha256": "a6de8f4f07a2d353431071e53ddb508afe9fd86da04c49e9da08495e30f3ccf8"
+  }
+ ]
+}

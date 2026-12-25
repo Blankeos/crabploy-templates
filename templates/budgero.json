@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "budgero",
+ "name": "Budgero",
+ "description": "Zero-based budgeting app with end-to-end encryption and offline use.",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 150,
+   "sha256": "c88ed1c30c35ff5640170b2d06cadaca718c7ae60b1a649b60881f7840d40c10"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 349,
+   "sha256": "98367cc5a02cefaad49766e289198b4f692001a7a92349fb66e5a20915448e6d"
+  },
+  {
+   "path": "meta.json",
+   "size": 543,
+   "sha256": "250f709afe1a1307bbc540b4549d4a9f47f788f6133c6ee5d65437aeb955ff47"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "d75ea70a5437ce29e973260f177c33810669f8647b5424ebf5454442cbdbc69a"
+  }
+ ]
+}

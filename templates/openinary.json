@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "openinary",
+ "name": "Openinary",
+ "description": "Openinary is a self-hosted Cloudinary alternative.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "732124715a79f17188cc2018d8705ecacb91cbf004593e2141983c838c2cab08"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 569,
+   "sha256": "40e43792c0b78a594e0f2ad407a981d570b8af3a1bde4294d80fc29ebc417d71"
+  },
+  {
+   "path": "meta.json",
+   "size": 493,
+   "sha256": "3c7769969eb33dfde22e5602dd7ab43eafaee2c474f7c193923a839d831ec000"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "83862063f04bd84f3e041d0d6f626f098d902871e47198fa11a62be607b90c5b"
+  }
+ ]
+}

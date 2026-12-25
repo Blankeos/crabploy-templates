@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "crawlab-worker",
+ "name": "Crawlab (Worker)",
+ "description": "Crawlab worker node for distributed web crawling.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 207,
+   "sha256": "f5929d30d369d5729c1531e2cb664939c033e72f9828ba273ed5f14574951a55"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 383,
+   "sha256": "0666afd335e0a22f4b1decec4c631899c74d0ee14a072349ff646dd26f6dfc72"
+  },
+  {
+   "path": "meta.json",
+   "size": 533,
+   "sha256": "87fbd99429c4d6f86347c5ed860006e194f789bc5572a44df924ad60f31fa495"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

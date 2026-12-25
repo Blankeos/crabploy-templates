@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "crowdsec",
+ "name": "Crowdsec",
+ "description": "CrowdSec provides open source solution for detecting and blocking malicious IPs,…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 692,
+   "sha256": "37f3b6d98b3f3acd8ea18362765423a497f0221aef52602f8aadb5bd424e5556"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 463,
+   "sha256": "cfa3a90a6a8b1b4048892f901ed92ab959c2c5e2dd3302ed4ccc9fa97fdc79bb"
+  },
+  {
+   "path": "meta.json",
+   "size": 519,
+   "sha256": "8915de9088aa97d686854d9f249cac97a3ab58254f6c4e26b8f2703ee67637ae"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

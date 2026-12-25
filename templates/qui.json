@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "qui",
+ "name": "qui",
+ "description": "A fast, modern web interface for qBittorrent.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 243,
+   "sha256": "3449e7ce8e0acda41c084ec3549f78d528676ff5efef8c97be44f3cbb7db3035"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 221,
+   "sha256": "6abf6d652c6660f18e701f1683dd420116dd7836063cb905a06a878fd883cef8"
+  },
+  {
+   "path": "meta.json",
+   "size": 534,
+   "sha256": "7b4a15f1f790deb4f6a85cb4eebc8ea61e27eadf447a88e42da56349a1cfd592"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "flarum",
+ "name": "Flarum",
+ "description": "Flarum is a delightfully simple, modern forum software.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "2537cec51a5ba1106cb5c9939338574ef146a282b0fc369acc24fa896104ee11"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 673,
+   "sha256": "eb56a320c67855a9c8564a9de20eb68bfbfdc6069967a76ebd52a8ac1eca234d"
+  },
+  {
+   "path": "meta.json",
+   "size": 520,
+   "sha256": "ac372545d5e51decdce5dd044739886f0401ca4ac08c31519b5d6a6cd167f7be"
+  },
+  {
+   "path": "vars.toml",
+   "size": 190,
+   "sha256": "8b6e42c8b4263209e8af3e628bcde75994e4e05efc27ab08f8b536744f73768c"
+  }
+ ]
+}

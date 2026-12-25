@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "planka",
+ "name": "PLANKA",
+ "description": "PLANKA is an elegant, Trello-like kanban board for team project tracking: projects,…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "7fb2f93a71e4e5d1cfce780583d10f6c8beb75631319dc99edcf114badd7c86d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 851,
+   "sha256": "024b4d8385c903e83195b3f5ca28c55ca4c335b89378225892852fe9123ed224"
+  },
+  {
+   "path": "meta.json",
+   "size": 627,
+   "sha256": "149f215cd7ebedc7694b1ac1afba614397f469e8a602ce233571438f26c2b2bd"
+  },
+  {
+   "path": "vars.toml",
+   "size": 219,
+   "sha256": "1db1899f171f7438c011832f144e0e9eb803b7ddac0b7dc8761c6fc5bf509434"
+  }
+ ]
+}

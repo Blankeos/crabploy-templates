@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "martin",
+ "name": "Martin",
+ "description": "Martin is a fast, lightweight tile server from the MapLibre project that generates and…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "a5452ca93dbcb084f3c373314ac022e84f61cbf711f29621ea8f0c6bc5aa3d8a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 664,
+   "sha256": "f343727f1f31c1f5d560e6cfb0c8859841f26a4afab350caa3bf5f0e9b72288e"
+  },
+  {
+   "path": "meta.json",
+   "size": 614,
+   "sha256": "c58985972a228b7d90e4ef8067c438f6ba8a5ec6c47bec4db7a3bc252a915bd0"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "9075c626637a28cd2736a580290705b04ed1508d69dd753368014f5e3f2178a3"
+  }
+ ]
+}

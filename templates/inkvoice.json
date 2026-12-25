@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "inkvoice",
+ "name": "Inkvoice",
+ "description": "Open-source invoicing for freelancers and small teams: invoices, online payments ,…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 308,
+   "sha256": "3efaf11d59a366638f78be6c9ab022137f9287ccaa13541480c6fe91efe69469"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 422,
+   "sha256": "e99f3aa37804db908fd7188bf7e77a02086fe903e360322615a9f56fbd7087b0"
+  },
+  {
+   "path": "meta.json",
+   "size": 545,
+   "sha256": "2cac1e17e80d3ead72221d6df56dc948a7f2ca8d2b48a0dddb8e3816c41903c3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 183,
+   "sha256": "56ba7687882179f6344398658e7f85cbee6b1779a5c083ae8edf6c71cc31ca5b"
+  }
+ ]
+}

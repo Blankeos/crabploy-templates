@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "supertokens",
+ "name": "SuperTokens",
+ "description": "SuperTokens is an open-source authentication core sign-up, sign-in, sessions, password…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "520ab346ab5e00cd19c837083376647c5503563559426346b99baa56eae101e0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 681,
+   "sha256": "79993e37fab834ed8e8d5e7cfb4e3fe275342c8969b5da94be2e8569c12b7e80"
+  },
+  {
+   "path": "meta.json",
+   "size": 580,
+   "sha256": "158a220652c40c93f2ceab90e2718ba58b979c08c7570092dfdd43f511788558"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "4cf688568c014130ca0c45ce08f6240d7003c13e2d4e6d50f9c82bf0abcbfb40"
+  }
+ ]
+}

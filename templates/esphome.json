@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "esphome",
+ "name": "ESPHome",
+ "description": "ESPHome is an open-source system to control ESP8266/ESP32 microcontrollers through…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "08b6c83387ac44ea03e1ded7afcddf6234756e6126c5ae69c0bc97ca171d549a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 315,
+   "sha256": "6243908e9f38500b9d4dfb906686881151e2d74fc12cbb7bc242d103668daa8d"
+  },
+  {
+   "path": "meta.json",
+   "size": 733,
+   "sha256": "a815568e1bdfb11e9aad01db360d290b5a94046220db96f71e9596b3a9a0821e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 162,
+   "sha256": "2399bb9717cca733fe7d99fb9e6156787eb801734a72a30da76192921d001541"
+  }
+ ]
+}

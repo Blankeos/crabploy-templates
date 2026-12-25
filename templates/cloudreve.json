@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "cloudreve",
+ "name": "Cloudreve",
+ "description": "Self-hosted file management and sharing system with multi-cloud storage support.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "56ba844ac1cdf5a7a1479e2449101c90b41eb65865a2f80c1313e50558b2ce0f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 983,
+   "sha256": "9e566b0885a522000dc152a0e9fc646c980724967584e57d0a4406fa913cee8b"
+  },
+  {
+   "path": "meta.json",
+   "size": 562,
+   "sha256": "9e33384dc78aa406ed406eaf90d41f77df62d503015ed98b4e35a4c78c7135c6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "4cf688568c014130ca0c45ce08f6240d7003c13e2d4e6d50f9c82bf0abcbfb40"
+  }
+ ]
+}

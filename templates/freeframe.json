@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "freeframe",
+ "name": "FreeFrame",
+ "description": "FreeFrame is an open-source, self-hostable alternative to Frame.io: frame-accurate…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "STORAGE_DOMAIN",
+   "description": "Public hostname for storage_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 288,
+   "sha256": "cbece7ddaa01f5b901acf4ef27de3204fd096876ed702991c514201b4f1c1b71"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 6638,
+   "sha256": "bf303ebb412622bf2e027a7a0f9af09979b0a7975e1c49e891a5d331d36758cf"
+  },
+  {
+   "path": "meta.json",
+   "size": 679,
+   "sha256": "fed204175642a87d15035915e7fdc179853b7d7874f55c76158d988d180ca5a2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 370,
+   "sha256": "4e6537970cc07cd6ddac6acc4ff87d764320f2c9187d16e66d77286b76febe6e"
+  }
+ ]
+}

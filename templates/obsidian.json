@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "obsidian",
+ "name": "Obsidian",
+ "description": "The Obsidian note-taking app running in your browser via a remote desktop - a private…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "f9bec34f433392cad44c0373e8160f4e2bb70915128ddbca2b2da434644c06e6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 351,
+   "sha256": "d448adf547fe3cb7d73cd307cae289dc50ccd421d4bcc694afa971a7b3f70ad4"
+  },
+  {
+   "path": "meta.json",
+   "size": 613,
+   "sha256": "16c903a195166824a5d0fbe0e28f7acc249e4ee635c0ca44e0f4e32afa0349ca"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "8b82336442d118460da608442bd5bdaa5d13b3d831ab2d0c855eaace1bd21028"
+  }
+ ]
+}

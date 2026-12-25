@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "bdr",
+ "name": "BDR Self-Hosted",
+ "description": "BDR Self-Hosted is an open source backup and disaster recovery platform: a single…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 146,
+   "sha256": "d86de9103a49c7d33a629b7e9b314bc763093e999034800570bbba9265758626"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3881,
+   "sha256": "dadf4b385fc49e32961c4cc4b10f70d642a0bd71a4a3c5bb7bf8de2db0c9cb18"
+  },
+  {
+   "path": "meta.json",
+   "size": 722,
+   "sha256": "e2039a512e8461dd38978e70f668b5bbc5808d907cd5007cff1415ba36e598fd"
+  },
+  {
+   "path": "vars.toml",
+   "size": 187,
+   "sha256": "a43566e8a99966e14b8d76b0d9e217dbb09ff07809fe4e032348cb7d6964b9c4"
+  }
+ ]
+}

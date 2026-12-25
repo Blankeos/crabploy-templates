@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "legejo",
+ "name": "Legejo",
+ "description": "Legejo is a self-hosted library for your EPUB books, with a web reader, Kobo sync,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "0b61d61e65be6ffcade96eddb2f82344c60ec56ce71ae910039e207712c182b8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 388,
+   "sha256": "91d1eb12e73aed0d430cdc15675e9a62b22e7662a98a09d8035666e0795ca9f8"
+  },
+  {
+   "path": "meta.json",
+   "size": 650,
+   "sha256": "f3383fed17a2c3adad12aaaf38f4e632bd86f368ac4ef25968138a442f388fce"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "ec45604f2346bf68cb9be8ca5d5e77d283481ea8297db7b17d55195bf72c1721"
+  }
+ ]
+}

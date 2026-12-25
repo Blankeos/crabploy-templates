@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "supertokens-mysql",
+ "name": "SuperTokens with MySQL",
+ "description": "SuperTokens is an open-source authentication core - sign-up, sign-in, sessions,…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 271,
+   "sha256": "d6af2055624a16f327ca34b4b14b2b9e675d9760cbac8e8eb4c9facd5204c1c8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 634,
+   "sha256": "4d15a3693477626050645bdf744e56fe69927203a51ecc512bd448645076a7b2"
+  },
+  {
+   "path": "meta.json",
+   "size": 629,
+   "sha256": "50a098b27f367e9113adf4f5679ebf5387e0521be029fed2f3fd43a6a86192a8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 165,
+   "sha256": "2cf5de23a185df2243b615a7147baef1f1db76168b691a739ae64c136326de0a"
+  }
+ ]
+}

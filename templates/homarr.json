@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "homarr",
+ "name": "Homarr",
+ "description": "Homarr is a dashboard for organizing and accessing all your apps from one place.",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "2e461313c08aa7c44783ad5f1691f90ed1050ee4be1d6bd8392273f52344c471"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 286,
+   "sha256": "49379ba1009a796fad78b8957c651e0a427898890c428be6defe04e500d8ba7b"
+  },
+  {
+   "path": "meta.json",
+   "size": 597,
+   "sha256": "3e0b6e5aa75aa8aa4f62bc4cc977e457d1a3a4ad12b62c247946762dd9442c05"
+  },
+  {
+   "path": "vars.toml",
+   "size": 152,
+   "sha256": "772cdaf629bae541c81fcde9946f413271e8ec6c6bf0a733d9c734ab435727b0"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "my-links",
+ "name": "MyLinks",
+ "description": "Self-hostable bookmark manager to organize, search and share your favorite links.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "387864f5df37edf1a519b6efcd8ccb448663c7105f07cf75c17052389d382173"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 779,
+   "sha256": "bafb0151ebdcb5f8cae912cb896903f433b3d1732a45a9daa51ea2fb3ecfac50"
+  },
+  {
+   "path": "meta.json",
+   "size": 460,
+   "sha256": "bdc3d9e5438e49988cf087b21cb3cac401849ff401efb62933d19e33dfd7fc34"
+  },
+  {
+   "path": "vars.toml",
+   "size": 176,
+   "sha256": "a0ae40e3190b4843cb74a7d8af87b2c4a3a98a52d906b618c7ef562348555b91"
+  }
+ ]
+}

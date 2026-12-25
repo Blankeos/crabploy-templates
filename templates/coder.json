@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "coder",
+ "name": "Coder",
+ "description": "Coder is an open-source cloud development environment that you host in your cloud or…",
+ "category": "Other",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 472,
+   "sha256": "83d60766b045cb176e4eaf15d0713fe591c83635f0af3f7e622fcca9e1ed0a7b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 627,
+   "sha256": "2daa8a2b835d909ac7c707ff442c0022956a960f99795b7f56fc5019c22cfd5e"
+  },
+  {
+   "path": "meta.json",
+   "size": 478,
+   "sha256": "a6685d4ab2aaf95267e13915e02572ab9eff3d66eb5485976e095304a2710d93"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "f589c1d8a3d5a24b2ea59a7ae2fac95a0eacaf2f9b533d13fb6d4a2b5be531f9"
+  }
+ ]
+}

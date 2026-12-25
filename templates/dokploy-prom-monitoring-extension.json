@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "dokploy-prom-monitoring-extension",
+ "name": "Dokploy Prometheus Monitoring Extension",
+ "description": "Tracks server and container metrics with configurable thresholds and alerting.",
+ "category": "Monitoring",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 526,
+   "sha256": "77857e30c65c7770852ee47d131af9e8d8a477ec15f443b3945c05b5c75107c7"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 701,
+   "sha256": "6ad8882f133a0bfbadf0baad283c8463e010cf745a2daae58517947baee6bb28"
+  },
+  {
+   "path": "meta.json",
+   "size": 712,
+   "sha256": "cb9303287089e917e482ffadd7861ed99b1cbe7e11d9f233f22d5664277b51ef"
+  },
+  {
+   "path": "vars.toml",
+   "size": 162,
+   "sha256": "fed31f28a297287043ed15d0ec05696d92c9e4720118dcec97d007edb73eda74"
+  }
+ ]
+}

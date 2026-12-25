@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "keydb",
+ "name": "KeyDB",
+ "description": "KeyDB is a high-performance fork of Redis with multithreading, active replication, and…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 148,
+   "sha256": "eb9c2b0c39691f6623eca7fdd6a693978f3420b8e81dd03bd8c1560b7004b859"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 331,
+   "sha256": "77cb1a17396fac4b2e412d9ec31e8fc283abc905fd9c94ca87a4c90dfde60f1b"
+  },
+  {
+   "path": "meta.json",
+   "size": 504,
+   "sha256": "30483fe5d42086c4b6f620b6654ac71b5a8193b06950b7e87578ffc4b315e3ad"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "7cc98bcd13305c68e06d0859721e9896fe6fb85bd53f80351e118247aea4e112"
+  }
+ ]
+}

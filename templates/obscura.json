@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "obscura",
+ "name": "Obscura Browser",
+ "description": "Headless browser for AI agents with authenticated remote MCP and Chrome DevTools…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 150,
+   "sha256": "d5b4595b969768c1b9db5388831b795ccb1af491e8c9d3eb146c1b89f0dcbc74"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 865,
+   "sha256": "cbb12536c16ea298b4eaa73e33c02a79f34ace160f987c3e52a6550f8308df85"
+  },
+  {
+   "path": "files/Caddyfile",
+   "size": 1134,
+   "sha256": "b00ebeb4db39d2d47d2c3e6d9b5522863498dc08f5f01e5b0e15882cdf13c897"
+  },
+  {
+   "path": "meta.json",
+   "size": 583,
+   "sha256": "967d8912ce61865fb51ee0b31f324b0a8989aa2dbb5d0feda81087f612c97229"
+  },
+  {
+   "path": "vars.toml",
+   "size": 155,
+   "sha256": "f8dd29db1db943c801fe80f56eb19269fb816c37a39b323305f76ce4d1a36a12"
+  }
+ ]
+}

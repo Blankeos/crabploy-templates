@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "rabbitmq",
+ "name": "RabbitMQ",
+ "description": "RabbitMQ is an open source multi-protocol messaging broker.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "MANAGEMENT_DOMAIN",
+   "description": "Public hostname for management_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "f8df82e5b35bdced229375438148311d6e652c22f99704b412e5d457125e8be1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 523,
+   "sha256": "4b38ea52ec4bd37afb894293ec00c45ad9136205da5823e00a1a67d98357a7d4"
+  },
+  {
+   "path": "meta.json",
+   "size": 490,
+   "sha256": "4629bdb6614e27ee356637a8be925f7a0c0e17b2327c9b39f0542d49feb2e9c3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 286,
+   "sha256": "325ac4c2bff0c4ca6766211eb7cd7e5d5b0d89b58bc6b6b3b9606da98b2cdc4a"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "tautulli",
+ "name": "Tautulli",
+ "description": "Tautulli is a monitoring and tracking tool for Plex Media Server watch statistics,…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "d668a277c932613330164ea7db99897f3fb6c3d7aab459e69f5a6d8d5356ef64"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 272,
+   "sha256": "273ed74642982b6b92cf2583d49a3b74a3ba13386b17aed3b12ee13b09a16cf1"
+  },
+  {
+   "path": "meta.json",
+   "size": 554,
+   "sha256": "00e48970f4ff704d58d185f3e81cc691e714c3220986012d28c740d34f70e0f4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

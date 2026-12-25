@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "onedev",
+ "name": "OneDev",
+ "description": "Git server with CI/CD, kanban, and packages.",
+ "category": "Dev tools",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 475,
+   "sha256": "8c447027f79f230fb993ab100e4f33db53d5c9068e5acdd264e819d954ae4808"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 224,
+   "sha256": "53bf643352ea9865cc741deffbc605151ade19290c8c5d2e78b181d577346d4f"
+  },
+  {
+   "path": "meta.json",
+   "size": 461,
+   "sha256": "9f08564052cda3b2c4417ee65d57849bbb904219ffc2efc2cf7353c5ae860864"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

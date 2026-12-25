@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "notifuse",
+ "name": "Notifuse",
+ "description": "Open-source newsletter and notification platform that empowers teams to create, send,…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 246,
+   "sha256": "8729bcb66cff214143ab8abe956b305fc76277f676a99843d6c73ccd9e6b7b8a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 883,
+   "sha256": "a8a40c727a37638067424072c36e4ff51688067e56066444feb66f492ae2cfc7"
+  },
+  {
+   "path": "meta.json",
+   "size": 537,
+   "sha256": "e8a269a4e0ac38c2d165170e7b5eeaa72335f98fcf55b92c7e1665be7e18793c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 188,
+   "sha256": "e4136bb85bbeebf5d900a61ca7b1ae845f510e09c5ad4e4ee27d6a414250289b"
+  }
+ ]
+}

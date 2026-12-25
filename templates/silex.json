@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "silex",
+ "name": "Silex",
+ "description": "Silex is a free and open-source website builder for professional designers.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "cb445f88789c8e316fe33c07d9b1c565c38535cb5a412cb15c364626048e0918"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 503,
+   "sha256": "0afbb8b2066206e8840280cde37bddafbfc19ff9c839473f93c9bb6a28a758c7"
+  },
+  {
+   "path": "meta.json",
+   "size": 585,
+   "sha256": "88006e8f37955df459d55d1a4a377ed18b0b5971d1057539f81da627de887508"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "1d55d20f6536b1b0d4cfd8fcccfb56a859b1b38267e1fe6189e00ed7defdd887"
+  }
+ ]
+}

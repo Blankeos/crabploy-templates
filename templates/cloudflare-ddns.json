@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "cloudflare-ddns",
+ "name": "Cloudflare DDNS",
+ "description": "A small, feature-rich, and robust Cloudflare DDNS updater.",
+ "category": "Networking",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 243,
+   "sha256": "7dbbdcf5f29e7fd3f974899f8448e14a821a39f189528f9427684204707b7dff"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 323,
+   "sha256": "2740d72a64a830075d04d89da8bfce1509926885f9ce8ec8fa69bf9de9d5dfd4"
+  },
+  {
+   "path": "meta.json",
+   "size": 509,
+   "sha256": "f34d4d69e62f879daed86ae237814b9939a90fea369363c0393e5538cd0b58c5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

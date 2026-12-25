@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "argilla",
+ "name": "Argilla",
+ "description": "Argilla is a robust platform designed to help engineers and data scientists streamline…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 351,
+   "sha256": "91138667ad18d5b04e6de340ca8d7fe1961769fc72f52f6f7d732926bbb81155"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2301,
+   "sha256": "9a586e9064c964a72dcec06139470a3574189aacfb2cfbc528bea35d3e5e0732"
+  },
+  {
+   "path": "meta.json",
+   "size": 607,
+   "sha256": "845813238fc4c71816ee456efa30738f0d7d99293e029e1809f70c5d1274eecb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 242,
+   "sha256": "5644db583c5e31e3add1c7778e09237ea989ed01c84a131c895db242c24adf64"
+  }
+ ]
+}

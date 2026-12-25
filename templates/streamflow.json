@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "streamflow",
+ "name": "StreamFlow",
+ "description": "StreamFlow is a multi-platform live streaming web application that enables…",
+ "category": "Media",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 382,
+   "sha256": "1b0966b3a9c4658c89ddceee3e8e1ae342d5e57a28217205a959a05260acfc88"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 406,
+   "sha256": "9e959003d2beedae75934ee0343293c44c296801310ff4ae4392fd0246fdc76f"
+  },
+  {
+   "path": "meta.json",
+   "size": 685,
+   "sha256": "344de7f15fe8c02176e853c2f805fc14be6ecdf2c010803c731dd666b6fd6aa5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "4829ebadb4ecdcac3cf946155457d9aa263a0fb29ac532ede0e0c0fb4ae0827a"
+  }
+ ]
+}

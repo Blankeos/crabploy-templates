@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "fmd-server",
+ "name": "FMD Server",
+ "description": "A server to communicate with the FMD Android app, to locate and control your devices.",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 359,
+   "sha256": "34614e27aa2e160a124854715ae277d60ac28faf3752c946b8b120832675fe76"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 402,
+   "sha256": "cda9982c4509a265d5b16407ed3c58cf7c3c277e3263c4befca63b9047abfbfd"
+  },
+  {
+   "path": "meta.json",
+   "size": 511,
+   "sha256": "bb3592fcda16008b3ccaa5349d7bf16ca5768be9bce8d8580d8bc74d8c296e1e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "549d59bbdd6ab9d9f86933a0119c068100f552dc33497a090442847cc4734e56"
+  }
+ ]
+}

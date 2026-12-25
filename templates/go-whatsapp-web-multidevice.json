@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "go-whatsapp-web-multidevice",
+ "name": "WhatsApp API Multi Device Version",
+ "description": "WhatsApp API Multi Device Version the open-source, self-hosted whatsapp api.",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 272,
+   "sha256": "87bacae16158a892d70c981e4fb2b419852889ac09c685c2b0dadfa6c90b65a6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 424,
+   "sha256": "58df29e0027f5976994ff3062cc06be4c67503262c66814901734c2a85b0f4e9"
+  },
+  {
+   "path": "meta.json",
+   "size": 695,
+   "sha256": "8abe00699bf4796c4a88a8da7d9c5b1a8b5c4c72a2b5b55b13a34480743f483b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "d6e11c9962383dd9bcbb41e0855e5a387c944ca6d169d28e2b6e2b8210e999e5"
+  }
+ ]
+}

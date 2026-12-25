@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "seanime",
+ "name": "Seanime",
+ "description": "A self-hosted anime streaming platform.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "9468fb52b9191c3e6762f5c7bb140b1815443e9fd1e7facf0b9d72f1a3aea3d5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 721,
+   "sha256": "cdb3d123de9381598fe57a3f3d781faf0f4dd6e7a22aa622a0c0e465a650b317"
+  },
+  {
+   "path": "meta.json",
+   "size": 425,
+   "sha256": "2b2d0176d503500c42f809140cec01dcd8505b1484a5dc5270e9a19762735a21"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

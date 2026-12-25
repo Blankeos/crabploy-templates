@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "mazanoke",
+ "name": "MAZANOKE",
+ "description": "MAZANOKE is a modern, self-hosted image hosting and sharing platform.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "18691cbd25f622fa2598c532b46baea0a7b8329a7abbd262bc8816d84f6a4b35"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 201,
+   "sha256": "6fab4c21430dab95fcdbf03cc6d3dfced98d382ebdbf460772c58d3d27857b3e"
+  },
+  {
+   "path": "meta.json",
+   "size": 607,
+   "sha256": "63333bdebe7669f61f5d813dce293c42fa8035c5df67d0c61ee152ff32ceb982"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

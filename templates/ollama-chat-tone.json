@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "ollama-chat-tone",
+ "name": "Ollama Chat Tone",
+ "description": "Self-contained Ollama chat client with local auth, streaming responses, and per-user…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 480,
+   "sha256": "d5dbe54c649666ce4ce2af7f8bd66acd666ea0864be793763d66a238fe8e4ae4"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 560,
+   "sha256": "5b1ecc01fb9435f689a5fee2d74142965525fb81b5985fd24ffb96d09469c67b"
+  },
+  {
+   "path": "files/data/app.db",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "meta.json",
+   "size": 576,
+   "sha256": "c89b82cccabc8d829dea596899bd398806cd12ea7e567c1b7c8142b69514f984"
+  },
+  {
+   "path": "vars.toml",
+   "size": 196,
+   "sha256": "2efe7f80b82723a4355ce1b24fd96967f7c72411662d947da7ce0e19b5a32918"
+  }
+ ]
+}

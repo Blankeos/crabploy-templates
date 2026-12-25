@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "mulesoft-esb",
+ "name": "MuleSoft ESB Runtime Community Edition",
+ "description": "MuleSoft ESB Runtime is a lightweight, Java-based integration platform that allows you…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 155,
+   "sha256": "0ea923a4493a80c4f578516f57522d1e73fe6c7f80a9540abbca386c9e5c0729"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 393,
+   "sha256": "9910f9c3c908930afe791fa7bedd4f7d50d1e30a315134c53d9128432b414a29"
+  },
+  {
+   "path": "meta.json",
+   "size": 705,
+   "sha256": "9a3afe58190db4c079705c0e42a00a287375b5637b3211a557a309c323ee48a2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "evolutiongo",
+ "name": "Evolution GO",
+ "description": "Evolution Go is a high-performance implementation of the WhatsApp API, written in Go.",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 265,
+   "sha256": "575f5cfb1c18cf86afda380fbbe31cdf5cb48185cbcdbc8534f51acd08cf2dc6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1212,
+   "sha256": "2e9b58269245881ffcebda2825765373270a65f32e47fe96ae7b1a6bbc3e763b"
+  },
+  {
+   "path": "files/gateway.conf",
+   "size": 875,
+   "sha256": "642f782f6bd4e241f09b6f388908cef1a16dfa70a0189203fe6ce49fc04889a5"
+  },
+  {
+   "path": "meta.json",
+   "size": 723,
+   "sha256": "da6df510751bd3bb0fcb30fff0ec85bace972fed87e7db9d8174b87ce0122841"
+  },
+  {
+   "path": "vars.toml",
+   "size": 182,
+   "sha256": "5a6c4f9877de791c6f2ad2cd55f14b6fe7167ea0fd1b113331c3658012cb6446"
+  }
+ ]
+}

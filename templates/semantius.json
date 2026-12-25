@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "semantius",
+ "name": "Semantius",
+ "description": "Semantius brings the configurable data model of platforms like Salesforce, Dataverse…",
+ "category": "Database",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 656,
+   "sha256": "eae6589396d54c4fd5849aafc9d2eb08439f3c6abbe8665e248688d1297e54a3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 5417,
+   "sha256": "e3fb0ee413269e049e08d96217298833c745e4d984ec7b0dfa02af752e715617"
+  },
+  {
+   "path": "meta.json",
+   "size": 717,
+   "sha256": "f518e5bfe79ca1b886e942e3602bc2312e7bb6064c668bbe5dc410c85ad4d9ba"
+  },
+  {
+   "path": "vars.toml",
+   "size": 229,
+   "sha256": "26e6e335f5d143b6a4de20cbd4b1afe70adc858240346dec08d0de5f73c339ca"
+  }
+ ]
+}

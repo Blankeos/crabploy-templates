@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "livekit",
+ "name": "Livekit",
+ "description": "LiveKit is an open source platform for developers building realtime media applications.",
+ "category": "Media",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 332,
+   "sha256": "b3322a59d36186485166b63f1daee31ab2453e91c0caadf41ccd6ba957846b64"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1104,
+   "sha256": "5993fb5a0c5a9b40f784b4251ca78f71d0d9a9f2e96b7d92968bdd46485749e7"
+  },
+  {
+   "path": "files/egress.yaml",
+   "size": 359,
+   "sha256": "6546027b4a5020ff29f33116745a44d7dd38514748d8134a48ffd5bf1541e719"
+  },
+  {
+   "path": "files/ingress.yaml",
+   "size": 565,
+   "sha256": "302d6b840761b0f8f4385790d050bc8e4d6fceb138eaab34472b75f84812645d"
+  },
+  {
+   "path": "files/livekit.yaml",
+   "size": 691,
+   "sha256": "9624aea1912970e37d97a31ca2ec0f1440bf64baf9221d9a965a5835c8dd1a5e"
+  },
+  {
+   "path": "files/redis.conf",
+   "size": 100,
+   "sha256": "c6999b1aa5bf127b0bacbe8ee59e26c6a3959034e563a80c8ddb7934478f13b3"
+  },
+  {
+   "path": "meta.json",
+   "size": 496,
+   "sha256": "62abf3a5e6ebf3558f311ec536e19fce102a4b7c46237bb81df9bee53572a9df"
+  },
+  {
+   "path": "vars.toml",
+   "size": 222,
+   "sha256": "119d35f4dcc3c762bf9b1eab401fa5bef9e04feba69a2b68be96e57e0336188a"
+  }
+ ]
+}

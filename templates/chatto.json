@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "chatto",
+ "name": "Chatto (single binary)",
+ "description": "A fully-featured real-time chat application for teams and communities.",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "e2e0ac47a9cb4ab8d372c954f28067beacdbb94aab925b5231ba8a20f9442c8b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 924,
+   "sha256": "de10f715e5245f009fea96735b26436454bbded3bbbfae22a7ac292214b7e6cb"
+  },
+  {
+   "path": "meta.json",
+   "size": 699,
+   "sha256": "2ba58887e0ee02868d5ea0df4ff421814a59ef1042142fbaabe3b75bfcca768c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 205,
+   "sha256": "e706de8d43dd9b1c2990abedd0196325583f64ac321d781ed6e106029361cebf"
+  }
+ ]
+}

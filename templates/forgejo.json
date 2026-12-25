@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "forgejo",
+ "name": "Forgejo",
+ "description": "Forgejo is a self-hosted lightweight software forge.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 718,
+   "sha256": "bb483aa61d49653b65f59d1016e26d83066646ad3e4b4cba2be7367a9f355fd5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 992,
+   "sha256": "167103065031fdb6fa67fd9f057c2b015517cc330301ea63b049300a0c9bf237"
+  },
+  {
+   "path": "meta.json",
+   "size": 486,
+   "sha256": "cc059e8773b67e419e43a815a470d96439c8b7aa06815e4430fea1b0e09dc415"
+  },
+  {
+   "path": "vars.toml",
+   "size": 169,
+   "sha256": "9d30436902a6079c5151382272e60b521d2ecb053fe86f34b375a52a946722fb"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "open-webui",
+ "name": "Open WebUI",
+ "description": "Open WebUI is an OpenSource ChatGPT-style chat interface for running AI models.",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "06d870f36b511cc2331dc96147ef3f1aa3888d58a8deba48a289d7148dbc5a59"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 341,
+   "sha256": "c3a1cbdcfe4f13ec3ac458d4926462030a0deee6e93f0fd4050847237eccf476"
+  },
+  {
+   "path": "meta.json",
+   "size": 563,
+   "sha256": "639e03d767f321b400d27a1b9d6af2b7388fe8c1efec3db0f31934ff2a5bee19"
+  },
+  {
+   "path": "vars.toml",
+   "size": 162,
+   "sha256": "888ba4e9961d5b7a630ece36d9c64f3f29f86c102e256e4796ab20646a82491b"
+  }
+ ]
+}

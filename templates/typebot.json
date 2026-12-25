@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "typebot",
+ "name": "Typebot",
+ "description": "Typebot is an open-source chatbot builder platform.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "VIEWER_DOMAIN",
+   "description": "Public hostname for viewer_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "SMTP_PASSWORD",
+   "description": "Your own SMTP_PASSWORD, if you use that service",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 737,
+   "sha256": "878f09e5040bba15323c888800703fd524064665447cff4473734453c6530e5d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1609,
+   "sha256": "77d4cafb2a5936136a101ecd1c5fc337383fea9dcd54c152efd2c7971c07cac4"
+  },
+  {
+   "path": "meta.json",
+   "size": 467,
+   "sha256": "6178514235cb430295beb4bd3fe284c71471ea6434524ff97b48f977890a65ae"
+  },
+  {
+   "path": "vars.toml",
+   "size": 421,
+   "sha256": "a10a5c398b0f9a0230b2cc738a43bf02630a21d4258f72ed4b120f3f0230d26e"
+  }
+ ]
+}

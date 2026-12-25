@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "almog-evolution-api",
+ "name": "Evolution API (Almog Cohen fork)",
+ "description": "Unofficial Evolution API 2.3.7 fork by Almog Cohen, built from a pinned source commit…",
+ "category": "Dev tools",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 409,
+   "sha256": "5c4f64df8c94461d5b1f3e660a89a2e484477513e0772b53804cfbb77ea1e452"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2390,
+   "sha256": "770987b9443be697b3afc4e28854a8afed33aa5a87fc8747cf624886f5b8c544"
+  },
+  {
+   "path": "meta.json",
+   "size": 678,
+   "sha256": "5a8ef4f68dc6cb8cc11b2d8daef50e68420b9f8e87f8a54083f38fe0c98c4a7e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 187,
+   "sha256": "ffaf1fa04c2dbb286bfb6265229d5a9ad7174da1cf030ce568177d48a19bd13a"
+  }
+ ]
+}

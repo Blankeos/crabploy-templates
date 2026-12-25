@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "marimo",
+ "name": "marimo",
+ "description": "marimo is an open-source reactive Python notebook: notebooks are stored as pure Python…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "64b4db765686e4225e15c176496c70283529adbeca6d739d2cbc8c62e645c1ad"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 376,
+   "sha256": "1fccd24a00736291690d8f7d21b4f67de3bc594bca5d90db31d096363eb2d311"
+  },
+  {
+   "path": "meta.json",
+   "size": 665,
+   "sha256": "60829cab19ad9561c79d1ff9f812166576dfb777b782a190cf41b671aa4bbb88"
+  },
+  {
+   "path": "vars.toml",
+   "size": 158,
+   "sha256": "036880b7273471b444b4f78d9321462c4b89f7b901160b6761f3d5ac6b7dadf5"
+  }
+ ]
+}

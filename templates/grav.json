@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "grav",
+ "name": "Grav",
+ "description": "Grav is a modern, fast, flat-file CMS: content lives in Markdown files, no database…",
+ "category": "CMS",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "1a01f1f9b2d1c643520176d7ec57391703ba1e085c0a855f0e020a97805ac93b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 219,
+   "sha256": "ea284c724d17762176c46aa36dd2003888ebd6a3df2b707145db4e76a6ab50ee"
+  },
+  {
+   "path": "meta.json",
+   "size": 583,
+   "sha256": "396eb0540b0b661f4b1a5d3a06bd962b546f7f57235d2a5ef306e2d8625867f1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

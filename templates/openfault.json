@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "openfault",
+ "name": "OpenFault",
+ "description": "Self-hosted, Sentry-compatible error tracker.",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "7d1c531ac57b61e1f47d3aab8c5e75e31a06da1f8870f187252e5e62ab450882"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 359,
+   "sha256": "02bc1d3f2bf3990930d821b179e86f9f965553812c4e49d95d35a9744973ce2f"
+  },
+  {
+   "path": "meta.json",
+   "size": 474,
+   "sha256": "8676aa214e81b1cad18fd5297e6dfb5347cb4069d2de1bb4078756ba66f8fb76"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "a8a87a32d669771a420da9803ad42a3dd6dc6c1249494e88e9a178d7dd28a92f"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "grovs",
+ "name": "Grovs",
+ "description": "Self-hosted deep linking, attribution and analytics for mobile and web apps.",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 298,
+   "sha256": "df4733e25e420a3fe0b2e4246a55a86782bf4381f6c526a664f6003af9cd90c1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 14390,
+   "sha256": "b0a6679cd71241070d98fbaa3f3acb60bcd548380cceaf6834bbfdec34bf0f45"
+  },
+  {
+   "path": "meta.json",
+   "size": 505,
+   "sha256": "a7fa31c6ab30f5eddaf83aecf471b08f9b0eb2d990472a50a536370872ac1878"
+  },
+  {
+   "path": "vars.toml",
+   "size": 584,
+   "sha256": "c9907d36687c55b63d7ec4f90e781e5b7d65cad03ab3305f94dffeda2a1c1156"
+  }
+ ]
+}

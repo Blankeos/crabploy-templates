@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "jenkins",
+ "name": "jenkins",
+ "description": "Jenkins is an open-source automation server for building CI/CD pipelines.",
+ "category": "Dev tools",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 478,
+   "sha256": "aa06cda5f808e69a562166c3ce802d7f4a4f23344a191fbcc45826a1fe2c5c80"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 237,
+   "sha256": "8e8b0237a78235690af625bd0ddc50ad7db050c5a3fa3d8021dbb68945d9527b"
+  },
+  {
+   "path": "meta.json",
+   "size": 611,
+   "sha256": "dfbf080ac69cfb2ac780b2de7ed5c7a727cb384051a05e3013c939bd4b3ef876"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

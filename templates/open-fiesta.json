@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "open-fiesta",
+ "name": "Open Fiesta",
+ "description": "Open Fiesta is an open-source AI chat and inference UI, supporting multiple backends…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "GEMINI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OLLAMA_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OPENROUTER_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "UNSTABLE_INFERENCE_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 432,
+   "sha256": "fc281688c4b14855cfc0e4cffff34e72a572cd0d9cc726557b496db55755900a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 426,
+   "sha256": "25b0ab75245bbc5822f12797f82a30ccd46a29816377292761e3e6eea44347cb"
+  },
+  {
+   "path": "meta.json",
+   "size": 573,
+   "sha256": "9d918487b46dfd4a19832a4da13b3ef83be11e9ed017d1850172149ae6ce783c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 581,
+   "sha256": "075843b35cc0ad69ce3c1e60a32ab4e3be93d74a02eeb37daa190256f6e09766"
+  }
+ ]
+}

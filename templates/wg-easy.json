@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "wg-easy",
+ "name": "WG-Easy",
+ "description": "WG-Easy is a simple and user-friendly WireGuard VPN server with a web interface for…",
+ "category": "Networking",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 572,
+   "sha256": "387ae811cf3518c19ce3fb72497c13e375b9ea0ffcef282197bcb8d9e17e182c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 442,
+   "sha256": "4dce00c73e9ec15ffe09646cb68d58d43cf9ca6713e72b1a12536e37f1e46d0b"
+  },
+  {
+   "path": "meta.json",
+   "size": 532,
+   "sha256": "e433a93d33e218ceae41fbac532a0dc79f79a4d2324683524c9b9c06760094bd"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "7dacc66497270aa09268b28ea774008f6c834a9a83ac33a44bafab95b8ca67d1"
+  }
+ ]
+}

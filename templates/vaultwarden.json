@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "vaultwarden",
+ "name": "Vaultwarden",
+ "description": "Vaultwarden is a lightweight password manager that works with Bitwarden apps.",
+ "category": "Security",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "c09fa8c365272be002b84d728142c7727a9416fe5459797a03b7d734f67e5a46"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 294,
+   "sha256": "5c18b668c9a44b16f1d36ba52ecdcf0fefc48b37b8623f5a55efd26e1a4138f8"
+  },
+  {
+   "path": "meta.json",
+   "size": 572,
+   "sha256": "86810d0ccbe3b542bde6370c69a029abe28b42abad57718a0b10241d1f6b4050"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

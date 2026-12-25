@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "archivebox",
+ "name": "ArchiveBox",
+ "description": "ArchiveBox is a self-hosted internet archiving solution for saving websites, media,…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "9604d41a3938cd09c6993bc5728f8a9c57c36448c015ab51285bbe3c8719bd55"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 370,
+   "sha256": "5f881df263e47289d8bf35ea4a213c49a960a9720926938d48a35d277e2da1e1"
+  },
+  {
+   "path": "meta.json",
+   "size": 497,
+   "sha256": "26678bf58001f2fec233db8643d9e8a9062a28077bb01fc91b1a8c0131c1de50"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

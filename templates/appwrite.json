@@ -1,0 +1,78 @@
+{
+ "version": 1,
+ "slug": "appwrite",
+ "name": "Appwrite",
+ "description": "Appwrite is an end-to-end platform for building Web, Mobile, Native, or Backend apps,…",
+ "category": "Database",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "_APP_MQTT_WS_PORT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "_APP_QUEUE_NAME",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "_APP_REALTIME_TAIL_RATE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "_APP_REGION",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 2633,
+   "sha256": "53e0d610616f194cb2d73172fe32dcace88271ae7ac0aaa8ab558ff7444ef2c5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 21487,
+   "sha256": "48df2e55b4e3a35e69aa68a11d620d9302cc98185c9c6e49f560d66edc144652"
+  },
+  {
+   "path": "files/clickhouse-config.xml",
+   "size": 1966,
+   "sha256": "58b7d7fcba4c4c756af12586d6e0629d17a032875a4f9f68ca334cf0079b86bf"
+  },
+  {
+   "path": "files/clickhouse-init.sh",
+   "size": 1740,
+   "sha256": "db7bbb2d1d48be5a47a3ca027d51a3e8f72e18b0a8fe1910200d25a481ec3b18"
+  },
+  {
+   "path": "files/mongo-entrypoint.sh",
+   "size": 2291,
+   "sha256": "7f2d89cf70c40fb56893ace1da6c1fef42fd7be90756b3a9b0159b6c7423eba5"
+  },
+  {
+   "path": "files/mongo-init.js",
+   "size": 604,
+   "sha256": "798220c28751bb44b29dcb99aa58328955ec2981a931a3b5d5a48ff42fc3e374"
+  },
+  {
+   "path": "meta.json",
+   "size": 1117,
+   "sha256": "6be0442f45b8285e5c9d0e76e7ebc9c3fdbcec9899272a0451a60b9bed64018c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 841,
+   "sha256": "bec73d3c06abdfa7ad183ea8646a03cf98f0996fc2927d2b929c3f353b377a9c"
+  }
+ ]
+}

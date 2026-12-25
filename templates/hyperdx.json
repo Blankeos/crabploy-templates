@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "hyperdx",
+ "name": "HyperDX",
+ "description": "HyperDX searches and visualizes logs, traces, metrics, and session replays.",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 186,
+   "sha256": "11d4dfb72aa1ffaeabf63adf4d9c8a38a0a80f5dd8d7be0c3277370301139c32"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 5395,
+   "sha256": "0841a8f8a28a03edbe3f1d60f82bc00dd8a0b73c0143c2002ccf39030d3350c5"
+  },
+  {
+   "path": "files/clickhouse-config.xml",
+   "size": 313,
+   "sha256": "cb128cfc5366978be2cbd1c9bfc550ccaa9b81082026577fd86bee7622e2be71"
+  },
+  {
+   "path": "meta.json",
+   "size": 578,
+   "sha256": "d4e1f89ad6b3fc51e88da8145540235b2f2628c4a057968767dfa563a7d0d2d5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 196,
+   "sha256": "af6550e62256a0b5f4f83bcfc50a38fdff0d94447988891df88361ca01a53115"
+  }
+ ]
+}

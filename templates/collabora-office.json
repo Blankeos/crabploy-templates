@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "collabora-office",
+ "name": "Collabora Office",
+ "description": "Collabora Online is a powerful, flexible, and secure online office suite designed to…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 262,
+   "sha256": "354e68a374b10175b62d0349782ce3bb55805f80911c82099fd4359272c793de"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 316,
+   "sha256": "68becd3428f55fec08deaf6d7757cf74bedad0748b0e8ca21891fb4b1ea8f990"
+  },
+  {
+   "path": "meta.json",
+   "size": 596,
+   "sha256": "50513c1a817a14ae3ba21097559c46d83ab8250e802354d66d865d013aca0549"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "195c210d0e9de83b837addda3ab4ad8fc5cc9ba7f85932d704f0d49091e52da9"
+  }
+ ]
+}

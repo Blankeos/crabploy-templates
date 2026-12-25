@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "ezbookkeeping",
+ "name": "EZBookkeeping",
+ "description": "EZBookkeeping is a self-hosted bookkeeping application that helps you manage your…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 450,
+   "sha256": "fb5dfb645633aab8839e508e5c5de7ea8328f39e7ef26de3fb851903f2645c96"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 964,
+   "sha256": "4a9787d1d8d14b15fd677235456333f5ee482c32241f90e737a7fad22fcd3526"
+  },
+  {
+   "path": "meta.json",
+   "size": 727,
+   "sha256": "d2d78e862586bf4bbef9b145b3740b0c818424c5406f45dd519d28b91a9c6fc1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 206,
+   "sha256": "e9789d87133f6410e875a58847cc638cb7dc17887abeba8e7498fd5af07a7314"
+  }
+ ]
+}

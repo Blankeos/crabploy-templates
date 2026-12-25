@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "letterfeed",
+ "name": "Letterfeed",
+ "description": "Convert email newsletters into RSS feeds",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "96460bf7805e09a847020780b219692a96de8380aefd387f0fa58635db8d7a99"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 947,
+   "sha256": "efead2ecca93eb009f81f32968897461813b02e23447ef0ac922e74eb515bb07"
+  },
+  {
+   "path": "meta.json",
+   "size": 485,
+   "sha256": "cd79422591e5e4c18b76c17fb60b8384a676107a48f24acde750f03bb1976197"
+  },
+  {
+   "path": "vars.toml",
+   "size": 186,
+   "sha256": "cf69dfd8c14275f46aaaa23834164a973480f49069faae9f2b9c1a1c55559b69"
+  }
+ ]
+}

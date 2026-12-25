@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "smtp4dev",
+ "name": "smtp4dev",
+ "description": "Fake SMTP email server for development and testing, with a web UI to inspect received…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "95e058679bf7bfcf42ed70d3dd17d7f2316f62a101e2012cf980f083c333618a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 421,
+   "sha256": "21a1e20e68255f79a62552cb901fccadb20a9882922f35150ca526b8ab8ad95b"
+  },
+  {
+   "path": "meta.json",
+   "size": 424,
+   "sha256": "de5b4b2f0f64618bbe7a73c97777db824dd432a11e8eca985b8f7010c68e3f02"
+  },
+  {
+   "path": "vars.toml",
+   "size": 158,
+   "sha256": "774bf2fd6510c4b417355c408500f588b0804cfc9d0e7699f3626bb66949c411"
+  }
+ ]
+}

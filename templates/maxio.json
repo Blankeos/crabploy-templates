@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "maxio",
+ "name": "MaxIO",
+ "description": "MaxIO is a lightweight, single-binary S3-compatible object storage server written in Rust",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "d881fb405b75b4ff278d2b8371723d33bd2f1ce9d6f2bf071548a705fb55aaf5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 320,
+   "sha256": "1f71d4d92acac0fd76b4e69c0b951baf396a0d58028f9c02e6180b2f74504316"
+  },
+  {
+   "path": "meta.json",
+   "size": 512,
+   "sha256": "51524f54aae14e7ba6dfd6f6506ec801a8a3dc185025e97ca4a8f547bce4a8c6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "68e52895d04a9758a6218e2140a69fc27f1bd6fcda94c8962ab73c60a27a9706"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "gitingest",
+ "name": "Gitingest",
+ "description": "Gitingest is an application that supports Prometheus metrics, Sentry integration, and…",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "a5895cb491675cd29af73d87565336864c2a4929de63e7adb125f1e02a0f4e98"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 231,
+   "sha256": "e5dfa5bad4487fc6a1a6a5420515a72ed9b09f221c7b6d0f34c03cd96226fbd4"
+  },
+  {
+   "path": "meta.json",
+   "size": 554,
+   "sha256": "7ea385851cdf3fe2260ab889a2e4e2e6942f2e6fa756edacdf96a3052b09b447"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

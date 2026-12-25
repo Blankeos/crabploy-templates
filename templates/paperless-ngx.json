@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "paperless-ngx",
+ "name": "Paperless-ngx",
+ "description": "Paperless-ngx is a document management system that turns scanned paperwork into a…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 263,
+   "sha256": "f6097986d8d7d04d71bd0b596fc42b34ed3403591d9091851a14c0ccc0f90ce4"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1295,
+   "sha256": "9f2ca87b4cf5959c2b97b5cbcb98d25322831bd521bd3d2dff8119dbe35fb14f"
+  },
+  {
+   "path": "meta.json",
+   "size": 667,
+   "sha256": "e0bf7fab16958dd5e8dcefe459461105006d3d3f6d6a8320a84b5463dc6c2c76"
+  },
+  {
+   "path": "vars.toml",
+   "size": 200,
+   "sha256": "fcff1ec2ffaf66c6d9ad21c5a0f560fc49c55784d081e701ea51870a6026a72d"
+  }
+ ]
+}

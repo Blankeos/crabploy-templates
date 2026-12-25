@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "flower",
+ "name": "Flower",
+ "description": "Real-time monitor and web admin for Celery task queues.",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "22b8499d37d1f75c2041aeb09b6e62d35b935bfd796ae9df725e6662d497d383"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 527,
+   "sha256": "48591b2bfd197487fdf65f4b9f32f25c113d517bbbd3c604d911c920edb27a07"
+  },
+  {
+   "path": "meta.json",
+   "size": 413,
+   "sha256": "3c94aa63d43d67400f2e74623199c999435e5e4fbfdd0ee54226b07d11babaf5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "7293a024f46ede335ee28ab44a27babc70a31803c8ec1b7c9013d72f2ca05e1f"
+  }
+ ]
+}

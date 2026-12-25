@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kimai",
+ "name": "Kimai",
+ "description": "Kimai is a time-tracking app for freelancers and teams.",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "e0cd1896ef41cec5abe3913c76dbeebec972dedcc28371eedfe1c202b831dd68"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1021,
+   "sha256": "1ab9aa74b31dacc7715c71e604e5ff11914e559fd18184a5421948629166dbd0"
+  },
+  {
+   "path": "meta.json",
+   "size": 550,
+   "sha256": "cccf8ecc06acd31d6522ab2995165101f496d76aa4e381531ef4190cfa4e5be4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 254,
+   "sha256": "444499e48344101da4fc473a5dff6d35e3eda34db239f6afa60fb584ca3b9d3b"
+  }
+ ]
+}

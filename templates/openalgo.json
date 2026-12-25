@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "openalgo",
+ "name": "OpenAlgo",
+ "description": "OpenAlgo is an open-source algorithmic trading platform with a unified API layer…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "8bc834ff6db809b6dd7549c9a07697a248c17ad4718a3494019ff37819834cec"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1599,
+   "sha256": "6ce409e72caf065eb43859ebcae3779f188393addcdceddf337874c485d00025"
+  },
+  {
+   "path": "meta.json",
+   "size": 597,
+   "sha256": "70b87c9d84b8394339876cfc7cff40865c810cfd79216a9dbe3de6e3eaba308d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 212,
+   "sha256": "5fecf20044f4e4658ccf1cadba2988514725c49709661d43c393418790e581ff"
+  }
+ ]
+}

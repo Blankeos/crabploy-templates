@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "openspeedtest",
+ "name": "OpenSpeedTest",
+ "description": "OpenSpeedTest is a 100% browser-based HTML5 network performance estimation tool for…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 263,
+   "sha256": "b6ca4002982b91d9a880843d3b7edfe9398d88d56670c6e5b07e983f7102ead7"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 207,
+   "sha256": "b17308074698e6d0b8dae4163c3970382297df6f1affa67106e9c51c4ac7264d"
+  },
+  {
+   "path": "meta.json",
+   "size": 596,
+   "sha256": "03a7c92e8cc742894ae9a1a13214ccc561a5d9f9bb37f5876eda5f1a2618e5fe"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

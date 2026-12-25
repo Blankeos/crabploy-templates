@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "evolutionapi",
+ "name": "Evolution API",
+ "description": "Evolution API is a robust platform dedicated to empowering small businesses with…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 408,
+   "sha256": "1ceeddb3e37d995682c4bdf4cd6f9c0261c0d3265a5ff47f2e0658d2b354174a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1838,
+   "sha256": "608fdbd1844020f0326ca417a5d492ea7ade8e4a5d1daa1da4acc276d1cded65"
+  },
+  {
+   "path": "meta.json",
+   "size": 602,
+   "sha256": "0dd1658dd7e50681a37b55f7f2dc757caa4c47a735646d8d91d33971b43d87c9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 182,
+   "sha256": "5a6c4f9877de791c6f2ad2cd55f14b6fe7167ea0fd1b113331c3658012cb6446"
+  }
+ ]
+}

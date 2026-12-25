@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "hydrodactyl",
+ "name": "Hydrodactyl",
+ "description": "Hydrodactyl is a modern, performance-focused game server management panel forked from…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "793c084468e8aba7490652b5f75b678b5163a41db75bb30c39fb66328d491eac"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1256,
+   "sha256": "ab71503161f930fa868c237406182d4a8ace3f58098f9853e2c1d1ba9135ede0"
+  },
+  {
+   "path": "meta.json",
+   "size": 578,
+   "sha256": "06793ecff8485a8b01cf97dde48bbf38f8072479eb43e149cfbacc3dcb21a7b4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 215,
+   "sha256": "93427452d174c82c17876b92d24c1ece47b2c5a49628c792813366a982ca7e51"
+  }
+ ]
+}

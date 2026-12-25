@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "healthchecks",
+ "name": "Healthchecks",
+ "description": "Healthchecks is an open-source cron job and background task monitoring service that…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 261,
+   "sha256": "92e772c471ae2ae2e61c54e13529b32ce94f528b7da56ae659c1eed9fecb6396"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 965,
+   "sha256": "5cbbc765f8d7d332691fae2d3e86d8e3023d73f5a769f99ef0766927ca54c862"
+  },
+  {
+   "path": "meta.json",
+   "size": 707,
+   "sha256": "053ef7de439d604abc0924017d20f8c8afa4ebdd82381df5817d63acd5776938"
+  },
+  {
+   "path": "vars.toml",
+   "size": 184,
+   "sha256": "e91203057dd8c54330525e467775e6eaa42ca00150ab7ca166691ecfdf19acae"
+  }
+ ]
+}

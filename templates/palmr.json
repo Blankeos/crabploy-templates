@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "palmr",
+ "name": "Palmr",
+ "description": "Palmr the open-source, self-hosted alternative to WeTransfer.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "22a9cd4625f920b2580a64935d5557b37a0b7d398c6f5afe9d0ee550d7eedfc9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 251,
+   "sha256": "579b24ea30954bd63d10d18c1aabda1f92047eb2dd86830740a6d6565ba685aa"
+  },
+  {
+   "path": "meta.json",
+   "size": 532,
+   "sha256": "9110e56a9cefecf2ffc07495c5c183df9157c320b53c695d299326fec8512f4f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

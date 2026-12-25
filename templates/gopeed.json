@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "gopeed",
+ "name": "Gopeed",
+ "description": "Gopeed is a high-speed download manager for HTTP, BitTorrent and magnet links with a…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "a075ce3d6e20a54131f68358867eeee6df4d64a0eabf0812eef150d007fa912c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 401,
+   "sha256": "cd6dbc2a8d31f772d72cebc2b40fe1443567b70c600aec2ba84979966f021caa"
+  },
+  {
+   "path": "meta.json",
+   "size": 519,
+   "sha256": "9cabd36a6159ff351201aabfcf83f9ee179330ba7a18ec23f2a47ec3350d2b4b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "94a8a1eac001c2616cc0cb521370fc86b2f1f22fb207d1f861ec6cfc58720778"
+  }
+ ]
+}

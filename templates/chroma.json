@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "chroma",
+ "name": "Chroma",
+ "description": "Chroma is an open-source embedding database for AI applications, with persistent…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "4e87fe7ef40bc9f0e145c60d61f7a4a409b175428243e7c385a9b53c437813f6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 308,
+   "sha256": "2e3f1fd7b6fb82ca9f95d38833b0168879722cd195c574afb12ff66cc56e43a4"
+  },
+  {
+   "path": "meta.json",
+   "size": 529,
+   "sha256": "d3586ac3e7aa4856613a76e573d903e230688d403fd20b0268a7478c6f3f18af"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

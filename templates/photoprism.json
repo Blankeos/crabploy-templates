@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "photoprism",
+ "name": "Photoprism",
+ "description": "PhotoPrism is an AI-powered app for browsing, organizing, and sharing your photo library.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 374,
+   "sha256": "570c0f55baeaa81667a8ff012eeabe9c50de69ef0725bd5d59eee37b1f5fb413"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2008,
+   "sha256": "4231762304d84d017cf01418909d988c3814405fd5d21d017f1291c6e031d9eb"
+  },
+  {
+   "path": "meta.json",
+   "size": 613,
+   "sha256": "d0a9b1a7308f053e14bd43e73dd89bc27803e8c956bc0908333814194ea7c3f1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 202,
+   "sha256": "b282574514651c14028e17da3ac6973060f2b053d9bb7d949e21a0b80f748a83"
+  }
+ ]
+}

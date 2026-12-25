@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "excaliself",
+ "name": "Excaliself",
+ "description": "Self-hosted Excalidraw for you and your team: an open-source alternative to Excalidraw+.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "0680d039dcbc8e2e2e1de5742d250fb799053b7a4d1966460b081f8063d8f5c7"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1143,
+   "sha256": "f74804a440e0097f386e77dc8070741745905a0c6ab6fd2be4dc8a3794ff7b79"
+  },
+  {
+   "path": "meta.json",
+   "size": 607,
+   "sha256": "3cd83e5d79e0f9b9afa3ad934deb7dcf1495256e3f65a32b4be9ee366272c38d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 191,
+   "sha256": "8cf18fc30feef7938e547de53c2bd9f8aa3bcdf24aa9d40e8b83b341a0636d8b"
+  }
+ ]
+}

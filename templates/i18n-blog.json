@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "i18n-blog",
+ "name": "i18n Blog (Kuno)",
+ "description": "Kuno is an internationalized blogging platform with a backend built in Go and a…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 250,
+   "sha256": "32e9f8f59359a4794175dc66b0ed99171ba499a6ddc3abfea5b3eeb6cb5dff4e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 438,
+   "sha256": "5c54c2aa13834b9126f0c8506f4bd79120c2ae3f6a26695a088d8fd2c5fe96c9"
+  },
+  {
+   "path": "meta.json",
+   "size": 524,
+   "sha256": "1ac17073b45d55c68e013dcf2c9ca21c875751e2b305472a7d150be9470bd30a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "2f8f7c075e5ce50dc0b63f66754c92c6baa26688851e2c8b4e2ddb8f95f5d974"
+  }
+ ]
+}

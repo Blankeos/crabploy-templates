@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "naviserver",
+ "name": "NaviServer",
+ "description": "A lightweight Minecraft server manager with a web interface, CLI, automatic JVM…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "7fac20f41624ff4ff74afa2850fef3b7aa436bc924de45d2271e15e941e15ae4"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 413,
+   "sha256": "38722f7b6f18b4810018e962ce63c65a8de8d237e87649e2bddb829a011714e8"
+  },
+  {
+   "path": "meta.json",
+   "size": 640,
+   "sha256": "1775ae49d08d2176969a2c44a72f8c1c7cc0e5306a56dc20c7721ae876de2a7a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 204,
+   "sha256": "16ebbbd7d1fb8290ba1f10508b971b27bde87f52652d5832e79be89d2af16d41"
+  }
+ ]
+}

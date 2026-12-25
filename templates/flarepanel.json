@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "slug": "flarepanel",
+ "name": "FlarePanel",
+ "description": "Open-source web and product analytics, a privacy-friendly Google Analytics and…",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 526,
+   "sha256": "34ad67ded697b123b2a4160a290c78e52dad69713fd2f4dde01a67c04a7862d1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2955,
+   "sha256": "560732c38d77b77a15057481314e1790e877eb287032b0f31b3acd38cc9b4122"
+  },
+  {
+   "path": "files/clickhouse_config/flarepanel.xml",
+   "size": 1274,
+   "sha256": "2417652775fe96bef6ba3911112454e81cd190994ba0ab668d9d929908fd4876"
+  },
+  {
+   "path": "files/clickhouse_users/flarepanel.xml",
+   "size": 437,
+   "sha256": "b29b9e5da8340ce304328bfdb5de02ce6695a6a8a65301be010585876d1d16d2"
+  },
+  {
+   "path": "files/redpanda/bootstrap.yaml",
+   "size": 146,
+   "sha256": "09b92adad963bd5ee67fdd0b3db85da2a8d55ab876fc398e947ca1ba57fd5baa"
+  },
+  {
+   "path": "meta.json",
+   "size": 719,
+   "sha256": "b8f039f9a090ba3480af1a09e4b4706e1fabefad76f739686c17d184fd884c28"
+  },
+  {
+   "path": "vars.toml",
+   "size": 182,
+   "sha256": "a8fc81ae7e98499e1c4848a05a834780ec8734196979354caf12a53893c1aa52"
+  }
+ ]
+}

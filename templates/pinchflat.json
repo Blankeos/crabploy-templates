@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "pinchflat",
+ "name": "Pinchflat",
+ "description": "Pinchflat is a self-hosted YouTube downloader that allows you to download videos and…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "761814d4d9dbcdf2db504c9cbcb67a21fee0566c9208d18c70cae79ea156bd3b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 263,
+   "sha256": "3190bd3bcafea610d9c42ed31f20d0412486f90b2580dabe8081e1c7d490fe61"
+  },
+  {
+   "path": "files/files/config",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "files/files/downloads",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "meta.json",
+   "size": 553,
+   "sha256": "89bfc72c67aa53a09550e077397e0b2617d615d9084f6fa320e98ce43c0c73d6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 165,
+   "sha256": "204d2ebf7aac5a0057d0e5ca28419dd36b4e1b25ebe32d5bcbd8ebe930b9eba2"
+  }
+ ]
+}

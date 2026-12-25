@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "wrenlore",
+ "name": "WrenLore",
+ "description": "A self-hosted team wiki for people and AI agents with real-time editing, SAML and a…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "88beb1c063e6cf2c1a1e3f05a4a9a85889241433c9d0fce0634ce91a218e6f93"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1168,
+   "sha256": "1ed583a88ce8d5639ec6ad84b71f7c4e7d30d8842bc5b2f3dc406331bfd2383a"
+  },
+  {
+   "path": "meta.json",
+   "size": 625,
+   "sha256": "6d79e8e13279b1677c9d165288b5a0dc1c14ec7cffb70a06ae8fc9b54bf4a1b1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 182,
+   "sha256": "800011223a13755d1952ca134d18b78219a5fb518487a12716ec7866ab459996"
+  }
+ ]
+}

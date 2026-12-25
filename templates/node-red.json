@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "node-red",
+ "name": "Node-RED",
+ "description": "Node-RED is a flow-based programming tool for wiring together hardware devices, APIs…",
+ "category": "Automation",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "195cc997be82f4b59b26ff7e7b9f21b60287dc637d38d07804f04f1e871f814a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 247,
+   "sha256": "34daf664e26bed9108e7dcc87ad06381a668bf8f67e6f2a96f7d9341ce4f05d2"
+  },
+  {
+   "path": "meta.json",
+   "size": 602,
+   "sha256": "ea046df27231c4d8f3337c7515693a85a18dfb6b908993d619bd04062d63f828"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

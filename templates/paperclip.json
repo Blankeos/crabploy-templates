@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "paperclip",
+ "name": "Paperclip",
+ "description": "Paperclip is an open-source control plane for managing teams of AI agents, goals,…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "7b86dbaf1d6869a480ccef83427cc01b8e11059f10acf39646d1726fa53e8ee1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1030,
+   "sha256": "cf4079536a02168eb2afe1e8589c0ad62e897fe4fe3ab479d4792aba7cfbdf5f"
+  },
+  {
+   "path": "meta.json",
+   "size": 533,
+   "sha256": "63369d3e217bf0348724f42a075afdb45b09b440095a4b28c4eb6a3e66e10570"
+  },
+  {
+   "path": "vars.toml",
+   "size": 198,
+   "sha256": "28f47e96af9d921f006d5ac4e39305c489688a9c5dd741f4810b5888fb259ebc"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "langfuse",
+ "name": "Langfuse",
+ "description": "Langfuse is an open-source LLM engineering platform for tracing, prompt management,…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "MINIO_DOMAIN",
+   "description": "Public hostname for minio_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 484,
+   "sha256": "6b7810797208e0abff5e871ab5614e48dc02c15c97bf08f7376a611b198a2e08"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 4533,
+   "sha256": "049e0e771726a092f6fc7c76d6d5a0796154e184ba6e8735668dbaad7dd73ede"
+  },
+  {
+   "path": "meta.json",
+   "size": 564,
+   "sha256": "68a4d1c6310d33eaab1e9fe8af4ef7872abdd5debb70927aa96c37d688bb805a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 461,
+   "sha256": "d2dad4f2d6380000b1369e32211eb5a0690a43a83a39f0ac7c041ca44fb1ac78"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "taiga",
+ "name": "Taiga",
+ "description": "Taiga is a free and open-source project management platform for agile developers,…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 583,
+   "sha256": "63acd099e14c05d75e1ce9dcdbd4473cd485eb23417ea5feebf11074f5c3d16a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 4023,
+   "sha256": "4e367d93af935f9cc556007855ee238775d0e1183b0b37b4cb64522e85f8940a"
+  },
+  {
+   "path": "files/volumes/nginx/taiga.conf",
+   "size": 1891,
+   "sha256": "839c7111e71191340fbd29f80fdc53018bfd7b57d24d8d9c3ea4ea39b1334e68"
+  },
+  {
+   "path": "meta.json",
+   "size": 509,
+   "sha256": "c4068fda7495029d807b38a4201638812d1c3000e2845fc89716bac045a98669"
+  },
+  {
+   "path": "vars.toml",
+   "size": 263,
+   "sha256": "6361fa237a22602b03f8c5d78f14888033e3337086e406ee098adc5f97efeb0f"
+  }
+ ]
+}

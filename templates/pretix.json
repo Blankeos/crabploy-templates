@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "pretix",
+ "name": "Pretix",
+ "description": "Ticket shop application for conferences, festivals, concerts, tech events, shows,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "5e52c73b44ecadc6d16009a2136cd4d2e35ff893151f57e1f26a2c9f74fba925"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1522,
+   "sha256": "5950430215e1420b63364c8af2a74fbe4dfb49b538538ce8a2f6a040ac6fcb6f"
+  },
+  {
+   "path": "meta.json",
+   "size": 477,
+   "sha256": "4c35100111a5c6d9f9e367471ada1d0172db48bed2a6f5692e22d3fc76c5af8a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 190,
+   "sha256": "d00bee5b902b7e8edbdc16db09a63e63e413007dd06eb597fc726c2f03d808dc"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "fizzy",
+ "name": "Fizzy",
+ "description": "Fizzy is the Kanban tracking tool for issues and ideas by 37signals: boards of cards…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "f69208692f6885a6d75f5dff15a935e4538ae7aa8d8ec91d658b5b3ee2e9b30a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 318,
+   "sha256": "982f47e40c381a67a6b88b2829d4d31140689c0d7370ac489bea096ab20764e9"
+  },
+  {
+   "path": "meta.json",
+   "size": 661,
+   "sha256": "9aaae6a7dc244a98dd7531bf5b2df6fb747512301d443e98365fa0673db8dd98"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "605dc85737dc9df76af2fac0cdc1024c207fb3e8612e1553db83088776763909"
+  }
+ ]
+}

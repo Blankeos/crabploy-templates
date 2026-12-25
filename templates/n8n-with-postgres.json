@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "n8n-with-postgres",
+ "name": "n8n with Postgres",
+ "description": "n8n is an open source low-code platform for automating workflows and integrations with…",
+ "category": "Automation",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "53e863812171649d10d9c03b4eabf2147520ec971ae3026012a32c0a9cc5caf3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 992,
+   "sha256": "4e179e73e9e0bdcff19fd5a83fbbb7f66d8fda5111b30f1e6010012cccd13555"
+  },
+  {
+   "path": "meta.json",
+   "size": 564,
+   "sha256": "b65e6c82585b028b300acf12401f6a27d20a0a0e08bd550a2b7ef3897641d880"
+  },
+  {
+   "path": "vars.toml",
+   "size": 196,
+   "sha256": "95546bb330db4c5a9ebdf0304e847fb92c31c27ab0c0a16d84d5bd3107e77246"
+  }
+ ]
+}

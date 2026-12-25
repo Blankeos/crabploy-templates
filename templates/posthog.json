@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "posthog",
+ "name": "PostHog",
+ "description": "PostHog is an open-source product analytics platform with feature flags and session…",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1182,
+   "sha256": "a873c8eb68f7074634a60f647790ec8438f2acd628d45aa78271f288e3026132"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 17691,
+   "sha256": "2c3f5c215e9157cc9277f3bfb950d5a6957a9c7348644f06583f426bf271f399"
+  },
+  {
+   "path": "files/db-init/create-extra-dbs.sh",
+   "size": 546,
+   "sha256": "5e2bcf95e23412eb2116760beb9e1d8783390ef8f897b16d96506cead93aecd8"
+  },
+  {
+   "path": "files/livestream/configs.yml",
+   "size": 717,
+   "sha256": "f759a4dbc312f21585b9d7f863aa3e24da7e74f82406d3da527afd5c34a02ae7"
+  },
+  {
+   "path": "meta.json",
+   "size": 664,
+   "sha256": "a58e0061b4a51551eb8b7d911bd0a39f04e0d55ee0e7ccdcd590ef04b50a2112"
+  },
+  {
+   "path": "vars.toml",
+   "size": 341,
+   "sha256": "0cc4160f02e1c61fdfa253ff7f28e72bc2fc1246ecbbca67c4236c268db665a2"
+  }
+ ]
+}

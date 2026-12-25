@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "certmate",
+ "name": "CertMate",
+ "description": "CertMate is an SSL certificate management system with a web UI and REST API.",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "fde2649d8b0d57635a733bc684db10d3dabdcb21b34576efdac3d631b7036df9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 489,
+   "sha256": "cb39b7fc6bb9d9589cd39366cd7810540f3cee8576588182d82b3aa8a01fba1c"
+  },
+  {
+   "path": "meta.json",
+   "size": 656,
+   "sha256": "90f7cefba7b95af20cc9456cc76602e4d37816affa16dd31332543c827786939"
+  },
+  {
+   "path": "vars.toml",
+   "size": 189,
+   "sha256": "74d552ad80c986bdbf5841bd834cdb06220e9598789185586f36f6af0ebfefac"
+  }
+ ]
+}

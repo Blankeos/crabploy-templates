@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "audiobookshelf",
+ "name": "Audiobookshelf",
+ "description": "Audiobookshelf is a self-hosted server designed to manage and play your audiobooks and…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 473,
+   "sha256": "c4043960268f3f2be0e29ae75de2ccda5cfc514e6346337fff7154a3f4b752e3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 327,
+   "sha256": "9bf27189bf19c64295162a8b35ee9ae2c632c0a39d64b543c1d3489d7d580f95"
+  },
+  {
+   "path": "meta.json",
+   "size": 590,
+   "sha256": "aaafbbcd704fec44a8d495a3f2ac11ff1d30b86e32977573e5a46dd06323e7f8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

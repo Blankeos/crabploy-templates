@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "jean",
+ "name": "Jean",
+ "description": "Jean is an open-source AI coding-agent manager by CoolLabs: a desktop and server app…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "9945da05132938cd03f918567740eb132c9147f59d6cffabef11af29c13c4407"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 495,
+   "sha256": "53765ddf873565d4bad298fdb0abd6bfc503b9ca65cc08b197865b784f47c6e8"
+  },
+  {
+   "path": "meta.json",
+   "size": 608,
+   "sha256": "29141807eb16fcf0cb145d3914386a2319ef345aa1540b82320da945b07d9258"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "1e178795af336e01a0bf79e8d7122e025eb8117a4d9a0aae7c512c3ea74fea14"
+  }
+ ]
+}

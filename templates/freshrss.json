@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "freshrss",
+ "name": "FreshRSS",
+ "description": "FreshRSS is a lightweight RSS and Atom feed aggregator.",
+ "category": "Other",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "e5b33d0395f895fdf6cf5a9021b406fd1e282538c63686a911263ed0e165f02d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 497,
+   "sha256": "00a1d12ba10aa97da7ddb046f24715a60704b7c959236c00ccf580e1be125bb9"
+  },
+  {
+   "path": "meta.json",
+   "size": 616,
+   "sha256": "50e226330fe0016d54fcbbb9b080b4dabf2557b42dfde1b9d8c8dc8990709ac6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

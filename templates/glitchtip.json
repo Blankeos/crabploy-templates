@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "glitchtip",
+ "name": "Glitchtip",
+ "description": "Glitchtip is simple, open source error tracking",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "1425be9aa9487a787f7f069bf0532baa0cfb16c4cc1f4637cd774cf9a90b5769"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1477,
+   "sha256": "fd20d8df4aaacf6fccfc2361af1e57ba771348639e563ae973d09a959cae307d"
+  },
+  {
+   "path": "meta.json",
+   "size": 409,
+   "sha256": "01f60568093a58573c8b9424b4f48e294ec1d8f54cbf949c97d9dc924a2f0315"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "2fb0998a7e8f8761f3279e845890c0f77e4a6807a353787faf3cbf68dffc42e2"
+  }
+ ]
+}

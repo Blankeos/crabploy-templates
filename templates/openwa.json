@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "openwa",
+ "name": "OpenWA",
+ "description": "OpenWA is a free, self-hosted WhatsApp API gateway with a REST API, webhooks,…",
+ "category": "Dev tools",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 330,
+   "sha256": "124945da971255de836c2f6230e711e701e0ebbf9f2b6ad20325d3179dbd8ae4"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 538,
+   "sha256": "cd9d5934b38c636af4c1eca082f35338b60b5df7e061cc5207340cc4577fdab6"
+  },
+  {
+   "path": "meta.json",
+   "size": 571,
+   "sha256": "ca59a17fa8e77d7be8e2c3f469d217326db4711446db8dbbdcdf3e431dfc1d11"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "paymenter",
+ "name": "Paymenter",
+ "description": "Paymenter is a modern billing and payment management system for hosting providers,…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "61b186d97c5d90a5e8cb6cae53570f85dc5a46d5a32fb56095be6930dc3ebb29"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1248,
+   "sha256": "7ef6f515d165f3021ae932e357f53465a4fe4b7331b188e071bfd813a6622e0b"
+  },
+  {
+   "path": "meta.json",
+   "size": 642,
+   "sha256": "2d5c23697c28071312b75ad741cad06c3ed3feafd7ab60d4c9775f19ebb5fcea"
+  },
+  {
+   "path": "vars.toml",
+   "size": 218,
+   "sha256": "5b3efd587d258891482796d014261644bf9b1cc6732a991817459067a9bc679e"
+  }
+ ]
+}

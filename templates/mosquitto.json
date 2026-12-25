@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "mosquitto",
+ "name": "Eclipse Mosquitto",
+ "description": "A lightweight, open-source MQTT broker for IoT and home automation with persistent…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 356,
+   "sha256": "7fb4ee51a1fff5534031e0c9133d144f42240196e24a04c10efa9c5c61411726"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 835,
+   "sha256": "2f894af0a840fd20cd118a2577761fb887d271acafe96b59f10ba9d9c5c66d4b"
+  },
+  {
+   "path": "files/mosquitto.conf",
+   "size": 201,
+   "sha256": "0c1320fdfb466ca6140ed6d5a58b02a451e053acb9ad48ceacb2003661f4916e"
+  },
+  {
+   "path": "meta.json",
+   "size": 527,
+   "sha256": "0b81a62a96b8a3525c681dac977679785dbeb44b9ccd5237ccb323a9a5d11637"
+  },
+  {
+   "path": "vars.toml",
+   "size": 159,
+   "sha256": "afe29bc8cf0b3f266abc8efd698862e88bb0622d4610ad167c131cc3baa9d1b2"
+  }
+ ]
+}

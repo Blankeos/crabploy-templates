@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "searxng",
+ "name": "SearXNG",
+ "description": "SearXNG is a privacy-respecting metasearch engine that combines results from many…",
+ "category": "Security",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 362,
+   "sha256": "537056b9edcfe9a50c39724912be597372960bef75f58134fb5a75a431c13c0a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 523,
+   "sha256": "1218b95776706ddefe42c4cf6c3c6a86f55eedcfe3ab0306a982446167e65015"
+  },
+  {
+   "path": "files/searxng/settings.yml",
+   "size": 143,
+   "sha256": "f61f2c9e59dcb49ccb9c5d9b55ff89938fe48e3d379af22d3327c8f9e5a132fd"
+  },
+  {
+   "path": "meta.json",
+   "size": 650,
+   "sha256": "79dd658dad14f7f304bb2de00abe8a2c36a939850fa25cef98f48fc4146c3efe"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "c0692406a2f2629128098bfaadce095482f3cd9a633587c491991c29c7e2eeb0"
+  }
+ ]
+}

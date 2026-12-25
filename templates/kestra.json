@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kestra",
+ "name": "Kestra",
+ "description": "Unified Orchestration Platform to Simplify Business-Critical Workflows and Govern them…",
+ "category": "Automation",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 756,
+   "sha256": "6a822414d7dbe8e4fafc46a73eff65e6d722a9a818394478727c0aa03f9dedc2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1214,
+   "sha256": "cd7b449db5927941538146759f79c47411bf9ccb87282736e8dc6915f395b198"
+  },
+  {
+   "path": "meta.json",
+   "size": 458,
+   "sha256": "71032d822d0fd785b182ce40f7e3375969a9b23a75dc3eb11a63a7bbbf49a50d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "4adacbcb0e7854c8b5af264fbfb7ece956da4ac0a927997a2a908ce46d97b5ff"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "docling-serve",
+ "name": "Docling Serve",
+ "description": "Running Docling as an API service for document processing and conversion with…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 156,
+   "sha256": "8826a39c54ec258b2a34c14b54832e479701ed922cafe7b6869ca0531f590310"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 363,
+   "sha256": "4a0362649a84ad8d58d2c08cf485fa9085ff9ecf955802706e444dc45f8d00a6"
+  },
+  {
+   "path": "meta.json",
+   "size": 667,
+   "sha256": "bbe628c45fe002cd3703621a23704244393160d8f302f8bc2f451925194ae4fb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

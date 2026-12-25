@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "snapp",
+ "name": "Snapp",
+ "description": "Snapp is a self-hosted screenshot sharing service with user management and authentication.",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "75dcf1d173d14b8929dacc5b87cc84990495999a30d85685c393deb168057e1f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 707,
+   "sha256": "b33e5263ac9fe5e497e2e483f3865e432d804b9926fe201da365ab27c15b07d6"
+  },
+  {
+   "path": "files/files/snapp-db/db.sqlite",
+   "size": 33,
+   "sha256": "0e1159d24bc25a37dd707a2f9d5c812e106ecc11c235c64f049bfb6ef30db2f3"
+  },
+  {
+   "path": "meta.json",
+   "size": 522,
+   "sha256": "be294dfba8ab075681cab8cbb305ff18408d15a85278157ac760d4d6d9646402"
+  },
+  {
+   "path": "vars.toml",
+   "size": 193,
+   "sha256": "e4c76794de9492b49292ce1cca7e793e23e131f7ffaed16431ef4aa8baf99b85"
+  }
+ ]
+}

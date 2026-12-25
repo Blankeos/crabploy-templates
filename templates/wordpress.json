@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "wordpress",
+ "name": "Wordpress",
+ "description": "Wordpress is a free and open source content management system for publishing and…",
+ "category": "CMS",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 426,
+   "sha256": "1c06a9fb10235ea65bc9629fe1a4a2887d5ed621d8446b8c327e9cfdf3810b04"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 844,
+   "sha256": "a11d60b9008d99993ef0373b4f6eb105fbe90f80b83a6612e8ff065f716fe191"
+  },
+  {
+   "path": "files/uploads.ini",
+   "size": 113,
+   "sha256": "d650385f4b96644ed8a5c0f174c4b15cff9a8f66ef6598fd70831745980899d3"
+  },
+  {
+   "path": "meta.json",
+   "size": 476,
+   "sha256": "b7e3731200933d257752b95f430e0748644ff2ae3874129cd3872e576dc3e285"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "4cf688568c014130ca0c45ce08f6240d7003c13e2d4e6d50f9c82bf0abcbfb40"
+  }
+ ]
+}

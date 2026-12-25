@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "commafeed",
+ "name": "CommaFeed",
+ "description": "CommaFeed is an open-source feed reader and news aggregator, designed to be…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "1d0c4a2ac91c1b114d2f64b5e71cbd82bf55a2c36f4a8542a755a2b6dc1ce414"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 244,
+   "sha256": "c635b68c1304fac1be6412baf52cd8fb33382b85a26ee682d675b1ae8232dcf8"
+  },
+  {
+   "path": "files/files/commafeed-data",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "meta.json",
+   "size": 552,
+   "sha256": "9fde318df782b66e2ee3cf332b7d9d456248ae478ee045ca04d03f421b398538"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

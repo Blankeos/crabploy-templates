@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "wakapi",
+ "name": "Wakapi",
+ "description": "Wakapi is a self-hosted WakaTime-compatible backend for tracking coding activity and…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "03436dfffe617a0f6cea634a2a510e1978cbf3ccde6d1fcb5fa1e230f847d89c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 369,
+   "sha256": "9a1bf45b8e2d4c5d146c48af9fe0dafc164cfec910e11348574b19642516d7a3"
+  },
+  {
+   "path": "meta.json",
+   "size": 531,
+   "sha256": "6bb11ddc0261e9a79e7b47c929a05327b962c610e50457335ff71e0b730146c5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 159,
+   "sha256": "00113f1524c384d97ff137043e44faff4c1b42e0a0c436a2e793a81f8a78fade"
+  }
+ ]
+}

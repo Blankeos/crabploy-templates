@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "bytestash",
+ "name": "ByteStash",
+ "description": "ByteStash is a self-hosted web application designed to store, organise, and manage…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "d39e41933fb1dc8246c42f897905d212cf67504119954219165171793b71881b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 434,
+   "sha256": "d9dfb50abd37da80c1c2b514d58c5299f1b19efd3654a2389cf9ed939771917a"
+  },
+  {
+   "path": "meta.json",
+   "size": 665,
+   "sha256": "dfd5ad61b3796760c95923b5d577830632d7256a118bc27ed27a7fda08fa6e07"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "2f8f7c075e5ce50dc0b63f66754c92c6baa26688851e2c8b4e2ddb8f95f5d974"
+  }
+ ]
+}

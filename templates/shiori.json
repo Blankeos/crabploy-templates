@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "shiori",
+ "name": "Shiori",
+ "description": "Shiori is a simple self-hosted bookmark manager with offline archive support and a web…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "64f233f53a72c3a4f6c31fda67fe7623319f6d7d8d11c6874f8e0badad38869f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 282,
+   "sha256": "2b6e24e81d572469f1ebd125c86bbe1a35e6cc7e6178541320808350bc7e3b2d"
+  },
+  {
+   "path": "meta.json",
+   "size": 542,
+   "sha256": "544c4c0a013daf795e32cd384f37ceec684609618495e9e8b73341095e05ebcc"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

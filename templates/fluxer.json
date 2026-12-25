@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "fluxer",
+ "name": "Fluxer",
+ "description": "Fluxer is a self-hosted, scalable chat and community platform.",
+ "category": "Messaging",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 847,
+   "sha256": "46a26d9d1df330b7764c3933491e9c8b0b5dcea98905468bf4f273588d60f421"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 55798,
+   "sha256": "b845581ab914acdb37491f56c2bff4042224c6704a3c9c62d7c0574b1d474ad7"
+  },
+  {
+   "path": "meta.json",
+   "size": 440,
+   "sha256": "ad7b2feaa304bbcdd16b92f02989d1080b6afe8c232b396def1ded8e6913a316"
+  },
+  {
+   "path": "vars.toml",
+   "size": 643,
+   "sha256": "6f64affd981cf8a65cc7d7cccbebc2d765741c4c495ae4dc13f28b73c84d465d"
+  }
+ ]
+}

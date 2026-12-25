@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "sftpgo",
+ "name": "SFTPGo",
+ "description": "SFTPGo is a full-featured and highly configurable SFTP, HTTP/S, FTP/S, and WebDAV server.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "7e3499babbc992212a3c1e41e4c5a0760e842711f6a04bd938572bc193b69d52"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 258,
+   "sha256": "eb2e5c6eaa328a1d6b9f07caacfbe66c9ebba3a1f7bb0ed2c590eb3c0fe2ab2e"
+  },
+  {
+   "path": "meta.json",
+   "size": 458,
+   "sha256": "c249748dd9c49ea06ff5367e71cac95142523b3c6563fccf748d2382b2a23bd4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

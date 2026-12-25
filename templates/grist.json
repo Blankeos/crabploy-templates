@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "grist",
+ "name": "Grist",
+ "description": "Grist is an open-source spreadsheet and database alternative that combines the…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "02a0b7ce81845f737613dbb394e08cb7efa046efc684fc092e4458b99929968c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 412,
+   "sha256": "1bd134be4cf8eab388b9f8b77722fe83f05e2443013094eeda0ddc6608d61031"
+  },
+  {
+   "path": "meta.json",
+   "size": 590,
+   "sha256": "de04f0a822469290ae93cf98e0ebbf670a45e8c26a71d4465f0df5cd7bffcd8a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

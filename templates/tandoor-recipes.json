@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "tandoor-recipes",
+ "name": "Tandoor Recipes",
+ "description": "Tandoor Recipes is a self-hosted recipe manager, meal planner, and shopping list…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 267,
+   "sha256": "085c3724193d02083a0195e7887da593911d3b637ab269a916de3d831449e51d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 991,
+   "sha256": "11567ac925fc8ffbd61df7358461f3eac8c0fb46e53dd7a88b1d942247f8c445"
+  },
+  {
+   "path": "meta.json",
+   "size": 516,
+   "sha256": "c525e7d6ce0c82bf4d58fe6e3b1598d921d5b1f7c9f65338ac9ceb0e386d9363"
+  },
+  {
+   "path": "vars.toml",
+   "size": 190,
+   "sha256": "dce6a63486cce9fa2927efe133acd8cc03dfecf57013498fc27203e26a67e01b"
+  }
+ ]
+}

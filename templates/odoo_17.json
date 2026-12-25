@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "odoo_17",
+ "name": "Odoo",
+ "description": "Odoo is a free and open source business management software that helps you manage your…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 344,
+   "sha256": "7cf31b7f353b2351ca88a686086862c4916fb518c953b59c7f839e7bbe802ca1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 623,
+   "sha256": "a92ee6904d600d02c2d58a26838f1c84f6b17a9f648b5d3c8581b4d9bf998aa3"
+  },
+  {
+   "path": "files/config/odoo.conf",
+   "size": 85,
+   "sha256": "76628e74e44a3c2add899b939c7cf270b1a12e32aaa920bbc3edcd83fe0fc7c2"
+  },
+  {
+   "path": "meta.json",
+   "size": 452,
+   "sha256": "d19dd09c0a92a49bda0097b3f3071feeb6322bbee536df4be672305d901ba651"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "4b35a76e1850e5a6c39a258b0b92557eaa7871b8a4fd0bdd7fee569ecf37247a"
+  }
+ ]
+}

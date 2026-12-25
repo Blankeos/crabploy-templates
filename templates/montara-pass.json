@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "montara-pass",
+ "name": "Montara Pass",
+ "description": "Self-hosted password manager with an end-to-end encrypted vault the server stores…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 360,
+   "sha256": "853677fe467e7bed44818677b233f4168dd07d05bd7937b17c12105ecbd9f1b0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1970,
+   "sha256": "7b65e1a2c40e2a6593d052076fa2cc6232a3b606e27b290ccab11006d4fb8156"
+  },
+  {
+   "path": "meta.json",
+   "size": 630,
+   "sha256": "2bd0a19d36427d8c3f2f8d9dcbe5aaf98e6dd942afc6c52edd53a964452408df"
+  },
+  {
+   "path": "vars.toml",
+   "size": 224,
+   "sha256": "805de6659efc70023a199e7cef784fec5d6a39aeb1170cef91bb588e6b225c72"
+  }
+ ]
+}

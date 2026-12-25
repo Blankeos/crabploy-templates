@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "it-tools",
+ "name": "IT Tools",
+ "description": "A collection of handy online it-tools for developers.",
+ "category": "Other",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "a0bdbf3198f8d099cebb27693fbc4daccae7a36a6145a1f9455773ef6803f235"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 192,
+   "sha256": "94f02a0010eb7e194fc1d35ae60f7fde66f58c5b615b9d395540156f479a3306"
+  },
+  {
+   "path": "meta.json",
+   "size": 429,
+   "sha256": "efa4cf9f5533fad41bcc8017c493a607dc213e5c26067258beb85315975388bb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "postgres-extensor",
+ "name": "PostgreSQL with 80+ Extensions",
+ "description": "The official PostgreSQL 18 image with 80+ tested extensions preinstalled: pgvector,…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 160,
+   "sha256": "6b5c91bfd2583a52f204b1131db176a331f38b407ec01758efd7a1a70021d050"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 515,
+   "sha256": "2bb4a67b4718ebb413ba7a0f58a054aed2266f6b70f53adc4185de92d9ac6430"
+  },
+  {
+   "path": "meta.json",
+   "size": 766,
+   "sha256": "6deb7caac1b043fd4cd080a304f5941fc28755ae5939cbc4336c4c8e577e0c99"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "4adacbcb0e7854c8b5af264fbfb7ece956da4ac0a927997a2a908ce46d97b5ff"
+  }
+ ]
+}

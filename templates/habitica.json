@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "habitica",
+ "name": "Habitica",
+ "description": "Habitica is a habit and productivity tracker that works like a role-playing game.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "ce22c6601d9e0c52f9a9a1b2f6c9148b78fea3f226dc66cea475ecb1b56d35e9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1337,
+   "sha256": "b2a6df7ee0f24841921361905d4348e99d006905e4a77cf9279376b77d1ba2dc"
+  },
+  {
+   "path": "meta.json",
+   "size": 646,
+   "sha256": "437f30a334dca8979b026a10475e1c2f5b2ccafb310ff1d3bd6a23dd4ffe3eb9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 255,
+   "sha256": "f006716fe10046f02fd418147e32600c8caebd448ba20d57217dc758779c769f"
+  }
+ ]
+}

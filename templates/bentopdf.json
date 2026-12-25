@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "bentopdf",
+ "name": "BentoPDF",
+ "description": "BentoPDF is a lightweight PDF conversion microservice that exposes a simple HTTP API…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "2c0355828ceab6744d988daceb066a2470779d05c40fac73494d24b4cb33db57"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 215,
+   "sha256": "8d72f65dc720761b3b7dd18d3882811cf0abd2d4bdc70cf58f53d661601ca769"
+  },
+  {
+   "path": "meta.json",
+   "size": 509,
+   "sha256": "2ff613084d99167541a4e76e0b24337a39422098537b9187bb1a71563bab38a7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

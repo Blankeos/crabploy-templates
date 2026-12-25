@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "fider",
+ "name": "Fider",
+ "description": "Fider is an open-source feedback portal for collecting, discussing, and prioritizing…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 354,
+   "sha256": "d6ba4b61ad1aae1e8e1bac4adc4bc91f8809778bf8d08add3da0c66d6766d43e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 867,
+   "sha256": "9a596bc36f1ce573a028a6898120b9aba88db8f9479b1978cda7eceb5dc3de92"
+  },
+  {
+   "path": "meta.json",
+   "size": 508,
+   "sha256": "36b51c2c4255979f6065d1d32419cc62ea3b184416daf14f148051a7ad3437cb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 190,
+   "sha256": "c4109805a86b7e7b5bdd2dba7efce734dfa2ef97cf774043d19385ae44d77dc2"
+  }
+ ]
+}

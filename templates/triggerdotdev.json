@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "triggerdotdev",
+ "name": "Trigger.dev",
+ "description": "Trigger is a platform for building event-driven applications.",
+ "category": "Other",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 718,
+   "sha256": "2fb70031780cbe8b26da6b59bd52a0f0eed99d496fbaf76e50feb0cf1aa573a8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 5503,
+   "sha256": "093863cc45d1f494e8adcd01ab60a27d5751b9ff157ef89ef692a580249f3a15"
+  },
+  {
+   "path": "meta.json",
+   "size": 459,
+   "sha256": "4bbafa2eeb23a901ac8ac449971590e5ce9361a99623cfdc3de158a6e3184739"
+  },
+  {
+   "path": "vars.toml",
+   "size": 308,
+   "sha256": "85aa67ee2a9275bc1fcf00f2620dfe43a53fdacb82ca007a59f8ac0c2a555205"
+  }
+ ]
+}

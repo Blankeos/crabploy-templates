@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "anytype",
+ "name": "Anytype",
+ "description": "Anytype is a private, offline-first app for notes and personal knowledge.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 314,
+   "sha256": "6b4eae087c12e89df72b6b00058baf85e3c43864d7465b298f1d3f42379eeeeb"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 281,
+   "sha256": "e5cf75a51ca887ea2c7285cc669a8a01de2f567df7a00990c761e3e7a80253cc"
+  },
+  {
+   "path": "meta.json",
+   "size": 597,
+   "sha256": "0a21fc5cd3963c9d2cb743144c903910629ba83f4144058656784efa82860f39"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

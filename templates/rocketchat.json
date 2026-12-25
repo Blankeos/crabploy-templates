@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "rocketchat",
+ "name": "Rocketchat",
+ "description": "Rocket.Chat is a team communication platform and an open-source alternative to Slack.",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "DEPLOY_PLATFORM",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "REG_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 567,
+   "sha256": "4e9e6d3db329ab47378cf565453256a743b3a8ce6556c1acd2c8bc02ea426ec2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1078,
+   "sha256": "3840411e530ccdf3c3ded67d412377d1064f6ac8af3a188d24eda4ece8c304d5"
+  },
+  {
+   "path": "meta.json",
+   "size": 566,
+   "sha256": "b7969d65e94822c8f0393d48223f05bb3fdd6b0874e8f84b11478135be1f234a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 345,
+   "sha256": "210c3c12f5da36641cdebf830b7aace2d4086f388e2f883ac04dd8b6e70a060f"
+  }
+ ]
+}

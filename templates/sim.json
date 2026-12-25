@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "sim",
+ "name": "Sim",
+ "description": "Open-source visual workflow builder for building and deploying AI agent workflows.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 146,
+   "sha256": "4f4c9221b7e7092589ec47e1106796aacf140bb9f84b57d6a932135420a7899b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1691,
+   "sha256": "dcb4aa7e8d20361743a24937ec96ccd7376d73d79a87814d9256cdc77962f605"
+  },
+  {
+   "path": "meta.json",
+   "size": 439,
+   "sha256": "1a5200262584d82b39f9139add4afba8aad777bae95364249b3ea3d01b0e7680"
+  },
+  {
+   "path": "vars.toml",
+   "size": 292,
+   "sha256": "772d4413a9a69b6aacc575d5173204f2cf4e99a3457b397be9a1bf83ea314aec"
+  }
+ ]
+}

@@ -1,0 +1,258 @@
+{
+ "version": 1,
+ "slug": "chirpstack",
+ "name": "ChirpStack",
+ "description": "Open-source LoRaWAN Network Server for IoT applications.",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 503,
+   "sha256": "222a1b494aa798393829f94f0508f37f1d09c5712ea7597369ac9992102ffb9c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2321,
+   "sha256": "ba208339280017c4c22ec74a50b0612f03c06e2a8cc2777b5a95313d275ed1c6"
+  },
+  {
+   "path": "files/chirpstack-gateway-bridge/chirpstack-gateway-bridge-basicstation-eu868.toml",
+   "size": 1082,
+   "sha256": "9ec0b14f90213b74bdb08193bd85fd11f2b058c0258c80add9debd78212537bc"
+  },
+  {
+   "path": "files/chirpstack-gateway-bridge/chirpstack-gateway-bridge.toml",
+   "size": 207,
+   "sha256": "0c370e8222596fbda51558436c5aa48046d8864b5fb5fae408bec88b625eb715"
+  },
+  {
+   "path": "files/chirpstack/chirpstack.toml",
+   "size": 2260,
+   "sha256": "2ccc2a1863d0edd4bca0475e7ff758ab1dc5ac6773814e1f7fdb901a61b45928"
+  },
+  {
+   "path": "files/chirpstack/region_as923.toml",
+   "size": 5993,
+   "sha256": "6beb468a57725d8a7692eefef63e835a3137422d02801f51904ef8e49558c8f4"
+  },
+  {
+   "path": "files/chirpstack/region_as923_2.toml",
+   "size": 6003,
+   "sha256": "73d1e5792ee18aff289ddf64e8ad7d50a123ebe7862c1594ec15a89c29c3a53d"
+  },
+  {
+   "path": "files/chirpstack/region_as923_3.toml",
+   "size": 6003,
+   "sha256": "bf40c0ef68ed8e0a886b0b39f6d9d5706045102e51a89a2b07f4c41ef90f263c"
+  },
+  {
+   "path": "files/chirpstack/region_as923_4.toml",
+   "size": 6003,
+   "sha256": "25d6b02cc80ba0c8e1dd083d12bb026865ba4bc1ea3e41941f81d3e2457e6e92"
+  },
+  {
+   "path": "files/chirpstack/region_au915_0.toml",
+   "size": 7411,
+   "sha256": "305a4ef8ed6d0530216b3222698d70cd5794c33a1e96219f227c5822d45aa175"
+  },
+  {
+   "path": "files/chirpstack/region_au915_1.toml",
+   "size": 7419,
+   "sha256": "c8bfa9a0faf0fce9068109e68cd62b7e288c24e29630fee1c04fa4a56259428f"
+  },
+  {
+   "path": "files/chirpstack/region_au915_2.toml",
+   "size": 7423,
+   "sha256": "af9e5a0f3aec9e99ec2c8e224126c0ecc297767c02053baafedb4f1adec61578"
+  },
+  {
+   "path": "files/chirpstack/region_au915_3.toml",
+   "size": 7423,
+   "sha256": "02ba52b43cac7ecdae55bbee7c839ba0635d67e2a7d7e97eb12b159da260158a"
+  },
+  {
+   "path": "files/chirpstack/region_au915_4.toml",
+   "size": 7423,
+   "sha256": "7b9ee649b62b504da5e6d08a0e24e46e825b691ef517cd26c5898c80fa761d02"
+  },
+  {
+   "path": "files/chirpstack/region_au915_5.toml",
+   "size": 7423,
+   "sha256": "3b8ad5ca76926b104401b294f60e37b59dbea6a656c959bec35723ebb7464782"
+  },
+  {
+   "path": "files/chirpstack/region_au915_6.toml",
+   "size": 7423,
+   "sha256": "ef310908511e5946b673c265830459cafffcbafa1c382fd7491706c0c14eefa1"
+  },
+  {
+   "path": "files/chirpstack/region_au915_7.toml",
+   "size": 7423,
+   "sha256": "54c67e22434c9f053f76253201c6a358bc6f8e07352b9276d0531f618e8d5626"
+  },
+  {
+   "path": "files/chirpstack/region_cn470_0.toml",
+   "size": 7262,
+   "sha256": "267f2d137b1fe07a6bf593f5a6dade35b7ebc7b0ecc66df814cd0c8816ccbfb2"
+  },
+  {
+   "path": "files/chirpstack/region_cn470_1.toml",
+   "size": 7270,
+   "sha256": "1aa38a279ce6d3e7ca458e460054e3cd642506614d0be52c75b84a50c9d46292"
+  },
+  {
+   "path": "files/chirpstack/region_cn470_10.toml",
+   "size": 7276,
+   "sha256": "4e38a6261b195854028a26f07a0abb2882e2f1ab7b1a566431c3d9db5630e317"
+  },
+  {
+   "path": "files/chirpstack/region_cn470_11.toml",
+   "size": 7276,
+   "sha256": "c415a35e6d74d90312fc2698ee9c5fc55dcd0bc622c52601c3db59bcfe92de59"
+  },
+  {
+   "path": "files/chirpstack/region_cn470_2.toml",
+   "size": 7274,
+   "sha256": "f6c3849cdd2dff65c491c37f9cac12c30aff4e39c820f9a3ffac5b9e8ae236eb"
+  },
+  {
+   "path": "files/chirpstack/region_cn470_3.toml",
+   "size": 7274,
+   "sha256": "7e9557369d460f712cc49b50655509a82806595c9e859dc830213cee6d276333"
+  },
+  {
+   "path": "files/chirpstack/region_cn470_4.toml",
+   "size": 7274,
+   "sha256": "1c903f7f8f80f47f21e3d6f1df91ba188984ce560bea057b952eefa3a06b6a85"
+  },
+  {
+   "path": "files/chirpstack/region_cn470_5.toml",
+   "size": 7274,
+   "sha256": "54e129bea235ff1a2c4bc7cebc5fb96cb02bb709111c3fb479c33c558cbc2c27"
+  },
+  {
+   "path": "files/chirpstack/region_cn470_6.toml",
+   "size": 7274,
+   "sha256": "544e9926216fb7be20dcfaabd3f204a25d1c7a469f4d710b2ac31237121b7abd"
+  },
+  {
+   "path": "files/chirpstack/region_cn470_7.toml",
+   "size": 7274,
+   "sha256": "8cfc23b290e4a94d02a6d7d7e1c2543f1910ff7dc96b6e0fbe878074729ef551"
+  },
+  {
+   "path": "files/chirpstack/region_cn470_8.toml",
+   "size": 7274,
+   "sha256": "03054306cd9c51f2f4218951471698e44a85deacd6a35a1b29240bd48d079263"
+  },
+  {
+   "path": "files/chirpstack/region_cn470_9.toml",
+   "size": 7274,
+   "sha256": "f63d4d3ac2f396b4c3525298037d9916f261116ac6275e906d20e2f7b0c5ca36"
+  },
+  {
+   "path": "files/chirpstack/region_cn779.toml",
+   "size": 6146,
+   "sha256": "a40f4c77f044c95bd88bd486f333cfbb74a2b171b560fbe5ef6d49ca9cfbcd59"
+  },
+  {
+   "path": "files/chirpstack/region_eu433.toml",
+   "size": 6146,
+   "sha256": "ec8f91b65a7e23e6ab47a41fb38472462bc0981ce3a82fe9a0a417c84bd86f92"
+  },
+  {
+   "path": "files/chirpstack/region_eu868.toml",
+   "size": 7758,
+   "sha256": "d7f0a7f1038aa16555fc8923f5104c456a1cdec420c0aca99a78e742a76ebfec"
+  },
+  {
+   "path": "files/chirpstack/region_in865.toml",
+   "size": 6146,
+   "sha256": "165311771d37f7e0102223daca2e1a00736b5767153ab5a4fda57ba72882f9ab"
+  },
+  {
+   "path": "files/chirpstack/region_ism2400.toml",
+   "size": 6109,
+   "sha256": "424d81d985464cf6c058371083d2679bd6081b9c01e4afc74fa03741c1a94814"
+  },
+  {
+   "path": "files/chirpstack/region_kr920.toml",
+   "size": 6146,
+   "sha256": "ac3642e83f50c8d5778a5388f2660159c79d03d69769ae1168c0c61f3973a2e6"
+  },
+  {
+   "path": "files/chirpstack/region_ru864.toml",
+   "size": 5993,
+   "sha256": "b062ae7a808fd647a45acb1bf8c0621eb4c5229de261f41850c03c039ee80134"
+  },
+  {
+   "path": "files/chirpstack/region_us915_0.toml",
+   "size": 7347,
+   "sha256": "3b12a8356c05bb883cc0760541ed6958d48546adf6545ee99112425713894acd"
+  },
+  {
+   "path": "files/chirpstack/region_us915_1.toml",
+   "size": 7355,
+   "sha256": "1dd1db7ce3857ead96887eeb9cfe85c7363edd2687736d8828e404a39349436e"
+  },
+  {
+   "path": "files/chirpstack/region_us915_2.toml",
+   "size": 7359,
+   "sha256": "21467949fb0ddec10cd310146188c2648806f616972921b3b88753455c173e4e"
+  },
+  {
+   "path": "files/chirpstack/region_us915_3.toml",
+   "size": 7359,
+   "sha256": "9afba5471c323eed701d7956673513716e348bbfb57430d3c367d1b489c939d9"
+  },
+  {
+   "path": "files/chirpstack/region_us915_4.toml",
+   "size": 7359,
+   "sha256": "2bd1d2af44e2e506049c7f7234cacbef84c28ee9e84e484f7605423e8e0ca190"
+  },
+  {
+   "path": "files/chirpstack/region_us915_5.toml",
+   "size": 7359,
+   "sha256": "914c616c4d7fed48c5514db9ef9cd6ff19421f67a81509cde93ff897784e1d27"
+  },
+  {
+   "path": "files/chirpstack/region_us915_6.toml",
+   "size": 7359,
+   "sha256": "71958af8773ebea487d8096cb7d5ae0b90292afd1c963b05f0983121ef88b974"
+  },
+  {
+   "path": "files/chirpstack/region_us915_7.toml",
+   "size": 7359,
+   "sha256": "eff6209e7a6203679604e078dccd189659a56df7341d4bb2ee6993c696a40875"
+  },
+  {
+   "path": "files/mosquitto/config/mosquitto.conf",
+   "size": 35,
+   "sha256": "95839fc70f4f0e3839c3282c9b19edb04fa2dce25fab201c2c51f9994fcc49e7"
+  },
+  {
+   "path": "files/postgresql/initdb/001-chirpstack_extensions.sh",
+   "size": 170,
+   "sha256": "b0497520989cfd4001d4a534a968eb86f28cf1b8dd70683d837c762470d48e52"
+  },
+  {
+   "path": "meta.json",
+   "size": 604,
+   "sha256": "e9b4605c83d11c99f2f8149332cdcc961b5e6c50cf3f523b5c163c53e1732c80"
+  },
+  {
+   "path": "vars.toml",
+   "size": 188,
+   "sha256": "8ffcd925e099ed584bc624443cc153a77c9e4ef1ddb7d1e30f92f3d3e95408f1"
+  }
+ ]
+}

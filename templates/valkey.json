@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "valkey",
+ "name": "Valkey",
+ "description": "Valkey is an open-source fork of Redis, backed by AWS and the Linux Foundation.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 149,
+   "sha256": "3fa2b14419e7feced030870a5629045be4614e898a8d73a30b8a55b047ba1322"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 366,
+   "sha256": "ed5b6865cdde030ac2d79d42b8fc5e383e1bd0127ee3868fc8b7ced94bf701dd"
+  },
+  {
+   "path": "files/valkey.conf",
+   "size": 724,
+   "sha256": "83b461598cfb2c9a4ca0d17fd25577075dcd6b447e6af0e5345dd90cdcb10c42"
+  },
+  {
+   "path": "meta.json",
+   "size": 569,
+   "sha256": "da4860314621d8bbee9e131809db0aa93202a4c5380822d4ba585d48207af71c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "09c75b8d1a79fb414610cda9dbdc5ee02ba9a09db3d52f47ffcc9d5cc38cdb42"
+  }
+ ]
+}

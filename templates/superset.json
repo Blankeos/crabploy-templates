@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "superset",
+ "name": "Superset (Unofficial)",
+ "description": "Data visualization and data exploration platform.",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "21cb23924237886ff7e8afc1984793790d420d1bae6750eb67255bc764b0fcce"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1092,
+   "sha256": "2f709a2c3a31369a20294cc9628927925c71ab88d7e4e6f54c7f20f07bc94c9f"
+  },
+  {
+   "path": "files/superset/superset_config.py",
+   "size": 1212,
+   "sha256": "8b2414b6239a971d487b3430776ea3365ef9f39e24b1f3c5204cc36c884ae077"
+  },
+  {
+   "path": "meta.json",
+   "size": 503,
+   "sha256": "3b6679e2e6c93b016d530f9e614e43925a1c02de1c9f9bc28e28e4e8c9165c3e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 221,
+   "sha256": "707eb75c03d5c5b62ab1f1b7d455a4aa5c4c999812f2863cab74ac1ceab6419a"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "version": 1,
+ "slug": "wazuh",
+ "name": "Wazuh",
+ "description": "Open source security platform : threat detection, integrity monitoring, vulnerability…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 512,
+   "sha256": "b5bb21e228d13ed14ed770a35111da566537f36af4e369196bf0c8d54353c047"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 4163,
+   "sha256": "b8e9c2d4a4f8ab002933e989f770ddc6fc2915a5a0751344c521cc25de7deecb"
+  },
+  {
+   "path": "files/certs.yml",
+   "size": 195,
+   "sha256": "9a82f3af92690928d9b51d2f52b69fe22de552214c72ab56746ffa92a4a0a260"
+  },
+  {
+   "path": "files/opensearch_dashboards.yml",
+   "size": 625,
+   "sha256": "00f63a4c5c397d51ed0def5e3e1c480807c3526533781fb46c73046cec1d133d"
+  },
+  {
+   "path": "files/ossec.conf",
+   "size": 8781,
+   "sha256": "ffbebdf2ce39164193f48899c7b24f337306011f995e31c9f0ca460319746cd0"
+  },
+  {
+   "path": "files/wazuh-indexer.yml",
+   "size": 2251,
+   "sha256": "03449d9af150dd7c331032d1ba7b7e8763f1c3140169799c639ef10e1f104db3"
+  },
+  {
+   "path": "files/wazuh.yml",
+   "size": 157,
+   "sha256": "571758fdffb88b1eb31de2ffe0a889c896f6c2e9f3dd87023a6058b87c49be1d"
+  },
+  {
+   "path": "meta.json",
+   "size": 586,
+   "sha256": "85053cf32f254b96c247305ce565a88025d383896b1e13fa9f588a86d56e70e5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 226,
+   "sha256": "b3878acd424c56b85b246b43a58920862600ec3938762ed0514baed56540f21c"
+  }
+ ]
+}

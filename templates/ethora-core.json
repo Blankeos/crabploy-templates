@@ -1,0 +1,88 @@
+{
+ "version": 1,
+ "slug": "ethora-core",
+ "name": "Ethora Core",
+ "description": "Self-hosted chat and messaging server: API, web chat and admin panel, XMPP server and…",
+ "category": "Messaging",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1300,
+   "sha256": "a76c4986e12187f42a18116b8289e2e39cd2a6dd427a5e86c8687aacce065aec"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 4043,
+   "sha256": "3f3f9fc5c8095b7d2101ff296bad6e460b040ee3bfcfe5c83dd3a24fa8b771da"
+  },
+  {
+   "path": "files/scripts/api-entrypoint.sh",
+   "size": 1697,
+   "sha256": "ebb35e69024d8497c1215fe829e87bce2e97ae31ded869488698f29d4c7960ee"
+  },
+  {
+   "path": "files/scripts/frontend-start.sh",
+   "size": 900,
+   "sha256": "e022279b1236530f433d974076e1d75a7832d6450822d8bc16f6b6723b0441c2"
+  },
+  {
+   "path": "files/scripts/init.sh",
+   "size": 5489,
+   "sha256": "f59591ef39e8874526643bf6a9a5e53ab9642ebd3d2ce5174f0caa4b7d570df0"
+  },
+  {
+   "path": "files/scripts/mongo-init.sh",
+   "size": 1239,
+   "sha256": "235dcca410bb5b2ef5510dab35805f2a78556e2a1ef74dd2d449c34d5b0b5c65"
+  },
+  {
+   "path": "files/scripts/render-config.sh",
+   "size": 15489,
+   "sha256": "2bf01d8717625f9e71f6f7639ed4a287177ee26c1ee9ed7c3db0de266de26895"
+  },
+  {
+   "path": "files/scripts/verify.js",
+   "size": 8356,
+   "sha256": "719e85f30067b30e3eaf7b23f1bc48f55f95f707b371d2a54d295914b4f65521"
+  },
+  {
+   "path": "files/scripts/xmpp-start.sh",
+   "size": 2266,
+   "sha256": "8959add05e0492005b9ab50c7de9b8d6656f342a527ec91198f1fee67a992946"
+  },
+  {
+   "path": "files/templates/backend.env.template",
+   "size": 15623,
+   "sha256": "b000cd18ef14b79d8b095796bc3198f705096bda6f24bf5245bf21ea08e23c9d"
+  },
+  {
+   "path": "files/templates/centrifugo-config.json.template",
+   "size": 936,
+   "sha256": "4c212323171dc104981beee924fe79dee87ed1573882b6a9d0642cbc9b6d7683"
+  },
+  {
+   "path": "files/templates/frontend.env.template",
+   "size": 4823,
+   "sha256": "65f202a0c99889b5b03eb3bcc136cb640b7a58d548f1bbc769271952ef28b16b"
+  },
+  {
+   "path": "meta.json",
+   "size": 585,
+   "sha256": "2fae6c269208a48c3f3d00146c342215886892fb4a06100cda9940318bfebd71"
+  },
+  {
+   "path": "vars.toml",
+   "size": 703,
+   "sha256": "b137ff2fd90cef4a6cc8507aff26a63829f12c1fa4240eb7b76b9e81c7fac8b4"
+  }
+ ]
+}

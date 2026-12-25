@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "uptimekit",
+ "name": "Uptimekit",
+ "description": "The modern open-source status page and monitoring solution.",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 393,
+   "sha256": "679cbfd90014a7a35bc7977eaa1d4a8fba4f468031d2cbc0af9ba12fb09fdfde"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1399,
+   "sha256": "e746537bfd1751008c396ffcf393bc710b7f7095502fcde10eb8617362a9ed7a"
+  },
+  {
+   "path": "meta.json",
+   "size": 479,
+   "sha256": "8c860cb17b20155da1bc2ebc8e136e113adc2920bc310c60e028b8a757cc81fa"
+  },
+  {
+   "path": "vars.toml",
+   "size": 219,
+   "sha256": "f8fe5098ba3846aa781c639073097f21f717f468eb842d96f7b89e676546975f"
+  }
+ ]
+}

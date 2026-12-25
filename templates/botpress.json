@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "botpress",
+ "name": "Botpress",
+ "description": "Botpress is a platform for building conversational AI agents.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "2f924129d384bf8259531202d2c8e2c6fbee6090256ceaa57a185901a0b97756"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 734,
+   "sha256": "9a83952c8fc230151c165250f4291cfbe415ed20ae775fc5f14bfedfdd81572b"
+  },
+  {
+   "path": "meta.json",
+   "size": 529,
+   "sha256": "bea9f0f7eb866aa5d3b53a0b64e8054ed04feb3d634664143561a33ebf3073c4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "901968056890383c414724c1b890dcd9302df954089f39dd396162700e2cb7c4"
+  }
+ ]
+}

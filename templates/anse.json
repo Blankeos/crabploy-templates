@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "anse",
+ "name": "Anse",
+ "description": "Anse is an open-source alternative to ChatGPT web UI, supporting OpenAI-compatible APIs.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 250,
+   "sha256": "3ed511a3963f3e4df05024bd4507e5952ab13af11d91c23af34310a27e32d344"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 333,
+   "sha256": "78834a901dea4eff399104c8ae7d2b80f62f837ec0ba744b51d5485235e9bd08"
+  },
+  {
+   "path": "meta.json",
+   "size": 474,
+   "sha256": "9a7f3fba465e44ecd24e7aa89509497c1e741e783fa3cef8f26ada4677fac354"
+  },
+  {
+   "path": "vars.toml",
+   "size": 186,
+   "sha256": "b0f53b62b47407e2d4448448de227d3565169c82a8b096f83fa6ca6663bed0e4"
+  }
+ ]
+}

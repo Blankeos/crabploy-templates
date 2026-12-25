@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "loopforge",
+ "name": "LoopForge",
+ "description": "Self-hosted workspace where teams ship software with coding agents in Docker…",
+ "category": "AI",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "APP_NAME",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "COMPOSE_PROJECT_NAME",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 496,
+   "sha256": "84926324d816692f27b9f6dc6b45d9dbbd732cd0b3deb109397c2b350c9f4a8d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2243,
+   "sha256": "c98882eca7ea589abd43835db49ba6503b8c97809c9f47aacf99ab0c285e527d"
+  },
+  {
+   "path": "meta.json",
+   "size": 648,
+   "sha256": "37603e1d4708780e583dcc8d64f6d540cbf2d9225e1a18540e26db3a2b08e164"
+  },
+  {
+   "path": "vars.toml",
+   "size": 507,
+   "sha256": "f7a41f5ac1d55d7667736b22d16dd63fd4664770f47945154e11534908e14e53"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "mediacms",
+ "name": "MediaCMS",
+ "description": "MediaCMS is an open-source video and media CMS.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 248,
+   "sha256": "114e88ac0607d8dea0c27490b3bcb921023a6ce2ddb20d1b79393e43d851f6f6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2951,
+   "sha256": "0f58aed9c0d81cebe94cf90a07813d1e8d1457513d88a38bdba81bebff25974d"
+  },
+  {
+   "path": "meta.json",
+   "size": 543,
+   "sha256": "b2eddfcb1418ce54d2163c722b618e669f5d920e350520f20876008e978df73e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 188,
+   "sha256": "b16599ee0748b56072c2dba09b7abc3ff46cebeaa1308fe65ed3d43838bc7bfb"
+  }
+ ]
+}

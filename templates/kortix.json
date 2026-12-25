@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "slug": "kortix",
+ "name": "Kortix",
+ "description": "Kortix is an open source AI Operating System: AI agents that do real work for your…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "SUPABASE_DOMAIN",
+   "description": "Public hostname for supabase_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "PLATINUM_API_KEY",
+   "description": "Your own PLATINUM_API_KEY, if you use that service",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 573,
+   "sha256": "52250fe90d55ab7bafbfff8a5e0e06f5386b1a8d9fd6a5dabc962b4eec348f11"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 48828,
+   "sha256": "c7c94fe3c7e6d3743c0ed7732dd64aeac03d77e0e64a8a896f048b8ab6096274"
+  },
+  {
+   "path": "meta.json",
+   "size": 597,
+   "sha256": "9e5923e2a9bac3c22f28a27d84c1297bb30b75c30812d4b970f75ba65df256b0"
+  },
+  {
+   "path": "vars.toml",
+   "size": 577,
+   "sha256": "277c0c6fc51906b7b8a282df5e217bdead74887c2b454e7c51b557d7c8c77d87"
+  }
+ ]
+}

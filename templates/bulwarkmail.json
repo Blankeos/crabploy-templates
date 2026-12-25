@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "bulwarkmail",
+ "name": "Bulwark Webmail",
+ "description": "Bulwark is a self-hosted webmail client for JMAP mail servers such as Stalwart: mail,…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "f0e644e0b6097f1db2dc265bf85b1ea6c40aaa9fafc77cf4e68a0dba7d329274"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 295,
+   "sha256": "a1b58b53919b0ec1c970c180fe05b9e8a04cec0659cbfe0e834acdf59382a6bb"
+  },
+  {
+   "path": "meta.json",
+   "size": 647,
+   "sha256": "20733e68e7ffca97ebadb28d3cc8df7bfbd9b20d72c4fbba24f08fd555ca31d8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

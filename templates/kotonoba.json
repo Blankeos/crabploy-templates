@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kotonoba",
+ "name": "Kotonoba",
+ "description": "A high-performance, self-hosted, multi-tenant blog CMS built with Next.js 16, SQLite,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "046c2f5e86ff5c2bd8cec8051a7d764d264da5704681704d6fbf73b9533e307a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 424,
+   "sha256": "91d59243b79749d3d6b216cc29c7f7024be69311bca5d954a21f7684783a28f7"
+  },
+  {
+   "path": "meta.json",
+   "size": 552,
+   "sha256": "3318329916d7497bb9de80fea8903aa6885b946979f1f7663058174138c0fa62"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "2f8f7c075e5ce50dc0b63f66754c92c6baa26688851e2c8b4e2ddb8f95f5d974"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "pulse-analytics",
+ "name": "Pulse Analytics",
+ "description": "Web analytics without cookies, from Ciphera.",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 575,
+   "sha256": "ed6ef45eaf8def0252655d93e6b765d9bffdf6e9f1fe340b653ea0ef257e752c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2395,
+   "sha256": "ea882e54108ff854451c3582c686877041e23432f38ec883a2164b0569dfd0e9"
+  },
+  {
+   "path": "meta.json",
+   "size": 545,
+   "sha256": "723b518e260a54b6eb8d6bb84b67f2178b69235d152a847a429557536d94fc8b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 348,
+   "sha256": "02b09bc63675cd84a9c73f665ba93ace3171e2ddf88f29446932e5930793b855"
+  }
+ ]
+}

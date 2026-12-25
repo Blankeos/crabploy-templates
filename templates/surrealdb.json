@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "surrealdb",
+ "name": "SurrealDB",
+ "description": "SurrealDB is a native, open-source, multi-model database that lets you store and…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "24f7d3f4730b5d535d3fa8b4685f80f848161042ed8821df8689db08407c93ce"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 370,
+   "sha256": "0e6be28307c84e04c0385244416d37b5ca7d16102b183ed00b548690e567999b"
+  },
+  {
+   "path": "meta.json",
+   "size": 608,
+   "sha256": "2e05f4e5c2a91985535583e46afba16d5e239ea6ecbf6edf0b1a189553aed38e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "963e4459314b865e8b8b83de606dd6e6198509e3e8fa17c8b08c5b8c3fe41c94"
+  }
+ ]
+}

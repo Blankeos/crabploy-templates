@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "moltbot",
+ "name": "Moltbot",
+ "description": "WhatsApp gateway CLI with Pi RPC agent - self-hosted AI-powered messaging platform",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "OPENROUTER_API_KEY",
+   "description": "Your own OPENROUTER_API_KEY, if you use that service",
+   "required": false
+  },
+  {
+   "name": "CLAUDE_AI_SESSION_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "CLAUDE_WEB_COOKIE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "CLAUDE_WEB_SESSION_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 560,
+   "sha256": "74a08666bc54ea331bae87f48ce8da9884da476c58c0c78a25b119434190e88e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 744,
+   "sha256": "25d7b9b35a66c0c42ceec4fd40a1029e5d3aeeaee2c2d46f28941275ec1a474b"
+  },
+  {
+   "path": "meta.json",
+   "size": 524,
+   "sha256": "5e7e45771888f0180d653657936cfbd2daee0f8e946a4f16a25199d5633ef335"
+  },
+  {
+   "path": "vars.toml",
+   "size": 622,
+   "sha256": "64e7cedcfd409d1f6c4e60135bd9f24942ed7cae4a1bc1270856a97517f18c8e"
+  }
+ ]
+}

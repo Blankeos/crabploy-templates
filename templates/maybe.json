@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "maybe",
+ "name": "Maybe",
+ "description": "Maybe is a self-hosted finance tracking application designed to simplify budgeting and…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 351,
+   "sha256": "710c43ced88b334c8e398d27db8ce24af6014c292049d086f0a63fa757569d2d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 831,
+   "sha256": "02fd60242c0350ca2d5b6bf999e7dbc5ae592d052a8b3a66fb042fe290fa31c8"
+  },
+  {
+   "path": "files/uploads",
+   "size": 41,
+   "sha256": "7dd162c376b90f7519a4665c6df8b59404468994be6f52b8d0e34c0ba796c495"
+  },
+  {
+   "path": "meta.json",
+   "size": 513,
+   "sha256": "9bb9e8513ab7fc98aed369d9d94d263cd07b0e7dd06c0a5840cb249ac9f6733d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 221,
+   "sha256": "b402a36eb3723358e7c6e848e6b5c2e361da18c035a6e70c188e1e87128fb1b0"
+  }
+ ]
+}

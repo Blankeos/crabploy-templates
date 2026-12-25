@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "leaka",
+ "name": "Leaka",
+ "description": "Leaka is an open-source AI testing platform for web apps.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 462,
+   "sha256": "cb682d1862fba42fbd738a377556b82af338a77e925c189af4e50f584817216c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3372,
+   "sha256": "ae81af49ff68939ec9035f65a2eb643255808d9fbd2e79f309486de8fc1fc43a"
+  },
+  {
+   "path": "meta.json",
+   "size": 561,
+   "sha256": "3e5b901278dc2813833b908ed86a9b76414a8b462bf356b84942f08b1efbbaf9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 229,
+   "sha256": "e9b993fcfcaea54d68213a307818dc36a639f48a44af4604a33b8a95acd35656"
+  }
+ ]
+}

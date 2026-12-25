@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "erd-builder-pro",
+ "name": "ERD Builder Pro",
+ "description": "Design database schemas in an ERD canvas or DBML editor, export SQL DDL, and keep…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 267,
+   "sha256": "00c5c096fc5b0af5e5b2c142e33a310cd2d7a1d3d5fc5c25093dcce57a3eeb6f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 773,
+   "sha256": "44cfa8bed6d0d2681c2c8e642cca88ab1a79fffbc0f5b8c152df6216fb219480"
+  },
+  {
+   "path": "meta.json",
+   "size": 707,
+   "sha256": "39911542bbbb7ff7f580cc8346da48d6a6b6bf75e95ae683684aab4560ca783c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 194,
+   "sha256": "40abe3d2fe44519de80457d50b48d914a4710186091e5a0c2a3c832e35d0fd7d"
+  }
+ ]
+}

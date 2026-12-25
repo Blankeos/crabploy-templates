@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "reloop",
+ "name": "Reloop",
+ "description": "Open-source email platform for transactional mail, campaigns and inbound, with its own…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "LINKS_DOMAIN",
+   "description": "Public hostname for links_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1025,
+   "sha256": "f3de33176014d0da263b5211592f98e80bf93b41b6e95729e802c70d2c98ad4a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 26145,
+   "sha256": "f5358046093de740b9b9cbee692a75ad7f208138061f7bec27cc06b17390cbff"
+  },
+  {
+   "path": "files/Caddyfile",
+   "size": 1160,
+   "sha256": "e11ce8345c11c4a6036f78e35d63580f787a13349e4a88e8ded00a99a4c5ee9d"
+  },
+  {
+   "path": "meta.json",
+   "size": 576,
+   "sha256": "03eb7235061ab1baa02e2ebe63b441274a211d81fc2e1b1566293bd5224701fe"
+  },
+  {
+   "path": "vars.toml",
+   "size": 410,
+   "sha256": "6ce41efe24ae25462e362b1c876998084da1b9f4ace12b089b4ccc027cc14f63"
+  }
+ ]
+}

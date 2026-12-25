@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "nyxiontech-pdf-tools",
+ "name": "Nyxiontech PDF Tools",
+ "description": "25 PDF and image tools that run entirely in the browser.",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 163,
+   "sha256": "64fef807712c8f5f5f20bc1e1357f7d5dc4b8136c725d6eba73642d5380d7e95"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 237,
+   "sha256": "f8d7b895b0700e00130ad6e9254182927928bd662ccc846024b64eb82c1d8deb"
+  },
+  {
+   "path": "meta.json",
+   "size": 592,
+   "sha256": "c2175a935edba6315435dddd4c75ff1269a0fb670a4f9933b61c4734a8df6b28"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

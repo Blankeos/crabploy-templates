@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "termix",
+ "name": "Termix",
+ "description": "Termix is a self-hosted, plugin-based server management platform SSH terminal,…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "dd039e49613118ea8bfcfd93b22756dd1b25189e0ad899901e6c7d65807d8bed"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 258,
+   "sha256": "259dea61bcbe9f0bcd7730a6fd6bf3130f3baf62c82d5d85773a1ae99ef5f5c4"
+  },
+  {
+   "path": "meta.json",
+   "size": 552,
+   "sha256": "06e546a3225dc62c83a2788022798e84cebee42ad861f84075dfecc03494c001"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

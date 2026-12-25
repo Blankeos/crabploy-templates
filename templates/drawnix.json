@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "drawnix",
+ "name": "Drawnix",
+ "description": "Drawnix is an application for generating and managing visual content, powered by…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "62ff59c7df28abbfe21681b8f1f6b721f851fa5936b9d89786924050a5f7c4f3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 194,
+   "sha256": "d82305b31808e1f99a0b7c3d551cebdbd8862c9f69a779d9331ba3511d26e0cf"
+  },
+  {
+   "path": "files/app/config.txt",
+   "size": 87,
+   "sha256": "0ef3e1d2337aebb992a060b5b1f9a4c2e38ce048126b8410fe2e3f738c0c8dae"
+  },
+  {
+   "path": "meta.json",
+   "size": 614,
+   "sha256": "d7726803f5ed3bafacc6ea19eaddaf9d0d6cc88eaf3936088f3f1e2a081c9759"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "yt-dlp-webui",
+ "name": "yt-dlp-webui",
+ "description": "yt-dlp-webui is a web interface for yt-dlp, allowing you to download videos and audio…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 155,
+   "sha256": "e2ed4c70eed02e9f7aa132585202a135a8df262ca94a405a4c36ef742f43dffc"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 255,
+   "sha256": "5672d28b2ea71cd5bbe80152c8baf3dd2bd785bc659462bc086a766697e98e3d"
+  },
+  {
+   "path": "meta.json",
+   "size": 606,
+   "sha256": "931b26d43a4c1654a4bf04f876bd94d254325453ceb49909f7f0de5856496f1d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

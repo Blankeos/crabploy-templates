@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "trackhop",
+ "name": "Trackhop",
+ "description": "Trackhop keeps your playlists in sync between music services , one way or both ways,…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "a595e08193570169744981a6ac1554c25230dde788f263b1024e08d0ecb6f2cc"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 311,
+   "sha256": "f2510474fafce15a7dcd3d82b5f5effa3845067ff2d5972ddd5027a798b34374"
+  },
+  {
+   "path": "meta.json",
+   "size": 618,
+   "sha256": "c415fb463ca9f553c9a04fc31e8330bec844a885c1d62c28647f5ef7c7517a6b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "b1a39989a7b3686364e662a91208a97658a5c6f5842d90bfed0d60e7b8c07b3c"
+  }
+ ]
+}

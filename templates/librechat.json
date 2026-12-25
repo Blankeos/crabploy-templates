@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "librechat",
+ "name": "LibreChat",
+ "description": "LibreChat is the ultimate open-source app for all your AI conversations, fully…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 568,
+   "sha256": "126b5cfe316ab530263852ce1d8a04bda67dfcabd3a54dcdc6da83b7419a8bec"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2516,
+   "sha256": "baa5ee5a8da10fffa61f4a2e9d03af0fb78cfe16fea2f7f266e0d40ac85c74b7"
+  },
+  {
+   "path": "files/librechat.yaml",
+   "size": 485,
+   "sha256": "7ef8abf2c59221d3223a521f6bd952802042ba6f14573841be2b8620df0a160d"
+  },
+  {
+   "path": "meta.json",
+   "size": 631,
+   "sha256": "5e86abde7fd2c1e553438ca7ba3206ffd0a56a7243418825d9971aed21ee3136"
+  },
+  {
+   "path": "vars.toml",
+   "size": 334,
+   "sha256": "79a4e47a46446fccf6701707ddfacf8384adbafb6fe8640448b959c70acbd0a0"
+  }
+ ]
+}

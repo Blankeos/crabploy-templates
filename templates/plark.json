@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "plark",
+ "name": "Plark",
+ "description": "Self-hosted Website Builder",
+ "category": "CMS",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "e755450c129c47fd4fb0e8cd9a948d2fb03f06668859aea21b01e9290689768a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 220,
+   "sha256": "d6b9d85b2160ee4325a6bce915a814ad856e25f09a77c21ad9dff765fb0436b1"
+  },
+  {
+   "path": "meta.json",
+   "size": 409,
+   "sha256": "c0d5c1b7a5caeda37736b5bf0f1bb538237290d2c0a1489a551a47584e9fc8cd"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

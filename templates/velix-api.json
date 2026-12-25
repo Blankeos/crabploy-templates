@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "velix-api",
+ "name": "Velix API",
+ "description": "Self-hosted WhatsApp API with multi-instance support, webhooks, n8n node, and Chatwoot…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "ebd4f6362b0ae6056007c53431742b20bea6250d70048005085f8932b922d357"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1055,
+   "sha256": "f11fbce9af59888dc5f2d0999ce0a11087d915fc81b3be840485e885235edf6c"
+  },
+  {
+   "path": "meta.json",
+   "size": 543,
+   "sha256": "b9f65f0ad9d2c07484ac548a95e714da53ef8cdb37c5c81ecdeea75d5a707fb6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 184,
+   "sha256": "a6b21568445b1ed1aac8b5975265b5dbc9165601dac9678c6621efbf45f9ff38"
+  }
+ ]
+}

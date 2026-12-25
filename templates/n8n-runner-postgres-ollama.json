@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "n8n-runner-postgres-ollama",
+ "name": "n8n + Worker + Runner with Redis/Postgres and Ollama",
+ "description": "n8n is an open source low-code platform for automating workflows and integrations with…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "N8N_USER_MANAGEMENT_JWT_SECRET",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 640,
+   "sha256": "401f4fd46c7be07f72daf60ba3e492129a6c52b511c56f199db77380662e794a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3376,
+   "sha256": "718353d8104d0263d366f8dfb103d2580f20872fc754ec1f8855dd6dd2a9dbb0"
+  },
+  {
+   "path": "meta.json",
+   "size": 622,
+   "sha256": "de91a90431cbadcc5500cab7ff3856761cc63d1183d6551cea5ed6aaf41db7c7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 354,
+   "sha256": "73b9bfc5746a0e40cdd4a4d0771541d783a17a8e77666913e659ed58968dba0f"
+  }
+ ]
+}

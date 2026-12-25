@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "easyappointments",
+ "name": "Easy!Appointments",
+ "description": "Easy!Appointments is a highly customizable web application that allows customers to…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 269,
+   "sha256": "545befe4470402e0d1480bbfa1aaba8cc174f945c2eaa4fbbf364634a41723f8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 702,
+   "sha256": "1c6e675f7eb9e58575f8d025b6a5485bbd64224beadcfabe8dce8fd705f2bfbb"
+  },
+  {
+   "path": "meta.json",
+   "size": 594,
+   "sha256": "3719919f168992e9bdde48277c621d55442bc74214a195ab40d74e7e506330bf"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "4cf688568c014130ca0c45ce08f6240d7003c13e2d4e6d50f9c82bf0abcbfb40"
+  }
+ ]
+}

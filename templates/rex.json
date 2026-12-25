@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "rex",
+ "name": "rex",
+ "description": "rex is a server for the Plex apps that streams its library from addons and other…",
+ "category": "Media",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 306,
+   "sha256": "14e9fc34efc65f9fe222d2be9a8cabd4925ccdde5555b153813d143db7047e41"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 338,
+   "sha256": "0bf374704cb21594a91f8b0307082dfc979c008d8faf96bd34584086c89d6209"
+  },
+  {
+   "path": "meta.json",
+   "size": 700,
+   "sha256": "9e14572a8f105946521b9094f247afa07fb5bcace0d2ca2d217ae54fe922a31c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

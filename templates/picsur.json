@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "picsur",
+ "name": "Picsur",
+ "description": "Picsur is a simple, self-hosted image hosting service with an admin interface and…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 504,
+   "sha256": "fc73790f49389ed6ec6d58ff188f8a266aece993084e2d5a22d7e8acf492f182"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 796,
+   "sha256": "b6854b6d97f8eb1b437c099182796466d534223acb7aa8a05d22a4dae54084f7"
+  },
+  {
+   "path": "meta.json",
+   "size": 538,
+   "sha256": "6181e7ae180d56deff8eef30c6aca3de20629c2ab79340f468e2151f58cf4e3f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 221,
+   "sha256": "b44bdc985ea9f9849c08e5163a920c978425744da9b9320db346676a79d6fe0c"
+  }
+ ]
+}

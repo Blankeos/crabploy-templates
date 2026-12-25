@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "feasible",
+ "name": "Feasible",
+ "description": "Feasible is self-hosted web analytics with no cookies: one Go binary with a SQLite…",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "b3b8ec260b09d109fc771839aea27f940b219ff6daeb508fb71b6b28377659b2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1173,
+   "sha256": "dbc18713dcc0db0ab82bc821d0894dd6d8d617d2ecb40aae7b73ec3655afdae2"
+  },
+  {
+   "path": "meta.json",
+   "size": 530,
+   "sha256": "d548cf81e9bead635281e7c9b1047f7a0acff9cfc692a7c736e65c591d8f646d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "047799ba3a3726a42c05f77b34adf35ca7000c94609b7d3fa0c5e65d6bb21cc0"
+  }
+ ]
+}

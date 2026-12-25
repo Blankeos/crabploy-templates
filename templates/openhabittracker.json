@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "openhabittracker",
+ "name": "OpenHabitTracker",
+ "description": "Take notes, plan tasks and track habits - free, ad-free, open source, with all data on…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 269,
+   "sha256": "cdbedffe1869c5cfceb7590b444f312358a29675fb2cd82d5a9664e3b41377c3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 444,
+   "sha256": "cfc5b493450907b12536edc0c4720d0cb237d59672738abb4d7959d1be41fe62"
+  },
+  {
+   "path": "meta.json",
+   "size": 606,
+   "sha256": "0948dc7bf70761d7222abbf73585bc67a59a22a4bcd777f691721694ca98f33c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 185,
+   "sha256": "95ff784770ca5002a04281e4f3d9d9c5892b38a8666919df16bf3d84964363a6"
+  }
+ ]
+}

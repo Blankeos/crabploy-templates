@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "qbitwebui",
+ "name": "qBittorrent Web UI",
+ "description": "A modern web interface for managing multiple qBittorrent instances.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 152,
+   "sha256": "21e8ce311688e96e855ef9c613a0301adfcc96b6433a160f7848353e3b94fbab"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 363,
+   "sha256": "acb32144f2178fb8e42861ba969c5c2d468742ed14437bce1c2bcb29d677e9fd"
+  },
+  {
+   "path": "meta.json",
+   "size": 560,
+   "sha256": "025a8e65da66dc11754757076a53b2fb6c00f527ca5328955b95f9649e222696"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "d7fd5ddbb1cf215a6a640c0de6da7bbb18c4923cf20f5b034601ef81c5cb71eb"
+  }
+ ]
+}

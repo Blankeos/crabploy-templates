@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "pulse",
+ "name": "Pulse",
+ "description": "A responsive monitoring platform for Proxmox VE, PBS, and Docker with real-time…",
+ "category": "Monitoring",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 362,
+   "sha256": "2807e4c4fdc8ccf498c4152ff8bc612ed78598aa43228b4e3b8c24a6572864d3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 296,
+   "sha256": "bcd83b81a177076dd5a7a0df857872106afe709f4e9a99e196a5e3e0367d595e"
+  },
+  {
+   "path": "meta.json",
+   "size": 546,
+   "sha256": "5296c62235f7f3340e7b8d14fa8b3aff1e493fe2606a8a5be0726e8579a870a2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "3fd548a3cee46fda6fedf0df9f6315455e521dfd93349c0f8246f52baf03173e"
+  }
+ ]
+}

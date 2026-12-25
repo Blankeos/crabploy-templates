@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "traggo",
+ "name": "Traggo",
+ "description": "Traggo is a self-hosted, tag-based time tracking application - log your time with…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "03903790348002bf42220970c28c0e89647791ea8c830d6e6a41d9a151ceac5a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 391,
+   "sha256": "8834faae55ffcdd616392cedf6d4008f4dbef28b0470f2198bf915e2db643ab4"
+  },
+  {
+   "path": "meta.json",
+   "size": 526,
+   "sha256": "4cc537e91c3910983fd298cd7237bdd361d4981db75ae2d518055722130e94db"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "ec45604f2346bf68cb9be8ca5d5e77d283481ea8297db7b17d55195bf72c1721"
+  }
+ ]
+}

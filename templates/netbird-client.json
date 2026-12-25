@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "netbird-client",
+ "name": "NetBird Client",
+ "description": "Companion template to NetBird: runs the NetBird agent as a hardened routing peer on a…",
+ "category": "Networking",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 326,
+   "sha256": "967c33a22f52743b775d915854c7be372f0dfe16ee9e98cd0ed75571caf15282"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 277,
+   "sha256": "a5bdfac73e6026bd7a5a8aa7373330ec781737de8c98930919a7adae1d7ad8e4"
+  },
+  {
+   "path": "meta.json",
+   "size": 609,
+   "sha256": "979a0e277879eead0dfce6fbea87099cd9e6d250fd7fff1197dafc9fa95d05d4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

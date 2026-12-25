@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "plausible",
+ "name": "Plausible",
+ "description": "Plausible is an open-source, lightweight, and privacy-friendly web analytics tool.",
+ "category": "Analytics",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 417,
+   "sha256": "3953d49f0adf8d7134ff92e73157d9223fbfb35f9b9ad0d0761ec7037bb5c2a0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1308,
+   "sha256": "b746efc580c8b86b64c57429899a1d53ab19c0cb8522f4a7f19918d1ec96679e"
+  },
+  {
+   "path": "files/clickhouse/clickhouse-config.xml",
+   "size": 420,
+   "sha256": "cbde64da6a8df63e2fb74bedf5594b4f32c12899ebc641cb7c97c1fb2ecafd5f"
+  },
+  {
+   "path": "files/clickhouse/clickhouse-user-config.xml",
+   "size": 165,
+   "sha256": "fa1947ab496c0d26f58fd10f21f852c82983261953d18b5fd373d01d5920908d"
+  },
+  {
+   "path": "meta.json",
+   "size": 562,
+   "sha256": "c38c333c5a34a880df623f748ced153f68446e6c394ebd07f06467313358d17a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 212,
+   "sha256": "3baa97905d2365f7490fbf5ee90b0865116ef82a8f889141819fb6fed142be5d"
+  }
+ ]
+}

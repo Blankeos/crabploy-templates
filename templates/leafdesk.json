@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "leafdesk",
+ "name": "Leafdesk",
+ "description": "Leafdesk is an open source workspace of pages and databases with real-time…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "205d80e4f49ba177c16cd78a6d1a0f9bb8876f9380f50cae39fb902be7faf284"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 761,
+   "sha256": "e359d66e40fee8a4d80a088fa6df1f493ae5a3485b2dbc436cbc2e6d6a8c7433"
+  },
+  {
+   "path": "meta.json",
+   "size": 613,
+   "sha256": "b3be39c19ed9b1620cb17dcfc12f4818acb068260e142ec160940d24d315b56a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 185,
+   "sha256": "a8ce7dcc1f6e8cb810a33fac0c7bf69f3575ca7467a922cef3965ed1b3264b10"
+  }
+ ]
+}

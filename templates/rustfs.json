@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "rustfs",
+ "name": "RustFS",
+ "description": "RustFS is a high-performance, S3-compatible distributed object storage system built in…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 149,
+   "sha256": "8098891c818b819c06c600db4a57c8e8bf2d135024b617770b3518391c8f9c4a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 571,
+   "sha256": "c667a51b83f92c82847480627fe50582118a0a3f310a6a6b005ef19efa6beb7c"
+  },
+  {
+   "path": "meta.json",
+   "size": 555,
+   "sha256": "58fc0869434b1b0baa3d3b4a728819304aece0467c934189afcf2898c0e98bc2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 271,
+   "sha256": "4b12f6476c39f10edf9f1509dab3693145c74b8019ddacafd13cb790b00db6c2"
+  }
+ ]
+}

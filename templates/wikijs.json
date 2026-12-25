@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "wikijs",
+ "name": "Wiki.js",
+ "description": "The most powerful and extensible open source Wiki software.",
+ "category": "Productivity",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 343,
+   "sha256": "dec5c41437d8ea37c3cabb44e2be6eca5893e27fe891d58ff5370919936d3dd8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 597,
+   "sha256": "946db985faab7cdb4f99e15fc90b2ebe93f2daa222637748597adfcf95858f5f"
+  },
+  {
+   "path": "meta.json",
+   "size": 447,
+   "sha256": "4c87378be35e0ee386bbdd853e5faac632f69dd7f6154e0a24b57fa3635f20ea"
+  },
+  {
+   "path": "vars.toml",
+   "size": 153,
+   "sha256": "3ac1a8c69f8a1870cf6246b644187fa5c405395fa7c5a688deba728757081b0f"
+  }
+ ]
+}

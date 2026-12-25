@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "once-campfire",
+ "name": "Once Campfire",
+ "description": "Campfire is a simple, self-hosted group chat application by 37signals - chat rooms,…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 263,
+   "sha256": "c41cbd0a116dc98d6cb8ce7cde855b76475debe1805020a2b3d4fa6e90f25280"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 361,
+   "sha256": "3e682bb23c136b11ed37dfe3cbd64848e875ee54a919ea4e8c5ae02a845df34e"
+  },
+  {
+   "path": "meta.json",
+   "size": 651,
+   "sha256": "15510fe0789f19c878ff49a5b660c65371d4a6490804a40f37ef46b742f1e21b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 159,
+   "sha256": "82896a67a45e0a228473c668233223035200168c68fcb91df792cc8bc9b8cd7f"
+  }
+ ]
+}

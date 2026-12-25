@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "pgbackweb",
+ "name": "PG Back Web",
+ "description": "PG Back Web is an open-source PostgreSQL backup manager with a user-friendly web…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "312f2e7eb886aa30f61bddc7bf3e8f0f2566c9283173bbbc9d0df885f92916a8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 712,
+   "sha256": "0bfab248587ab0d84e98a20ad3f2a12b1add6609b3c220593ab335ad2ba6d75b"
+  },
+  {
+   "path": "meta.json",
+   "size": 690,
+   "sha256": "96869309b892819636f9ef441223c71244e0a9055e984698efed3ba64bd3128d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 192,
+   "sha256": "f24ee8c5792876e864802edd53ae423af7b653d66adfdf35fd63aafcc375ba8b"
+  }
+ ]
+}

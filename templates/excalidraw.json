@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "excalidraw",
+ "name": "Excalidraw",
+ "description": "Excalidraw is an open-source whiteboard tool for sketching hand-drawn-style diagrams.",
+ "category": "Productivity",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 153,
+   "sha256": "6969ff82d159c02a97b38c17c36f36726ff688215a9757ca85db7221f46e738f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 198,
+   "sha256": "53e39c48be632cab1bbf31d86f29c5e3a727d48dfdaf7695935e2cd29412d29a"
+  },
+  {
+   "path": "meta.json",
+   "size": 574,
+   "sha256": "ff579dc59757097f01ec72f049dc8217061da7bc24f41596a6231b1aafb81258"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

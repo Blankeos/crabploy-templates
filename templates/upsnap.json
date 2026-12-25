@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "upsnap",
+ "name": "Upsnap",
+ "description": "Upsnap is a simple network device monitor and dashboard built on PocketBase.",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 149,
+   "sha256": "b356afc526ff244a39a476149a7002c95624e27081da35fb7ff86f147711d2a9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 452,
+   "sha256": "86e8bebf5e62861a5c17fc9f3ad54453f3bcda8c4a3cd2397da0fe9c41d93f92"
+  },
+  {
+   "path": "meta.json",
+   "size": 510,
+   "sha256": "b434402b3252479244d2d0ad93e978b4201f641b802055b09ecd2660bea5cae5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "dc222d9902eafc5e495ba469b5f94d33f8b10b467187fb03c4728957cb99576d"
+  }
+ ]
+}

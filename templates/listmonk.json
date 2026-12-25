@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "listmonk",
+ "name": "Listmonk",
+ "description": "High performance, self-hosted, newsletter and mailing list manager with a modern…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 354,
+   "sha256": "617662e01c46635f5a05529a3b9b8cd102ad3e65b14de9fb0e69180d53e97c1c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1100,
+   "sha256": "c1a3d563a8dd739d12e96bb3355799a3f6adc87b4fe391c4fd1835b45fead351"
+  },
+  {
+   "path": "files/config.toml",
+   "size": 220,
+   "sha256": "a0987ed90e05f209a182cf9fd307e2481a3fe3c6d83006de028a9191e8cf7e25"
+  },
+  {
+   "path": "meta.json",
+   "size": 483,
+   "sha256": "78544b22304c3b807bdbd53622553c778dc5c6f137fc141039da702c4993cc6d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "4adacbcb0e7854c8b5af264fbfb7ece956da4ac0a927997a2a908ce46d97b5ff"
+  }
+ ]
+}

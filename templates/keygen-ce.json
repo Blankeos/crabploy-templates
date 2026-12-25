@@ -1,0 +1,68 @@
+{
+ "version": 1,
+ "slug": "keygen-ce",
+ "name": "Keygen Community Edition",
+ "description": "Self-host Keygen's software licensing API and Portal with PostgreSQL and Redis.",
+ "category": "Dev tools",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "PORTAL_HOST",
+   "description": "Public hostname for portal_host (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 490,
+   "sha256": "45481beb2dca5c9ef72104ee04a520ad940d85df3f84a400c82ca33cc6e8dbfe"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3479,
+   "sha256": "cc86ff336d4bcaa922ec716e763b2e393b5de4bbf4624abb48466e7a2206bce2"
+  },
+  {
+   "path": "files/portal/Dockerfile",
+   "size": 1084,
+   "sha256": "f4812a621d22f5ce4880176ccb5b1ab9b854f2d8a7037e2bae82de8a33713194"
+  },
+  {
+   "path": "files/portal/nginx.conf",
+   "size": 1237,
+   "sha256": "db54f6ce2262cbb51a03e97122424a37e30f50f686060b298dfeaca05364cd8b"
+  },
+  {
+   "path": "files/portal/prepare.mjs",
+   "size": 1858,
+   "sha256": "0f972715fff81caf637e6e66c18217421411cf08f9a89ee850f48186250b1b10"
+  },
+  {
+   "path": "files/scripts/database.rb",
+   "size": 1831,
+   "sha256": "7c5b242f6e680d261105f804770080106481d8573e8afff82b1a3004c9b2ed44"
+  },
+  {
+   "path": "files/scripts/postgres-init.sh",
+   "size": 417,
+   "sha256": "b74c73c5da8711f1c804a8e17ea9e0a228490c66533da256dc60738ddee3153d"
+  },
+  {
+   "path": "meta.json",
+   "size": 509,
+   "sha256": "593d31765f02a4389b934e12443d8014bc2268b25febdbb83f5edf461b3a43fd"
+  },
+  {
+   "path": "vars.toml",
+   "size": 323,
+   "sha256": "5d89d080e60b5e5c8f47ff90707b9bfee172edcf760792921a5dab888a5d7440"
+  }
+ ]
+}

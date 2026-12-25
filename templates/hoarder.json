@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "hoarder",
+ "name": "Hoarder",
+ "description": "Hoarder is an open source \"Bookmark Everything\" app that uses AI for automatically…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "DISABLE_SIGNUPS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 363,
+   "sha256": "cf32c9cc2ed5487335b18fd73611dbb4e182246873d610166493029da4c5bc98"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 953,
+   "sha256": "c0a9772f3553b4f3cd9818df116dbc53140b7be8331d2eebc97b66929e55cfcd"
+  },
+  {
+   "path": "meta.json",
+   "size": 514,
+   "sha256": "bbff7a0203e39c5e6046910e14188f3700469a3e412399741b0077bb3fd3ed7c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 328,
+   "sha256": "1cae79e17d8abf64c92834b72cf148d99b34987c7d54860b10624ba3c99837e8"
+  }
+ ]
+}

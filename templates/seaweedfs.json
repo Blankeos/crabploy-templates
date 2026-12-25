@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "seaweedfs",
+ "name": "SeaweedFS",
+ "description": "SeaweedFS is a fast distributed storage system for blobs, objects, and files.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 455,
+   "sha256": "9f78e9e70d9a9455bdced80f456c370a6b07cfbd66a93d12704df81a320e8c1d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1289,
+   "sha256": "a0344bb33a0f690b831ec7dd6ce85a982e798c08a3ca4ca262353b2a672a49bf"
+  },
+  {
+   "path": "meta.json",
+   "size": 595,
+   "sha256": "c8ae19cc73d3ec55e072fe6dc01fbab25891d55e0e6070ba92846c6b79b4a9e7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "7293a024f46ede335ee28ab44a27babc70a31803c8ec1b7c9013d72f2ca05e1f"
+  }
+ ]
+}

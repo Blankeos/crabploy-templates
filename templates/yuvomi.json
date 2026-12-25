@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "yuvomi",
+ "name": "Yuvomi",
+ "description": "Privacy-first, self-hosted family planner: tasks, calendar sync, shopping, meals,…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 149,
+   "sha256": "189bd29b6666bc64732603105dbf2b62568b74cd98e7c4927354e802e5c8c34a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 612,
+   "sha256": "1cc5bedde7cbc7c72744522fb869322ec0559b6ec8cd5083fa66990259a967ee"
+  },
+  {
+   "path": "meta.json",
+   "size": 590,
+   "sha256": "be4f72b614d20bf2f7cdd874037eebb527291b0fd2216edc741fd1e0931259e7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 194,
+   "sha256": "3ba44b0aead3c15c860cf7ecc1bd179fefc30b5e2a36a6429266f7ce738d327a"
+  }
+ ]
+}

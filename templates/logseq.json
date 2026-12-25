@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "logseq",
+ "name": "Logseq",
+ "description": "Logseq is a privacy-first, open-source knowledge base and outliner that works on top…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "5dd65c963ccd614de44096726c9ca0b8b1c4af3b7c80e7a2626654c6d7963281"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 271,
+   "sha256": "7251689a3d3ad9232512b83179c4711a63aa8f1908d72e50d18b5eb0e09ab28c"
+  },
+  {
+   "path": "meta.json",
+   "size": 664,
+   "sha256": "6eff713561b5ee020709b3bcf04194f2724bca0ef6fd703186f023821fdb5aca"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

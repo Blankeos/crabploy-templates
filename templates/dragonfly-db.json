@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "dragonfly-db",
+ "name": "Dragonfly",
+ "description": "Dragonfly is a drop-in Redis replacement that is designed for heavy data workloads…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 308,
+   "sha256": "65f0e54d0c3e2044ac649df17e25cf052eee479cb5b48b09a7d54dfe9b06fdfd"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 300,
+   "sha256": "65194752f76e2d207aca7c1eefff735a1ede5f32d43ea4a391b85ca757185dfb"
+  },
+  {
+   "path": "files/content/configuration.conf",
+   "size": 56,
+   "sha256": "ee2a4daf8f854c33bfc3285baba798968550759f37431f6209191686d81c3923"
+  },
+  {
+   "path": "meta.json",
+   "size": 513,
+   "sha256": "247fdddd03ed519c8ca6e7028d74a7b48a24ca1adde6ce1da6ec7f4b923ade5e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 177,
+   "sha256": "e22d391da038d4871738a93ab8592994fccb22f8d4516eb53eaa0e92e367beee"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "steedos",
+ "name": "Steedos",
+ "description": "Steedos is an open-source low-code platform and alternative to Salesforce, designed to…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "85c41ef366e5e816cda41a021f32466af6734697cb48bce7e3d265d330482a3c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 282,
+   "sha256": "21802e306903de40bd60148830992b5ca406d7b6194af4e249f6dff3723f6177"
+  },
+  {
+   "path": "meta.json",
+   "size": 534,
+   "sha256": "36d433cb5ec3dca82b9aafed51d72ac9ee49f90ecc2b4c7ce493d6e6beb5c838"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

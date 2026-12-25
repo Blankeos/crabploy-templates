@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "pocketbase",
+ "name": "PocketBase",
+ "description": "Open Source backend in 1 file",
+ "category": "Database",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 153,
+   "sha256": "6529fe952b7a311e39f3ef293cf4fe4285e7ec28a3f87b4ce37ef6301c16076e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 412,
+   "sha256": "79171e3b6fdf96ff9b6b9a350fe082ca5a5aecd420ede1c0fc1f404d59f6f2bf"
+  },
+  {
+   "path": "meta.json",
+   "size": 427,
+   "sha256": "b4b66bcef2400678b5215358cc60452c15e63aaccc9fad63ca2dd6f80b2200e7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "0b3fa08d44a108e7994731c69612f24ec45a2d0673ac59a70ee5cea2fea3de24"
+  }
+ ]
+}

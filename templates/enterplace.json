@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "enterplace",
+ "name": "Enterplace",
+ "description": "Enterplace is your organization's AI gateway: an OpenAI and Anthropic compatible…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "38de953107400b65906b21e9d077806928ed4115b23eea8df47ef4430818e463"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 259,
+   "sha256": "9cb595c080d3144f6a6ffb065364f5742aa8d8fe28c6ab4984c0ab2030e2a600"
+  },
+  {
+   "path": "meta.json",
+   "size": 586,
+   "sha256": "1dca351adbefb9a8c78b0b5be02bcad4392c3968e34437c2708c1c551a48f027"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

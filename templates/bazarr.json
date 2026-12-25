@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "bazarr",
+ "name": "Bazarr",
+ "description": "Bazarr is a companion application to Sonarr and Radarr that manages and downloads…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 600,
+   "sha256": "e4125063cdf079c3a70ba149943c36cd02473a6e7996770d996f987b5422437f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 319,
+   "sha256": "b8b1c0d53d60f77744175bddd42246e42d5dcd9701e2b85633ae9c567156ebfa"
+  },
+  {
+   "path": "meta.json",
+   "size": 509,
+   "sha256": "b94c1a19cc518a9d1b302e7ce5bafc6a2ea8685512b4f2ad78b3bc3ceec63532"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

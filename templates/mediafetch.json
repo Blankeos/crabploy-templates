@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "mediafetch",
+ "name": "MediaFetch",
+ "description": "A tiny, self-hosted web wrapper for yt-dlp to download video and audio.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 361,
+   "sha256": "9be0f39f08acfee03f1033c04a3093f7288a10aeed6b12df839e90648aeca27b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 492,
+   "sha256": "7bfae2187ada257b27cd8417f9bbbd101d598f0f28a7392b2fe57f8854c8412b"
+  },
+  {
+   "path": "files/data/downloads",
+   "size": 10,
+   "sha256": "8391586220d1915bc71a9b04a9d019f2746542340ce0f0367cd57f637b66dc41"
+  },
+  {
+   "path": "meta.json",
+   "size": 545,
+   "sha256": "b4600029e6e19e67a37fd63aa91370270cddfdf857f775a01524a08a0836d49b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "4c20ed8e348301925cda6ec7475cdc2e68c3065bd90b659f08716898fdc26e13"
+  }
+ ]
+}

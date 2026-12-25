@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "appflowy",
+ "name": "App Flowy",
+ "description": "AppFlowy is a workspace app for notes, docs, and projects, and an open-source…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 486,
+   "sha256": "800426995f33783c924319669f314cd80b0841785eaa3cd284ca8de55936ba9f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 5534,
+   "sha256": "6df72c6ee2f0145043955b9f20aca69f630fb21b78443486a49afa2163fbe009"
+  },
+  {
+   "path": "files/nginx/nginx.conf",
+   "size": 9530,
+   "sha256": "15ee82b3c85f7d5b5dd4e51e0a19734e90b155f231a70a6bbd52bb358f980fd6"
+  },
+  {
+   "path": "meta.json",
+   "size": 663,
+   "sha256": "490513be8bb1dfdb20a99aef4f31e8244d3a74f9a0ba974ae58608c82a83e67d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 234,
+   "sha256": "47ccf2492dbd94b0f31a8df37ecc5b7fe234d101a0e4f9618969ba481fe3d14c"
+  }
+ ]
+}

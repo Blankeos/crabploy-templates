@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "syncthing",
+ "name": "Syncthing",
+ "description": "Syncthing keeps your devices and files continuously in sync.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "4c19f1492dc1a29daa364bddeaf6c1ab1c2f5c12ef980694b8ba2f3bc77c7229"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 347,
+   "sha256": "0c288c75345abaf45da7e84c3890af9a79c612e96b7d4c6ea92f7b78bfe8cc05"
+  },
+  {
+   "path": "meta.json",
+   "size": 580,
+   "sha256": "375be235184b0010b2fb3399f84b145ec171be275708b7d33e11feee3be3753f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

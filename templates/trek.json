@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "trek",
+ "name": "TREK",
+ "description": "A minimalist, self-hosted trip planner with Kanban-style task boards, budgets, packing…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 147,
+   "sha256": "f852ebc761999b2f94c3b8c22d10e2419d9e4a154ebdabacca265b2e87e29f86"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 505,
+   "sha256": "5f28ed5b2d914e130cb47b3856575debcb6cc375189f98e29e45949151401e2e"
+  },
+  {
+   "path": "meta.json",
+   "size": 566,
+   "sha256": "3b6961d8ed8ea0d12f4cda29e505344ad5590521bc0037477af0a83a51705b06"
+  },
+  {
+   "path": "vars.toml",
+   "size": 191,
+   "sha256": "f75c948e5f90163bb75877d6ce98219ebfb94a2abf77df529d9fe0fda4e83377"
+  }
+ ]
+}

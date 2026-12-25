@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "stalwart",
+ "name": "Stalwart",
+ "description": "Stalwart Mail Server is an open-source mail server solution with JMAP, IMAP4, POP3,…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 258,
+   "sha256": "8c1ba56af2d5f69b235bdc199d161d7dc9b7669dad1b10490e14491240a780be"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 283,
+   "sha256": "d2885f1f35ab5850018bf78cd3ee6073d40a4c433d36061bf38ee8723470987d"
+  },
+  {
+   "path": "meta.json",
+   "size": 658,
+   "sha256": "17bf65036ef14a636eb0258bb8da2c4e50987248ae5047515b7e9b83d124defe"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

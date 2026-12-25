@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "alexandrie",
+ "name": "Alexandrie",
+ "description": "Alexandrie is a self-hosted, open-source knowledge base with an extended Markdown…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 576,
+   "sha256": "e47bb759a1e85d58f6755e9be22ceb43847541e5b8b9f9121bc31de20b115cca"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1974,
+   "sha256": "00a9a012c84eb5dae464eec873ae28a88b0f5dac06c2d08df609496f3fa315cb"
+  },
+  {
+   "path": "meta.json",
+   "size": 624,
+   "sha256": "96575718281a83995d4a3f60f0f04baf8c0656e288a4b821d30c62b01f07cac0"
+  },
+  {
+   "path": "vars.toml",
+   "size": 362,
+   "sha256": "79dcb05643e6a21fb945b2b1d7671a04ac1f62a27995ab35ac538e88047b64c4"
+  }
+ ]
+}

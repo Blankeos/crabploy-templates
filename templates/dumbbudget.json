@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "dumbbudget",
+ "name": "DumbBudget",
+ "description": "DumbBudget is a simple, self-hosted budget tracking service with PIN protection and no…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "57a55a88f3008aa452cb1fd66dc8b6115a02ca5ca17953c506924e818ec21330"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 244,
+   "sha256": "fa57a97082df915f6821c119a14424b98803d4ff3ab9b626429b0de22ff43017"
+  },
+  {
+   "path": "meta.json",
+   "size": 564,
+   "sha256": "b61d89c0a1d0c320c0c3f27317bf71af459e36bf3f5b9b94d716dcd2d5a515c4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "244766bee9f5dd8580d7699803b4072060293066b165ccdc82be4945bdfcf8d6"
+  }
+ ]
+}

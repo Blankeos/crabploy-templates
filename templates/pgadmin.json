@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "pgadmin",
+ "name": "pgAdmin",
+ "description": "pgAdmin is an administration and management tool for PostgreSQL databases.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "ae9424ef2d0f2fa20b18f301b371e32c61a4bac99c8f4fafd6d38a521df01f31"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 417,
+   "sha256": "1aa907e44d5d7ab7a308d8f22f33617d84946a407d21e4af2c432cda543a10be"
+  },
+  {
+   "path": "meta.json",
+   "size": 579,
+   "sha256": "1e89be50c77288fbf427223fafd01ccccdaa9e4675551e66b4c3f3359d9962fe"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "9108097ac1380afd131af385779a96ee422fb6eed2f66c850528e1cb6979b9fa"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "slug": "openpanel",
+ "name": "OpenPanel",
+ "description": "An open-source web and product analytics platform that combines the power of Mixpanel…",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 152,
+   "sha256": "e3a3708da31b74e8e203d59d436b3aa91c2ac1930cc85a6bddd1c70b5d627c48"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3256,
+   "sha256": "a25b475b0fe30eb971ca6c6263f766c3c98110c6aaa89f166160532bd71be027"
+  },
+  {
+   "path": "files/clickhouse_config/op-config.xml",
+   "size": 990,
+   "sha256": "72b8d59e3d08e4350260839e6ad2640767267dd098c01080770622bd6f96d52b"
+  },
+  {
+   "path": "files/clickhouse_init/1_init-db.sql",
+   "size": 41,
+   "sha256": "620e32e6fe0a0e49f314499d5446333c0384cb4b79d6745fbaf0e1103fc2ec7f"
+  },
+  {
+   "path": "files/clickhouse_users/op-user-config.xml",
+   "size": 189,
+   "sha256": "26100b79ff512ef164c60afdd013571faa642d3ce7736d0a7502599d1e284149"
+  },
+  {
+   "path": "meta.json",
+   "size": 533,
+   "sha256": "a273d0f6dc8cd7c75242c3aa64885d5fa7d33e62afc60686831d1dc806c987db"
+  },
+  {
+   "path": "vars.toml",
+   "size": 216,
+   "sha256": "60ea6c5e771a782fdee3d50511f4635fe599921d65f08fe8c61a1fb550e88885"
+  }
+ ]
+}

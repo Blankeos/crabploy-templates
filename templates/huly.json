@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "huly",
+ "name": "Huly",
+ "description": "Huly is an all-in-one project management platform and an alternative to Linear and Jira.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1511,
+   "sha256": "8d612f656cfc8d8ea407e82a86f288eee600c011125488d6bf71536115f1535d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 4782,
+   "sha256": "cf43e20a0f768a9cce1963da91eaae1c1c7f2e37520b6f97bc02f1f8338bf36b"
+  },
+  {
+   "path": "files/volumes/nginx/.huly.nginx",
+   "size": 2629,
+   "sha256": "ea617599224bf7e26b64b3440e8f9df00117518fc4ddabb0473e49f3a982fd66"
+  },
+  {
+   "path": "meta.json",
+   "size": 592,
+   "sha256": "9ca9a5ade518d86f439ad52147ab75238c70290d90eeef1956d2ea3acdb709a5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 155,
+   "sha256": "f2b8d7ee9d490a6ebd6f345e7a3644482da2e689204ffa65dc84052a342bacf1"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "omniroute",
+ "name": "OmniRoute",
+ "description": "The Free AI Gateway - Never stop coding.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 367,
+   "sha256": "52b745dd604134771dd6dc529c7c1cd2a5f58c39e89d396516c58b2a708bc844"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 798,
+   "sha256": "25af352ee4f590e19e861fad6025458bbcb573c5f2a526a0572121e1432e0e76"
+  },
+  {
+   "path": "meta.json",
+   "size": 797,
+   "sha256": "eb65e5a49971dd9f0e7e59a2ab47e701ee660c9bcf2e38f825b7e31498168d73"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "1398e625c6798ce2cdba2bf391dbebd9916cc2f8f811b290699ed3cf53b0dd18"
+  }
+ ]
+}

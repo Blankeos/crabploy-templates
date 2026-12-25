@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "stirling",
+ "name": "Stirling PDF",
+ "description": "A locally hosted one-stop shop for all your PDF needs",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "ef5745f2e9f179b229341e99324229779a1da1ed89399fe16a9136a2933887d0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 488,
+   "sha256": "4ee9404afefe120651df109bcf28c30c7296dda71071c485aaa84c113d9ac418"
+  },
+  {
+   "path": "meta.json",
+   "size": 445,
+   "sha256": "8a5ec28f16a61996e510b3e2534916ccc936bb72f1e0727161044902180b07ef"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "sure",
+ "name": "Sure",
+ "description": "Sure is an open-source personal finance application for tracking accounts,…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 234,
+   "sha256": "a1129c29d8218da4aa1d3c1898db368083c8ed3ea0114ae2c5c6073c0847757c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1762,
+   "sha256": "edc302185224606dcb5528e14709fd22876142164304861bee542fdaa7d03170"
+  },
+  {
+   "path": "meta.json",
+   "size": 553,
+   "sha256": "147d2dd5b7f8706b996e79741d87def1c61d3b63707496b3c8f33cfc1b6f2f58"
+  },
+  {
+   "path": "vars.toml",
+   "size": 187,
+   "sha256": "f31a3a86e5e8f615a1aeaed705f2563e7833773ea3a0573dee958606812516b1"
+  }
+ ]
+}

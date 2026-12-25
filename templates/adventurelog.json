@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "adventurelog",
+ "name": "AdventureLog",
+ "description": "AdventureLog is an open-source activity tracker with maps, journaling, and Strava…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "BACKEND_DOMAIN",
+   "description": "Public hostname for backend_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 363,
+   "sha256": "c258afdf7d24fbb425316c74027752182c8c09694270c7904d4af510bb78e188"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1293,
+   "sha256": "c4d41b0ef963d312f4788da0d461504c7140d1e2fa19a34e424d43e696f887da"
+  },
+  {
+   "path": "meta.json",
+   "size": 569,
+   "sha256": "7c75d329b7511e034f04ff66fbb07330352c68623f3369edcac8cf4e51f8f6e8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 344,
+   "sha256": "5c360ca6e7bec3919e8d955c7ceb6036bd57227636339a20cfdfa8bfaf196eb2"
+  }
+ ]
+}

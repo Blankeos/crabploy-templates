@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "databasus",
+ "name": "Databasus",
+ "description": "Free, open source and self-hosted tool to backup PostgreSQL, MySQL, MariaDB and MongoDB.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 356,
+   "sha256": "7feb163e34f34a534dc7fd530a83a1103bb7ff48bb4f56dd9a9a74c986068a0b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 284,
+   "sha256": "28a64990e66963afb7b99b3a141d0a6badb712de44f6c87269b739db8719931e"
+  },
+  {
+   "path": "meta.json",
+   "size": 600,
+   "sha256": "9ab19fa32dee834ca7917a1ebe7e7005f0ee1130393940befa6ce60dde60df98"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

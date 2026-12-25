@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "solidping",
+ "name": "SolidPing",
+ "description": "Distributed, self-hostable uptime monitoring: 40+ check types, multi-region workers,…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "964fb18d3ceeeaf31696143cd5757f7f630cb9656acf2c8d85ddb27001c3bebd"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 243,
+   "sha256": "43934e8cc2417865a0639552059c6567a34648c5a03b4a4aa92c6a2a64650be8"
+  },
+  {
+   "path": "meta.json",
+   "size": 608,
+   "sha256": "774d18bf9b38e7f4c89062f5c6da58983694a04e01f36230decd80700902985c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

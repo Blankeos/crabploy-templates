@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "registry",
+ "name": "Docker Registry",
+ "description": "Distribution implementation for storing and distributing of Docker container images…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "77ee0080f520c477d698e856c3a7983f432f39de11c8326678a0abd10d47b904"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 578,
+   "sha256": "67e223155f92d0127ba18d7e5e47131606f31c2d3c199b509becc9fc9293c0e4"
+  },
+  {
+   "path": "files/config.yml",
+   "size": 296,
+   "sha256": "ab37c568743eddd8628a36e1910c424353f342703129d6ee2826907ba505f3d3"
+  },
+  {
+   "path": "files/entrypoint.sh",
+   "size": 423,
+   "sha256": "ba9198e3d249382665b4fa2b4d6edd11e549e57b5de44671879f363b33f0a1dd"
+  },
+  {
+   "path": "meta.json",
+   "size": 531,
+   "sha256": "bb81368321b53eaf60aa4fedef804578f1770cc65d23ec2a9b1d06fb8b239b3a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "4b35a76e1850e5a6c39a258b0b92557eaa7871b8a4fd0bdd7fee569ecf37247a"
+  }
+ ]
+}

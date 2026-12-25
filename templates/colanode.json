@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "colanode",
+ "name": "Colanode Server",
+ "description": "Open-source and local-first Slack and Notion alternative that puts you in control of…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "SMTP_PASSWORD",
+   "description": "Your own SMTP_PASSWORD, if you use that service",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 715,
+   "sha256": "e901d70f6b0be5e75d9626f6becd5fee05b56c5589076e333da9ea509973979d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2562,
+   "sha256": "27a188e035628a3a475d9dbbf2945f1db02f577c605420800dd9199f9d1437da"
+  },
+  {
+   "path": "meta.json",
+   "size": 508,
+   "sha256": "9360e3c524566df989e41cc06d2c04fe24286e5746a18d9a7ab9a1add7fb5a49"
+  },
+  {
+   "path": "vars.toml",
+   "size": 304,
+   "sha256": "243bc1b9386d323b5f3cef482a1908ed95af23bbc2bfa3f85b14cab3064be0fc"
+  }
+ ]
+}

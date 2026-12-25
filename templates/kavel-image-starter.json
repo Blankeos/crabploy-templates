@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kavel-image-starter",
+ "name": "Kavel Image Starter",
+ "description": "One-page text-to-image web app: type a prompt, pick an aspect ratio, get the image…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 162,
+   "sha256": "76043f819a06897993f6b02218fcc9df16288f4bfe4b8d0c724abbccce093135"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 281,
+   "sha256": "5cd3975efc5f717d4dd8c3174bc69983c396a8ca832630045db9af4973164779"
+  },
+  {
+   "path": "meta.json",
+   "size": 645,
+   "sha256": "be9fc8a68a62880cd663dcf77648fd6be7d6c02fb14fc71c930952188ac5ca1a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

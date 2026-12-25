@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "flagsmith",
+ "name": "Flagsmith",
+ "description": "Flagsmith is an open-source feature flagging and remote config service.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "1df27a1705cb4b720428c5cd529e2e2a651d6271468a8ac192cdaf2ff357b9bf"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1249,
+   "sha256": "e90d9ac87074c75734bf319c674668fc20e0301ebffdb6e75d429176480e2205"
+  },
+  {
+   "path": "meta.json",
+   "size": 523,
+   "sha256": "585dd55a602326a03c5de2c478e93f4495a42da770d3e472b93c5a679d2d5a3f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 196,
+   "sha256": "78770bf2332646e2abe29af0f03b575134319488e4311f9ea119188a0e02728a"
+  }
+ ]
+}

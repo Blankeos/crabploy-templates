@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "authelia",
+ "name": "Authelia",
+ "description": "Authelia is an open-source authentication portal for single sign-on and two-factor…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "ae7f5878e9e5dda10b4c0789abd4c4732b91c516d07cb579fd042d1a5e51d509"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1201,
+   "sha256": "394cbfc0e4a4c8625fc4314e6bf0435f8ae6a2c509f0ba2b864e8ce82fc149c8"
+  },
+  {
+   "path": "files/configuration.yml",
+   "size": 2899,
+   "sha256": "81969c7d7597eb96e4d8a5126f40fe073c9558bf84c57d5618656308ecf9f32a"
+  },
+  {
+   "path": "files/users_database.yml",
+   "size": 765,
+   "sha256": "21c2952bfd7d02f8a3379e50099a5ad44ced48e47e396960346b43bca74dfe78"
+  },
+  {
+   "path": "meta.json",
+   "size": 710,
+   "sha256": "a8c8a90a5fc8aa02d92bf7d063f4fc7e4e87ef3880d0d8d8314c9adb655d89a1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 291,
+   "sha256": "13f3bb1bd57ca09d9a5497206d027ccfa895250c383139717a8444bc0dcbe265"
+  }
+ ]
+}

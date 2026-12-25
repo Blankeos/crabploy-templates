@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "versitygw",
+ "name": "VersityGW",
+ "description": "VersityGW is a high-performance S3-compatible gateway that exposes POSIX filesystems,…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "edc8f4ed3bfc66f807675871c74286bdb0803b6d8f8ac572f3710b817819e920"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 696,
+   "sha256": "ae35486bc650f52663016debea263b6ce8f1feba218508d79d196e9e0a9e77b4"
+  },
+  {
+   "path": "meta.json",
+   "size": 623,
+   "sha256": "17f0738f6164c6ac03689af86c8d6dee5ef2c273671949ddbd008bf174a25d4b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 189,
+   "sha256": "af2872784e5b74428250d26682c6ae35dbf328d59b1998ed07eac5cd3c8b7121"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "wise-mcp",
+ "name": "Wise MCP (unofficial)",
+ "description": "Self-hosted MCP connector that lets Claude and ChatGPT read your Wise balances, card…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "2d9bfa78a1fc2431086149e67bb8e78ece160f377829cdbba1b03cc28c54919b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 347,
+   "sha256": "2dacbadc9aacbe435da37b64b210763b5f2dec0ee7dbc94e400454d520b5360d"
+  },
+  {
+   "path": "meta.json",
+   "size": 566,
+   "sha256": "471c251b57a526636f944aafb59616cee9782c307736c30d6ff63227e6905ec3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "b76b331dbbb6080ca5efc8258f806279fcadb3a27c90385b0c3e182a2e13bed7"
+  }
+ ]
+}

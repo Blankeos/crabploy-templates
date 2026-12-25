@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "podfetch",
+ "name": "PodFetch",
+ "description": "PodFetch is a sleek, self-hosted podcast manager that automatically downloads new…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "9607aaab1c8a2291615f1c59671d471f9d45cb5ce380d9d50f52c0fc348119dc"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 452,
+   "sha256": "a4217537574855728b54cb3cb2194d779d9db8af7f07e1664bd1da61d5428f07"
+  },
+  {
+   "path": "meta.json",
+   "size": 608,
+   "sha256": "187281cee97e186eae1246043b8d928ebf577a013ffe9d2262b3a2021f8264fa"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "ec45604f2346bf68cb9be8ca5d5e77d283481ea8297db7b17d55195bf72c1721"
+  }
+ ]
+}

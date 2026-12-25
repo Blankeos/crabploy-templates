@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "minio",
+ "name": "Minio",
+ "description": "MinIO is an open-source, S3-compatible object storage server.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 148,
+   "sha256": "3d3d83d9cf27837847a1d25c1a1227672eec43cfa668502f83c55a2b4fe630cd"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 516,
+   "sha256": "e1d416b8bb7ae488c0cc5de8eaab8a8401367676d26b33c361f3ed7cc4ee7ee7"
+  },
+  {
+   "path": "meta.json",
+   "size": 542,
+   "sha256": "79984cf463af27f4216a8253bfd4d259ecbd8c1fe2d2b13b7555d8efacd3f917"
+  },
+  {
+   "path": "vars.toml",
+   "size": 279,
+   "sha256": "ffb6e824d486d4980e7eaa454f6d77d2e125590cba1846da14b16e4582c779be"
+  }
+ ]
+}

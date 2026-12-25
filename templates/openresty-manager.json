@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "openresty-manager",
+ "name": "OpenResty Manager",
+ "description": "The easiest using, powerful and beautiful OpenResty Manager , open source alternative…",
+ "category": "Networking",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 652,
+   "sha256": "ab4a7c203fa26a7f1e10773c4fa63c0699f105c78eddc492bac7e2cd1cb54583"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 384,
+   "sha256": "28b9b57c3971ca2949ee96ff7543b99e4e88d38a78302880ab96eecfc5e91a90"
+  },
+  {
+   "path": "meta.json",
+   "size": 837,
+   "sha256": "e3882323ed42f974e264676ea0823dd98ed892d83ab15b1339e134a0caf432e9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

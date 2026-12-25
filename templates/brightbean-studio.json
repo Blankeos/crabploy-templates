@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "brightbean-studio",
+ "name": "Brightbean Studio",
+ "description": "Open-source, self-hostable social media management platform: schedule, publish and…",
+ "category": "Analytics",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 610,
+   "sha256": "a38f538e1cde82bfd8c85e4ec671a4e4b82c7fcad6c0597082678b6af4a12ef0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2091,
+   "sha256": "8f0e069e54c1d740f153d3547e3f7c51f27f644a6a3c613f0e2eb3a9a5c8a05e"
+  },
+  {
+   "path": "files/README.md",
+   "size": 1587,
+   "sha256": "8ef76ca1d228a8575b2af720958a918e313d6dfdd283446e2e18b343f2e6eb33"
+  },
+  {
+   "path": "meta.json",
+   "size": 805,
+   "sha256": "28f57909d4564827f5f780ba7d8ac367da063b49029ae5404462e973437839ab"
+  },
+  {
+   "path": "vars.toml",
+   "size": 226,
+   "sha256": "43178225aec578946949fe114ad3a4f55a18e95b603448d965018b97cac6d72e"
+  }
+ ]
+}

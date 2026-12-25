@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "pocketrun",
+ "name": "PocketRun",
+ "description": "PocketRun is a self-hosted backend for personal projects.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "LINKS_DOMAIN",
+   "description": "Public hostname for links_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 373,
+   "sha256": "e6d3a445419fbaf47ffdfc0f66a702b06046e483bceb9cf1d03c144e8c048021"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1080,
+   "sha256": "a34d5df1c30e9d9b61eb3afcfd138a95cae020a3c88d841f188489614442c7e2"
+  },
+  {
+   "path": "meta.json",
+   "size": 673,
+   "sha256": "9d644798aec530b8ea878ca52a890296ed7f6bce9a3ba3540a45478a2f2a89fe"
+  },
+  {
+   "path": "vars.toml",
+   "size": 425,
+   "sha256": "30467ea9f50c915d80266798e755f4c6166518514a7c0f74a5f8321814024a21"
+  }
+ ]
+}

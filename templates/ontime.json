@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "ontime",
+ "name": "Ontime",
+ "description": "Ontime is browser-based application that manages event rundowns, scheduliing and cuing",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "c42faee0ab27e4719c19f89555a2f3e6153dec403b04364aa731ff11750707c2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 242,
+   "sha256": "fe237825dd311cfd6612bf275442fdbafdf5e76c72792761c5b4acfbd7f787ea"
+  },
+  {
+   "path": "meta.json",
+   "size": 435,
+   "sha256": "485dce74160e18107e9e45b223c38afc03b0b8ec793cb866fdbee6d8f851239c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

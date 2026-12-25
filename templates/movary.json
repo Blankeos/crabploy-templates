@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "movary",
+ "name": "Movary",
+ "description": "Movary is a self-hosted platform for tracking and managing your watched movies using TMDB.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "52757e138e6c797f3e789b7061a87418c1369d2a8f278cbfd9606f8c3ee48c00"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 947,
+   "sha256": "0267dffbcbd39051f684831a9fdfd53bc0846824d3702360c499db1cbe6ab57d"
+  },
+  {
+   "path": "meta.json",
+   "size": 632,
+   "sha256": "25f06438130f82348dcf2583e40ff911cf627a10d10e2b05cd27e85d278659ef"
+  },
+  {
+   "path": "vars.toml",
+   "size": 196,
+   "sha256": "53d5b74f627cbcb043cac0f428853ca315a7d842787bd2c46d028611b7a950f1"
+  }
+ ]
+}

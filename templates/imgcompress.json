@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "imgcompress",
+ "name": "ImgCompress",
+ "description": "ImgCompress is a self-hosted image processing toolbox compression, conversion between…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "ae1ef5cbfa96a02a46a2a083d03705a3321c4b04109309c9920914812d9d2a04"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 236,
+   "sha256": "a970db46d70d3906037e3218fc2ffd26fc2c7e19450287aad51666cc61418723"
+  },
+  {
+   "path": "meta.json",
+   "size": 681,
+   "sha256": "e19fe7162d2d3987d06f67785dc0a75c7486daa4663046e054a940a88268df30"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

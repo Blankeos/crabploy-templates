@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "speedtest-tracker",
+ "name": "Speedtest Tracker",
+ "description": "Speedtest Tracker runs scheduled internet speed tests and stores the results in a…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 271,
+   "sha256": "b2ae8cc374b4330b00559f926b2b2c795fb3a696c6ea2449875eaee2ae5a3355"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 354,
+   "sha256": "84bdc5b8ec48213dacbd613a1fbc6f8b247908fa8f3be8e0034d195eb40974e0"
+  },
+  {
+   "path": "meta.json",
+   "size": 561,
+   "sha256": "d813172c81cdfa3cf039a3f9c27dea61e131077670283e13802e94420e8ace82"
+  },
+  {
+   "path": "vars.toml",
+   "size": 151,
+   "sha256": "c911d7b3f8f9d016fc907ede42fc73736d6ac52a7446ef8fefd1cafff9544a14"
+  }
+ ]
+}

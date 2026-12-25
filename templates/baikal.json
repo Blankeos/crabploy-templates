@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "baikal",
+ "name": "Baikal",
+ "description": "Baikal is a lightweight, self-hosted CalDAV and CardDAV server that enables users to…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "f28d3c1f8cff89c3fb7342dbeefb6de029540c77cd518b26f878ae78ef3d77e1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 287,
+   "sha256": "4c6910fdda944f2813116a8dc276b44764d04bf38b50c1a1130d8118d5b25e52"
+  },
+  {
+   "path": "meta.json",
+   "size": 655,
+   "sha256": "eef4318275767d36ffa9d37e903a746bfea175b24f8ca6227a1f9409874c0df0"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

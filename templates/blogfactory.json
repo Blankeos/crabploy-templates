@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "blogfactory",
+ "name": "BlogFactory",
+ "description": "Self-hosted control plane for AI-assisted content operations and human-approved CMS…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 457,
+   "sha256": "bacf1811ce241bd78e525d6f50cec5bf0a89df63ca5003f08ef64cbe7b456e27"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2226,
+   "sha256": "fe1b657e860af4f3e035c8c4be6a34d07b65b408055ebb6ad73935480debc8b4"
+  },
+  {
+   "path": "meta.json",
+   "size": 565,
+   "sha256": "4ba34ad58a4f41cc72ec07275e600a10c247af2654d13d6ece04f724766f6393"
+  },
+  {
+   "path": "vars.toml",
+   "size": 282,
+   "sha256": "0a7daf6483afd9cbfe1b0e0eeda3e3b15e74eec4eb5f2644b35895a3a8a99158"
+  }
+ ]
+}

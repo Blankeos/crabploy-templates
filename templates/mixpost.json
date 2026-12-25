@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "mixpost",
+ "name": "Mixpost",
+ "description": "Mixpost is an open-source social media management tool that allows you to create,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 550,
+   "sha256": "ea8c5c403651253e98cf5792a2d163ae7a3c8126d8e4401e2f3fbeb80317559a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 988,
+   "sha256": "78ceb5071f57864cbe44b20c741d8247be57e72c3b8a7b8f1103ef6cd69871c9"
+  },
+  {
+   "path": "meta.json",
+   "size": 568,
+   "sha256": "db0dcfac281604615101cc7600f343f0b937b572544a2e56ad9dce002e9c906c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 179,
+   "sha256": "746a860496862078c2d421e3ca5a6ab7ac3b786075a3fe32ccd9441beb4ff30e"
+  }
+ ]
+}

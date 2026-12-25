@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "azuracast",
+ "name": "AzuraCast",
+ "description": "AzuraCast is a self-hosted, all-in-one web radio management suite.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "b3dedeb78510d1c9249a5e224dc4ce87b4ae54c4fdc2b03b541c1c6f1f7ba069"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 948,
+   "sha256": "f8e62b0d4ae6b72c195c56bbbfde3b7626b9a02c53737bcb96d52d31801d80ec"
+  },
+  {
+   "path": "meta.json",
+   "size": 590,
+   "sha256": "eda5dfb13c71bfb03a549c3c44a5dd118f8d1ee1ae90bd18bc0bede4178ca153"
+  },
+  {
+   "path": "vars.toml",
+   "size": 196,
+   "sha256": "73a3705592fcc120bb4743cac134a2d6354439869603468a6def23375b97f825"
+  }
+ ]
+}

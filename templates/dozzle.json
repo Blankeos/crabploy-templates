@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "dozzle",
+ "name": "Dozzle",
+ "description": "Dozzle is a real-time log viewer for Docker containers.",
+ "category": "Monitoring",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 475,
+   "sha256": "c8d2500cabf2b3893610eb54b5d527d628a46d24fc3b9b0e8be6d59cd56d7daa"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 186,
+   "sha256": "195b60de5eec096b215127111c710edb03b592c633426b460c6cf376df9b5a2b"
+  },
+  {
+   "path": "meta.json",
+   "size": 555,
+   "sha256": "fd077d450a3e2fea3e16b2e4a3a79d973b836865d23072aefc126a2a4f6881bb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "7293a024f46ede335ee28ab44a27babc70a31803c8ec1b7c9013d72f2ca05e1f"
+  }
+ ]
+}

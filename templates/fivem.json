@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "fivem",
+ "name": "FiveM Server",
+ "description": "A modded GTA V multiplayer server with optional txAdmin web interface for easy server…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "9d6968dad2a8925c2fbe79bc27488e018331bd81d6e087c58b5e3c385d3c73cd"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 366,
+   "sha256": "8a4ec1c8ecf4e78afa7a7784cb37c27ed5dea059d2ae610f13f52c2723cf66f5"
+  },
+  {
+   "path": "meta.json",
+   "size": 508,
+   "sha256": "d0785bc988b65dc74b461ed27e3c5ac4bbd1bdfe4f400573c04bbdb9d2b58814"
+  },
+  {
+   "path": "vars.toml",
+   "size": 187,
+   "sha256": "9084464d7d8e7dda27de65ec911c1cab7437acd7b85979000043a4ec8f997642"
+  }
+ ]
+}

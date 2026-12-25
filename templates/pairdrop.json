@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "pairdrop",
+ "name": "PairDrop",
+ "description": "PairDrop is a self-hosted local file sharing web app for sending files and text…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "3f32a586349931337c17eecb7c30f54ddc0d1be6505382b19247c02831108050"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 295,
+   "sha256": "3d0d154e7c8caf7218ae08c0a67d02e2ff380965b115ebd439ce1d47244c8e48"
+  },
+  {
+   "path": "meta.json",
+   "size": 568,
+   "sha256": "4aac5cda1d3e1e93401a3bd66ad063d11d4052b47681ffc5e72bd7758a0880b8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

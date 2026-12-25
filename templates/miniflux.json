@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "miniflux",
+ "name": "Miniflux",
+ "description": "Miniflux is a minimalist and opinionated feed reader for self-hosted RSS and Atom…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 353,
+   "sha256": "ab0d87ac87ad0743e5db8b93d8de7fe2353cf631eade96debe2bbe5860f5fd22"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 747,
+   "sha256": "f634e7a5db742d473188049afc34c729493c74016bf23ad6da7d7bc55673052f"
+  },
+  {
+   "path": "meta.json",
+   "size": 476,
+   "sha256": "90477d6918fdf95f39ce2e5529203fb6408449f1ef169ff20d0a231ea2cf44f7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 194,
+   "sha256": "c9b63cad4856bc7a0c8efd22404ae9d5e1ce870cda3c8db300dc4a9d489c2f42"
+  }
+ ]
+}

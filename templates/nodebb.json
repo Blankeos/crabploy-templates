@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "nodebb",
+ "name": "NodeBB",
+ "description": "NodeBB is a modern forum platform built on Node.js: real-time posting and…",
+ "category": "Other",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 329,
+   "sha256": "bdb9d8d06d318af94ad0d77706c69fd61b5e7634bd63c7df3c860c596414c6aa"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 606,
+   "sha256": "e3fe64b6e9e8f1091f74bb73526ea7a9cde6677edf32a4b35dedd19921a75f54"
+  },
+  {
+   "path": "meta.json",
+   "size": 563,
+   "sha256": "921fe3c03ecb3f4932bc11ce3b05c2843df3e5736c8d8df5db4fcfe47ec1b455"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "19cb1c385f3ca09de61287b7f29c8501a32aaae8535ebab1be4ee63377f72c02"
+  }
+ ]
+}

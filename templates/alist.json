@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "alist",
+ "name": "AList",
+ "description": "A file list/WebDAV program that supports multiple storages, powered by Gin and Solidjs.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "512b64c7a2fd877413ad97aaf547dca9fd81e51da626c935bef5f3071353f468"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 269,
+   "sha256": "3bff0f7ea5f9ea08f3e9870386a12b859a4cb503bde4f4371b464c83af5ea570"
+  },
+  {
+   "path": "meta.json",
+   "size": 494,
+   "sha256": "19ab7282a1d18623784431fbf213c429a589686b3425ed8163acb14d275cbdf9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

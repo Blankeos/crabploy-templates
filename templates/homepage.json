@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "homepage",
+ "name": "Homepage",
+ "description": "Homepage is a customizable dashboard and start page for your apps and services.",
+ "category": "Monitoring",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "8346548e0da023c51dc6e29a149f0d47752c75af58a23cbb4ba2f19042424d92"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 250,
+   "sha256": "4772a70ca5e3910f882a3e043b9097746c186baf53caf317b7da0ae1cf5f7445"
+  },
+  {
+   "path": "meta.json",
+   "size": 627,
+   "sha256": "ae97f6f13eec31582d0679c2b9945ac6aca9b5d44a8fe69648b872e918499a94"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

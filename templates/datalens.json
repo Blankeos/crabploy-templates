@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "datalens",
+ "name": "DataLens",
+ "description": "A modern, scalable business intelligence and data visualization system.",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 705,
+   "sha256": "c9d61f5dea3e96579bc8ef1dbe9a1bbf483e9038533183bccc440104e4ba7373"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2628,
+   "sha256": "5cef64166e6b281951b97de469d2d5fcaa4904e4496e4581f94279bc1fadcff9"
+  },
+  {
+   "path": "meta.json",
+   "size": 486,
+   "sha256": "d48fa71da8affb9404d12283060e87b1ff400eca6e2e387be7f66532964dd36c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 233,
+   "sha256": "548150609595397d1c8c46fc9533487c42eb5e2530cae788a8a7ff8ac03c187c"
+  }
+ ]
+}

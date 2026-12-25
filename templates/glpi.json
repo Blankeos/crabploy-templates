@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "glpi",
+ "name": "GLPI Project",
+ "description": "The most complete open source service management software",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 722,
+   "sha256": "9b981a196d9ae7ff3af0d549b74a3b7173ba294ec16287eca35bc8bc4b3ae92b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 539,
+   "sha256": "97a27001ee3084b78387676c9dc7a0cbc34be452c6458c92e34bf9013afe8c74"
+  },
+  {
+   "path": "meta.json",
+   "size": 478,
+   "sha256": "e64790af6010e552fd5371ac889d1c365bffd60424e5e31a52392ab7d1264cca"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "defectdojo",
+ "name": "DefectDojo",
+ "description": "DefectDojo is a DevSecOps platform for vulnerability management - it ingests scan…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 252,
+   "sha256": "854c5227c534a46dbc231bb2e68040d31fb1d0a7704f86d19586ecec015c3659"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3290,
+   "sha256": "0f088f52eea5ec58910250a1145b0fed5c4efba27c599e99f7ecaf63fe4fd38a"
+  },
+  {
+   "path": "meta.json",
+   "size": 667,
+   "sha256": "92a0b51800ff754a3194342007c3da82ab16bb76dad06a99629d6a4b69042e1a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 239,
+   "sha256": "5c2ffbcfae914d7ba87661566d0ea51c8784a1a70f9fb47793d7bc84b3d38e00"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "tooljet",
+ "name": "Tooljet",
+ "description": "Tooljet is an open-source low-code platform that allows you to build internal tools…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 360,
+   "sha256": "9683be162c6e508cfd2454ac7ac8503e1c250a263cd3df8580ce8b698df76eed"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2301,
+   "sha256": "867ebee1c8a25a801350a9fa01fc8820241a2e32368d6727d8c7c66934287a77"
+  },
+  {
+   "path": "meta.json",
+   "size": 606,
+   "sha256": "3d75849b988c2baf7d4db37435c43afd75e017bd90ebdebd0267e67da7a719dc"
+  },
+  {
+   "path": "vars.toml",
+   "size": 220,
+   "sha256": "2c6a6d0816c89a7d74daec9476e0ae5f7b6683e0bde2e4c8bd6c6c9f5b9aea14"
+  }
+ ]
+}

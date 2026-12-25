@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "postgresus",
+ "name": "Postgresus",
+ "description": "Deprecated: the project was renamed to Databasus, use the Databasus template instead.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 153,
+   "sha256": "b0e8bddbe01f864ac1bf38eec719af1208d3e8d21ef812bb3f62cb47380a92c2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 272,
+   "sha256": "e5fbcf56e0608da9b7f361729a63abb94564d33b2b6617be3fbea46be1315d50"
+  },
+  {
+   "path": "meta.json",
+   "size": 584,
+   "sha256": "9266c29f7ab72258b4f244d00cb99ef5b99d501377e1accdd02d468700a44fd6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

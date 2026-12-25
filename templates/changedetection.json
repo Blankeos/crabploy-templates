@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "changedetection",
+ "name": "Change Detection",
+ "description": "Changedetection.io is an intelligent tool designed to monitor changes on websites.",
+ "category": "Monitoring",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 267,
+   "sha256": "3f92a11debd5c84a6300da73d447a9c70d10acdc20b1a27bd7d27f3796bc6ab0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 261,
+   "sha256": "b4e65d1ada22487d465c2d57b2adbd264a8bf34a09f0566dc248ef2ce8106ce8"
+  },
+  {
+   "path": "meta.json",
+   "size": 646,
+   "sha256": "e26c27327abeda95294afb912f26f9d77b5fb67967e9e50e42cf3d9048989024"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

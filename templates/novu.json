@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "slug": "novu",
+ "name": "Novu",
+ "description": "Open-source notification infrastructure for multi-channel workflows in-app Inbox,…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "WS_DOMAIN",
+   "description": "Public hostname for ws_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "AWS_SECRET_ACCESS_KEY",
+   "description": "Your own AWS_SECRET_ACCESS_KEY, if you use that service",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 480,
+   "sha256": "f1b5b8304763e41d2ab220c45cd3e1b1ba627189c370e7a9bb25fcfe53c1160e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3152,
+   "sha256": "ad7a0ddb04bc8e4559970cad6b0e6fcc4d0de198d0fd2fd5caaff908abc3be06"
+  },
+  {
+   "path": "meta.json",
+   "size": 612,
+   "sha256": "dd54e8a29caec438eb25dacf84212a608809723299ce43f527562a3bbabe8e45"
+  },
+  {
+   "path": "vars.toml",
+   "size": 605,
+   "sha256": "c2a6aa5560ccb3d6688fd0de73d134d099f9f489bb5d30ed50f6007f6fbd5a77"
+  }
+ ]
+}

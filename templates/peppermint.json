@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "peppermint",
+ "name": "Peppermint",
+ "description": "Peppermint is a modern, open-source API development platform that helps you build,…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 261,
+   "sha256": "ab7251839d2a583fb65e6e94cbb67339137aec7a9b80e2496c338323b57fc40e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 837,
+   "sha256": "7757268f83f70ba179f61465c3be245052579b853da28527d7626fedfd18e9a6"
+  },
+  {
+   "path": "meta.json",
+   "size": 522,
+   "sha256": "2bef8e87630e579184d57c7cac49fb0a540ae6541d19dd1f1d1223ab32e39818"
+  },
+  {
+   "path": "vars.toml",
+   "size": 296,
+   "sha256": "2fbc5725586c13050aaff89dabcd219ff2b920a67224c08c58eb6e18f7a3bb33"
+  }
+ ]
+}

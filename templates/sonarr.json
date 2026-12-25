@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "sonarr",
+ "name": "Sonarr",
+ "description": "Sonarr is a PVR for Usenet and BitTorrent users it monitors RSS feeds for new episodes…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 606,
+   "sha256": "8cb2b522884834ddeef432e3a578c2a69db2b04c466b7a084962a0d12b24ec39"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 318,
+   "sha256": "919b03125bb2c853940cbc24a18be7fd87ffad34a12f4fd2c4bc3fc0c36b6a96"
+  },
+  {
+   "path": "meta.json",
+   "size": 547,
+   "sha256": "66e089ac9fed9bd4d71cc64cca83f4ed07e472a771b7a2d794d56d856bf9fc57"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

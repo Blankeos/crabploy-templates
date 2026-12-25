@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "drizzle-gateway",
+ "name": "drizzle gateway",
+ "description": "Drizzle Gateway is a self-hosted database gateway that allows you to connect to your…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 267,
+   "sha256": "2977595964e61ceab6e7bbfe1a3777193ff574606267c9be0d3673c75557bd5a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 326,
+   "sha256": "a0d4a0f537e88f7cfbc5e5ccf81be28882715f4cc272714f68b67d5c222917ca"
+  },
+  {
+   "path": "meta.json",
+   "size": 492,
+   "sha256": "10c428a8a44aa2a182d198b07070bab2785550ea65c2ca075088e43a90792264"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "d6788a7f3a24f7178d74f33b5ecc50a7bf3ed28152de1ff4018d7e3036e860d8"
+  }
+ ]
+}

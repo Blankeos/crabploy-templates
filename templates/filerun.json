@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "filerun",
+ "name": "FileRun",
+ "description": "FileRun is a self-hosted file manager and file sharing platform.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 363,
+   "sha256": "d5f97063ba3dacb08e4f775d7b102b83b2ab596cdc9f80cb03b78668d73823d5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1037,
+   "sha256": "a897eaef0c95028813a814550e872fc6339d64be7df9aa8971bdfa21e5a12f00"
+  },
+  {
+   "path": "meta.json",
+   "size": 461,
+   "sha256": "81ca701c86172d294138f475ea17554fe83012aef3178fd85fc3ced8cac8db9d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 198,
+   "sha256": "883bcc37868758acff6d893e5452fdeb6506460e02ad3278a87c650e11a17d79"
+  }
+ ]
+}

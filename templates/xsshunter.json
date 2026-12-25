@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "xsshunter",
+ "name": "XSSHunter",
+ "description": "XSSHunter is an open-source platform designed to identify and exploit blind Cross-Site…",
+ "category": "Other",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 691,
+   "sha256": "1270a9c7ce3cce4c9ccc558866a2ded26d930f6d0d840ac1418931497762def5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1716,
+   "sha256": "cf87627f675c9b209f0b51e87a2176b8c6e4f5c18d5174efb3f44dd449226509"
+  },
+  {
+   "path": "files/payload-fire-images",
+   "size": 64,
+   "sha256": "7e34c81a05a9d22106dc335c86fa077a63769809df1fd091fcd22718a373e640"
+  },
+  {
+   "path": "meta.json",
+   "size": 780,
+   "sha256": "4f1150ebf49e1d3f7dc993120c17aab33761f5c07c150d5f11e1e46f6fff3db4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 217,
+   "sha256": "2efd2cd02f16e96f7d7838cf4bd7c6710917712311f44134a094f87bd8c1c80b"
+  }
+ ]
+}

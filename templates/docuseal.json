@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "docuseal",
+ "name": "Docuseal",
+ "description": "Docuseal is a self-hosted document management system.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 354,
+   "sha256": "5f6095e98af18c0275cd213e37838e6afd53e4313e160195012ff176f33fef08"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 790,
+   "sha256": "c205b40a243cd59a36e7727ac86f4c0fb6dd7ef05786c7ffd5405bacac71d5ac"
+  },
+  {
+   "path": "meta.json",
+   "size": 426,
+   "sha256": "82069499032f40b991d851be74a048187ffa20ab7855ff705001c8eaa69baec9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "4adacbcb0e7854c8b5af264fbfb7ece956da4ac0a927997a2a908ce46d97b5ff"
+  }
+ ]
+}

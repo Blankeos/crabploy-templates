@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "wupnext",
+ "name": "WupNext",
+ "description": "WupNext is a self-hosted to-do and task queue app: groups, subtasks, deadlines, a…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "25ef9e8c787e760d066a23fee79525c17f377c0e720d0d0a330851d3c32592fe"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1220,
+   "sha256": "645de4d59e95d1eb121a94368aa1341fedf0a5218754884ec9130f1aa4366b07"
+  },
+  {
+   "path": "meta.json",
+   "size": 629,
+   "sha256": "2fab96dec90189428a70be1981e07c18819da19d1523572f3a075335220d21f4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 187,
+   "sha256": "0bf49cebef7fea70923ea67415633147cd58218e39aed8a32e43798994f097bb"
+  }
+ ]
+}

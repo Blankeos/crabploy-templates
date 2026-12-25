@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "nightingale",
+ "name": "Nightingale (n9e)",
+ "description": "Open-Source Alerting for Your Existing Stack.",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "defbaa8c1b630a352c524c6a35679cce5e62c66c70dde75b10e0a4fb8f6b9d8a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 380,
+   "sha256": "692abf20a9dd89e81a671abaa0ee4f14dc52dff6b12daee724d52d8115fe715c"
+  },
+  {
+   "path": "files/start.py",
+   "size": 3488,
+   "sha256": "226540a7b2b4ee850fcc63f2a08fe0bf2047ddb77fb0ff41e058c59c14856792"
+  },
+  {
+   "path": "meta.json",
+   "size": 693,
+   "sha256": "4d93a797b46ed51138b830c15588f95640f6db08fe931ad6535e70f0b01f816f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "8807674c66771914ac3bb82ad28c26f5fa9eea0ca148800d2a10b1afd59bd6c8"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "ryot",
+ "name": "Ryot",
+ "description": "A self-hosted platform for tracking various media types including movies, TV shows,…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "cf512288bc02dc92092937e8bf692e1bf13f235f6a10b02b779b9b5f24ce3684"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 680,
+   "sha256": "16d47a43530f4586bb5ad7597c72c8498a79792ae17044bb69e11b4dbbbe4720"
+  },
+  {
+   "path": "meta.json",
+   "size": 489,
+   "sha256": "c47fdce9c9f521b1e977c7dd1f6429666163901e7e183a462a6093611af19865"
+  },
+  {
+   "path": "vars.toml",
+   "size": 193,
+   "sha256": "54bc621e779fece4611492450f8c7a2e11a6db8baf66950cf9165a14b883b2d6"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "commento",
+ "name": "Commento",
+ "description": "Commento is a comments widget designed to enhance the interaction on your website.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "0a06b2fc2c77d4b2b774eee6b4fc21857ddcb1347d6874f57918b6aef4e06b64"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 639,
+   "sha256": "22fc416f16ddf3523d5054c1a245f0a01af867418c9e8335127f3b913fb58565"
+  },
+  {
+   "path": "meta.json",
+   "size": 695,
+   "sha256": "7d3016a56ca804b827ff0b4e89161c18ba960f285cd5e415d653c11f0b9ce135"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "ba8851ac4404605f129f4bedcab838e0db767627236ce9a988f92cf7707e9c0e"
+  }
+ ]
+}

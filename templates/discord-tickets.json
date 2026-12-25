@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "discord-tickets",
+ "name": "Discord Tickets",
+ "description": "An open-source Discord bot for creating and managing support ticket channels.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 626,
+   "sha256": "f955d9197b8d5b0a05c84a054f4dd1cc802357b25fabeab09e11a680064e857e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1057,
+   "sha256": "03a259762aa626255d980411e928ad814b26d404206544011ad1e5b596421a4e"
+  },
+  {
+   "path": "meta.json",
+   "size": 528,
+   "sha256": "6dd06c01167d36ad340e118b2d02a0e902b94d6d2a4b33dab7b4f47fa0089309"
+  },
+  {
+   "path": "vars.toml",
+   "size": 221,
+   "sha256": "a69d03c2ecbac629cb39d54c9e8f787c5adb4df9b228b14849a7392f4c8da5f2"
+  }
+ ]
+}

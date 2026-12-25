@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "mailpit",
+ "name": "Mailpit",
+ "description": "Mailpit is a tiny, self-contained, and secure email & SMTP testing tool with API for…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "MP_SMTP_AUTH",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MP_UI_AUTH",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 475,
+   "sha256": "3ddb3b5dc5ebf908077cde9e49cb564213419de0aac715d63e981aa6e54bece6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 394,
+   "sha256": "9e962e7eb52b274f0acc91926a06440eba69f6197faf5af093641d718a91af13"
+  },
+  {
+   "path": "meta.json",
+   "size": 475,
+   "sha256": "8d2e02a90b23634638786fe6669f5219703fb976d6337c26d51da35ae3977755"
+  },
+  {
+   "path": "vars.toml",
+   "size": 373,
+   "sha256": "4fa46cc9324a7785c236d3a421a4132a0ddabc4c845c6b991b083cbf850e9ae4"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "pocket-id",
+ "name": "Pocket ID",
+ "description": "Pocket ID is a simple OpenID Connect and OAuth 2.0 provider that lets users…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 356,
+   "sha256": "5185dbfc964487bcd487218ef132103c5cf1b99ed79eee0990307b568a6177fc"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 334,
+   "sha256": "47b1b4a000737dc0f09ede0e47d7cca8a1335b06eb3716f3e168f9d684c3c943"
+  },
+  {
+   "path": "meta.json",
+   "size": 596,
+   "sha256": "1cb09ede098a6f1b494426fce2c21c42b8aa5524699de7f96d46608d4c5c603c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 158,
+   "sha256": "55da94473297703728d361666b4a91f17553ed65f38849661e4a845062cc1a13"
+  }
+ ]
+}

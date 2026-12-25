@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "ojs",
+ "name": "Open Journal Systems",
+ "description": "Open Journal Systems is a journal management and publishing system that has been…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 420,
+   "sha256": "d6eb12651692a8d3fa36a3fb2e495f9277e982d0eb30224744f2309f9ced4fb2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 614,
+   "sha256": "f902a52648b1b3e8c6d4b9de8585ca1d97ba5311c6346a173f3a474b03be7d60"
+  },
+  {
+   "path": "meta.json",
+   "size": 621,
+   "sha256": "3e316d6a3273407f4c21647c98e56bb2ceb65c424ed1a53dac1795789192a014"
+  },
+  {
+   "path": "vars.toml",
+   "size": 226,
+   "sha256": "38e3b418fd529b83cb99c24949b8045c4a0162f5df4bac2cd9370bf5268082b8"
+  }
+ ]
+}

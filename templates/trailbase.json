@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "trailbase",
+ "name": "TrailBase",
+ "description": "TrailBase is a blazingly fast, open-source application server with type-safe APIs,…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 152,
+   "sha256": "cd452282f679e9cd365b378b6770a445ff646ebbbab5b33da8733624f502c789"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 258,
+   "sha256": "bba0b378afccc9bb86d92b6a76848d95e072afb876cd8526aab210165be0e2ee"
+  },
+  {
+   "path": "meta.json",
+   "size": 586,
+   "sha256": "9212411b00e75d2898b0728a543c59befd7e83d23d377a53d29e37b92743551e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

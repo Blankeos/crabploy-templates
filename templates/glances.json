@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "glances",
+ "name": "Glances",
+ "description": "Glances is a cross-platform system monitoring tool.",
+ "category": "Monitoring",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 552,
+   "sha256": "537abd86603b4100e4511e2b72a383d56e94eec47c9a455587de43697a78c0b6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 271,
+   "sha256": "b7ee913d0ff21a0718649a1977be0fcaa2307f6e0303b55a4b06a5029f8aacd8"
+  },
+  {
+   "path": "meta.json",
+   "size": 544,
+   "sha256": "917472648327733659cab9129f5b8f9eaced8b7738bb1cf481b8a3dc4b46a1b7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

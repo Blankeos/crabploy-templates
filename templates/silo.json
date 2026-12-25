@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "silo",
+ "name": "Silo",
+ "description": "S3-Compatible Object Storage.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "CONSOLE_DOMAIN",
+   "description": "Public hostname for console_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "b25503578547480aed3677b09e940f997ac85fb5fee7352507a5d7140f5190cd"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 435,
+   "sha256": "e78e9fc475b4b3ec51958feccdcd9814241f74c8ddd0e3c0e96dada03ee7e9f8"
+  },
+  {
+   "path": "meta.json",
+   "size": 449,
+   "sha256": "eb64627a2f46bba982cc709266cf0c58fae5f801bc9849a9ae9951debb24c66f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 277,
+   "sha256": "d2f690d86ee27bb7c3702b02a50aaea6346eb7679b85d213af9e199a96342c34"
+  }
+ ]
+}

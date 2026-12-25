@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "trilium-next",
+ "name": "TriliumNext",
+ "description": "Is a free and open-source, cross-platform hierarchical note taking application with…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 789,
+   "sha256": "ed705bdaf9c6dce5707fdcbc97327b20249399ff381700a2a5355682eeb1750e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 371,
+   "sha256": "d81e2dd31917e7d075232850f315bd17dda9105ce8f029550a0d4512d8dbece7"
+  },
+  {
+   "path": "meta.json",
+   "size": 557,
+   "sha256": "a40fcb06bdea2aa6613d7bc8250ab7dcbe75c8ff05e9a18045382114e1b4e5b9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

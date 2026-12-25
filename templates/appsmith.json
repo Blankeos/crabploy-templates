@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "appsmith",
+ "name": "Appsmith",
+ "description": "Appsmith is a free and open source platform for building internal tools and applications.",
+ "category": "CMS",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "f94d72dc5788d6b39ad0fd64240063f9e8460caebbd754f23d17ab704a401e3c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 241,
+   "sha256": "0631005d51771bebf391a3a2a2de4c0475d8c1ac1a4b472a1404d897aa062bec"
+  },
+  {
+   "path": "meta.json",
+   "size": 446,
+   "sha256": "f3a71e863a2b949faba2a83144c50d23cc646654409e80f2649534ed69f43133"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "dagu",
+ "name": "Dagu",
+ "description": "Dagu is a self-contained workflow engine with a Web UI.",
+ "category": "Automation",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "bb4041aeeac56ad64fa7e8120f488fe48904af5f7496e71d9ca2d0945d32d1ce"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 420,
+   "sha256": "6453517347b2346651e68e75de18c022ad488769074a1d3954de009d963c552a"
+  },
+  {
+   "path": "meta.json",
+   "size": 539,
+   "sha256": "58e1f9bd72bcd6ad957dba8573903da1327d50032c5c5c465f0b5f3743a8246b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "0b3fa08d44a108e7994731c69612f24ec45a2d0673ac59a70ee5cea2fea3de24"
+  }
+ ]
+}

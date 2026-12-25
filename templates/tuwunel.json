@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "tuwunel",
+ "name": "Tuwunel",
+ "description": "High performance Matrix homeserver written in Rust.",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "ad28f4ddd6f7d355d0d3e32eddbc39ce47331a7c3710d9e7ba9b803fd461b80a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 503,
+   "sha256": "f5c09e02e4288833a46f86f68d72e0b1e846ba622ffe2863ddb3da8b0f44b375"
+  },
+  {
+   "path": "meta.json",
+   "size": 567,
+   "sha256": "9f230472b1349a9a7dbf438de7177381f6eb0fbaca6d6346116727802c04408b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "549d59bbdd6ab9d9f86933a0119c068100f552dc33497a090442847cc4734e56"
+  }
+ ]
+}

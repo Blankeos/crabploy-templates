@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "grimmory",
+ "name": "Grimmory",
+ "description": "Grimmory is a self-hosted digital library for your ebooks, comics, and audiobooks,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "6730b70d95606a610e46ef7e772c5b72fa11e2ca90a22865a19273e752272158"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 925,
+   "sha256": "cf58e05701cfe462be35b701dccd34fd3db80f891820b379118eb62bb3249fe5"
+  },
+  {
+   "path": "meta.json",
+   "size": 638,
+   "sha256": "617150ba48cffd59b9192a3aaf06c2fc50757db952d22d30e545ef43cd192fba"
+  },
+  {
+   "path": "vars.toml",
+   "size": 190,
+   "sha256": "432ffd1f201c5e3ff017dd3a1180d306f771fda6850d8f40ce13da48bd1441b7"
+  }
+ ]
+}

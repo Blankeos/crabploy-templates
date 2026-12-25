@@ -1,0 +1,68 @@
+{
+ "version": 1,
+ "slug": "peerdb",
+ "name": "PeerDB",
+ "description": "Data integration platform that synchronizes and federates data across databases with a…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "TEMPORAL_CLIENT_CERT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TEMPORAL_CLIENT_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 912,
+   "sha256": "cab68b5cd7eef49d0028ea37645625ad680dc3dd48b1b7b48b505f833e7d37ec"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 6799,
+   "sha256": "1bbcbc8df43246ece112acb31f1b99daf6ac6efaa0c201a6ed0343a90fc5b89b"
+  },
+  {
+   "path": "files/docker-entrypoint-initdb.d/pg-hba-replication.sh",
+   "size": 90,
+   "sha256": "3c10c49d4e43cf5d327073e0e09ca49ad68251bd41777f00d9876c0691b9a963"
+  },
+  {
+   "path": "files/postgresql.conf",
+   "size": 90,
+   "sha256": "d328b954d61ce70c8350f593c0fb0a1ddf83c674c2ef5eedc2f779788582bbf0"
+  },
+  {
+   "path": "files/scripts/mirror-name-search.sh",
+   "size": 315,
+   "sha256": "948117f748414c9957d395ee6fdddb4778e2afc94d0a8ab2479e187d8566292e"
+  },
+  {
+   "path": "files/temporal-dynamicconfig/production-sql.yaml",
+   "size": 195,
+   "sha256": "5d95606d59d1734097c8923cadb2db5ec83dff9ccb53656664b0cd0f20f9f1b0"
+  },
+  {
+   "path": "meta.json",
+   "size": 503,
+   "sha256": "4a6174921b4884325235367a2207d7e79b0f064b18edaaba8396c3c0a3e9a632"
+  },
+  {
+   "path": "vars.toml",
+   "size": 494,
+   "sha256": "5441dd81c3c5ded03f9a39029bb75fb51e14990f4b1954557ce366a502607f62"
+  }
+ ]
+}

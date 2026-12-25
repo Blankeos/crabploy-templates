@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "libretranslate",
+ "name": "LibreTranslate",
+ "description": "LibreTranslate is a free and open-source machine translation API, powered by Argos…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 265,
+   "sha256": "606efacb8ceeb770557fe201ea5fcdef01526a312cec804ef67220b70e11ae54"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 391,
+   "sha256": "6b84b4c547f30441aecd3df0c51dee65ca30ca8b8db3411f4aba77ae5543333c"
+  },
+  {
+   "path": "meta.json",
+   "size": 607,
+   "sha256": "74435637b0c7d413daf571b548a655743e738a68ba9a8eee3bc3b9b2460eeceb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

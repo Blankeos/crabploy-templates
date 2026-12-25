@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "conduit",
+ "name": "Conduit",
+ "description": "Conduit is a simple, fast and reliable chat server powered by Matrix",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 254,
+   "sha256": "f555b38bb585a91a16e8dc26e65637a5a9d1df7dc9a011f889760bcb07ed3df6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 642,
+   "sha256": "4d46753836c937e2e4ccf8492205388581af11df63fde5a76d356a080bc93746"
+  },
+  {
+   "path": "meta.json",
+   "size": 438,
+   "sha256": "d04525a2f1299d59519d832d342117a963b3bd39c4c753382055a94fef7d85db"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

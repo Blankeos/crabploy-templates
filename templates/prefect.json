@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "prefect",
+ "name": "Prefect",
+ "description": "Prefect is an open-source workflow orchestration platform for building, scheduling,…",
+ "category": "Automation",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 150,
+   "sha256": "2b65b69ba900715fd1f47694e1f23c449963620ea904815c4552dda8f5409686"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3004,
+   "sha256": "96d21b98cf5f8be38107492cd8c009b8984aea18c8dc6d3a3b01c4c25e4f37a1"
+  },
+  {
+   "path": "meta.json",
+   "size": 542,
+   "sha256": "da0dfda5004556977285fdd6e106ce660d8ad9026ad7bfdda651b3ee6092df19"
+  },
+  {
+   "path": "vars.toml",
+   "size": 193,
+   "sha256": "fb2375f5df17ef8180fb233d24fb9c75e77348c7a4ea2e1674d7ff3f869c13f8"
+  }
+ ]
+}

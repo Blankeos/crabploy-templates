@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "tududi",
+ "name": "Tududi",
+ "description": "A self-hosted task manager with boards, lists and team collaboration.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "c669eff6a72866cc5b5ebf637d93f90f7d7abe13ed6270d5b56071f77b9fe6a5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 939,
+   "sha256": "0f50420c00248c6ff05144a25f34ab83752254b1d3a48529666dea3c1ac72693"
+  },
+  {
+   "path": "meta.json",
+   "size": 420,
+   "sha256": "3f8060a2708150955664bce7f9da842b68ed83de5d3027ddf11de8441b3fe43f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 195,
+   "sha256": "36e673857fe579b29b385ac93394338ccd8825b609cc6d85286ffc3106828171"
+  }
+ ]
+}

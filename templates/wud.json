@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "wud",
+ "name": "WUD (What's Up Docker?)",
+ "description": "WUD monitors Docker containers for image updates and shows available versions in a web…",
+ "category": "Monitoring",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 455,
+   "sha256": "ebbe26b4189576898ecc490efe2b9440c9c18fea20352e559e44df46b810445c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1040,
+   "sha256": "cc99e81afbc495bff0e669294c7e6714939a2045b7a15f93199c4095ac3ae12f"
+  },
+  {
+   "path": "meta.json",
+   "size": 618,
+   "sha256": "57c269bef5faec46fcccbe6f0d6a0cc3ca9452df76f5005170a91eb32ba0a22e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "f7b301faad848e32823883eccdf55c977ef3d94c8998302145e7371658ec920f"
+  }
+ ]
+}

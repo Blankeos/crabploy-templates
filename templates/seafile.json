@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "seafile",
+ "name": "Seafile",
+ "description": "Seafile is an open-source file sync and sharing platform.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 150,
+   "sha256": "68581294a44a7878fd0d44894163c2a06ba6d1e7ccd3299fb8f7034f385a7774"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2470,
+   "sha256": "c66dd9ec11e79ecf7839d7c17780cec71f22149bd511da4f1e16b055fcebfeb2"
+  },
+  {
+   "path": "meta.json",
+   "size": 566,
+   "sha256": "442312e19e8ac3715864c4fb5dac4702fbf2af7ba601839321a51c6616ca7b75"
+  },
+  {
+   "path": "vars.toml",
+   "size": 295,
+   "sha256": "e701b761b1b40551b9d6788bf0315e5fb100447160328d509a23056ada377b89"
+  }
+ ]
+}

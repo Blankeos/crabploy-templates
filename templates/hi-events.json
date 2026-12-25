@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "hi-events",
+ "name": "Hi.events",
+ "description": "Hi.Events is a self-hosted event management and ticket selling platform that allows…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 256,
+   "sha256": "bbe7dc9db7ba61d3033567cd4f9b0a390716a7694dff3e0464b6a6dba2e2bf3c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1033,
+   "sha256": "39447d23ef579802c8ac46b385c7144e852f1d13b8eef63821ffe2fc14c86467"
+  },
+  {
+   "path": "meta.json",
+   "size": 533,
+   "sha256": "e36ba7df976f7a8b93b501b7e7df671a36c26228e68c4110638646ef0626f41b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 205,
+   "sha256": "2090367cbb470a052bfa61ad27a716035b69f6d0b75ffe43e73275b8faf19e50"
+  }
+ ]
+}

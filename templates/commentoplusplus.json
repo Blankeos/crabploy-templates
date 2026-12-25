@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "commentoplusplus",
+ "name": "Commento++",
+ "description": "Commento++ is a free, open-source application designed to provide a fast, lightweight…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 269,
+   "sha256": "95d99ae5ef8aa619d493d97b75fde0b94ac6ee3ee07b04e7e5150722ef6b6f6c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 744,
+   "sha256": "7c7bc2c6a042bb2fe081cb650b7aa9a8c6c45976c1920d71123b4dc0ca493a3b"
+  },
+  {
+   "path": "meta.json",
+   "size": 713,
+   "sha256": "34ec1cf8cbba3dfdd1e67563e295fdf16b9df71307f2f1b785e6f3bb6f60fb1d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "ba8851ac4404605f129f4bedcab838e0db767627236ce9a988f92cf7707e9c0e"
+  }
+ ]
+}

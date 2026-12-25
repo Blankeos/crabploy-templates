@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "soft-serve",
+ "name": "Soft Serve",
+ "description": "Soft Serve is a self-hosted Git server with an SSH TUI, HTTP Git access, Git LFS…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "e6f8d9a7b5fd224102f6f29fa061d2b949b7e9c6e5293d6376f382a8fe3fe4ee"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 606,
+   "sha256": "9b473260ea8b63dacc62d352e9baf035daf42ece932de4f5e8ca570399bad701"
+  },
+  {
+   "path": "files/README.md",
+   "size": 1400,
+   "sha256": "f1c5d0b29b64e5c56412019f0910786c35f3f798e8961af61127310f0b014b22"
+  },
+  {
+   "path": "meta.json",
+   "size": 578,
+   "sha256": "19f5d54658c04dd139d2146fdc45be5e20d7db0f7c19f89735ff08dc31572b66"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "cockpit",
+ "name": "Cockpit",
+ "description": "Cockpit is a headless content platform designed to streamline the creation,…",
+ "category": "CMS",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "3157dfa11e8bc645f775cdf63357a34b1f88704e5da68de9943dd3002ecaa97d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 733,
+   "sha256": "4f102ecbaff4d62c227a5e70c14cb962e8e79a9611f536c86f5a30558a327ce4"
+  },
+  {
+   "path": "meta.json",
+   "size": 628,
+   "sha256": "9df4dacd95955218f3e5f081657b883cc4ad6f15031cab84f85bdb0ff80456b0"
+  },
+  {
+   "path": "vars.toml",
+   "size": 181,
+   "sha256": "fb7b7f8b6e5c9554454eb84ef55618e30b3b51cd84eca074b5f579c878e20a41"
+  }
+ ]
+}

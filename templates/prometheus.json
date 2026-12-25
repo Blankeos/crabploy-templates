@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "prometheus",
+ "name": "Prometheus",
+ "description": "Prometheus is an open-source monitoring and alerting toolkit that collects metrics…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "c3984209a5146a539d191da357a08570e015f91cba7d0ee9d81f3125edd56571"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 544,
+   "sha256": "994c311b455a46c018cbdb4fec3167a4a26a697c332831de6c65983c6b3566c3"
+  },
+  {
+   "path": "files/prometheus.yml",
+   "size": 830,
+   "sha256": "ebec3d440a65b93a55188e32646172e0906c380dc017e773fd39ddbbb9f6c2fe"
+  },
+  {
+   "path": "meta.json",
+   "size": 644,
+   "sha256": "dc700f00c159e65f4a8401499206ac06dcf3a030b37a0f9046908be6608e3273"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

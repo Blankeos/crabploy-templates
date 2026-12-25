@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "homer",
+ "name": "Homer",
+ "description": "Homer is a very simple static homepage for your server - a dead-simple, fast dashboard…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "8f811acd5dc215ec8c3f462963577b4f37f207636ca0edad193a7a05d8f42f31"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 249,
+   "sha256": "db622a1d165ad3d537ae844e94329d8cdeb44864237114633ba238863e2a3774"
+  },
+  {
+   "path": "meta.json",
+   "size": 586,
+   "sha256": "c3b1303653968096973af312fdfec48484c65d0d78ee14cdfb4b852ae8576b77"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

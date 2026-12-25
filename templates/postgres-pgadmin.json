@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "postgres-pgadmin",
+ "name": "PostgreSQL + pgAdmin",
+ "description": "PostgreSQL 18 Alpine with pgAdmin 4 web UI, persistent volumes and healthchecks for…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 260,
+   "sha256": "12dfb305258971635abe86237ab4e02063437a5c6e90ad4ee5382649e3efeeae"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1041,
+   "sha256": "fb67c9cfdfb0406e32c1a298998bde055dc1063414412529e5316ec0c83aa4cc"
+  },
+  {
+   "path": "files/pgpass",
+   "size": 43,
+   "sha256": "35f7a63a01a4290669251821ceacf8de7cbb8173dc650dc239dfecc6b3f5a739"
+  },
+  {
+   "path": "files/servers.json",
+   "size": 273,
+   "sha256": "fed3a93d5812a199d5dc6092484fc72140b71066279580f993c58a69a542c7f6"
+  },
+  {
+   "path": "meta.json",
+   "size": 575,
+   "sha256": "7a47001eb3e7067c1bbea0e0346a93c58c648d719521e3f4281662f519043b7f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 196,
+   "sha256": "3ec621265fddae9f0ed61fdaa5892d34ad37f2afc9d92aa285f8126c10dcf991"
+  }
+ ]
+}

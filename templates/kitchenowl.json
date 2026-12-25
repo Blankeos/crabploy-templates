@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kitchenowl",
+ "name": "KitchenOwl",
+ "description": "KitchenOwl is a self-hosted grocery list and recipe manager.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 250,
+   "sha256": "f8a96d61ecb1a8272b14d29d98bc06f8bb7173a9f719e25639822f5616e64f8e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 720,
+   "sha256": "faad3dba45169bb59cc2edd277263098d7ea21b0fd2c66eb9e559011e967ef94"
+  },
+  {
+   "path": "meta.json",
+   "size": 498,
+   "sha256": "f9fc37584e8d1d995cf7c19b0eed1d382bb13a9e1080637bded2455d8ea4d52b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 186,
+   "sha256": "c3b8b668f5e7102fc37c8957359e2c4872047b041e979efe1c5a75ab32696cb3"
+  }
+ ]
+}

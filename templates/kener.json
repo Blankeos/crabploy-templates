@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kener",
+ "name": "Kener",
+ "description": "Kener is an open-source status page system for monitoring and alerting.",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "4e7f18ff1c4778f2439ede27ef09dddc8c25e29dafe1edd2c70c9a770378ba6f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 606,
+   "sha256": "7ab72b5ee9f8851a932be05bc79a8f08a803a63ddd48da7d55145a82869bb9ad"
+  },
+  {
+   "path": "meta.json",
+   "size": 556,
+   "sha256": "1a0f2ad94e1e11cc4e67cd071348a45d04ba87064c59cc243312e1883181843a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 162,
+   "sha256": "0b2c4542cae59239d90f5977cd2acb675a1e67b773c0cc567a7301f7b87974b5"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "instatic",
+ "name": "Instatic",
+ "description": "Instatic is a self-hosted, open-source visual CMS combining a canvas editor, content…",
+ "category": "CMS",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 353,
+   "sha256": "86bb044509e6dd1ccbd8dcba88286b887260342dfcb12d2b0fb76075d45ee3d4"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 741,
+   "sha256": "2a68c6c3760e85cfcccc331bacce42702e4007d88e30a02f9e9b246789fad628"
+  },
+  {
+   "path": "meta.json",
+   "size": 619,
+   "sha256": "aa08d6d910dba3b2240b072cbb830e9a58dba0e7f2b08fbf46313fd8fbe8c585"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "5d02b615926f11522d838a4a6722699fb342ee149baa797560d4ac0407def8fd"
+  }
+ ]
+}

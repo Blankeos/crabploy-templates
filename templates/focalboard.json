@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "focalboard",
+ "name": "Focalboard",
+ "description": "Open source project management for technical teams",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "POSTGRES_password",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "postgres_db",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 504,
+   "sha256": "f8cf2c2909960ecd9418f71aed26c71ea1f28d6daf82967c443c2a852f0c706e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 791,
+   "sha256": "aabb8358829501a41cfaeaebc1df365df08adb3cc2f984e25484e48f946b8bf3"
+  },
+  {
+   "path": "meta.json",
+   "size": 421,
+   "sha256": "2b8285a1a2d81084c5585f6b58a3296e344e184c93c42421f8de06ffa6cae1c9"
+  },
+  {
+   "path": "vars.toml",
+   "size": 384,
+   "sha256": "9e5ac007c48641cfbd32ea0b04e3d54da3d4981f7d2d2143993c748c7a74642b"
+  }
+ ]
+}

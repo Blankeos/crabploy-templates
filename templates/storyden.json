@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "storyden",
+ "name": "Storyden",
+ "description": "With a fresh new take on traditional bulletin board forum software, Storyden is a…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "e1a5a9c5fffe41d2954e5ff7cb8a36114f9f347545f1bc6875cffd64ae2e456e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 338,
+   "sha256": "f987c3acaefbc5b6cd84a9534aaa02e801ccfeef2d6dcb93c0deb9ecbb9073bb"
+  },
+  {
+   "path": "meta.json",
+   "size": 627,
+   "sha256": "7040b64f316072b5373ca90a9a834c29e9e03cc6549470d189a01afd9a4d8ef6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

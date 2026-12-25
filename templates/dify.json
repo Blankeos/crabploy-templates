@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "dify",
+ "name": "Dify",
+ "description": "Dify is an open-source LLM app development platform.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 710,
+   "sha256": "463258c3762b5d2277da4725d4eb8bfd80770f52f6c0d837a17b774a79ab0264"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 8665,
+   "sha256": "1a25c08e42a543ce5e03c4b48e540334e438cdce4ead317594f9ea7655fb0edc"
+  },
+  {
+   "path": "files/dify-nginx.conf",
+   "size": 1526,
+   "sha256": "a3099f21b6c3495d5bbedb50daaddaf616ec0b97c704cb769eea8360c4a3bf25"
+  },
+  {
+   "path": "files/dify-squid.conf",
+   "size": 2500,
+   "sha256": "6df979b27ddae529e3f3fbdb5ebaf0d3bee52716d1a18ea802df3d6cc65323c2"
+  },
+  {
+   "path": "meta.json",
+   "size": 521,
+   "sha256": "4579a7d299df94faea66a796d97614c0c56eb3197d03f1377fdcd65b94c73732"
+  },
+  {
+   "path": "vars.toml",
+   "size": 318,
+   "sha256": "373d285fbfe0e5e7d2d8240f15f81a4a09b8eaf2145d31b2b5d72bf61e5a1b09"
+  }
+ ]
+}

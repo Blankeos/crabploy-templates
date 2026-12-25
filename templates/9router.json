@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "9router",
+ "name": "9Router",
+ "description": "Self-hosted AI model router that rotates requests across 40+ providers with automatic…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 150,
+   "sha256": "92d2eb2a8e42a3bda732b8342acd10480f8f164799d122d41188642e13170b2a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 770,
+   "sha256": "399153311b3e24db1769aca527f7dd8541524f0084835c4f282cb7662034d277"
+  },
+  {
+   "path": "meta.json",
+   "size": 566,
+   "sha256": "ddbddf6c46c400bdd099549e2477e82651ee2cefa09c99922d67f2a6d33ba7c6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 252,
+   "sha256": "9565867f29635baf6e091a91963b3e5e94d1da3a34f35017e8bef2b02fef9d44"
+  }
+ ]
+}

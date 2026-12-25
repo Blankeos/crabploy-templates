@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "microbin",
+ "name": "MicroBin",
+ "description": "MicroBin is a super tiny, feature rich, configurable, self-hosted pastebin web…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "6c041039ee5535701342a27f5cbedc24357fddbcb58c2be72198446d1b4cb2da"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 383,
+   "sha256": "f5b52c97ea8bfe414dbcb73ac33276ee5a09689bf7ddf4ce90f924ef842e4e60"
+  },
+  {
+   "path": "meta.json",
+   "size": 560,
+   "sha256": "04de6ecc55fca436ea34af89295cdbbffcd30bef10d89c8e09a3c47a651888f5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "ec45604f2346bf68cb9be8ca5d5e77d283481ea8297db7b17d55195bf72c1721"
+  }
+ ]
+}

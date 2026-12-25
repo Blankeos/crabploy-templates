@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "calnode",
+ "name": "Calnode",
+ "description": "Calnode is a Calendly-style booking app with first-party video meetings, recording,…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "01648b41a5f63bc95071f601e1852601680292e7f94d8604a205a9db74c8bcc4"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 459,
+   "sha256": "6b3b7f2313b2c81be2325d17153991154a195cf4c1231d506efb1dbab35b7930"
+  },
+  {
+   "path": "meta.json",
+   "size": 647,
+   "sha256": "d018077dbd76206c02108fd71d7a7d2b8d06cdd707332e555304731d2ba96510"
+  },
+  {
+   "path": "vars.toml",
+   "size": 166,
+   "sha256": "28a714c0b4156c761087262428fc77ffa5d88b7d6cb347e754e579c6dc30076c"
+  }
+ ]
+}

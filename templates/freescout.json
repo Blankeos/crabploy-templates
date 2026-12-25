@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "freescout",
+ "name": "FreeScout",
+ "description": "FreeScout is a free open source help desk and shared inbox system.",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "24d7ee5770c008a9e42a0be6c84b9afdc6c96b3e73939681600ee4e138640e9d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1131,
+   "sha256": "0cb0c8da7642f4e3583c4f9a746cead54752df90424d46c346305cec7b2d6465"
+  },
+  {
+   "path": "meta.json",
+   "size": 839,
+   "sha256": "7f14fc66142629a2fec07c1492b19754bd62044da289e9be1f47ef74d2824a3b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 220,
+   "sha256": "2feef71fcbeca61d28018ec41cfc4769613b0cabf545adf2c24803819948e526"
+  }
+ ]
+}

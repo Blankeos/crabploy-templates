@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "firefox",
+ "name": "Firefox",
+ "description": "Firefox running in a Docker container, accessible from any web browser through a noVNC…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "a9884051d0d6e4118741f934c89c8a23b551473093344c839fec692c29744651"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 319,
+   "sha256": "b4a9cb378282e776ecbb22c7c496d271a23866c6d9eb002d2dee2ef401ca4bd4"
+  },
+  {
+   "path": "meta.json",
+   "size": 610,
+   "sha256": "eedf240e29228471d865a08867e421a7339c1f29c7a4de5a4e6adec3a84f5ba4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

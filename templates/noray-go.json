@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "slug": "noray-go",
+ "name": "noray-go",
+ "description": "Connection orchestrator and UDP relay for online multiplayer games.",
+ "category": "Game servers",
+ "status": "deployed",
+ "handWritten": true,
+ "commit": "9f433254b7949e6b7f07b9794a7e2805487ec588",
+ "inputs": [
+  {
+   "name": "RELAY_PORTS",
+   "description": "UDP relay port range as first-last (default 49152-49351, 200 ports = 200 relayed connections at the same time). Docker starts one helper per published port, so a big range is slow to start and stop (2049 ports took about 23 s to start in a test, 201 took 1.4 s) unless Docker runs with userland-proxy off.",
+   "required": false
+  },
+  {
+   "name": "ENABLE_WORDS_OID",
+   "description": "true gives share codes made of words (like FalconTimberYolk) instead of random characters (default false)",
+   "required": false
+  },
+  {
+   "name": "RELAY_WAIT_FOR_PEER",
+   "description": "true relays to an address only after it has sent to the sender's relay port; helps with routers that block early packets (default false, see the noray-go README)",
+   "required": false
+  },
+  {
+   "name": "LOG_LEVEL",
+   "description": "silent, trace, debug, info, warn, error or fatal (default info)",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "README.md",
+   "size": 3740,
+   "sha256": "42c4af9aeaa3bec9a9aa2f877dc5a0f0083549bfd622859af5fb9f5c4b853bc0"
+  },
+  {
+   "path": "REPORT.md",
+   "size": 618,
+   "sha256": "655670e0381c881bc826b5ee889248f1b6728fe868ce98a1b9b2181f0c0606ce"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 927,
+   "sha256": "6d84e35b51e45ed99ebf67d9b7a37f4d623e610b5145157e9ac2fa672a2744a2"
+  },
+  {
+   "path": "meta.json",
+   "size": 517,
+   "sha256": "de7777f2d6391a29814555a7c523694527631fac0c9f155dcd91b2a84d4e7e0d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 983,
+   "sha256": "21e2d549eeafcadc76b24918042b23152b105d42a133a06ff239d8f06cbf3feb"
+  }
+ ]
+}

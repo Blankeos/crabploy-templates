@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "chromium",
+ "name": "Chromium",
+ "description": "Chromium is an open-source browser project that is designed to provide a safer,…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "a00b221b60f8a60c50ec26cec1650e20751c75f7570164151117a29435ec41c0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 290,
+   "sha256": "1642ca7ff64d6971fa8dc32f19effb1d369f02f0baa0d5cb2d6f0e0de1f0b63c"
+  },
+  {
+   "path": "meta.json",
+   "size": 635,
+   "sha256": "49bc5f1867d581edbf91ade7bfe25fa32d95a9ff2afa9198232e49956df3d7ee"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

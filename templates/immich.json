@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "immich",
+ "name": "Immich",
+ "description": "Immich is a photo and video backup app and an alternative to Google Photos.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 593,
+   "sha256": "23d1aa8ff823eaa167a9692d8f711c6512712d807377f26af4240b5da2087f2e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1285,
+   "sha256": "21f06397a8faae73d2418b9a3309812f91738581f70765a85e1f99b04ccdedc7"
+  },
+  {
+   "path": "meta.json",
+   "size": 597,
+   "sha256": "fc510c4822be7cc32197819969282ad20d497398e06964e7a4f22534ad1a2929"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "483470b1e245e106fb5e91e243a8b5a12c13eaedb7ca1fcd992dbee3a7a65334"
+  }
+ ]
+}

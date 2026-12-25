@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "checkmate",
+ "name": "Checkmate",
+ "description": "Checkmate is an open-source, self-hosted tool designed to track and monitor server…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 351,
+   "sha256": "3de5b7659c69dd2684d633206dd4da6d329aea1e1cd96572312060c414716403"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 749,
+   "sha256": "011a72d97b8b6bdc5458c8dd0db39010112d9f9a3e6ece2dc8d8f2e884b98bf3"
+  },
+  {
+   "path": "files/files/mongo-data",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "meta.json",
+   "size": 577,
+   "sha256": "858f7337986feaf453be741ae9242e7954b342933bf97d9baeda36446e7ae7fe"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "2f8f7c075e5ce50dc0b63f66754c92c6baa26688851e2c8b4e2ddb8f95f5d974"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "gitea-sqlite",
+ "name": "Gitea (SQLite)",
+ "description": "Self-hosted Git service using SQLite for a simple one-container setup.",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 155,
+   "sha256": "126a8e2cae14825c1a1d7c322fdfd2ef120fc8e00e0f4d2572edddcff6469d63"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 281,
+   "sha256": "7bd6d46b8d1f44603bb934b19e3744102398f38e1d8d41d3692aa63fe15b7270"
+  },
+  {
+   "path": "meta.json",
+   "size": 482,
+   "sha256": "e55cce14620e18e2a6179ddf5e990663e84533287a1b2cda7f75a02dd2346ccb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

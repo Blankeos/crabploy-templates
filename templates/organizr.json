@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "organizr",
+ "name": "Organizr",
+ "description": "Organizr is a self-hosted HTPC and homelab services organizer that puts all of your…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "61cf66aa6481b1bf97ebc7ff2822458fb0d162a5457b57122d4aee1c8118b601"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 326,
+   "sha256": "256ad7e295cc1b2238af3b371ad5d566df3168b969480fdb7abc66aa2f7e0fd0"
+  },
+  {
+   "path": "meta.json",
+   "size": 637,
+   "sha256": "2769154e61e6f5d84b9740fc82f7ea61a95aec0f7c35d3abba9df5134d450bb3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "falkordb",
+ "name": "FalkorDB",
+ "description": "A high-performance graph database for knowledge graphs, GraphRAG, agent memory, fraud…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 353,
+   "sha256": "c4f53e21ff6ec32e5a837aef31e09f8f241d521dce90878e462816e37546020e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 900,
+   "sha256": "433240b68a694a778efe5b87c4a119022712b47d40414d9756ace9a8f3367953"
+  },
+  {
+   "path": "meta.json",
+   "size": 624,
+   "sha256": "9b5d6c7b98db2c8710dd5a10117cb2586785f8636d597dc1af8d7d0803b06ec5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 212,
+   "sha256": "ab29935d0620d1326cde919b5c993989727c122d41dd282cc6cfb85af5c7325a"
+  }
+ ]
+}

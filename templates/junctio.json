@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "junctio",
+ "name": "Junctio",
+ "description": "Self-hosted MCP gateway that puts stdio, Docker and remote MCP servers behind one…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "e48c00d9d7f3aa130bd3932902865c767cf5cd2dd47546369f3272ef38e8045e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 369,
+   "sha256": "50d248e7a3edd132467cf76bbeab5433c3ef612f35077e9f461621792c17f9a1"
+  },
+  {
+   "path": "meta.json",
+   "size": 598,
+   "sha256": "356c9e0e02c7f99f58191c9c9e2eb55559d074c77ebedb408e33aff9995f58b4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "03f61fdb4d5cb0f5a3dff4b26fb7c3bc6dc1811695172166afe110fd4c810209"
+  }
+ ]
+}

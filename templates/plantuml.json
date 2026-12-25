@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "plantuml",
+ "name": "PlantUML Server",
+ "description": "Renders UML and other diagrams from text through a web UI and HTTP API.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "f726d4afa78e14a09c2b8d865cc807406d21195dc1d3c07b325c628d582bee81"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 247,
+   "sha256": "ded237b7481ab8d29540efb4dc7c933016d767c202054fa9f421fbb9dbd1c715"
+  },
+  {
+   "path": "meta.json",
+   "size": 468,
+   "sha256": "fcbec40793bf1590722936c1c11e7c099f20a2cd3a559b37a9598978c3214a12"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

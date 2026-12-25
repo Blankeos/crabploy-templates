@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "code-server",
+ "name": "code-server",
+ "description": "code-server is a version of VS Code that runs in your browser.",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "71513b9d3c09c3de1ffc977ad67eb42880203820633211e5221313f5c71cb175"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 311,
+   "sha256": "5269ffb4fff9658156344e7d9de6908ad6f58b142aaa13a05d8b22ce18161122"
+  },
+  {
+   "path": "meta.json",
+   "size": 617,
+   "sha256": "eb2cd0280dbf03bb7dc8d844e97392760f01b537dff69d239acc94008ec0d220"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "4b35a76e1850e5a6c39a258b0b92557eaa7871b8a4fd0bdd7fee569ecf37247a"
+  }
+ ]
+}

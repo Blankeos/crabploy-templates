@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "mattermost",
+ "name": "Mattermost",
+ "description": "Mattermost is a team chat platform and an alternative to Slack.",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "MM_BLEVESETTINGS_INDEXDIR",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MM_SERVICESETTINGS_SITEURL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 411,
+   "sha256": "9bd8f83f3729e01dbaebb211e2a0a1363028dcf52fd85be2e47f35c41a356e62"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1277,
+   "sha256": "3d8d012a5cd63392b0d4599932ed8308bbab4522882aa5f3c8be02b8d7ed3606"
+  },
+  {
+   "path": "meta.json",
+   "size": 568,
+   "sha256": "1d75f3a7ea639dea5be7d0199086a42bf2f8293995bea067b7830b64ef95dd50"
+  },
+  {
+   "path": "vars.toml",
+   "size": 407,
+   "sha256": "fca5047ef710db350902d6b9b369f97d4337dd14323cc11b2b36fa3c281fc606"
+  }
+ ]
+}

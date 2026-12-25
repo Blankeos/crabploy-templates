@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "n8n-queue",
+ "name": "n8n Queue Mode",
+ "description": "n8n running in queue mode for high-throughput production workloads: the main instance…",
+ "category": "Automation",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 152,
+   "sha256": "32a1df13d3b2e22b92f4ee01a2ba80970277468477cd3e727dcf5b4809c6152c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2155,
+   "sha256": "5b4f1096a4f45be1feb2a0a91c1d9dfe38a6289401328d0daed327e43b601847"
+  },
+  {
+   "path": "meta.json",
+   "size": 641,
+   "sha256": "b18add5ac92e3d22154e8490830acb5a70ff507d447a75088a52cac73e326c34"
+  },
+  {
+   "path": "vars.toml",
+   "size": 227,
+   "sha256": "84ea48b816b3009188aebace4c5ab8ecf2de23e294a0f2db10681f3abb2aabe2"
+  }
+ ]
+}

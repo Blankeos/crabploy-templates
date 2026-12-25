@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "wbo",
+ "name": "WBO",
+ "description": "WBO is a collaborative online whiteboard where many users draw together in real time.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 243,
+   "sha256": "ad40707c091c7de5e33fef7b3c95f123cb54598fa586a6cd3621e6292dbd5879"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 265,
+   "sha256": "3023e9a53487cb4fc30584db1e2b5568db3c674573358ea70771d899999f03a5"
+  },
+  {
+   "path": "meta.json",
+   "size": 493,
+   "sha256": "0cc460ee156cb3e72094c377e46d8b8708683e42c35fd1e569729e480dfe49f6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "languagetool",
+ "name": "LanguageTool",
+ "description": "LanguageTool is an open-source grammar, spelling, and style checker.",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 261,
+   "sha256": "ce22a64eca221af1c6052e912d862b53497842b67e4c13a90a19b9413d401ffe"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 249,
+   "sha256": "c6fa312adabad0d26b8ef651610b154110b3e29cd83a6ec7352aa75856751cae"
+  },
+  {
+   "path": "meta.json",
+   "size": 628,
+   "sha256": "5a24144c832f6df47baaf8935b566cbe40ca87c5e399652526e95fc2bedb19b2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

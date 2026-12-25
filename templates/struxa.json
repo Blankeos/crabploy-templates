@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "struxa",
+ "name": "Struxa",
+ "description": "Struxa is a self-hosted, open-source server management panel a modern, fully typed…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 357,
+   "sha256": "a9d9d0aa4ba10ba1f97afbfe04020fbddc29cdd25a9f1ce31ea02269a8cd3f2e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2253,
+   "sha256": "54e3266f7629cc276112d1f9f4bccba1c0fd497f76b6a5898d91ff9b8791d29e"
+  },
+  {
+   "path": "meta.json",
+   "size": 521,
+   "sha256": "5cd51487bd1508147c31dbfab6348d3d796d208a0b5eab8b2d04b0079906935a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 292,
+   "sha256": "1551314f3b2af9642a8c9a3cf0bd3356c9b1d036c248308eeee26925a3bd6396"
+  }
+ ]
+}

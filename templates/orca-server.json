@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "orca-server",
+ "name": "Orca Server",
+ "description": "Headless Orca runtime: run a fleet of parallel coding agents in isolated git worktrees…",
+ "category": "AI",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 488,
+   "sha256": "3efef444d757a6acbadb31977fecd469e4b051319863792876e2952ce9c0d10f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 342,
+   "sha256": "0ac7001acec1d70a0d050605084a9780eb655d67f8dfcdf59564e47d5eb473f8"
+  },
+  {
+   "path": "meta.json",
+   "size": 632,
+   "sha256": "479de29614b09371aad29168ae14b710efc60eb21e543568e82dd70346708c60"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

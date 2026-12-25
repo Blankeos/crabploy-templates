@@ -1,0 +1,188 @@
+{
+ "version": 1,
+ "slug": "openclaw",
+ "name": "Openclaw",
+ "description": "WhatsApp gateway CLI with Pi RPC agent - self-hosted AI-powered messaging platform",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "OPENROUTER_API_KEY",
+   "description": "Your own OPENROUTER_API_KEY, if you use that service",
+   "required": false
+  },
+  {
+   "name": "AI_GATEWAY_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ANTHROPIC_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_ACCESS_KEY_ID",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_SECRET_ACCESS_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "AWS_SESSION_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "CEREBRAS_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "COPILOT_GITHUB_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DEEPGRAM_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "DISCORD_BOT_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GEMINI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "GROQ_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "KIMI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MINIMAX_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MISTRAL_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "MOONSHOT_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OLLAMA_BASE_URL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OPENAI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OPENCLAW_DOCKER_APT_PACKAGES",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OPENCLAW_PRIMARY_MODEL",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "OPENCODE_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SLACK_APP_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SLACK_BOT_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "SYNTHETIC_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "TELEGRAM_BOT_TOKEN",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "VENICE_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "WHATSAPP_ENABLED",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "XAI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "XIAOMI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "ZAI_API_KEY",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 609,
+   "sha256": "126cb47c69ee41c68246bff868b5724b19ea7a26ac70a070e6e2cbaae9bf35c0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2798,
+   "sha256": "5a8afc7a91722971db75ea8093d3d6329d4024dd851a81c57697315100d017b0"
+  },
+  {
+   "path": "meta.json",
+   "size": 537,
+   "sha256": "777146a34a5041d4959cbb0be88c1b4afa914658c2b8c519a5bd3948072e84ac"
+  },
+  {
+   "path": "vars.toml",
+   "size": 3557,
+   "sha256": "3c19d884fa475c00c8ccf36c4f8b447d7dc1ca07a6768135a133cc09886860cb"
+  }
+ ]
+}

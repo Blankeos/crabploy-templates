@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "linedesk",
+ "name": "Linedesk",
+ "description": "Linedesk is the open-source AI phone receptionist for small businesses.",
+ "category": "AI",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 660,
+   "sha256": "9317fc2773f9d6f4c7c9f4460477f07243fe29328af18c0ac545d5416786448e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3471,
+   "sha256": "78956becf485905a47832037e10f14ae0c714b12fee0f189979edc9c6ae8d8bc"
+  },
+  {
+   "path": "meta.json",
+   "size": 677,
+   "sha256": "5fc3f173e2ae62a181d7d8e0649627362383fc062250f9024ad070019601264b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 336,
+   "sha256": "d65ddbd4e59eab917cc3437fe40e3e707c060c2142a42dc6719e373798f627bd"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kavita",
+ "name": "Kavita",
+ "description": "Kavita is a digital library server for comics, manga, and ebooks.",
+ "category": "Media",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "1d7c853dd31c421e0ba3680fd61bdd3f124b326eb5596b324c50b0f9e50b14b7"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 327,
+   "sha256": "fb179ef9f3f0b5e4650b58c4f52a3f6e5ecd76e71bd8d31a299a16a8a07e0bbc"
+  },
+  {
+   "path": "meta.json",
+   "size": 602,
+   "sha256": "a83dcb6187acd7a44f3530f74839081b011332fa4feac90d47955fd9b95fb6de"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

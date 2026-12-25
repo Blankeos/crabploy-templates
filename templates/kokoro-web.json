@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kokoro-web",
+ "name": "Kokoro Web",
+ "description": "Kokoro Web provides an interface for text-to-speech using advanced AI voice synthesis.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "44ae61316c205b3c67b2a20ebf8df55a11fd3f83b0e94c8856b2a6f0878ec347"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 322,
+   "sha256": "89e10978911ff019a3f5415836279e2167c0818d0b1f6c16aef58b2904ddcf06"
+  },
+  {
+   "path": "meta.json",
+   "size": 601,
+   "sha256": "c885df9192c0f557a167e2188c37cb290527419896d60c058c85c345a737bb38"
+  },
+  {
+   "path": "vars.toml",
+   "size": 153,
+   "sha256": "768a37c7f062092e7b97377971d13b42db633a4d1a34d68f97914404f8c5dc5b"
+  }
+ ]
+}

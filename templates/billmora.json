@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "billmora",
+ "name": "Billmora",
+ "description": "Billmora is a free, open-source platform for hosting providers to manage clients,…",
+ "category": "Automation",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "c65e50d973a6cfbedad5e3075e680918358badc19f54e7f214180492806ceb0a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3452,
+   "sha256": "726c5edbd56a5f2550c51696d3bfb67ed81ac356bce4ed272c79e68f5b0169bd"
+  },
+  {
+   "path": "meta.json",
+   "size": 593,
+   "sha256": "f9c98ef4a6c89c6abdf8c5dbb2c474b7cb81465616c47afeff5c2ed0c8a44b01"
+  },
+  {
+   "path": "vars.toml",
+   "size": 252,
+   "sha256": "e83a39704c7d738bac0bca427580d8f632084b3c22d77bc28341b74e55d402ae"
+  }
+ ]
+}

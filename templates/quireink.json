@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "quireink",
+ "name": "Quire Ink",
+ "description": "A self-hosted blog in one container: a real editor over Markdown with tables,…",
+ "category": "CMS",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "a089ea63b8314d1694fa6bbc1516900fa191a1bb8c135dc1c984978eb3d894da"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 324,
+   "sha256": "f78ea0cfcd6601eb5bbb395cd10b8d4836f893770281174c17ccb0517c9243b6"
+  },
+  {
+   "path": "meta.json",
+   "size": 1050,
+   "sha256": "29dfbdfd1669db138e889011b236323598db200c8dd260112f1f1638d6e1c88d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

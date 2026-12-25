@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "adminer",
+ "name": "Adminer",
+ "description": "Adminer is a lightweight, web-based database management tool.",
+ "category": "Dev tools",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "19ad4940910db3077141cdb4a67c0d8ab2dd5d54d0eff8df30485f438310215e"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 181,
+   "sha256": "21c7caa15565a4d1ff55e67e9e4502cb0b79ca48948543ffe0e528f032d5453d"
+  },
+  {
+   "path": "meta.json",
+   "size": 593,
+   "sha256": "c92ff8357e261eceaa33311f3fe611470e461393a1de5594039d14f61e88760c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

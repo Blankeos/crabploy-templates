@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "verdaccio",
+ "name": "Verdaccio",
+ "description": "A lightweight Node.js private proxy registry",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "1ae382b1e39f160776542910f5d5ad348d97866af5b773c275d343fecd8e96c9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 349,
+   "sha256": "9356f86d3aa80a2453a0e1ff5e75926bacd3151690a7e70a037dbfd904438e61"
+  },
+  {
+   "path": "files/conf/config.yaml",
+   "size": 8627,
+   "sha256": "a2da8e4ebae3b1430acd5490857aecff777cb23f6d082ce12c603600b4ab9b07"
+  },
+  {
+   "path": "meta.json",
+   "size": 467,
+   "sha256": "e4953bf700370447871f699b6b75201ab4ba7d752206ebc89628e64a504fc525"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

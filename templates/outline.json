@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "outline",
+ "name": "Outline",
+ "description": "Outline is a self-hosted knowledge base for team documentation.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 482,
+   "sha256": "ee83874c14ced4fd0a8ee41444977ad22909f1691f603517c99ed780fdb842ed"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1956,
+   "sha256": "d475c41c32f574523030ec7fdf4f5fed22c343cd0c516cce67849be98a364d87"
+  },
+  {
+   "path": "files/etc/dex/config.yaml",
+   "size": 665,
+   "sha256": "fd46a358d948b42b1d69a14ee531eef1c45787138f5c513f5b5e14c6090c60c4"
+  },
+  {
+   "path": "files/etc/nginx/conf.d/default.conf",
+   "size": 367,
+   "sha256": "8326373a996aff5fbd38912fc22bcf2a8d9f5d90a551355ab092bf0f274e4ea7"
+  },
+  {
+   "path": "meta.json",
+   "size": 588,
+   "sha256": "6109a27f8ca678f9bea04f1cae0d1cf7fb0982d31c8ff4bb869691d9aadc475c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 238,
+   "sha256": "315d2010b7b8a037f5239d0b6689111587e4fa6ff70ae6c40d46d22b05f70133"
+  }
+ ]
+}

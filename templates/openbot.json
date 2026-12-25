@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "openbot",
+ "name": "OpenBot",
+ "description": "OpenBot is a self-hosted server for your AI agents: run Codex, Claude, Gemini, Grok…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "16ae544dea5971b5750235e1373d718105994d0be4fc1a1a44f7d4f50002faa9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 270,
+   "sha256": "b4154adbe7c86f27dd7c620cf53a00cd302244d6a94b29751f9481ac85d32c4c"
+  },
+  {
+   "path": "files/seccomp.json",
+   "size": 20614,
+   "sha256": "6493395980d3db08c5cf2cc1b8d037a90a0b279e09caed34578fd5984e191fb8"
+  },
+  {
+   "path": "meta.json",
+   "size": 817,
+   "sha256": "cade40fcf0e67de09e144b8dc0a9f19b3d04e0ac44af4f575545730d6b57d8c8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

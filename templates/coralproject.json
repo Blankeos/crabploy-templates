@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "coralproject",
+ "name": "Coral",
+ "description": "Coral is a revolutionary commenting platform designed to enhance website interactions.",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 254,
+   "sha256": "0f1759da14279414582dbc13f3e8e132f8c82a1237022c08ee9092879c363fa7"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 864,
+   "sha256": "7c7cc0f68e4dab36a199ca8a9c5102ee2bbd6d1d06b52c97d1d4186291d348ba"
+  },
+  {
+   "path": "meta.json",
+   "size": 700,
+   "sha256": "12403edde91ad4454a3b3c4d8d0b92b1391c757d6579c123843ad82a954ea2e6"
+  },
+  {
+   "path": "vars.toml",
+   "size": 222,
+   "sha256": "f2ccab0535081c89bbab6b73e5e42b9b7f68fc198d51093cc14d43e281845c66"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "cakephp",
+ "name": "CakePHP 5",
+ "description": "CakePHP 5 starter app running on the themusicdev/php-apache 8.5 Apache + PHP runtime…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "b294812d749384f3c37cc8743b7aea377f9ac964f89048161ae70d68a0555a07"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 708,
+   "sha256": "76c6fa60d4d969ab6ef568f279627b8e2d324bf5a2807d01487e6bdbd8f4f12e"
+  },
+  {
+   "path": "meta.json",
+   "size": 612,
+   "sha256": "79957db0cd77821d6467521dbac87c9aeebd9ab79718a6918f63cb229a8349b7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 221,
+   "sha256": "a825f9da7842526720bd16cd8547846c9502d820f54bab7664f45c313fee73ee"
+  }
+ ]
+}

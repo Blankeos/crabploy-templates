@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "deluge",
+ "name": "Deluge",
+ "description": "Deluge is a lightweight, full-featured BitTorrent client with a web UI daemon-based,…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 437,
+   "sha256": "d82d5b3decebc6d15ec137226f102171cbaaa59578a1fa1bf9b713ec99e5f7a2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 299,
+   "sha256": "37de1673ad42f0a26ef238e68fdc5ecf61833ffd8bdd73b07bfb41ddbce22b3e"
+  },
+  {
+   "path": "meta.json",
+   "size": 556,
+   "sha256": "91a1487670725a92ac25a0b56894908591dbeba08ddf7beb983e7e0b45f41d4a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

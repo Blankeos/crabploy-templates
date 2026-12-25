@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kanbn",
+ "name": "Kanbn",
+ "description": "The open-source project management alternative to Trello.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "de24bf2a4c876b0e3262853f6220cc1663ca668a7345de3548fce973c91f1592"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 907,
+   "sha256": "ef727e1ea3f8a3d51e45790b8065f842f6c0bfd715240a0e417801dea77c150e"
+  },
+  {
+   "path": "meta.json",
+   "size": 461,
+   "sha256": "eac9e92d15c66018fe17d23216c66b7708a83703e7dd1f27f1cf0cd7ab997634"
+  },
+  {
+   "path": "vars.toml",
+   "size": 198,
+   "sha256": "a61e4b8642f899edd06a11158b08c1e19c19e8a8cf93db25a774c2922ff3d5e6"
+  }
+ ]
+}

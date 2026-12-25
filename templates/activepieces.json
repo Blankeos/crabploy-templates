@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "activepieces",
+ "name": "Activepieces",
+ "description": "Open-source no-code business automation tool.",
+ "category": "Automation",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 261,
+   "sha256": "d1299675208d301fd3a3781b55a60542f1adcf6afbedfff5d2209814de622052"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1383,
+   "sha256": "300f8905f405a1d972835a2e6ac02b6bffa08c3f289a31dbc9d87f9e928360de"
+  },
+  {
+   "path": "meta.json",
+   "size": 519,
+   "sha256": "a42fbe7a9f66ce9ed7f2c44e70a316eba9ee262279e2fc5d560be621d4534bf5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 245,
+   "sha256": "c75bf0108bb7971d77f7d66eb11ddd05ed9d16527c999db96bab4f41f529ec77"
+  }
+ ]
+}

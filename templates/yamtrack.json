@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "yamtrack",
+ "name": "Yamtrack",
+ "description": "Yamtrack is a self-hosted anime and manga tracker with Redis backend support.",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "6b36efda97f1d02b9d0d352681fd8293eaf9d40174cedb65ec84ad40e97dd149"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 504,
+   "sha256": "47734e4d0fd953a52978c675e1f4a346c89e7f733ef7ec2e39d02d99708c0db9"
+  },
+  {
+   "path": "meta.json",
+   "size": 516,
+   "sha256": "2f253367a347b64488a371c0f36c2cc5f0c65e4f5c2d62fde900a3291851e856"
+  },
+  {
+   "path": "vars.toml",
+   "size": 152,
+   "sha256": "1ea764a00506c2ad2e4c143bcb05374c20b794962db5c7d496ce0e9a3fd81d4b"
+  }
+ ]
+}

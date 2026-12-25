@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "grafana",
+ "name": "Grafana",
+ "description": "Grafana is an open-source dashboard tool for monitoring and visualizing data.",
+ "category": "Monitoring",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "c1a707678908f4e7081bfc2c3865a6ba8bed2516609024a74928ff5b927bb19c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 248,
+   "sha256": "06e59b332e436a7617de7e810ebe054728c1bb5a7432044648e9fd5849bfd2f6"
+  },
+  {
+   "path": "meta.json",
+   "size": 543,
+   "sha256": "6e52254386078e3b985302012089993b00893dd0ff2e4a2233e10e7c28d5c05e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

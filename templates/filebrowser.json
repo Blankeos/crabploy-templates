@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "filebrowser",
+ "name": "File Browser",
+ "description": "Filebrowser is a standalone file manager for uploading, deleting, previewing,…",
+ "category": "Storage",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "dd73b4b97363abaf90acb32fd6ed1f03716cff3e4ce3b162a1fe906c0def53bf"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 300,
+   "sha256": "60675524b75a2ae35ca31516f70ff2612a33b4d1a824447b4fb10063ab93d73f"
+  },
+  {
+   "path": "meta.json",
+   "size": 566,
+   "sha256": "05038be6f2f3b2f874d6be5cd190a4f043623520953b03b37782da6d9c800fdc"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

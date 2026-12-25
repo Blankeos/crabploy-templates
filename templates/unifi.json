@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "unifi",
+ "name": "Unifi Network",
+ "description": "Unifi Network is an open-source enterprise network management platform for wireless…",
+ "category": "Networking",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 402,
+   "sha256": "706b9d0c400fa339b11b9d0b023ee2565dcf1b98fccfe9cb0c9851f5677f1e84"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 725,
+   "sha256": "edd3a50127202f27ce15a46c9203444572b9735cd5c557073484b3e848716667"
+  },
+  {
+   "path": "files/init-mongo.sh",
+   "size": 187,
+   "sha256": "e4e44e375dbf83c1cef041e89bdeecc515db2d877c6da29ca0cddd65ff7cd90a"
+  },
+  {
+   "path": "meta.json",
+   "size": 522,
+   "sha256": "89923cb35fe8de32f4c2210eb9db574830a5e82af91a77356767e548708bdb2b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "d47976a0d10208fbcf1aee2824f061addf098f4bf235721c18125dd9c0397ff1"
+  }
+ ]
+}

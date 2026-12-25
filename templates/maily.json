@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "maily",
+ "name": "Maily",
+ "description": "Temporary email REST API gateway with multi-provider rotation, real-time SSE…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "10b2809d2268b9dd3e88ee18fbf9967b6a0517eaaa6fb140c474b4b0850719e3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 281,
+   "sha256": "cd5713c605c0b6233a141c1df6ae63b03b185764831dbda043195a23ad79ca79"
+  },
+  {
+   "path": "meta.json",
+   "size": 530,
+   "sha256": "345637408133de9734a9e69fee05cdd1d457641b422fbccf7dba35e9624d202a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 153,
+   "sha256": "768a37c7f062092e7b97377971d13b42db633a4d1a34d68f97914404f8c5dc5b"
+  }
+ ]
+}

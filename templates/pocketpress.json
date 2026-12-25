@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "pocketpress",
+ "name": "PocketPress",
+ "description": "Self-hosted blog infrastructure with an editor for posts and pages, scheduled…",
+ "category": "Dev tools",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 385,
+   "sha256": "83343bb4e8f71f0f13f380c4c9fad21da88864ec08b00ae2c9c944fcc204f6ac"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 437,
+   "sha256": "e1fe984cb20b0a87e517436ae3678bb8925967d40d2c2a328807f0620634e5c0"
+  },
+  {
+   "path": "meta.json",
+   "size": 670,
+   "sha256": "96b1437973d3fbbc20fe60180a2a9e74e8891117541a27eac4c6603f37db8f84"
+  },
+  {
+   "path": "vars.toml",
+   "size": 203,
+   "sha256": "4e557f85c806078744ac413de3c4d0d90f89fa88c6378073e2b49ed951341a69"
+  }
+ ]
+}

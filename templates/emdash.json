@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "emdash",
+ "name": "EmDash",
+ "description": "EmDash is an Astro-native CMS with a visual editor, structured content, media library,…",
+ "category": "CMS",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "4a7178cc146fb47fb00a74719a9fb14d33fd1b4c0b7572c58eb9e5c8fcaf8050"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 416,
+   "sha256": "05d6abeafa6680437275c020fe8e932d9bbdbcfc16c71f76054c8f5d71247937"
+  },
+  {
+   "path": "meta.json",
+   "size": 586,
+   "sha256": "b754bd47592f9d706522342790cae2648c5972a7af4b304d88c087a33c0eb38c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

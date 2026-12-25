@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "bookstack",
+ "name": "BookStack",
+ "description": "BookStack is a wiki platform for organizing documentation.",
+ "category": "Productivity",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "31c58ed2db2228901ee579c56cf491c04962a44b6053ea80ece1d08e2dbba530"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 792,
+   "sha256": "c4cf8b0f59b3278235cecd4df8b64c57bd8770b905075b3a2563d3bc75f701b5"
+  },
+  {
+   "path": "meta.json",
+   "size": 580,
+   "sha256": "8f1ae77f65f7c050d72b3cb29a8c2b009bd5c09b753f3a82d71f42b203714c3c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 181,
+   "sha256": "b32eb31ab478965f35fd863cff28743c69ad734955e5b2e891c0a7cce619c7bc"
+  }
+ ]
+}

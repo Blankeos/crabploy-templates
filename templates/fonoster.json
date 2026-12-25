@@ -1,0 +1,68 @@
+{
+ "version": 1,
+ "slug": "fonoster",
+ "name": "Fonoster",
+ "description": "Fonoster is an open-source alternative to Twilio.",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "APISERVER_SMTP_AUTH_PASS",
+   "description": "Your own APISERVER_SMTP_AUTH_PASS, if you use that service",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1532,
+   "sha256": "2d5676460172392a25400a9d6bcdd01878159c5ed71aae9b206d794c7754fd40"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 5492,
+   "sha256": "8b2fff4bd41ead899b36ee3b339476f4f074bdb0f2c9b568b52e6d8d28df5cc2"
+  },
+  {
+   "path": "files/config/envoy.yaml",
+   "size": 4063,
+   "sha256": "b6fac221d7f6bb8f2f802f9b7c091e29aad6aa7ba0825c36b5c0d790af698418"
+  },
+  {
+   "path": "files/config/init-db.sh",
+   "size": 477,
+   "sha256": "b78b26b762828acb932f2443b8243b6eab30d051ae415456385de907b3e43b63"
+  },
+  {
+   "path": "files/config/integrations.json",
+   "size": 25,
+   "sha256": "3eb22c61e55e9bbabd85c437b2e00b288da1bda951d9c040c76b3af797825b34"
+  },
+  {
+   "path": "files/config/keys/.gitkeep",
+   "size": 71,
+   "sha256": "cd33ae31a27fc2fb87d9ad9b3257b391d4bcad3d287e52bbbab19bca9111615b"
+  },
+  {
+   "path": "files/config/keys/public.pem",
+   "size": 155,
+   "sha256": "5e11d3e2928186d756efdc444d9cad1f34c05713afcb4a6ba9b993de1f0e625a"
+  },
+  {
+   "path": "meta.json",
+   "size": 581,
+   "sha256": "e02f24c186aa3db21148112d47f5e8b9b2405f96b87893ae4ec8c644b893e0fd"
+  },
+  {
+   "path": "vars.toml",
+   "size": 577,
+   "sha256": "66d247255ab8affd6164bd84287871aa7222241c1400bcc8ce9113a191c9dd70"
+  }
+ ]
+}

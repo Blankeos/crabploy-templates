@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "zoraxy",
+ "name": "Zoraxy",
+ "description": "Zoraxy is a general purpose HTTP reverse proxy and forwarding tool - manage proxy…",
+ "category": "Networking",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "783f0656b1368aadc588f19beb57277afcf6da60a5c8139d02cc9a3ff9e142cb"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 241,
+   "sha256": "ced40a4ddfca3f77114789f583efb1ece2e820146628eadd5dffd74544fc49ce"
+  },
+  {
+   "path": "meta.json",
+   "size": 522,
+   "sha256": "db2f14d8c3ed7ae146cefa98cc5a94a50c00383fb568766e418d182636025c9e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

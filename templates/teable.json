@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "slug": "teable",
+ "name": "teable",
+ "description": "Teable is a Super fast, Real-time, Professional, Developer friendly, No-code database…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "BACKEND_MAIL_AUTH_PASS",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "BACKEND_MAIL_AUTH_USER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "BACKEND_MAIL_HOST",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "BACKEND_MAIL_PORT",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "BACKEND_MAIL_SECURE",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "BACKEND_MAIL_SENDER",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  },
+  {
+   "name": "BACKEND_MAIL_SENDER_NAME",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 632,
+   "sha256": "fb947a76d2367b554abc9fc532213d979f5e1254af9b298a75039ad8a8db76e3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1379,
+   "sha256": "d443135df1ff8ac66f169a4315af41f38f08909e64556879358a83350ac370cf"
+  },
+  {
+   "path": "meta.json",
+   "size": 721,
+   "sha256": "191af40778e6182cd9671d937ec6871ebe8e11e7640391910549b88f8152c19c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 966,
+   "sha256": "048302510e60b8d4a63714bc283aeb3fc8ed588aa476638fa9f341db9877484e"
+  }
+ ]
+}

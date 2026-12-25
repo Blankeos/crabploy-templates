@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "ipfs",
+ "name": "IPFS (Kubo)",
+ "description": "IPFS is a decentralized peer-to-peer file sharing and storage network node.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 245,
+   "sha256": "9b4b0ed961954492bbf33ee479d64369b38c076e01b8d5e61c62e9903ad81466"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 339,
+   "sha256": "b3f6c405648b6fff5e4fc5370474fad6bd9f3a0f10caf68dfa22a85217159230"
+  },
+  {
+   "path": "files/container-init.d/001-configure-api.sh",
+   "size": 218,
+   "sha256": "25f7ab1dc7c81585070abdd01cf6667f31c4cdfb3ccb1b2a08bde933df8724ba"
+  },
+  {
+   "path": "meta.json",
+   "size": 509,
+   "sha256": "d2e871b87ab4ad687bbf946bc406795e54149c8beac0f7c2c2d51c29bc7346ec"
+  },
+  {
+   "path": "vars.toml",
+   "size": 244,
+   "sha256": "54096c4f8ce7c4f70a02e82654fb60226f2f7e4ac2fa8e4f68128ebb4d7f4010"
+  }
+ ]
+}

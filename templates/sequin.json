@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "sequin",
+ "name": "Sequin",
+ "description": "Sequin is a change data capture platform for PostgreSQL: it captures row changes via…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "77eecd7fdae1f129c85ea55e16ac217928a558c58c65571a9ef974c74fbcc2c1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 959,
+   "sha256": "214abfc832d026664edd8280571c91674fa3f3adc85213f0b2947c3f83f59116"
+  },
+  {
+   "path": "meta.json",
+   "size": 621,
+   "sha256": "2058d514746e7f1d820e91a3f73a080bed1664c3c2be3c5c1cd64ebb56ec6701"
+  },
+  {
+   "path": "vars.toml",
+   "size": 211,
+   "sha256": "558d6ff075faa931e5fb15a6b4a4d667976cd3e5daecd1bfe8c2d0020ecd4862"
+  }
+ ]
+}

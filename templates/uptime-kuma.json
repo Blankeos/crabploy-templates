@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "uptime-kuma",
+ "name": "Uptime Kuma",
+ "description": "Uptime Kuma is an open-source monitoring tool that tracks the uptime of your websites…",
+ "category": "Monitoring",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 490,
+   "sha256": "1600476be087231d95776f3bfe1bd32b9da0a208ae65b5c72b2fd7dc721250cb"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 245,
+   "sha256": "fcadd560e29166b2db0ab8c9b8e7d28bad9b48380f705bae3d1c4befcfb81f0d"
+  },
+  {
+   "path": "meta.json",
+   "size": 610,
+   "sha256": "f999b5e748c72b2bccc9a71bbe06055d693d9edd1b4a919c80b49ac6444d26c5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

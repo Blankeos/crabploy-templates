@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "spacetimedb",
+ "name": "SpacetimeDB",
+ "description": "SpacetimeDB is a relational database with a built-in server runtime.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "f3807a35d1a1a739377a2908f34783c5ffb8659c8cbf71bce037c49beb4f340f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 277,
+   "sha256": "017357e70d91d44b8756329c1289905a70ef66bdccf1d2a6694df174c520a527"
+  },
+  {
+   "path": "meta.json",
+   "size": 682,
+   "sha256": "9d84dac6d8458ffc2802f3958e6237a46216ec889c75cadfb1e7c3daa0855cf7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

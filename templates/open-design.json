@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "open-design",
+ "name": "Open Design",
+ "description": "Open Design is a local-first, open-source design tool with native desktop apps, a…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 154,
+   "sha256": "0fb415f049d213064a884fff09f0195d197321880114ca8103a62230acba8623"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 481,
+   "sha256": "bea9fa4d896fef873815361368718515946c11ec1fa5b834f6b4153c01c6fa68"
+  },
+  {
+   "path": "meta.json",
+   "size": 571,
+   "sha256": "0c6b36c855777abbd888e78215f1b415bd9c4dceb798b7a1e096b6170fa23d47"
+  },
+  {
+   "path": "vars.toml",
+   "size": 155,
+   "sha256": "da7dd32520c105af09cb0b92ddecd7dd45ab4918e031a4e2a4bbd46ff3f77842"
+  }
+ ]
+}

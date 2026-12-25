@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "mcsmanager",
+ "name": "MCSManager",
+ "description": "A modern dashboard for managing Minecraft servers.",
+ "category": "Monitoring",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 823,
+   "sha256": "558539f958c6c009f78464c3ca297277f15b95402c17b0f57228370862438d2c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 713,
+   "sha256": "9e698f3e4d8f7c64bdd9ac44843a2f81eac753f93c814d4c4c7b76efc2071d6b"
+  },
+  {
+   "path": "meta.json",
+   "size": 647,
+   "sha256": "4e77c43dcd26ca1872a1c78dadbcdd72410a3be139abf0937c80122c596e6569"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

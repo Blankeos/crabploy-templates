@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "swagger-ui",
+ "name": "Swagger UI",
+ "description": "Swagger UI renders interactive API documentation from an OpenAPI specification.",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "7dacc8a44cb07f626e230c2116800678406ee180a9feef70205fbd4061d85dd8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 280,
+   "sha256": "bc194ef21cd4b33a0c3871436ddc5659bb56aa1dd4aabff836cc86428c75c2ca"
+  },
+  {
+   "path": "meta.json",
+   "size": 659,
+   "sha256": "ba65e141b909dbba0c3920497d3ef319ade90ac5e3cff086784c0b00640aadee"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

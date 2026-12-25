@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "gel",
+ "name": "Gel",
+ "description": "Gel is a next-generation graph-relational database with a built-in migration system,…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 243,
+   "sha256": "56564fa3af24dbcc3261dd9e0f84e2550e1b7bd70c4a5cd214bf40d6b6059c4b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 458,
+   "sha256": "02b630ffcbe1863807ff64512237a61333335b21fb9f3ec9ca08d37ed7b8bc16"
+  },
+  {
+   "path": "meta.json",
+   "size": 562,
+   "sha256": "8f235d453191e74d8b3f5ec0ab01b3d6a647e433103a1f1aca226fef08de2b6c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 158,
+   "sha256": "5b767d37ff65c3ddec1b0c289726c4fa2a783904d129d01f886f5fac64a44810"
+  }
+ ]
+}

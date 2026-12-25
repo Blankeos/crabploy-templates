@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "dashy",
+ "name": "Dashy",
+ "description": "Dashy is a customizable dashboard for organizing your apps and services.",
+ "category": "Monitoring",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "85b701d7a82b2679e4f082232fa1db7f8ecb6d83712fc822f08fda7ff69882c8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 228,
+   "sha256": "f001074787e7873b552ee90cc2b0325c2d73c0b45259160132b0a34fbed0a4c7"
+  },
+  {
+   "path": "meta.json",
+   "size": 602,
+   "sha256": "33c1aabec79de5e7bb30929da0cf2c4568270237c03438c1e4c7c6ba6736d303"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

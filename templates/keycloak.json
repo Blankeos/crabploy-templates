@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "keycloak",
+ "name": "Keycloak",
+ "description": "Keycloak is an open-source identity and access management tool with single sign-on .",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "a333c2cdd6e62ef4e0c949f77e944594cbbee07766e3f08bfc493637f0399cff"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 924,
+   "sha256": "90a851ef222de18ff1e7aab195b658e08d4ba870f542220b1fc80d3a6855f28e"
+  },
+  {
+   "path": "meta.json",
+   "size": 646,
+   "sha256": "a4a94759ac6712bca43b918d27b90510e79da4c02bb9544a6cffdf85ed82365f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 203,
+   "sha256": "47da0decbcc755c41841c39c0aeb65fac6ff17f1eb351c06ffc74c7624e05c0f"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "kividb",
+ "name": "KiviDB",
+ "description": "KiviDB is a Redis-compatible in-memory database written in Rust, with full-text and…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 149,
+   "sha256": "297a78f3cc9844e3581d2f29f7163244daa2b9f0e5c94cd50f87a51045da8424"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 267,
+   "sha256": "0d9dc460ad520738b3f4def06194b11924fe82eda2c4f79bb47f65d14b21454e"
+  },
+  {
+   "path": "meta.json",
+   "size": 524,
+   "sha256": "747bfac26a0a4f44a9732613fdc1cfcb66b08aba999ea9c6716ddb5339b9cc24"
+  },
+  {
+   "path": "vars.toml",
+   "size": 161,
+   "sha256": "4e7aa85a2fe05b3d7e046d72d80ae36194d52389dc644a64fb7e16a8b33b72cb"
+  }
+ ]
+}

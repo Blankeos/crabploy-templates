@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "timescaledb",
+ "name": "TimescaleDB",
+ "description": "TimescaleDB is an open-source time-series database packaged as a PostgreSQL extension,…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 154,
+   "sha256": "e3b23e62d35cba4027d6a5e9eb78cc69357522f0ad06e3b2e57f274aaa695851"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 492,
+   "sha256": "58d26d207f9cb12f73592dc67a0d8b56b14cca21b1b0677fe36a134e75e769bb"
+  },
+  {
+   "path": "files/001_create_timescaledb.sql",
+   "size": 44,
+   "sha256": "b5d8d031970cedb543a0b9df4a0d7e7e928a8803e286254fcbeb321741fc9afa"
+  },
+  {
+   "path": "files/README.md",
+   "size": 598,
+   "sha256": "9fb5c04fb00e7a985d364581b91101a60cba24d9d8eb23f26d04b5d0f1f34742"
+  },
+  {
+   "path": "meta.json",
+   "size": 604,
+   "sha256": "b720614f6298e340064c51f50fe46dc54335655f05050452cc1a2e1ab4edff77"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "4adacbcb0e7854c8b5af264fbfb7ece956da4ac0a927997a2a908ce46d97b5ff"
+  }
+ ]
+}

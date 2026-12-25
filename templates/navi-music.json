@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "navi-music",
+ "name": "NaviMusic",
+ "description": "A Discord music bot that plays YouTube and Spotify tracks and playlists in voice channels.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 153,
+   "sha256": "7575587c2eb15de4719e3abb6671506198b7be1b2fed30a0d5fa3101cb0e93bc"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 871,
+   "sha256": "971bdb73ac68b3af7b7051573804097e63627bc8f7f69bfaee13eb12b832f9a0"
+  },
+  {
+   "path": "meta.json",
+   "size": 537,
+   "sha256": "d52a87050dd91f962f0f441e83b3a18d527402a6a83c625ba44980a04bdcec21"
+  },
+  {
+   "path": "vars.toml",
+   "size": 164,
+   "sha256": "896a6a2dab8618496297176d4a60ae78e1905f15698c23a5b22962ae6ac4e73a"
+  }
+ ]
+}

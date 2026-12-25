@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "authorizer",
+ "name": "Authorizer",
+ "description": "Authorizer is a powerful tool designed to simplify the process of user authentication…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "1a7ee1ffe38d44c53fb50601a74d8f07b9d4b33c1a3934854eb92d116892aae7"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1065,
+   "sha256": "0e73017ccd0b08c0f78cd591844126896ad3dd568e8564e0195c9e8d1150cfda"
+  },
+  {
+   "path": "meta.json",
+   "size": 637,
+   "sha256": "ca9aa91dfdf0f467e7cf587ec57b66b4aff6da5dbd10a290db7a648b1e0b56bb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 213,
+   "sha256": "03ea259cf1fe216cd901efeff6a0cef2acff052762f980f638b4a981ef14655f"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "meilisearch",
+ "name": "Meilisearch",
+ "description": "Meilisearch is a free and open-source search engine that allows you to easily add…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "24c359e5465e062c4e6f5bf2f12af35d6fed50286f4f76894445e0cb7c00512f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 285,
+   "sha256": "3d6bea777e05401d1ea4387a97e6b9ec0b01f2d6303410a1f59309e107a58538"
+  },
+  {
+   "path": "meta.json",
+   "size": 512,
+   "sha256": "b4304460f94d981bd3f0510267aae3edff753167d1fcd819ebc8e9c4271c7707"
+  },
+  {
+   "path": "vars.toml",
+   "size": 154,
+   "sha256": "22ad09a5ea3f159fb300c9154b0425062e1e13aec658c19689898371551ee008"
+  }
+ ]
+}

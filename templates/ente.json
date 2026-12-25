@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "slug": "ente",
+ "name": "Ente Photos",
+ "description": "Ente Photos is an end-to-end encrypted, open-source alternative to Google Photos and…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "ALBUMS_DOMAIN",
+   "description": "Public hostname for albums_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "S3_DOMAIN",
+   "description": "Public hostname for s3_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 797,
+   "sha256": "9022e74dc7e95b124a4584755ac89165ed585acb0986cbb7bcd5e52c27a856fe"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 4173,
+   "sha256": "db2ce5959350581469a9aebb9784b7ca466639c39bdb30b53d02eed2186df7ad"
+  },
+  {
+   "path": "meta.json",
+   "size": 546,
+   "sha256": "729de30d905f7dfb5718f92deda61a56e155c3da8ca4e677a00183eb348cad83"
+  },
+  {
+   "path": "vars.toml",
+   "size": 537,
+   "sha256": "1bbd784bbf80d6bd099ddc27af1e792403a23d777c772d21130015d2a061340f"
+  }
+ ]
+}

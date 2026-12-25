@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "jupyter-notebook",
+ "name": "Jupyter Notebook",
+ "description": "Jupyter Notebook from the official Jupyter Docker Stacks base-notebook image - create…",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 269,
+   "sha256": "bef5de54662e6bb4cdd645635b0343077b2f23c244586b29ec0dad77d4fc5c15"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 348,
+   "sha256": "2697c1d8d81ef9ed3208af787b4705fa5398cdf2d8a307ade348ceae83589b2a"
+  },
+  {
+   "path": "meta.json",
+   "size": 667,
+   "sha256": "939fb6a3107ab2f33fd70924abe5efa1cc24d48291c0ea2fe27bceaa19c7df79"
+  },
+  {
+   "path": "vars.toml",
+   "size": 159,
+   "sha256": "39fd0501c3e9ba410591812e8ace158221606f4c0cba336e1170f4feb418cb06"
+  }
+ ]
+}

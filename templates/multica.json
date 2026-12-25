@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "multica",
+ "name": "Multica",
+ "description": "Multica is an open-source managed agents platform for teams.",
+ "category": "AI",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 493,
+   "sha256": "1b6bcf5903d641b4f3828c3100028534105de88ac7c0a4ce3f762b9b934d73f6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1064,
+   "sha256": "230707554526895622012e94c9ef418e03c278f9ab9751e717038f7ecb1720c1"
+  },
+  {
+   "path": "meta.json",
+   "size": 706,
+   "sha256": "0e352892b7662f1e49baf71bd3bfc8335500e531a2206f24a257b7a98dc66a69"
+  },
+  {
+   "path": "vars.toml",
+   "size": 190,
+   "sha256": "3d820e19502c2c0702fa501b0b16d79a1866d553d9a2b852ce154b79a3964620"
+  }
+ ]
+}

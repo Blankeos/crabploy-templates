@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "baserow",
+ "name": "Baserow",
+ "description": "Baserow is an open source database management tool that allows you to create and…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "a151f0b56bb5690c70da18a6dc6b86a2da215ec0d55c36c0481fbc800634c1db"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 279,
+   "sha256": "727807185d3049c964ad7746c67c1ac4ee4e8d00c736050fcdc9ec75a3608ba6"
+  },
+  {
+   "path": "meta.json",
+   "size": 454,
+   "sha256": "635265f2ea6ebd06e2bcac6b76e3a8d47d0d962abb1c719b919aceda635cb6ac"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

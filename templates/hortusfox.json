@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "hortusfox",
+ "name": "HortusFox",
+ "description": "HortusFox is an open source task and photo management app, designed for photographers…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "0e18a7bd063d07d473a95e5c3e68097762466978db43eae4e05e4f24822a3ec2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1011,
+   "sha256": "ce92b12e3bb1d0c065798f3f82e448132658565d90b57a39cb795d80d009f4d3"
+  },
+  {
+   "path": "meta.json",
+   "size": 665,
+   "sha256": "b01339d2fd479f14099573594c58d705f9802afeefe9666310e4fc74af2997c5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 230,
+   "sha256": "64324442cd2fb460254e561917e6c0c20363b564bc259e7095fcf83b9dfe1a6d"
+  }
+ ]
+}

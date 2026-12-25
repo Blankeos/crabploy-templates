@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "gitea-mysql",
+ "name": "Gitea (MySQL)",
+ "description": "Gitea bundled with MySQL 8.",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 154,
+   "sha256": "b24c774c048b2604e317af60d29e8aa27162e9a7d6affb17d6f6e18a5ed5396d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 873,
+   "sha256": "bb55360cb3b94f9a482cffe476ebd0647b793e4eb12124ebaac4136396c87137"
+  },
+  {
+   "path": "meta.json",
+   "size": 449,
+   "sha256": "b4ae756f90dcc02ba32f3b2466a4dd30a3a7645ef02165f93843b1840ffdb72c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 190,
+   "sha256": "16ee1098cfb63c330db74c5e8ed608ad2b9c7c2a21eb6a69c15a0c0c76c3b2d6"
+  }
+ ]
+}

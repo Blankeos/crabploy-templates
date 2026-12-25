@@ -1,0 +1,123 @@
+{
+ "version": 1,
+ "slug": "supabase",
+ "name": "SupaBase",
+ "description": "Supabase is a Postgres-based backend platform and an open-source alternative to Firebase.",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 959,
+   "sha256": "ea20151dbf06584f778d81bf89160a3c7e8c96e17f8b650efa86a95b2a42ca35"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 9185,
+   "sha256": "1609fe0dd68c4e1b83baa413978602d51d0a4964188bc26d3302cf213f7c861f"
+  },
+  {
+   "path": "files/volumes/api/envoy/cds.yaml",
+   "size": 5879,
+   "sha256": "6a2b725fd9575a8aa0e6dd204f58ed1dae8026151a8d2ddcc5cfeb44f51d5da6"
+  },
+  {
+   "path": "files/volumes/api/envoy/docker-entrypoint.sh",
+   "size": 1366,
+   "sha256": "8a0c9503764de32ba39e0d81e73629457b13ec42ef19897e30e4918c996d0508"
+  },
+  {
+   "path": "files/volumes/api/envoy/envoy.yaml",
+   "size": 677,
+   "sha256": "3697f23b0be9ec5b829f937c600eb9b878f1f778ab510b42ad5e4f14742447e9"
+  },
+  {
+   "path": "files/volumes/api/envoy/lds.template.yaml",
+   "size": 50085,
+   "sha256": "9d9a6d6ea0a372be99e165d995f012d383d5cc8473b92a06b7aa0bbd73566c3d"
+  },
+  {
+   "path": "files/volumes/db/_supabase.sql",
+   "size": 83,
+   "sha256": "9dce462adc04137d6afabcf28efa60a6c355270a4b32d7af58891ac4eb964c5f"
+  },
+  {
+   "path": "files/volumes/db/init/data.sql",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "files/volumes/db/jwt.sql",
+   "size": 207,
+   "sha256": "1cc94a4f16f6e2932b383cd68e211a96bcae298437ca4120d8a5106396c58465"
+  },
+  {
+   "path": "files/volumes/db/logs.sql",
+   "size": 144,
+   "sha256": "f0463ce5030907acef49326d2bffd36002df0718035071be7c99bd7fc897c63d"
+  },
+  {
+   "path": "files/volumes/db/pooler.sql",
+   "size": 144,
+   "sha256": "df97ebe148d94cfb92a5e37ebf972dfd496be195f0915ecf14396b2cf50efecb"
+  },
+  {
+   "path": "files/volumes/db/realtime.sql",
+   "size": 117,
+   "sha256": "7e9e442e7fc4dae05544c07b67bede37a00d84644304dfce4d937134cb4c8f88"
+  },
+  {
+   "path": "files/volumes/db/roles.sql",
+   "size": 379,
+   "sha256": "3ad717b225daa38aa982da26750f35641eb404e1eb5e69a763c22236ab96c1b2"
+  },
+  {
+   "path": "files/volumes/db/webhooks.sql",
+   "size": 8771,
+   "sha256": "b584aaaa0c393f27218f81e01e76e1d07d42f947083249adcd6097ad471cde62"
+  },
+  {
+   "path": "files/volumes/functions/deno.jsonc",
+   "size": 136,
+   "sha256": "a9a29da36c2576f755dd868b9f553a02afdf7d7bccf52e97e65c7f68cf36bfef"
+  },
+  {
+   "path": "files/volumes/functions/hello/index.ts",
+   "size": 1341,
+   "sha256": "65e7d7ce5d898dd285e660cbab54521fca4bf990c41370f51fad5b4d4cae5f42"
+  },
+  {
+   "path": "files/volumes/functions/main/index.ts",
+   "size": 4179,
+   "sha256": "58f27ff7374ea0e0604c4993df28b8129a71e7850e6ac2d5d9c91c528a46ffe6"
+  },
+  {
+   "path": "files/volumes/pooler/pooler.exs",
+   "size": 1103,
+   "sha256": "d844e49f8915021ccbf6af6b769fef7909a723346bfc8f94ddb0433a328e49b1"
+  },
+  {
+   "path": "files/volumes/snippets/.gitkeep",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "meta.json",
+   "size": 640,
+   "sha256": "0ad18a54c5ad947861c469c0718d45803624c100c32349ae76276619993dd6a3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 674,
+   "sha256": "8f2c60638c0f48e141193627b7b9b1627f1d0e348a759a4d1d015988f454ab2c"
+  }
+ ]
+}

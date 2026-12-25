@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "gami-fied",
+ "name": "Gami.Fied",
+ "description": "Gami.Fied is a gamification engine for any app.",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 152,
+   "sha256": "584b829e18defafbbfba878729da58bfe8cc61cbefe54169b7a206e02e5e387c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2576,
+   "sha256": "d00846418362949533522833d73d02f221a060da6bdcec3adff65be97e9cc63e"
+  },
+  {
+   "path": "meta.json",
+   "size": 666,
+   "sha256": "3b898defce4cfe2d78a5015ea62b9994fe097eef183b74ca28f0a35861fb84c2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 195,
+   "sha256": "29cad7b2c3d8d46d00a2dd79c8998198b965a64df1151bf03afaa6a73fcae5d5"
+  }
+ ]
+}

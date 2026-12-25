@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "postgres-pgdog",
+ "name": "PostgreSQL with PgDog",
+ "description": "PostgreSQL database with PgDog connection pooler, load balancer, and horizontal…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 157,
+   "sha256": "5753611edd742baf3bd5cd46b97b6ce4a4cddd39de3e6ed9ad0e711910e45949"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 623,
+   "sha256": "b2423498ca7c5f099d4fc679507f98c869e66c108750ab5261617123e70c7fb5"
+  },
+  {
+   "path": "files/pgdog.toml",
+   "size": 102,
+   "sha256": "71eb32663602c9a551f17104cbd4786a7ff26bc02d9fedda473270c71e33b0fd"
+  },
+  {
+   "path": "files/users.toml",
+   "size": 81,
+   "sha256": "090a68bdffba6536ad077c54416a43e22e42a9d46ed44d563812aa7c1ff4f0a0"
+  },
+  {
+   "path": "meta.json",
+   "size": 598,
+   "sha256": "f43fe650e31f49cf33bce58b3d4234a086be628f50a0545ed4d3545c3d0aae88"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "4adacbcb0e7854c8b5af264fbfb7ece956da4ac0a927997a2a908ce46d97b5ff"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "almyty",
+ "name": "almyty",
+ "description": "Open platform for building, deploying, and running AI agents.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "5572a620f42892a51f7612ee37c44c7897add6cd4c3f090c71690e652a152875"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1032,
+   "sha256": "14018dd2dda46201a914594436e2d19eedd51095e28d8f21574d3d8db1bf36ca"
+  },
+  {
+   "path": "meta.json",
+   "size": 589,
+   "sha256": "40ec78c2f9588e67eaba8d6b024797939ddc5f0cabee26114f79550eaecad80e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 221,
+   "sha256": "abbed579412babe9345e3a9b56586e1b2cce48ffa73491d19a94d97f2fe491b1"
+  }
+ ]
+}

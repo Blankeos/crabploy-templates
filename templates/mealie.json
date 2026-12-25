@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "mealie",
+ "name": "Mealie (sqlite version)",
+ "description": "Mealie is an intuitive and easy to use recipe management app.",
+ "category": "Other",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 302,
+   "sha256": "b35c9b8aaf9dbe0da90a2e8f78ac40348e4680f7c861cf7f92a4075a7e5a5528"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 592,
+   "sha256": "dfc6d9cf8b7012bb78e6482d60d280bf18cc6c91c1d247022262dd7578d71a77"
+  },
+  {
+   "path": "meta.json",
+   "size": 665,
+   "sha256": "ac5e9c3a71ce75e00874ae1163249f7cdecb1bb44219bf2c5098fc97257c5f34"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

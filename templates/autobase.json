@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "autobase",
+ "name": "Autobase",
+ "description": "Autobase for PostgreSQL is an open-source alternative to cloud-managed databases .",
+ "category": "Database",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 678,
+   "sha256": "2db12fa9684be40b407cb4f7888dbebf251a95e9534b76e2095274c147ea398d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 499,
+   "sha256": "d58e95edbe3d069d3709d9990fb0d83336c3c644ed9d9be1e27dea593f816cf1"
+  },
+  {
+   "path": "meta.json",
+   "size": 530,
+   "sha256": "770b031bfbcb74c434c27403fa0805f4b835513355b447ff214839d3db854cfb"
+  },
+  {
+   "path": "vars.toml",
+   "size": 280,
+   "sha256": "671c9400c622dab5f7478a703579f4c9c834e6fd59f7c2f670993d8ef554614b"
+  }
+ ]
+}

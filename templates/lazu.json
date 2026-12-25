@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "lazu",
+ "name": "Lazu",
+ "description": "Lazu is an open-source AI gateway in Go with a double-entry billing ledger, per-key…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 147,
+   "sha256": "ee638c2b01afc543babf3b9576e7918bb052fd7566d49ea97bdb489b6a284a7c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2839,
+   "sha256": "87bce075d981688bfad2895b46b35ac18b4a13ca9e58f443020906449d195470"
+  },
+  {
+   "path": "meta.json",
+   "size": 549,
+   "sha256": "8bb72d7284c3814d97da1a60b87457bb6c5680fc7545e14fcec5d90a543733b5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 285,
+   "sha256": "f4328ecba16162e0fc024f25888184cabbf4640445ab975ea01c72896d6cb621"
+  }
+ ]
+}

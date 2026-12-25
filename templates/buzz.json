@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "buzz",
+ "name": "Buzz",
+ "description": "Buzz is Block's open-source, self-hostable team communication platform built on the…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 459,
+   "sha256": "ec8c2901cf1df057aa0a2f709d33e2e0749f4a25e7f3adb9aa39dfd92eac77c8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 2639,
+   "sha256": "5332fa4d6222b4ee2beb4c8514dc6d0f4eedc94d01ce07b87fc912182c35b22e"
+  },
+  {
+   "path": "meta.json",
+   "size": 640,
+   "sha256": "1a6a33a42e0bcc5d8722c32a2442a368c8dd542daa320a297789834a132c5bcd"
+  },
+  {
+   "path": "vars.toml",
+   "size": 311,
+   "sha256": "421c21d960b5d90236dfbd320e04cba63cc482ab169b2b40739b1d00aa96d0b8"
+  }
+ ]
+}

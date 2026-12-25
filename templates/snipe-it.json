@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "snipe-it",
+ "name": "Snipe-IT",
+ "description": "Snipe-IT is an open-source IT asset management system for tracking hardware, software…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "18b2cd369697982d3ab6ab5201eaabcc001130213927e5f57c4f98f81cfc8c06"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1509,
+   "sha256": "d44823bddd67931ab2345bc7dad19def820331d1bf7fd5dd31ef9c0ad015b940"
+  },
+  {
+   "path": "meta.json",
+   "size": 649,
+   "sha256": "4d90bbbd35621297430ba8b96c088cccd281289ee23b0870aa0853f8e392c98a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 215,
+   "sha256": "c5cb90b791eab27f66a0905207d29c1706f8916b40e13fbb1ef9c165dba6013d"
+  }
+ ]
+}

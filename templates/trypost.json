@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "trypost",
+ "name": "TryPost",
+ "description": "TryPost is an open source social media scheduler with team workspaces, a post…",
+ "category": "Analytics",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 349,
+   "sha256": "a302780fed57231e641092e1598b338b1f9dde9db1c22e15c84de9b3fe3ec63f"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3295,
+   "sha256": "e6d17e65d1b84b7deff3223f56d6cfe1ab17598044047a044763c20e010eed36"
+  },
+  {
+   "path": "meta.json",
+   "size": 533,
+   "sha256": "a6b7c19615b490384d8b99a5a4a6ae5e72a65726474aa1ee7faba0437ba8a28a"
+  },
+  {
+   "path": "vars.toml",
+   "size": 325,
+   "sha256": "9c68edde000c40e689ccfff24ed11fb6f7cfccd46d1cc940c451b831951c90f8"
+  }
+ ]
+}

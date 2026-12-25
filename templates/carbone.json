@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "carbone",
+ "name": "Carbone",
+ "description": "Carbone is a high-performance, self-hosted document generation engine.",
+ "category": "Automation",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "0314bbf4d9cd3da1d3f0683e261b593093f81df06c95a65e406406327107f720"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 309,
+   "sha256": "867126c33d44913b726fa11c655955c20f2d9173c785ab2e7b3732c82b038b00"
+  },
+  {
+   "path": "meta.json",
+   "size": 682,
+   "sha256": "afe4f02e9cfbd5dce8a79e56086714d9a5528e65406101428a5afa111a92c921"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "505b9619da24e72f6b1b88a21c73d0352c13db64141217dc2728164e1cc27b79"
+  }
+ ]
+}

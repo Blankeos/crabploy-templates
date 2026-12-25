@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "nitropage-postgres",
+ "name": "Nitropage with PostgreSQL",
+ "description": "Nitropage is a free and open-source, extensible visual page builder based on…",
+ "category": "CMS",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 264,
+   "sha256": "6f9cbb2e34689b2712a779d34ad5b87eb7c759568e7b92cd8d64fac9b6752dc9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 653,
+   "sha256": "9b12a1c9045ec0eb3a3bd4a130b25c77df4f94fdba68cbbd8d4b9b52c8c2a661"
+  },
+  {
+   "path": "meta.json",
+   "size": 713,
+   "sha256": "0c1db29860aa96aa9d55f9fdadb16ef4ec4123143f2b93ea2b91dfa3a66cc57f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "4cf688568c014130ca0c45ce08f6240d7003c13e2d4e6d50f9c82bf0abcbfb40"
+  }
+ ]
+}

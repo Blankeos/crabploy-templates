@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "flatnotes-totp",
+ "name": "Flatnotes (TOTP)",
+ "description": "Flatnotes with TOTP authentication enabled .",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 260,
+   "sha256": "3bbf6a7ffbbe0c24954b1f9a8563d657b233c209170c9a6218f297197c80130a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 482,
+   "sha256": "ff881ec91dc95022ede10fe4c27a5cb0b008e27d0da5404872f16a1884f9feed"
+  },
+  {
+   "path": "meta.json",
+   "size": 549,
+   "sha256": "a75de0ea0ac1ecb67da243e91483b381eba3bf4ccdb2834b5dd402b2819bae95"
+  },
+  {
+   "path": "vars.toml",
+   "size": 206,
+   "sha256": "a873fa65b44b08b648e273b3d1f30198e4dbf65675a6ef99a81f9dd4706425df"
+  }
+ ]
+}

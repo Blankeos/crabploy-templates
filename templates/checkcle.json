@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "checkcle",
+ "name": "Checkcle",
+ "description": "Checkcle is a security and compliance tool by Operacle, providing insights into system…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 298,
+   "sha256": "0836567731533ea83d50bb78333ee617c609f57c104976b38386ba363c2a9cc7"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 237,
+   "sha256": "94af28bc40fc944565d85ab64794c18dbadd392c7a944b81ca4d9c91163e1b9c"
+  },
+  {
+   "path": "meta.json",
+   "size": 533,
+   "sha256": "318248057a2c935b6afbae546f8097ab280ab61cf8b8b168d48131ab4ddedb1b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

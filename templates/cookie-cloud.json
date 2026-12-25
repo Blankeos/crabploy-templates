@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "cookie-cloud",
+ "name": "CookieCloud",
+ "description": "CookieCloud lets you sync and manage browser cookies across devices securely using a…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 155,
+   "sha256": "ad7e295cd9e9b60bea11d1c0b1159bd681bf8273ffb0a1b286537cf527d0c6b8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 251,
+   "sha256": "144b6a1a54e4e7c0a151569a2cf6b236b40761586ccc479dc9c0d5ec81bb5e8b"
+  },
+  {
+   "path": "meta.json",
+   "size": 561,
+   "sha256": "d1179bf1029ac7f24bcd9d9562b7b15615f1448ab3ee92e5ca5ae48065394bd3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

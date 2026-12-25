@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "actualbudget",
+ "name": "Actual Budget",
+ "description": "A super fast and privacy-focused app for managing your finances.",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 261,
+   "sha256": "a14c1918527b28f5252e22a9832a41c9b3b94b3c733e60e62de7a2fb06013125"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 283,
+   "sha256": "58de9d341901daf8fc71b5054837e49b5c88a657dab9aeb41fc765d600bf8aec"
+  },
+  {
+   "path": "meta.json",
+   "size": 474,
+   "sha256": "2761dbe6364a933f64246d692768e670e7e308e43b4ceb01d3c9923fc7d651f3"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

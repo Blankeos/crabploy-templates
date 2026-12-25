@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "ghostfolio",
+ "name": "Ghostfolio",
+ "description": "Ghostfolio is an open-source wealth management software that helps you track your…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "6ce03dc989c8958617fe499e0717a55cc551d545a3c07420e4870b1c8000bdd1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 996,
+   "sha256": "42c5a0e1cb58f8de2b418d80b8b2d78f50e126256156d077344d8a6218643aef"
+  },
+  {
+   "path": "meta.json",
+   "size": 606,
+   "sha256": "bcee8f0bdf1b2eea91e0ca27b85977ded1c1f98742d02d0e30a27202c737164b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 218,
+   "sha256": "a6e2e88d9d61e2c627445c6c6e7f369e473cf30e376b8c9275809448a2ec3897"
+  }
+ ]
+}

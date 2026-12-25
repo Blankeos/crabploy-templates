@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "gotify",
+ "name": "Gotify",
+ "description": "Gotify is a simple server for sending and receiving self-hosted push notifications.",
+ "category": "Other",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "735208d0f501680aa9fec111e828b2965fae72c22dd6db70d5bce96dc4f07489"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 221,
+   "sha256": "fdd4257af7f4f84f4414bf818a2a20dc5fa90f4efb277fbad3082bae1423fb45"
+  },
+  {
+   "path": "meta.json",
+   "size": 464,
+   "sha256": "d7007d2a74ea2a5c548a002bf19664d8582d42bc1fb274aba90a75ec0673b8b4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

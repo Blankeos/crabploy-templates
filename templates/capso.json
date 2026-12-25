@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "capso",
+ "name": "Cap.so",
+ "description": "Cap.so is a platform for web and desktop applications with MySQL and S3 storage.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 360,
+   "sha256": "3a521cccd9c9eb1a8a2f40dca23b4eba06640a6f34ee90708ae5e91329791254"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1709,
+   "sha256": "93462259587aac63c6f8d24bea7471b992949af4826d2c6ad29a589b2d3b80f3"
+  },
+  {
+   "path": "files/certs",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "meta.json",
+   "size": 566,
+   "sha256": "817775641fe166adb4ce1ba5af572701813ad287ab55509e1b6976cc30b2f893"
+  },
+  {
+   "path": "vars.toml",
+   "size": 199,
+   "sha256": "3734f0437a152ea8c9d5360cebd01073c388f001e24be8e850ad4b650607046f"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "slug": "signoz",
+ "name": "SigNoz",
+ "description": "SigNoz is an open-source Datadog or New Relic alternative.",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "OTEL_DOMAIN",
+   "description": "Public hostname for otel_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 637,
+   "sha256": "7b1dc05dfb368dc2eaba4fb4c7e2da6504280be442dcfcd4bb6bf72ce3f45430"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 3098,
+   "sha256": "4b87baca41681a5fd83c7cbd7f98075171054b39fbbe7519b54cc2a70618c25f"
+  },
+  {
+   "path": "files/clickhouse/cluster.xml",
+   "size": 3098,
+   "sha256": "2d4eca74bea4e9e030cc94f40cb37e52a0f7b08dd236ddcef3ea4000ee75da44"
+  },
+  {
+   "path": "files/clickhouse/config.xml",
+   "size": 55891,
+   "sha256": "82bffcb583c8433080328b0f305bce659e0fbe990a7488c9d2b5bf31e0ac1890"
+  },
+  {
+   "path": "files/clickhouse/docker_related_config.xml",
+   "size": 583,
+   "sha256": "e2ad694d7198232f858c878feafb423e27facfede36517752bb44f055de43fe6"
+  },
+  {
+   "path": "files/clickhouse/user_scripts/empty.txt",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "files/collector/otel-collector-config.yaml",
+   "size": 916,
+   "sha256": "e946468bbcc3fc8d7f5f949025548dc7165aab86c59df244d61eb9b8d63e6321"
+  },
+  {
+   "path": "files/signoz/prometheus.yml",
+   "size": 752,
+   "sha256": "88751f2955ffb6da9d5b3f73a8dec40e86f36baf80f917c6afa1108ac23af46e"
+  },
+  {
+   "path": "meta.json",
+   "size": 569,
+   "sha256": "9bf5e14a23b59ae65789485e77462de492b00a2e5963370ee01a8e314016a168"
+  },
+  {
+   "path": "vars.toml",
+   "size": 273,
+   "sha256": "6b27abc3de792d671963935e5e556b4966893b6c3c4230eacfcf7e3c6acc76d0"
+  }
+ ]
+}

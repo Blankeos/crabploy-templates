@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "opencode",
+ "name": "OpenCode",
+ "description": "OpenCode is an open source AI coding agent.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 351,
+   "sha256": "162778926c5776ad00ab942c942134a39fa83c884a29090049bdf3c557fe3191"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1113,
+   "sha256": "f214dc1ebb862e03816da74de13d57854bde77e567ec60aae0d1b030e1fb1e6e"
+  },
+  {
+   "path": "meta.json",
+   "size": 624,
+   "sha256": "0f7a72c4516b9cc55ac47f55a69ad7e5831cfc8c641c626d131745b636d3bb3c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "99033d65e29d0e1c2ba108324259f9d76898fbaaa84d9bf5049a9252cd90ecdd"
+  }
+ ]
+}

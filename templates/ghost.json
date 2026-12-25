@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "ghost",
+ "name": "Ghost",
+ "description": "Ghost is an open-source publishing platform for blogs, newsletters, and paid memberships.",
+ "category": "CMS",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 469,
+   "sha256": "83122000fd0bd8662aff875e25ba4e505287ccacca92394e91dd0d12c6fe4dd8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 705,
+   "sha256": "e950b9738542b2dbcfb1ce8f567359d359f0a6b0fab6da0b8adec311d47863c8"
+  },
+  {
+   "path": "meta.json",
+   "size": 536,
+   "sha256": "7481714fc6d9695df0842dd1ff549a236e4ca127f81686aeeeb41d35bbd3abaa"
+  },
+  {
+   "path": "vars.toml",
+   "size": 174,
+   "sha256": "95b98ba468c0576c710fb960d6f99e1a1ac49cd8e9bc89bf59c12c456d5c9c89"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "morphos",
+ "name": "Morphos",
+ "description": "Morphos is a lightweight service for distributed operations and orchestration.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 364,
+   "sha256": "b83bf1e6905bab02a1bed96639750025346de810f1c7705e3818a605e91d5dc2"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 268,
+   "sha256": "86f0a01289d0e2c548cbe40cee0f1b20760bac413619b2e430f42f5a43f00777"
+  },
+  {
+   "path": "meta.json",
+   "size": 529,
+   "sha256": "1844affd25dbfd4c464b6d8361de6633bee0c4e13469a75b148b5ee962dc453e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "systemprompt",
+ "name": "systemprompt",
+ "description": "Self-owned AI control plane: governance gateway for Claude, OpenAI, and Gemini with…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 155,
+   "sha256": "00c381357413d3a4958f76a7dd8eaa796d1da596f3c13ab80281550262ecd72b"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 905,
+   "sha256": "504beafd4b300568328822ec474a75d4ad1bd186bde9c70917dc605766550f42"
+  },
+  {
+   "path": "meta.json",
+   "size": 609,
+   "sha256": "759a0497c179df6d1b465ae1c812b472bfc6ff867f47a1033d02f9fe5550c966"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "4adacbcb0e7854c8b5af264fbfb7ece956da4ac0a927997a2a908ce46d97b5ff"
+  }
+ ]
+}

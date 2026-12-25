@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "etherpad",
+ "name": "Etherpad",
+ "description": "Etherpad is a real-time collaborative text editor that allows multiple users to edit…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 248,
+   "sha256": "bbefd4718c5d2d3138ac8ac63190c05b5c3c6e27bb202b56a2f8dbf1be43f568"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 995,
+   "sha256": "c69ce7bea11f1d79d0f0b20a28a888f3f0ab628b28a3dd6add4cbeceaba23ef7"
+  },
+  {
+   "path": "meta.json",
+   "size": 530,
+   "sha256": "ecd9b2cf9f6ff95b35f9a34654d10cebf9f5d9d014306fc78d1d1da6144b8c73"
+  },
+  {
+   "path": "vars.toml",
+   "size": 194,
+   "sha256": "7f9f200cd3253067904220b1f368b14e068ddff237188f2e076250d81ba62ec6"
+  }
+ ]
+}

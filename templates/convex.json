@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "slug": "convex",
+ "name": "Convex",
+ "description": "Convex is an open-source reactive database designed to make life easy for web app…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "BACKEND_DOMAIN",
+   "description": "Public hostname for backend_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "ACTIONS_DOMAIN",
+   "description": "Public hostname for actions_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 252,
+   "sha256": "5698592e0f98d625cd21fa91101dd845e18122f1730d655a7f23989f5061cf88"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1200,
+   "sha256": "6b9cb3dcd5b3f0487260495e9794ced60e0a74de0ead44a4f6555063e4445856"
+  },
+  {
+   "path": "meta.json",
+   "size": 481,
+   "sha256": "1c85718896dbd4258c482825ef0d46a185b88492b5a1d1e6653d7e4c0689c14c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 375,
+   "sha256": "151f0807fd58e589d33bedba011befdafc9593e1dce318e71e82e5d065343547"
+  }
+ ]
+}

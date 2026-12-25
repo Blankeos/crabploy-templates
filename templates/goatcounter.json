@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "goatcounter",
+ "name": "GoatCounter",
+ "description": "GoatCounter is an open source web analytics platform available as a free…",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "0a68036d5cb98155b462ea016bd6c635fea2a2ea20c2b034fa62ee0a703873f7"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 729,
+   "sha256": "c02912c9a0a30b1d6669f1dd45e6863afcd5d28a7e5a67d7a19fdcc9213f478b"
+  },
+  {
+   "path": "meta.json",
+   "size": 649,
+   "sha256": "ed3a98a6d37534da94cb083ac4e82a1efa7e4df1bcb400947316a4f7ff5fdbcd"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "4cf688568c014130ca0c45ce08f6240d7003c13e2d4e6d50f9c82bf0abcbfb40"
+  }
+ ]
+}

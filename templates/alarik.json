@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "alarik",
+ "name": "Alarik",
+ "description": "Alarik is a high-performance, S3-compatible object storage.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 361,
+   "sha256": "9c16ed0a64bd96ed34c3a14e60ae19f5fbe57407dd6ff8b679ae0a04f69a1ad8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 820,
+   "sha256": "5df994e5ce2521b0799b8f86ffdf7153313a330fcec54ee17cd063d0b076ddb6"
+  },
+  {
+   "path": "meta.json",
+   "size": 442,
+   "sha256": "9fb00e0c4dfc112e5d54a8ae832292d38a4a359e075a89ff7ede26a131abdbd5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 310,
+   "sha256": "f2f4e16339e78e40f448f542036d90633218ae537bfc2e1d2f4bf8f197d642b1"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "web-check",
+ "name": "Web-Check",
+ "description": "Web-Check is a powerful all-in-one website analyzer that provides detailed insights…",
+ "category": "Security",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "242b7aa572f1a50651670d396cfc74c256104aa9b330189aa2dd924d05f46b26"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 189,
+   "sha256": "411ecc6bb6e06f90afdc569f5259bbc46a6ebf3be98d80ee9a130c91456728ec"
+  },
+  {
+   "path": "meta.json",
+   "size": 586,
+   "sha256": "6dcdeac3bbb23a5590b3e064c98d724d400456bd240197f47d8ead5f7bb3141f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

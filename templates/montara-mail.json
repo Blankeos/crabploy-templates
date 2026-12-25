@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "montara-mail",
+ "name": "Montara Mail",
+ "description": "AI mail client for teams: connect Gmail, Outlook, Yahoo, iCloud, Lark, Zoho or any…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 365,
+   "sha256": "64d34118506f09886a9790fc63f6135bca835514231b6c010542c5f30bcc13fd"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1523,
+   "sha256": "0cc85ddbed6c318fb179edc11753d48c35d66b54ed1a7dc87eb94c0095e2ba2d"
+  },
+  {
+   "path": "meta.json",
+   "size": 605,
+   "sha256": "107f428e38d02c0509b927b2f7276786bb23fb1ecafb0ef9dcd6201ed8addee1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 224,
+   "sha256": "805de6659efc70023a199e7cef784fec5d6a39aeb1170cef91bb588e6b225c72"
+  }
+ ]
+}

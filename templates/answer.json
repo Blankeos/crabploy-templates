@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "answer",
+ "name": "Answer",
+ "description": "Answer is an open-source Q&A platform for building a self-hosted question-and-answer…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 355,
+   "sha256": "27fd871ce4b4b34127724c660481868c4dc9208045576ff2fb7252e352d3b9e5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 503,
+   "sha256": "a86cfcfd9f5aa6acf4de416a946236802d20cccd50b5c665d6470c2cfb2a4791"
+  },
+  {
+   "path": "meta.json",
+   "size": 470,
+   "sha256": "6137bd162b6a91e1bd385113f6f2babecda598ad2e6a0c9cedf5989467904195"
+  },
+  {
+   "path": "vars.toml",
+   "size": 188,
+   "sha256": "b9e5ab27efaacef35d803b0ea8358d17a8c2752c7f604a1ed73c462e9360818d"
+  }
+ ]
+}

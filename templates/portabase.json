@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "portabase",
+ "name": "Portabase",
+ "description": "A free, open-source and self-hosted tool from a non-profit organization that helps you…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 152,
+   "sha256": "7f086ec3c6fe5d7bdbb97d0165a6443b188bbea4ece61c87ae79340dea3f3f21"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1401,
+   "sha256": "cbf10971eab4b351d01a8f8a7d981522d32dc5df0d533e951c39783c8c998435"
+  },
+  {
+   "path": "meta.json",
+   "size": 887,
+   "sha256": "705e1375951a4149e7b280151176bab52016f5cdaad05d085ac046db30f4cefa"
+  },
+  {
+   "path": "vars.toml",
+   "size": 194,
+   "sha256": "5e0386a972e15ff6dc65b78fdd6841774117e3c11dab4214ba3348ef91780577"
+  }
+ ]
+}

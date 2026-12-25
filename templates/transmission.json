@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "transmission",
+ "name": "Transmission",
+ "description": "Transmission is a fast, easy and free BitTorrent client with a clean web interface -…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 261,
+   "sha256": "0dc62e03468d675b10a9d18d36274ac7900285d6dec5c2cfb9a4150699e20d12"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 368,
+   "sha256": "dce3a00ef41464b7a50022eb602f620035a3197bfa9d9439728d0347644ecf24"
+  },
+  {
+   "path": "meta.json",
+   "size": 622,
+   "sha256": "6787582f975be751fb2bb89deb2c35f61b897651497cd96da3cb3896ee343978"
+  },
+  {
+   "path": "vars.toml",
+   "size": 167,
+   "sha256": "b9bde1ddecc2edf12153b523d5cd79c76be481781cfa6d30430bedc8b0d57944"
+  }
+ ]
+}

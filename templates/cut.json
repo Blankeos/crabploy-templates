@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "cut",
+ "name": "Cut",
+ "description": "A tiny, self-hosted URL shortener short links that are entirely yours, with per-link…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 146,
+   "sha256": "21eb6beacc1172b806d32f677280f58122f0a644c8ddb838ecf66016ad6cf0e1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 527,
+   "sha256": "e002d2d1abb0b88cc0b3cf2c8f706c4be575fa80cabe037a6e4540c771d7a0a1"
+  },
+  {
+   "path": "meta.json",
+   "size": 512,
+   "sha256": "9e1cf5cfde257a5d377104b92b29602c16632b30aed429a2708fb2b40903e314"
+  },
+  {
+   "path": "vars.toml",
+   "size": 160,
+   "sha256": "ec45604f2346bf68cb9be8ca5d5e77d283481ea8297db7b17d55195bf72c1721"
+  }
+ ]
+}

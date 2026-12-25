@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "orbit-coollabs",
+ "name": "Orbit by Coolify",
+ "description": "Self-hosted workspace for teams: tasks, docs and chat in one app on your own server,…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 256,
+   "sha256": "f04d92db648344f4f09b7c9b0599ddee47ca765bf7cadbaf6e3fff1e3c6ab9e8"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 472,
+   "sha256": "1865b216e6b2b0ca8a759d8e6062907ff2749a96876bbf04af3088bdc5bc6f25"
+  },
+  {
+   "path": "meta.json",
+   "size": 660,
+   "sha256": "a1763303e2ad66e00683897336d40cedeca22c95b868d017eb27354697fe1924"
+  },
+  {
+   "path": "vars.toml",
+   "size": 151,
+   "sha256": "c911d7b3f8f9d016fc907ede42fc73736d6ac52a7446ef8fefd1cafff9544a14"
+  }
+ ]
+}

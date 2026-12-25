@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "lidarr",
+ "name": "Lidarr",
+ "description": "Lidarr is a music collection manager for Usenet and BitTorrent users it monitors RSS…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 612,
+   "sha256": "62bea95c9dc4e6ee7edf8814b07afbd2af9e7d96d8404e2243e4d6946631eee5"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 332,
+   "sha256": "8329c2eeae88216700caa9ba55328a5537880fb544f3fcbe5facc83bbeb5c3b0"
+  },
+  {
+   "path": "meta.json",
+   "size": 577,
+   "sha256": "59fe50aa892e825a16a45cf04e2d84af7e4fe6b7782c05f9a40ed79c2766a125"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

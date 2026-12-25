@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "didacta",
+ "name": "Didacta",
+ "description": "Didacta is a fair-code, self-hosted learning platform with multi-tenant isolation, a…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 150,
+   "sha256": "c24d16429314b12bf8d4beefa9139e8aadd329179878a756025ed6f972e0a9b9"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1881,
+   "sha256": "4090ae4ea50330d1d2942b61684d82eacf67482b6da5647c407461238a6480a7"
+  },
+  {
+   "path": "meta.json",
+   "size": 577,
+   "sha256": "4f7bb169a1dc0e91f9ec1074d46f1d8a2a9c5277a0cb2993e9facbcde0a8dba5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 219,
+   "sha256": "428e8725a665cbf146516dfb2ab3727690f84fdf915621370eeb89201295c4cb"
+  }
+ ]
+}

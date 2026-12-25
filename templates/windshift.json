@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "windshift",
+ "name": "Windshift",
+ "description": "Self-hosted work management platform with projects, tasks, sprints, and team…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 255,
+   "sha256": "66416412431cebeda4da14e8477a867ab61fb359b788620631e990bca9d16b61"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 891,
+   "sha256": "cca6b5d1f4fc62c57a7ccdbdbc31883c16b9cfd9468e46ee4981e494462079bc"
+  },
+  {
+   "path": "meta.json",
+   "size": 523,
+   "sha256": "bb107d7f841ef0fb5d4d832241c73676c67ac8cb2d396ed2bf5c3cdb5d5ac075"
+  },
+  {
+   "path": "vars.toml",
+   "size": 180,
+   "sha256": "119e995bb2bc62e364605c2e6afc040b9255572d66db262e2007ccb1c449ba02"
+  }
+ ]
+}

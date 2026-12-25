@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "qdrant",
+ "name": "Qdrant",
+ "description": "An open-source vector database designed for high-performance similarity search and…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "SERVICE_FQDN_QDRANT_6333",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 472,
+   "sha256": "31c6deab68b05de29c9396b3dce71cb660e36eeeebfa36ec23db60ad955476cc"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 347,
+   "sha256": "ca2b2811a6b01a457ea093eb527f2f13e4d925446980a61ea4a7d6550f82ffc4"
+  },
+  {
+   "path": "meta.json",
+   "size": 493,
+   "sha256": "98f040817f7a0882d26afa02f1e6e559b943a8cbbe24d62d634eea5afa7ea95b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 284,
+   "sha256": "0a396c4f6589f50e95d999eeaea7f866584abaab32e083cb0aa81c88a389aada"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "minepanel",
+ "name": "Minepanel",
+ "description": "Web panel for managing Minecraft servers with Docker.",
+ "category": "Dev tools",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 593,
+   "sha256": "743a56dcae1448a261d1d1d49e328342e2b1f79d73df77ddef239d8f872d1095"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 745,
+   "sha256": "97a793597137754a3505ab5680c053344a3760b3926a1976e26e764b3e693e64"
+  },
+  {
+   "path": "meta.json",
+   "size": 560,
+   "sha256": "f042e596df84511bb9fd47e5ef95c922a5b3a8e915d2ce438206f9e942cf734b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 186,
+   "sha256": "0baa97a2e09b84d3866e33c095b1bbef8429337a33751c2950df7fa2bba7d327"
+  }
+ ]
+}

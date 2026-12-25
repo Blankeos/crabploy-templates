@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "sessy",
+ "name": "Sessy",
+ "description": "Sessy is open-source email observability for Amazon SES.",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "339b7bd6a102571fee05a66873d0ba26634f28096e008f7c06dcde66c9881d94"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 388,
+   "sha256": "19c70abcd0b5818bfccf7ec2d2c988038d86e43dc43c3ef9843b48c715a49305"
+  },
+  {
+   "path": "meta.json",
+   "size": 614,
+   "sha256": "0cc0d44d54f4de91d26da92f5ce13a396bc4114b757128a540c7cb894a474573"
+  },
+  {
+   "path": "vars.toml",
+   "size": 197,
+   "sha256": "067a9705893cd19d06bf0f6c8e999fdb9f6902c48aa6753f0172117ca09c60e1"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "falco",
+ "name": "Falco",
+ "description": "Monitor Linux host and container activity with Falco's modern eBPF engine.",
+ "category": "Security",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 1148,
+   "sha256": "c41384cc042770574342eddad6f2a19a4468f26c686e18095cb74ba2f35c0229"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1655,
+   "sha256": "6603b964fd0390b35392fe2f7d719d21fdfa9aba37c51d6899eda175d8bb11c4"
+  },
+  {
+   "path": "meta.json",
+   "size": 522,
+   "sha256": "62f9fb13ed3a0f4ab1ac2f21cbf46c7cf4d8a85496a88b7fe2077d9a95049ff2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 180,
+   "sha256": "514d6d907ef0503a4c3565744e50f4e16099c024d2361ded5505936df053d9d8"
+  }
+ ]
+}

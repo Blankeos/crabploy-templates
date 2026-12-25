@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "castopod",
+ "name": "Castopod",
+ "description": "Castopod is a free, open-source podcast hosting platform made for podcasters who want…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 151,
+   "sha256": "7ffde8616576479137e569df0da38d7ae16120da4a33eafbf1d2536a9e4eacbd"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1058,
+   "sha256": "064aadf91c32362c809ba51d9eebf26780669294142c806162b8f7fc22a11453"
+  },
+  {
+   "path": "meta.json",
+   "size": 668,
+   "sha256": "cd79c98621fb98ae59d0b6479897638c7c93e330df25945b7a16b7f14983ec96"
+  },
+  {
+   "path": "vars.toml",
+   "size": 252,
+   "sha256": "fd3e50c14916431b669e5adebd193ddf7fd3c937ababc3484e12ef70eddb9c7b"
+  }
+ ]
+}

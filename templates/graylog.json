@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "graylog",
+ "name": "Graylog",
+ "description": "Graylog Open collects, indexes, and searches logs, with dashboards and alerts.",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 186,
+   "sha256": "45433aaf799b58874c99476403189702b249ae19fd9d69483eea43b94a2fd88c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1706,
+   "sha256": "ded05df1398ea3ea26b54948996e6c67e8afa96dfa957158ea6580cb51cc36f0"
+  },
+  {
+   "path": "meta.json",
+   "size": 492,
+   "sha256": "3de9d7931fd6f281a86d7d493fe502b83c059c8d6529893159998b81f66aa8d5"
+  },
+  {
+   "path": "vars.toml",
+   "size": 192,
+   "sha256": "c97696b440f3d02780d6ccca07a093f56030ecd5436b2e529d08d39fa75ac9b8"
+  }
+ ]
+}

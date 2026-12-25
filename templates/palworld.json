@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "palworld",
+ "name": "Palworld",
+ "description": "A Palworld dedicated server in Docker: host a persistent multiplayer world for up to…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "65d00df44bc64c5cedaf0c45bb1bf180ebabb43b1b61967821a1f9beb6c75bf7"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 617,
+   "sha256": "ace1ee015cc7a542fffdf6701a9feb8ed0a31cae3da41973810a09e237b00f66"
+  },
+  {
+   "path": "meta.json",
+   "size": 727,
+   "sha256": "9020f23f9f779f1201d20c73a94ce794fb13bf2898ddf5474e36616afc082ac4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 192,
+   "sha256": "b5bf8d247cb044cafae7b28a96c0740b57a7afb355f7be3def09a4e3da4596ef"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "java",
+ "name": "Java Runtime (Multi-Version)",
+ "description": "Configurable Java runtime environment supporting versions 8, 11, 16, 17, and 21.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 249,
+   "sha256": "c712e67670dea82654888e6fbeb7c592511e7b11715bf05997588e080a0c5185"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 371,
+   "sha256": "61dd897270bf4a12528dd46fb33fb7af81d71c989122cf2ad3028748f4a44aec"
+  },
+  {
+   "path": "files/home/container/server.properties",
+   "size": 150,
+   "sha256": "a797bbda3d8d4b9c751f90cbc31f36500114c4ddaf7f10194eb1459688cdeb58"
+  },
+  {
+   "path": "meta.json",
+   "size": 578,
+   "sha256": "c52073f06cbbd530a77c4d8871646f298bbd64daeca210e757ab695730ec786d"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

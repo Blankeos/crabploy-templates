@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "openpromoter",
+ "name": "OpenPromoter",
+ "description": "OpenPromoter is open-source affiliate and referral program software for SaaS.",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 261,
+   "sha256": "66019a1b164c4338b938f66bab041d927a82802b49ba17fd1aff0880d797bcb1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 839,
+   "sha256": "c917b7461dbdca21764bb5571fda94effd1d2eb50e10a5a6f1175776a9598ce8"
+  },
+  {
+   "path": "meta.json",
+   "size": 656,
+   "sha256": "4efe0e78300c5740e919c8b6bd4011c9d40d027d61adc21cdafab3259fbcec0e"
+  },
+  {
+   "path": "vars.toml",
+   "size": 218,
+   "sha256": "a2afa06957a2744594ca132548ed7396032af8ede2f9d1ad3c0e246cf988d8d5"
+  }
+ ]
+}

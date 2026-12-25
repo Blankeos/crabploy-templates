@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "grocy",
+ "name": "Grocy",
+ "description": "Grocy is a web-based self-hosted groceries and household management solution stock…",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "3218954f856553cd34869057af11d68036919fb1ba31f5adf294f0ba3d902afe"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 262,
+   "sha256": "4ea423fe02ced3ba719f36907e0b24a98d63d0306bfd91fde670b8a9e20c22b2"
+  },
+  {
+   "path": "meta.json",
+   "size": 548,
+   "sha256": "1f9f9001f3d67136c8c73311ac7b0659e592ce711a3a9880488f2219edc23b37"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

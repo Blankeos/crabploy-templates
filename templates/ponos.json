@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "ponos",
+ "name": "Ponos",
+ "description": "A harness around Claude Code that runs your tasks code or not from Notion or its own…",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 189,
+   "sha256": "bdb91c5dc3879c74bf429fe6faa4c7df01db0f4e96079ad41b5e1ea5d018b326"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 522,
+   "sha256": "d06858fcf96e565402a6602aae58af61e7d1e8eece672535bcd460270059d096"
+  },
+  {
+   "path": "meta.json",
+   "size": 764,
+   "sha256": "15381f1c76c6516cb829c6e68a100ce576160a701ade9bd69985fc98dda58574"
+  },
+  {
+   "path": "vars.toml",
+   "size": 186,
+   "sha256": "01334185366aa4462ec73ad960188ff75c9cdf0dc00fec0e7eb4007b2611ccbb"
+  }
+ ]
+}

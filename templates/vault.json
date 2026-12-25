@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "vault",
+ "name": "Vault",
+ "description": "Vault is HashiCorp's tool for securely storing and managing secrets and encryption keys.",
+ "category": "Security",
+ "status": "review",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 327,
+   "sha256": "c04e13d9c44073f092b0b61d19e8e34e5a1d20caa26fff648605b7608f709151"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 418,
+   "sha256": "d98f9665942db6d95f393a3ad68d508459c23ed14c657f1590e79043e587d14d"
+  },
+  {
+   "path": "meta.json",
+   "size": 621,
+   "sha256": "a9ad8a3725f80fcc684de1fa47efd9153ee6c3257ce42c7afc123db1685b7408"
+  },
+  {
+   "path": "vars.toml",
+   "size": 156,
+   "sha256": "c8073848d84087f1e68c2b50fdf83a81c7ab6e9f928cd3aaa0e370f4eab1009a"
+  }
+ ]
+}

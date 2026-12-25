@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "garage-with-ui",
+ "name": "Garage S3 with Web UI",
+ "description": "Garage is an open-source distributed object storage service tailored for self-hosting.",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 374,
+   "sha256": "3ec856136b2c498d19752004648af30b73ebd5d2edd3ba562db9df075f0bfa1d"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 622,
+   "sha256": "5ab1bca8b264155b879fe65a8fb8a2aef14a5b9143fb80b9fcb24874568803b0"
+  },
+  {
+   "path": "files/garage.toml",
+   "size": 654,
+   "sha256": "4b102282b50fd7beb6ef524ffab9e10e321b9827d2f25cdd807985c103822481"
+  },
+  {
+   "path": "meta.json",
+   "size": 662,
+   "sha256": "79076863d1619614ef9986efc6acf995853f80e25a9071f99ab6d5b8a926d37f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 210,
+   "sha256": "9aeddb8f1b2b0b935e9e183659933c54177306cb0c0742e882c551b1fbdc732e"
+  }
+ ]
+}

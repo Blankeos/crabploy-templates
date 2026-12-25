@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "leantime",
+ "name": "Leantime",
+ "description": "Leantime is an open-source project management system for small teams and startups,…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "f54062ebe3d4f15a6a0665764c1847fc583dacf366a48708570ce0471cdba8ef"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 917,
+   "sha256": "376818d27de6380d8bdce49b4dab1684cb741b5c0ce793ba26b6436e894917ea"
+  },
+  {
+   "path": "meta.json",
+   "size": 526,
+   "sha256": "6831f70b27c4f8296c3c28653721550d849b8e3ea1fffa05b2ef6fb5bd1cd455"
+  },
+  {
+   "path": "vars.toml",
+   "size": 223,
+   "sha256": "468501b299ae4783bfd4199fb02ad9e90654b17081b6eef797f4f6e7117cd569"
+  }
+ ]
+}

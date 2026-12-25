@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "mcpspan",
+ "name": "mcpspan",
+ "description": "mcpspan is open-source analytics for MCP servers: which tools agents call, how often…",
+ "category": "Analytics",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "151662cbdd45cfa8a0205218f8aae91f6d1283e75f50870234e2967245e85ee6"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1192,
+   "sha256": "28cede0579225b22c8f1a99e67a52d0096d3e0a47e5648038a0f79db85e689cf"
+  },
+  {
+   "path": "meta.json",
+   "size": 705,
+   "sha256": "649f0aa337ba0aeb17fb2f14979e9525d60c6f0e1b4eaccfc4033bdf7a6d86ec"
+  },
+  {
+   "path": "vars.toml",
+   "size": 310,
+   "sha256": "f41c97f1c2a22a2b4e6be1e150e889fe272680dc28cab482798a3c4648625b32"
+  }
+ ]
+}

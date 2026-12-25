@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "uptime-kotlin",
+ "name": "Uptime Kotlin",
+ "description": "Uptime Kotlin is an open-source monitoring tool that tracks the uptime of your…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 263,
+   "sha256": "f8020e12c9dd96d75ae798cc83c24e911b8d402a912c946c7bab2fbd76a26fc3"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 856,
+   "sha256": "3199fd8ffa1c58fdcc7a255b7fca185d0761f895180cef92326829d0a46f1a9c"
+  },
+  {
+   "path": "meta.json",
+   "size": 613,
+   "sha256": "460c546e7f753320a2017842b394c77cc29e28567dad1a744e4a5ddc6dd56349"
+  },
+  {
+   "path": "vars.toml",
+   "size": 186,
+   "sha256": "07ef9768dc5a862bb8fa43f886fca223dd6b4b9ac6e56bee22a3e8023a344543"
+  }
+ ]
+}

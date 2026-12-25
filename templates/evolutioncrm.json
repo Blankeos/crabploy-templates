@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "slug": "evolutioncrm",
+ "name": "Evolution CRM",
+ "description": "Evo CRM Community is the open-source edition of the Evo CRM platform a complete suite…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "FRONT_DOMAIN",
+   "description": "Public hostname for front_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "API_DOMAIN",
+   "description": "Public hostname for api_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "PROCESSOR_DOMAIN",
+   "description": "Public hostname for processor_domain (DNS must point at the server)",
+   "required": true
+  },
+  {
+   "name": "REDIS_PASSWORD",
+   "description": "Value expected by the template; left empty if unset",
+   "required": false
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 755,
+   "sha256": "195a1b53fb81a4d7be871adf5a929f58282f7807479bf0669289f0907b55c067"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 7341,
+   "sha256": "4bc7eff56dcd41e7a4f426ad4d6a3632e0f4c164beda44b343d2525159fdc4a7"
+  },
+  {
+   "path": "meta.json",
+   "size": 748,
+   "sha256": "cfac407cb63c427631947db455b5eba037de08e223a4055958612f0a3c8d46c7"
+  },
+  {
+   "path": "vars.toml",
+   "size": 845,
+   "sha256": "c66526c5697aa8f365b0c9c39652d86e2c7d828bb9b8ebec072f2b6c61cf7105"
+  }
+ ]
+}

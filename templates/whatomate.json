@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "slug": "whatomate",
+ "name": "Whatomate",
+ "description": "Modern, open-source WhatsApp Business Platform with real-time chat, chatbot…",
+ "category": "Messaging",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 458,
+   "sha256": "6fc3f6ac280b4e70b239c99e6dd93d3a45d3af6674589b5b872c58dfd3f24f53"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 859,
+   "sha256": "53d306bf427b73e351cfbab785c67dbcd19cc19c359b88af7169ba15ed834f85"
+  },
+  {
+   "path": "files/config.toml",
+   "size": 829,
+   "sha256": "fc13658cc5ce78dceab6926088d0d6539fc1a898a48b6c2398550ae995539c31"
+  },
+  {
+   "path": "meta.json",
+   "size": 592,
+   "sha256": "e2c2d21ffd4c044f53db02e58ef873466fb7d5799a4837c64862647777de05a8"
+  },
+  {
+   "path": "vars.toml",
+   "size": 283,
+   "sha256": "76eb5932eafea4e97608509d3233ad31f421ed97ceec9851ef8a9ada49236896"
+  }
+ ]
+}

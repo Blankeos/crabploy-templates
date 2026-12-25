@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "nezha",
+ "name": "Nezha",
+ "description": "Nezha is a lightweight server monitoring and operations tool - a self-hosted dashboard…",
+ "category": "Monitoring",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 247,
+   "sha256": "000ab4193f4080949afd094b4ea2b5c3ef433c8d8245c1d138977912ea1628fe"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 236,
+   "sha256": "2dbf5d41f4eb14167cc82fbf80e39e6461e045f1c12638aea97ff0d8dd601abc"
+  },
+  {
+   "path": "meta.json",
+   "size": 544,
+   "sha256": "ec0cc5de40a1aab78a79ee745b2e64cbe0b56fdd9480c1d6a6ee7e713838c4a1"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

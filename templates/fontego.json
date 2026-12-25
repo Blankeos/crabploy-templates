@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "fontego",
+ "name": "Fontego",
+ "description": "Fontego is an open source, self-hosted agent collaboration tool: shared folders with…",
+ "category": "Storage",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "4d7390d33dfafe2f1223cbbceecc466895a950e0d9a9fbe4be3ff12b498dd406"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 329,
+   "sha256": "5335b436dcb590dab15f8c34f5cbb734a9eec5637e898ec920b28b725dbaf091"
+  },
+  {
+   "path": "meta.json",
+   "size": 820,
+   "sha256": "567a95156e103dca9b6d4c25dea0525f2a87d0f959312cd997d3e796a4130e7f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

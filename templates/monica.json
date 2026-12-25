@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "monica",
+ "name": "Monica",
+ "description": "Monica is an open-source personal CRM to organize your interactions with the people…",
+ "category": "Business",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 246,
+   "sha256": "67d7886f1d0e2fb73dd1dd3a81685f0fafeddf0b09afc73339de247185c459d4"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 668,
+   "sha256": "4620bf46115fb220a4af1eea3746506c926a66526569094c572f934895a75f63"
+  },
+  {
+   "path": "meta.json",
+   "size": 582,
+   "sha256": "4c0b8953732fee89b52b3ebdfd3dd544b445e2efe73b77148c88769213c08c54"
+  },
+  {
+   "path": "vars.toml",
+   "size": 181,
+   "sha256": "143b9b60623748d21f87169c8b8c388cc84c0eb873212e232ecd1ceda30b877c"
+  }
+ ]
+}

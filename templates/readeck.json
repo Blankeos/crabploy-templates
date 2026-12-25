@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "readeck",
+ "name": "Readeck",
+ "description": "Readeck is a simple, self-hosted read-it-later app: save web pages and it keeps a…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 251,
+   "sha256": "f7e47efa69c8071452be77f30d52361f1572f2980540048407e15a25220ecfe0"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 241,
+   "sha256": "eb338a9694be758966cb34b4700241c0e8724738cb72ee6273414effbd800f52"
+  },
+  {
+   "path": "meta.json",
+   "size": 656,
+   "sha256": "beb9248a982fd4da69f976dface4de27ea7eae9fe2e316c1ae1c6ef4bece21a4"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

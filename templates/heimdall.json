@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "heimdall",
+ "name": "Heimdall",
+ "description": "Heimdall is an application dashboard and launcher for your self-hosted services:…",
+ "category": "Monitoring",
+ "status": "deployed",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "9b4aff218429f455f3bca1f85f099a5c0af66db7f0309da76331a47d313b763a"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 275,
+   "sha256": "b572dc0fcd97a3d7ecc32fe952f7d6708f75f5a22d9f31d3bb8682925c5db130"
+  },
+  {
+   "path": "meta.json",
+   "size": 603,
+   "sha256": "f0a196a2f8fb9734108957f62cabf5eb8dc872e8f34db4ce872790582bfeb13b"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}

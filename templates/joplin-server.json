@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "joplin-server",
+ "name": "Joplin Server",
+ "description": "Joplin Server is the sync backend for the Joplin note-taking app.",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 263,
+   "sha256": "cfd31421c7c639edf60625610a2e5dec5cd2751da3b41ceaaa52d553d566ad7c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 773,
+   "sha256": "8151fe96846814fa1714653064794a7bf59d6685f0f56887289433745544da0c"
+  },
+  {
+   "path": "meta.json",
+   "size": 621,
+   "sha256": "e781c4a6ddfd34b8067888499c923a9dbac50036f4b591e80f43eeabf7553b85"
+  },
+  {
+   "path": "vars.toml",
+   "size": 163,
+   "sha256": "4adacbcb0e7854c8b5af264fbfb7ece956da4ac0a927997a2a908ce46d97b5ff"
+  }
+ ]
+}

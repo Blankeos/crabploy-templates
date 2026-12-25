@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "hoppscotch",
+ "name": "Hoppscotch (AIO + Migrations)",
+ "description": "Hoppscotch Community Edition with automatic database migrations.",
+ "category": "Dev tools",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 257,
+   "sha256": "d5776e866d77fb1958e6ce1eb8e264d34569970a81ee8d8ddaa9d4230e126b42"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1646,
+   "sha256": "cc9d8f1d5046923d81e5ed0f281fa1497bc25c7061d50bfcd7ac2c579d1c696c"
+  },
+  {
+   "path": "meta.json",
+   "size": 667,
+   "sha256": "566c4f7a948090605e2b351cd2095dca20d519b070ec249320ad1496684ef076"
+  },
+  {
+   "path": "vars.toml",
+   "size": 188,
+   "sha256": "1e507ee1b8eda9e9a1c1416bae867955910338c0fe657bd2af9a7bb3b81e184b"
+  }
+ ]
+}

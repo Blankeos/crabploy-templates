@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "life-console",
+ "name": "Life Console",
+ "description": "Life Console is a keyboard-first planner that shows what to do right now: time-block…",
+ "category": "Productivity",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 252,
+   "sha256": "1f0db1120fea2cb05d2a9a022aa273ef30b2e2eac9743f859c50d013abf5f9d1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 758,
+   "sha256": "f62268c7d77857fe8e881ff0c472ea5ca3f742954eb4e8cbea70b4dc18d3c508"
+  },
+  {
+   "path": "meta.json",
+   "size": 671,
+   "sha256": "0a516cda86b5248cc82f907f2c6e37732c9fa93514d9ecd5034084c553a9db09"
+  },
+  {
+   "path": "vars.toml",
+   "size": 157,
+   "sha256": "4cf688568c014130ca0c45ce08f6240d7003c13e2d4e6d50f9c82bf0abcbfb40"
+  }
+ ]
+}

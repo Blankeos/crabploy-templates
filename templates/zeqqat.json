@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "zeqqat",
+ "name": "Zeqqat",
+ "description": "Per-tool permissions, team roles and a full log of every call.",
+ "category": "AI",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 149,
+   "sha256": "b8123650d487d147b0ca695730ceaadbf62b783d9ed8ef46e31d1e2de3399fcb"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1181,
+   "sha256": "0dc14dc6c1d15b97c8845b34d9816481aaba89f021c695aebfdd7df0331befcb"
+  },
+  {
+   "path": "meta.json",
+   "size": 524,
+   "sha256": "c59f742f7b0471f9f3a7aa755e4045e405b6c513b5e60ca85f9d4889dc0c1384"
+  },
+  {
+   "path": "vars.toml",
+   "size": 218,
+   "sha256": "a2afa06957a2744594ca132548ed7396032af8ede2f9d1ad3c0e246cf988d8d5"
+  }
+ ]
+}

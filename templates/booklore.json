@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "booklore",
+ "name": "Booklore",
+ "description": "Booklore is an application for managing and serving book-related data, backed by a…",
+ "category": "Database",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 253,
+   "sha256": "eb10dd5d4337c8b34b1786374fd6df1325b2a6597c78c615b008bfd81042b44c"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 814,
+   "sha256": "65950e281d82d064f18d58e99997dd15aa09c4b520cbd4031e4d50b5a0d06506"
+  },
+  {
+   "path": "meta.json",
+   "size": 558,
+   "sha256": "d953c29b6a0c34b54cc9df344cc984fcdc4b20b86f5e5a00c21210589a5578a2"
+  },
+  {
+   "path": "vars.toml",
+   "size": 191,
+   "sha256": "eeda07b3a99fea00c4f01bd671bb4abc2a77e81f28e57896622604af67cf2a54"
+  }
+ ]
+}

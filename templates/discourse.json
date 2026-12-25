@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "discourse",
+ "name": "Discourse",
+ "description": "Discourse is forum software for running online communities.",
+ "category": "Other",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 259,
+   "sha256": "612a3bc415fc23e42c6622e453b443f3d56406f024ce0d33a609bf31bac889f1"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 1223,
+   "sha256": "638e81e6a7366bb72561e19a77d8c0800b25b8beee45d6f0e79de017aee5800f"
+  },
+  {
+   "path": "meta.json",
+   "size": 579,
+   "sha256": "09a052e710b51ab12579126fc07636efae0f96c88a45b46f6d0d1c36bb4aff4c"
+  },
+  {
+   "path": "vars.toml",
+   "size": 188,
+   "sha256": "2ff40328f09a787302871d1b97d1b316267dbb17d358f97e6aa48569cf64811b"
+  }
+ ]
+}

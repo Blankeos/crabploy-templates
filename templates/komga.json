@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "slug": "komga",
+ "name": "Komga",
+ "description": "Komga is a media server for comics and mangas it serves CBZ, CBR, EPUB and PDF…",
+ "category": "Media",
+ "status": "validated",
+ "commit": "17da916f022d6d19ae17a1b69364cf047984d399",
+ "inputs": [
+  {
+   "name": "DOMAIN",
+   "description": "Public hostname the app is served on (DNS must point at the server)",
+   "required": true
+  }
+ ],
+ "files": [
+  {
+   "path": "REPORT.md",
+   "size": 426,
+   "sha256": "e318b6d76596178db842edd068f73086ecaf73c61fb1002900fdb437d16698ab"
+  },
+  {
+   "path": "crabploy.toml",
+   "size": 256,
+   "sha256": "11159c408991c3f4098dfb42be17057ddb7d8e9b8efefedf97940fcb51053a5a"
+  },
+  {
+   "path": "meta.json",
+   "size": 523,
+   "sha256": "5427c953dadd1a689d75d72bcef2020e2f2108829a038eece4fce9a246a7966f"
+  },
+  {
+   "path": "vars.toml",
+   "size": 129,
+   "sha256": "e9813a4f6f02694d234d23aaff80bc5ca225317240e92af92c538f15d711177d"
+  }
+ ]
+}
