@@ -7,4 +7,4 @@ Status: **manual**
 - [partial] `maintenant-app` host-path-to-volume: host path /proc is replaced by the named volume proc; Crabploy does not mount host paths, so the data starts empty
 - [partial] `maintenant-app` host-path-to-volume: host path /etc/os-release is replaced by the named volume etc-os-release; Crabploy does not mount host paths, so the data starts empty
 
-Not deployed: this template has only been converted and validated. It has no deployment evidence.
+This is about the conversion only. Templates that were also deployed for real are listed in DEPLOY-RESULTS.md.

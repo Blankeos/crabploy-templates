@@ -1,5 +1,20 @@
 {
   "id": "mulesoft-esb",
+  "name": "MuleSoft ESB Runtime Community Edition",
+  "version": "latest",
+  "description": "MuleSoft ESB Runtime  is a lightweight, Java-based integration platform that allows you to easily integrate applications, data sources, and APIs. It provides powerful connectors and data transformation capabilities for building robust integration solutions.",
+  "links": {
+    "github": "https://github.com/mulesoft",
+    "website": "https://www.mulesoft.com/",
+    "docs": "https://docs.mulesoft.com/"
+  },
+  "tags": [
+    "integration",
+    "api",
+    "esb",
+    "enterprise",
+    "java"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/mulesoft-esb"

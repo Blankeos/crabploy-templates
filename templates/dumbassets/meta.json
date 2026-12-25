@@ -1,5 +1,18 @@
 {
   "id": "dumbassets",
+  "name": "DumbAssets",
+  "version": "latest",
+  "description": "DumbAssets is a simple, self-hosted asset tracking service with no database or authentication required.",
+  "links": {
+    "github": "https://github.com/dumbwareio/dumbassets",
+    "website": "https://dumbware.io/DumbAssets/",
+    "docs": "https://github.com/dumbwareio/dumbassets"
+  },
+  "tags": [
+    "asset-tracking",
+    "self-hosted",
+    "simple"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/dumbassets"

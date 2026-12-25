@@ -1,5 +1,18 @@
 {
   "id": "hatchet",
+  "name": "Hatchet",
+  "version": "0.120.24",
+  "description": "Hatchet is an open-source orchestration engine for background tasks, AI agents and durable workflows — run fast and reliable background jobs at scale on a high-throughput, fault-tolerant queue, with cron schedules and event-driven triggers.",
+  "links": {
+    "docs": "https://docs.hatchet.run",
+    "github": "https://github.com/hatchet-dev/hatchet",
+    "website": "https://hatchet.run"
+  },
+  "tags": [
+    "workflow",
+    "queue",
+    "automation"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/hatchet"

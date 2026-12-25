@@ -1,5 +1,19 @@
 {
   "id": "ollama-chat-tone",
+  "name": "Ollama Chat Tone",
+  "version": "latest",
+  "description": "Self-contained Ollama chat client with local auth, streaming responses, and per-user conversations.",
+  "links": {
+    "github": "https://github.com/billnice250/ollama-chat-client",
+    "website": "https://hub.docker.com/r/billnice250/chattone",
+    "docs": "https://hub.docker.com/r/billnice250/chattone"
+  },
+  "tags": [
+    "chatbot",
+    "ai",
+    "ollama",
+    "docker"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/ollama-chat-tone"

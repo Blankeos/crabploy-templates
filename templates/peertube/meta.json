@@ -1,5 +1,18 @@
 {
   "id": "peertube",
+  "name": "PeerTube",
+  "version": "8.3.2",
+  "description": "PeerTube is a decentralized, federated video platform (ActivityPub) — host and share videos on your own instance, stream with peer-to-peer assistance, and follow channels across the fediverse.",
+  "links": {
+    "docs": "https://docs.joinpeertube.org",
+    "github": "https://github.com/Chocobozzz/PeerTube",
+    "website": "https://joinpeertube.org"
+  },
+  "tags": [
+    "video",
+    "streaming",
+    "media"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/peertube"

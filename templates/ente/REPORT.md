@@ -9,4 +9,4 @@ Status: **ok**
 - [note] `albums` inferred-depends-on: no depends_on in the source; postgres added so the database starts first
 - [note] `s3` inferred-depends-on: no depends_on in the source; postgres added so the database starts first
 
-Not deployed: this template has only been converted and validated. It has no deployment evidence.
+This is about the conversion only. Templates that were also deployed for real are listed in DEPLOY-RESULTS.md.

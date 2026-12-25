@@ -1,5 +1,20 @@
 {
   "id": "sessy",
+  "name": "Sessy",
+  "version": "sha-10e2f64",
+  "description": "Sessy is open-source email observability for Amazon SES. Send through raw SES and still get a beautiful dashboard for what happens after you hit send: deliveries, bounces, complaints, opens and clicks, per recipient.",
+  "links": {
+    "docs": "https://sessy.do",
+    "github": "https://github.com/marckohlbrugge/sessy",
+    "website": "https://sessy.do"
+  },
+  "tags": [
+    "email",
+    "aws",
+    "ses",
+    "analytics",
+    "monitoring"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/sessy"

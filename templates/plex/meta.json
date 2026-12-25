@@ -1,5 +1,18 @@
 {
   "id": "plex",
+  "name": "Plex",
+  "version": "1.43.6.11212",
+  "description": "Plex Media Server organizes your movies, TV shows, music and photos and streams them to all your devices. Self-host it on your own server with Dokploy using the official Plex Docker image.",
+  "links": {
+    "docs": "https://support.plex.tv/articles/categories/plex-media-server/",
+    "github": "https://github.com/plexinc/pms-docker",
+    "website": "https://www.plex.tv/"
+  },
+  "tags": [
+    "media",
+    "media-system",
+    "streaming"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/plex"

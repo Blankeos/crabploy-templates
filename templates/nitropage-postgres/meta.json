@@ -1,5 +1,19 @@
 {
   "id": "nitropage-postgres",
+  "name": "Nitropage with PostgreSQL",
+  "version": "0.70.3",
+  "description": "Nitropage is a free and open-source, extensible visual page builder based on SolidStart, with reusable presets and layouts, a publishing workflow with revisions and a starter kit of ready-made blocks. This template runs Nitropage with a bundled PostgreSQL database.",
+  "links": {
+    "docs": "https://nitropage.org",
+    "github": "https://github.com/nitropage/nitropage",
+    "website": "https://nitropage.org"
+  },
+  "tags": [
+    "website-builder",
+    "cms",
+    "page-builder",
+    "postgres"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/nitropage-postgres"

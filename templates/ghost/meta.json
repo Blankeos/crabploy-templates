@@ -1,5 +1,16 @@
 {
   "id": "ghost",
+  "name": "Ghost",
+  "version": "6.0.0",
+  "description": "Ghost is an open-source publishing platform for blogs, newsletters, and paid memberships. Self-host it on your own server with Dokploy, which deploys Ghost as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/TryGhost/Ghost",
+    "website": "https://ghost.org/",
+    "docs": "https://ghost.org/docs/"
+  },
+  "tags": [
+    "cms"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/ghost"

@@ -1,5 +1,20 @@
 {
   "id": "livekit",
+  "name": "Livekit",
+  "version": "v1.9.0",
+  "description": "LiveKit is an open source platform for developers building realtime media applications.",
+  "links": {
+    "github": "https://github.com/livekit/livekit",
+    "website": "https://livekit.io/",
+    "docs": "https://docs.livekit.io/"
+  },
+  "tags": [
+    "video",
+    "audio",
+    "real-time",
+    "streaming",
+    "webrtc"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/livekit"

@@ -1,5 +1,16 @@
 {
   "id": "odoo-19",
+  "name": "Odoo",
+  "version": "19.0",
+  "description": "Odoo is a suite of business management apps, including ERP, CRM, and accounting. Self-host it on your own server with Dokploy, which deploys Odoo as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/odoo/odoo",
+    "website": "https://odoo.com/",
+    "docs": "https://www.odoo.com/documentation/"
+  },
+  "tags": [
+    "erp"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/odoo_19"

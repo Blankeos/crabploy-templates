@@ -1,5 +1,19 @@
 {
   "id": "defectdojo",
+  "name": "DefectDojo",
+  "version": "3.6.0",
+  "description": "DefectDojo is a DevSecOps platform for vulnerability management - it ingests scan results from hundreds of security tools, deduplicates and triages findings, and tracks remediation across products and engagements.",
+  "links": {
+    "docs": "https://documentation.defectdojo.com/",
+    "github": "https://github.com/DefectDojo/django-DefectDojo",
+    "website": "https://defectdojo.com/"
+  },
+  "tags": [
+    "security",
+    "devsecops",
+    "vulnerability-management",
+    "scanning"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/defectdojo"

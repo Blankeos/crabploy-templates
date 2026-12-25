@@ -1,5 +1,19 @@
 {
   "id": "paperless-ngx",
+  "name": "Paperless-ngx",
+  "version": "2.20.15",
+  "description": "Paperless-ngx is a document management system that turns scanned paperwork into a searchable archive. Self-host it on your own server with Dokploy, which deploys Paperless-ngx as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/paperless-ngx/paperless-ngx",
+    "website": "https://paperless-ngx.com/",
+    "docs": "https://docs.paperless-ngx.com/"
+  },
+  "tags": [
+    "documents",
+    "ocr",
+    "productivity",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/paperless-ngx"

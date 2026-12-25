@@ -1,5 +1,18 @@
 {
   "id": "tududi",
+  "name": "Tududi",
+  "version": "2.1.7",
+  "description": "A self-hosted task manager with boards, lists and team collaboration.",
+  "links": {
+    "docs": "",
+    "github": "https://github.com/chrisvel/tududi",
+    "website": "https://tududi.com"
+  },
+  "tags": [
+    "tasks",
+    "productivity",
+    "todo"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/tududi"

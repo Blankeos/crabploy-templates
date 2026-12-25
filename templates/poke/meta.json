@@ -1,5 +1,20 @@
 {
   "id": "poke",
+  "name": "Poke",
+  "version": "latest",
+  "description": "Poke is an open-source, self-hosted alternative to YouTube. A privacy-focused video platform that allows you to watch and share videos without tracking.",
+  "links": {
+    "github": "https://codeberg.org/ashleyirispuppy/poke",
+    "website": "https://poketube.fun/",
+    "docs": "https://codeberg.org/ashleyirispuppy/poke"
+  },
+  "tags": [
+    "video",
+    "youtube-alternative",
+    "self-hosted",
+    "privacy",
+    "streaming"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/poke"

@@ -1,5 +1,18 @@
 {
   "id": "sonarr",
+  "name": "Sonarr",
+  "version": "4.0.20",
+  "description": "Sonarr is a PVR for Usenet and BitTorrent users — it monitors RSS feeds for new episodes of your favourite shows and grabs, sorts and renames them for your media server.",
+  "links": {
+    "docs": "https://wiki.servarr.com/sonarr",
+    "github": "https://github.com/Sonarr/Sonarr",
+    "website": "https://sonarr.tv"
+  },
+  "tags": [
+    "media",
+    "tv",
+    "automation"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/sonarr"

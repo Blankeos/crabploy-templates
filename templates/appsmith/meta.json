@@ -1,5 +1,16 @@
 {
   "id": "appsmith",
+  "name": "Appsmith",
+  "version": "v1.94",
+  "description": "Appsmith is a free and open source platform for building internal tools and applications.",
+  "links": {
+    "github": "https://github.com/appsmithorg/appsmith",
+    "website": "https://appsmith.com/",
+    "docs": "https://docs.appsmith.com/"
+  },
+  "tags": [
+    "cms"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/appsmith"

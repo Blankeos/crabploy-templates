@@ -9,4 +9,4 @@ Status: **partial**
 - [note] own-credential: TOLGEE_SMTP_PASSWORD is a credential for an outside service; it is an optional input instead of the sample value
 - [partial] unset-vars: 1 variables have no value in template.toml and become optional inputs: TOLGEE_HOST
 
-Not deployed: this template has only been converted and validated. It has no deployment evidence.
+This is about the conversion only. Templates that were also deployed for real are listed in DEPLOY-RESULTS.md.

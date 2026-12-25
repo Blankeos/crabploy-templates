@@ -1,5 +1,19 @@
 {
   "id": "denokv",
+  "name": "Deno KV",
+  "version": "0.14.0",
+  "description": "Deno KV is a self-hosted backend for Deno's built-in key-value database — ACID transactions and multiple consistency levels on a robust SQLite backend, ready for Deno processes to connect over the network with KV Connect.",
+  "links": {
+    "docs": "https://docs.deno.com/kv/manual/",
+    "github": "https://github.com/denoland/denokv",
+    "website": "https://deno.com/kv"
+  },
+  "tags": [
+    "database",
+    "key-value",
+    "deno",
+    "sqlite"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/denokv"

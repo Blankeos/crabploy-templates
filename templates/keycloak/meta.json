@@ -1,5 +1,20 @@
 {
   "id": "keycloak",
+  "name": "Keycloak",
+  "version": "26.0",
+  "description": "Keycloak is an open-source identity and access management tool with single sign-on (SSO). Self-host it on your own server with Dokploy, which deploys Keycloak as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/keycloak/keycloak",
+    "website": "https://www.keycloak.org/",
+    "docs": "https://www.keycloak.org/documentation"
+  },
+  "tags": [
+    "authentication",
+    "identity",
+    "sso",
+    "oauth2",
+    "openid-connect"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/keycloak"

@@ -4,4 +4,4 @@ Status: **ok**
 
 - [note] `clickhouse` ulimits: ulimits dropped
 
-Not deployed: this template has only been converted and validated. It has no deployment evidence.
+This is about the conversion only. Templates that were also deployed for real are listed in DEPLOY-RESULTS.md.

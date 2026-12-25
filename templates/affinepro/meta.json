@@ -1,5 +1,19 @@
 {
   "id": "affinepro",
+  "name": "Affine Pro",
+  "version": "stable",
+  "description": "AFFiNE is a workspace for notes, docs, and whiteboards, and an alternative to Notion. Self-host it on your own server with Dokploy, which deploys AFFiNE as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/toeverything/Affine",
+    "website": "https://affine.pro/",
+    "docs": "https://docs.affine.pro/"
+  },
+  "tags": [
+    "collaboration",
+    "self-hosted",
+    "productivity",
+    "project-management"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/affinepro"

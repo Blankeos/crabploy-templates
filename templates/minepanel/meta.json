@@ -1,5 +1,19 @@
 {
   "id": "minepanel",
+  "name": "Minepanel",
+  "version": "1.7.1",
+  "description": "Web panel for managing Minecraft servers with Docker. Create, configure, start/stop, and monitor multiple instances from a modern UI.",
+  "links": {
+    "github": "https://github.com/Ketbome/minepanel",
+    "website": "https://minepanel.ketbome.lat",
+    "docs": "https://minepanel.ketbome.lat"
+  },
+  "tags": [
+    "gaming",
+    "minecraft",
+    "server-management",
+    "docker"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/minepanel"

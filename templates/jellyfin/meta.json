@@ -1,5 +1,16 @@
 {
   "id": "jellyfin",
+  "name": "jellyfin",
+  "version": "v10.9.7",
+  "description": "Jellyfin is a Free Software Media System that puts you in control of managing and streaming your media. Self-host it on your own server with Dokploy, which deploys Jellyfin as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/jellyfin/jellyfin",
+    "website": "https://jellyfin.org/",
+    "docs": "https://jellyfin.org/docs/"
+  },
+  "tags": [
+    "media-system"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/jellyfin"

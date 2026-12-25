@@ -1,5 +1,18 @@
 {
   "id": "kimai",
+  "name": "Kimai",
+  "version": "2.31.0",
+  "description": "Kimai is a time-tracking app for freelancers and teams. Self-host it on your own server with Dokploy, which deploys Kimai as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/kimai/kimai",
+    "website": "https://www.kimai.org",
+    "docs": "https://www.kimai.org/documentation"
+  },
+  "tags": [
+    "invoice",
+    "business",
+    "finance"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/kimai"

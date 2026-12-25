@@ -1,5 +1,19 @@
 {
   "id": "tolgee",
+  "name": "Tolgee",
+  "version": "latest",
+  "description": "Developer & translator friendly web-based localization platform",
+  "links": {
+    "github": "https://github.com/tolgee/tolgee-platform",
+    "website": "https://tolgee.io",
+    "docs": "https://tolgee.io/platform"
+  },
+  "tags": [
+    "self-hosted",
+    "i18n",
+    "localization",
+    "translations"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/tolgee"

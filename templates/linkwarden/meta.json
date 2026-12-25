@@ -1,5 +1,17 @@
 {
   "id": "linkwarden",
+  "name": "Linkwarden",
+  "version": "2.9.3",
+  "description": "Linkwarden is an open-source bookmark manager for saving, organizing, and archiving links. Self-host it on your own server with Dokploy, which deploys Linkwarden as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/linkwarden/linkwarden",
+    "website": "https://linkwarden.app/",
+    "docs": "https://docs.linkwarden.app/"
+  },
+  "tags": [
+    "bookmarks",
+    "link-sharing"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/linkwarden"

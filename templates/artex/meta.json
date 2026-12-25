@@ -1,5 +1,19 @@
 {
   "id": "artex",
+  "name": "ARTEX",
+  "version": "0.7.1",
+  "description": "ARTEX is a self-hosted, AI-driven autonomous penetration testing platform - a planner and workers run real security tools against scoped targets and record every finding with captured HTTP evidence, with a Go server, embedded web UI and PostgreSQL.",
+  "links": {
+    "docs": "https://github.com/baarai/artex/blob/main/INSTALL.md",
+    "github": "https://github.com/baarai/artex",
+    "website": "https://github.com/baarai/artex"
+  },
+  "tags": [
+    "security",
+    "pentesting",
+    "ai",
+    "devops"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/artex"

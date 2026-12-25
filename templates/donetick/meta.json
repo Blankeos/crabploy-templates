@@ -1,5 +1,18 @@
 {
   "id": "donetick",
+  "name": "Donetick",
+  "version": "0.1.79",
+  "description": "A chore and task manager for households with recurring tasks and points.",
+  "links": {
+    "docs": "",
+    "github": "https://github.com/donetick/donetick",
+    "website": "https://donetick.com"
+  },
+  "tags": [
+    "tasks",
+    "chores",
+    "household"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/donetick"

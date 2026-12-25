@@ -1,5 +1,16 @@
 {
   "id": "open-webui",
+  "name": "Open WebUI",
+  "version": "v0.3.7",
+  "description": "Open WebUI is an OpenSource ChatGPT-style chat interface for running AI models. Self-host it on your own server with Dokploy, which deploys Open WebUI as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/open-webui/open-webui",
+    "website": "https://openwebui.com/",
+    "docs": "https://docs.openwebui.com/"
+  },
+  "tags": [
+    "chat"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/open-webui"

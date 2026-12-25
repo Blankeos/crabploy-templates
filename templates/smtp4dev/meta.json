@@ -1,5 +1,18 @@
 {
   "id": "smtp4dev",
+  "name": "smtp4dev",
+  "version": "3.16",
+  "description": "Fake SMTP email server for development and testing, with a web UI to inspect received mail.",
+  "links": {
+    "docs": "",
+    "github": "https://github.com/rnwood/smtp4dev",
+    "website": ""
+  },
+  "tags": [
+    "smtp",
+    "email",
+    "testing"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/smtp4dev"

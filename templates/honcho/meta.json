@@ -1,5 +1,18 @@
 {
   "id": "honcho",
+  "name": "Honcho",
+  "version": "3.0.12",
+  "description": "Honcho is an open-source memory infrastructure for building stateful AI agents that understand people, agents and projects over time. It gives agents user-centric memory, reasoning and social cognition through a FastAPI service, with a background deriver that builds representations of peers from their interactions.",
+  "links": {
+    "docs": "https://honcho.dev/docs",
+    "github": "https://github.com/plastic-labs/honcho",
+    "website": "https://honcho.dev"
+  },
+  "tags": [
+    "ai",
+    "memory",
+    "api"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/honcho"

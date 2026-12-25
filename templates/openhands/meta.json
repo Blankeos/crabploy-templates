@@ -1,5 +1,19 @@
 {
   "id": "openhands",
+  "name": "OpenHands",
+  "version": "0.1.1",
+  "description": "OpenHands is an open-source platform for running and managing AI agents.",
+  "links": {
+    "github": "https://github.com/all-hands-ai/OpenHands",
+    "website": "https://github.com/all-hands-ai/OpenHands",
+    "docs": "https://github.com/all-hands-ai/OpenHands"
+  },
+  "tags": [
+    "ai",
+    "agents",
+    "llm",
+    "openai"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/openhands"

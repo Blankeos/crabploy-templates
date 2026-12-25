@@ -1,5 +1,19 @@
 {
   "id": "libreoffice",
+  "name": "LibreOffice",
+  "version": "25.8.7",
+  "description": "LibreOffice is the free and open-source office suite — Writer, Calc, Impress, Draw, Base and Math — running in your browser as a full web desktop from the LinuxServer.io image. Deploy it with Dokploy in a few clicks.",
+  "links": {
+    "docs": "https://documentation.libreoffice.org/",
+    "github": "https://github.com/LibreOffice/core",
+    "website": "https://www.libreoffice.org/"
+  },
+  "tags": [
+    "office",
+    "documents",
+    "productivity",
+    "desktop"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/libreoffice"

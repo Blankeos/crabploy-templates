@@ -1,5 +1,18 @@
 {
   "id": "sitewatcher",
+  "name": "SiteWatcher",
+  "version": "0.4.0",
+  "description": "Website uptime and response-time monitoring with TLS certificate and domain expiry warnings and public status pages.",
+  "links": {
+    "github": "https://github.com/NikKurkov/sitewatcher",
+    "website": "https://github.com/NikKurkov/sitewatcher",
+    "docs": "https://github.com/NikKurkov/sitewatcher#readme"
+  },
+  "tags": [
+    "monitoring",
+    "uptime",
+    "status-page"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/sitewatcher"

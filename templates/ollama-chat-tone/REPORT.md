@@ -6,4 +6,4 @@ Status: **ok**
 - [note] fixed-secret: the fixed value of SESSION_SECRET is generated per deploy instead (password:28)
 - [note] fixed-secret: the fixed value of BASIC_AUTH_PASSWORD is generated per deploy instead (password:32)
 
-Not deployed: this template has only been converted and validated. It has no deployment evidence.
+This is about the conversion only. Templates that were also deployed for real are listed in DEPLOY-RESULTS.md.

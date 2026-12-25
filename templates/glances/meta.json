@@ -1,5 +1,16 @@
 {
   "id": "glances",
+  "name": "Glances",
+  "version": "4.3.0.8",
+  "description": "Glances is a cross-platform system monitoring tool. Self-host it on your own server with Dokploy, which deploys Glances as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/nicolargo/glances",
+    "website": "https://nicolargo.github.io/glances/",
+    "docs": "https://glances.readthedocs.io/"
+  },
+  "tags": [
+    "monitoring"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/glances"

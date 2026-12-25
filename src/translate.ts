@@ -565,7 +565,7 @@ export function translate(input: Input): Result {
     (warnings.length
       ? warnings.map((w) => `- [${w.level}] ${w.service ? `\`${w.service}\` ` : ""}${w.code}: ${w.message}`).join("\n") + "\n"
       : "No issues.\n") +
-    `\nNot deployed: this template has only been converted and validated. It has no deployment evidence.\n`;
+    `\nThis is about the conversion only. Templates that were also deployed for real are listed in DEPLOY-RESULTS.md.\n`;
   return { id, status, warnings, files, services: Object.keys(out) };
 }
 

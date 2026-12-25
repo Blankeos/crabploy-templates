@@ -1,5 +1,18 @@
 {
   "id": "authorizer",
+  "name": "Authorizer",
+  "version": "1.4.4",
+  "description": "Authorizer is a powerful tool designed to simplify the process of user authentication and authorization in your applications. It allows you to build secure apps 10x faster with its low code tool and low-cost deployment.",
+  "links": {
+    "github": "https://github.com/authorizerdev/authorizer",
+    "website": "https://authorizer.dev",
+    "docs": "https://docs.authorizer.dev/"
+  },
+  "tags": [
+    "authentication",
+    "authorization",
+    "security"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/authorizer"

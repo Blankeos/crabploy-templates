@@ -1,5 +1,20 @@
 {
   "id": "imgproxy",
+  "name": "imgproxy",
+  "version": "v3.31.4",
+  "description": "imgproxy is a fast and secure image processing server, fronted by nginx with built-in response caching for repeated transformations.",
+  "links": {
+    "github": "https://github.com/imgproxy/imgproxy",
+    "website": "https://imgproxy.net/",
+    "docs": "https://docs.imgproxy.net/"
+  },
+  "tags": [
+    "images",
+    "media",
+    "proxy",
+    "cdn",
+    "caching"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/imgproxy"

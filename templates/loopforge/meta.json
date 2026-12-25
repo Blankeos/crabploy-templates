@@ -1,5 +1,19 @@
 {
   "id": "loopforge",
+  "name": "LoopForge",
+  "version": "0.4.3",
+  "description": "Self-hosted workspace where teams ship software with coding agents (Claude Code, Codex, CodeBuddy and more) in Docker sandboxes, with reusable delivery LOOPs and human approval gates.",
+  "links": {
+    "github": "https://github.com/Tencent/LoopForge",
+    "website": "https://github.com/Tencent/LoopForge",
+    "docs": "https://github.com/Tencent/LoopForge/blob/main/docs/deployment.md"
+  },
+  "tags": [
+    "ai",
+    "agents",
+    "developer-tools",
+    "automation"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/loopforge"

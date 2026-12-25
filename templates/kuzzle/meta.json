@@ -1,5 +1,20 @@
 {
   "id": "kuzzle",
+  "name": "Kuzzle",
+  "version": "2.63.1",
+  "description": "Kuzzle is an open-source backend for web, mobile and IoT apps with a document database, powerful search, user management and a real-time engine over HTTP and WebSocket, backed by Elasticsearch and Redis. Deploy it with Dokploy in a few clicks.",
+  "links": {
+    "docs": "https://docs.kuzzle.io/",
+    "github": "https://github.com/kuzzleio/kuzzle",
+    "website": "https://kuzzle.io/"
+  },
+  "tags": [
+    "backend",
+    "database",
+    "api",
+    "realtime",
+    "elasticsearch"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/kuzzle"

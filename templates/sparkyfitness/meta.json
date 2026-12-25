@@ -1,5 +1,19 @@
 {
   "id": "sparkyfitness",
+  "name": "SparkyFitness",
+  "version": "v1.12.1",
+  "description": "SparkyFitness is a self-hosted fitness and nutrition tracker: log food, exercise, body measurements and water, set goals, and view reports and trends — a privacy-respecting alternative to MyFitnessPal.",
+  "links": {
+    "docs": "https://codewithcj.github.io/SparkyFitness",
+    "github": "https://github.com/CodeWithCJ/SparkyFitness",
+    "website": "https://github.com/CodeWithCJ/SparkyFitness"
+  },
+  "tags": [
+    "fitness",
+    "nutrition",
+    "health",
+    "tracking"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/sparkyfitness"

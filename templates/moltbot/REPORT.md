@@ -6,4 +6,4 @@ Status: **partial**
 - [note] own-credential: OPENROUTER_API_KEY is a credential for an outside service; it is an optional input instead of the sample value
 - [partial] unset-vars: 3 variables have no value in template.toml and become optional inputs: CLAUDE_AI_SESSION_KEY, CLAUDE_WEB_SESSION_KEY, CLAUDE_WEB_COOKIE
 
-Not deployed: this template has only been converted and validated. It has no deployment evidence.
+This is about the conversion only. Templates that were also deployed for real are listed in DEPLOY-RESULTS.md.

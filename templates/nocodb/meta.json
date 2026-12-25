@@ -1,5 +1,19 @@
 {
   "id": "nocodb",
+  "name": "NocoDB",
+  "version": "latest",
+  "description": "NocoDB is an open-source alternative to Airtable that turns your database into a smart spreadsheet. Self-host it on your own server with Dokploy, which deploys NocoDB as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/nocodb/nocodb",
+    "website": "https://nocodb.com/",
+    "docs": "https://docs.nocodb.com/"
+  },
+  "tags": [
+    "database",
+    "spreadsheet",
+    "low-code",
+    "nocode"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/nocodb"

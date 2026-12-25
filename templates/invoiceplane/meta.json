@@ -1,5 +1,18 @@
 {
   "id": "invoiceplane",
+  "name": "InvoicePlane",
+  "version": "1.7.2.6",
+  "description": "Self-hosted invoicing app for quotes, invoices, clients and payments.",
+  "links": {
+    "docs": "https://wiki.invoiceplane.com",
+    "github": "https://github.com/InvoicePlane/InvoicePlane",
+    "website": "https://www.invoiceplane.com"
+  },
+  "tags": [
+    "invoicing",
+    "finance",
+    "business"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/invoiceplane"

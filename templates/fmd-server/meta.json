@@ -1,5 +1,19 @@
 {
   "id": "fmd-server",
+  "name": "FMD Server",
+  "version": "0.16.0",
+  "description": "A server to communicate with the FMD Android app, to locate and control your devices.",
+  "links": {
+    "github": "https://gitlab.com/fmd-foss/fmd-server",
+    "website": "https://fmd-foss.org",
+    "docs": "https://fmd-foss.org/docs/fmd-server/overview"
+  },
+  "tags": [
+    "phone",
+    "security",
+    "gps",
+    "location"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/fmd-server"

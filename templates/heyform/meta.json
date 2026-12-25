@@ -1,5 +1,20 @@
 {
   "id": "heyform",
+  "name": "HeyForm",
+  "version": "v0.1.0",
+  "description": "Allows anyone to create engaging conversational forms for surveys, questionnaires, quizzes, and polls. No coding skills required.",
+  "links": {
+    "github": "https://github.com/heyform/heyform",
+    "website": "https://heyform.net",
+    "docs": "https://docs.heyform.net"
+  },
+  "tags": [
+    "form",
+    "builder",
+    "questionnaire",
+    "quiz",
+    "survey"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/heyform"

@@ -1,5 +1,19 @@
 {
   "id": "sonarqube",
+  "name": "SonarQube",
+  "version": "26.12.0",
+  "description": "SonarQube is a self-hosted platform for continuous inspection of code quality and security - static analysis that finds bugs, vulnerabilities and code smells across many languages, with quality gates for pull requests.",
+  "links": {
+    "docs": "https://docs.sonarsource.com/sonarqube-server/",
+    "github": "https://github.com/SonarSource/sonarqube",
+    "website": "https://www.sonarsource.com/products/sonarqube/"
+  },
+  "tags": [
+    "code-quality",
+    "security",
+    "static-analysis",
+    "devops"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/sonarqube"

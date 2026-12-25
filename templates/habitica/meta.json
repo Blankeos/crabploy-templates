@@ -1,5 +1,19 @@
 {
   "id": "habitica",
+  "name": "Habitica",
+  "version": "latest",
+  "description": "Habitica is a habit and productivity tracker that works like a role-playing game. Self-host it on your own server with Dokploy, which deploys Habitica as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/HabitRPG/habitica",
+    "website": "https://habitica.com/",
+    "docs": "https://habitica.fandom.com/wiki/Setting_up_Habitica_Locally"
+  },
+  "tags": [
+    "productivity",
+    "gamification",
+    "habits",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/habitica"

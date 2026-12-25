@@ -9,7 +9,7 @@ import { EXCEPTIONS, findFixedSecrets } from "./fixed-secrets";
 export interface Issue { level: "error" | "warning"; where: string; message: string }
 
 const NAME = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/;
-const SVC = /^[a-z0-9][a-z0-9_-]*$/;
+const SVC = /^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$/;
 const GEN = /^((password|base64|base64url|hash|uuid)(:\d+)?|jwt:[A-Z0-9_]+:\{.*\})$/;
 const KINDS = new Set(["app", "database"]);
 
@@ -54,7 +54,7 @@ export function validateTemplate(dir: string): Issue[] {
   const routeKeys = new Map<string, string>();
   for (const [svc, s] of Object.entries<any>(services)) {
     const w = `services.${svc}`;
-    if (!SVC.test(svc)) err(w, "service names use lowercase letters, digits, dashes and underscores");
+    if (!SVC.test(svc)) err(w, "service names use letters, digits, - _ . (at most 63)");
     if (typeof s.image !== "string" || !s.image) err(w, "`image` is required");
     if (s.kind !== undefined && !KINDS.has(s.kind)) err(w, "`kind` must be app or database");
     if (s.port !== undefined && !(Number.isInteger(s.port) && s.port > 0 && s.port < 65536)) err(w, "`port` must be 1-65535");

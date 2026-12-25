@@ -1,5 +1,19 @@
 {
   "id": "readeck",
+  "name": "Readeck",
+  "version": "0.23.6",
+  "description": "Readeck is a simple, self-hosted read-it-later app: save web pages and it keeps a clean, readable copy of the article — text, images and highlights — in your own archive, forever, with labels, collections, full-text search and e-book export.",
+  "links": {
+    "docs": "https://readeck.org/en/docs/",
+    "github": "https://codeberg.org/readeck/readeck",
+    "website": "https://readeck.org/"
+  },
+  "tags": [
+    "bookmarks",
+    "reading",
+    "archiving",
+    "productivity"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/readeck"

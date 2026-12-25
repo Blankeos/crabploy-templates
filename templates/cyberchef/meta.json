@@ -1,5 +1,18 @@
 {
   "id": "cyberchef",
+  "name": "CyberChef",
+  "version": "latest",
+  "description": "CyberChef is a web application for encryption, encoding, compression, and data analysis, developed by GCHQ.",
+  "links": {
+    "github": "https://github.com/gchq/CyberChef",
+    "website": "https://gchq.github.io/CyberChef/",
+    "docs": "https://github.com/gchq/CyberChef/wiki"
+  },
+  "tags": [
+    "security",
+    "encryption",
+    "data-analysis"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/cyberchef"

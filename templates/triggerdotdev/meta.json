@@ -1,5 +1,17 @@
 {
   "id": "triggerdotdev",
+  "name": "Trigger.dev",
+  "version": "v3",
+  "description": "Trigger is a platform for building event-driven applications.",
+  "links": {
+    "github": "https://github.com/triggerdotdev/trigger.dev",
+    "website": "https://trigger.dev/",
+    "docs": "https://trigger.dev/docs"
+  },
+  "tags": [
+    "event-driven",
+    "applications"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/triggerdotdev"

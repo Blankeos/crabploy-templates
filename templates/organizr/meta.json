@@ -1,5 +1,19 @@
 {
   "id": "organizr",
+  "name": "Organizr",
+  "version": "latest",
+  "description": "Organizr is a self-hosted HTPC and homelab services organizer that puts all of your server's web services behind one unified dashboard, with custom tabs, user accounts and access control. Deploy it with Dokploy in a few clicks.",
+  "links": {
+    "docs": "https://docs.organizr.app/",
+    "github": "https://github.com/causefx/Organizr",
+    "website": "https://organizr.app/"
+  },
+  "tags": [
+    "dashboard",
+    "homepage",
+    "homelab",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/organizr"

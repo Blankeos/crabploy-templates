@@ -1,5 +1,19 @@
 {
   "id": "reactive-resume",
+  "name": "Reactive Resume",
+  "version": "latest",
+  "description": "A free and open-source resume builder that simplifies the process of creating, updating, and sharing your resume.",
+  "links": {
+    "github": "https://github.com/AmruthPillai/Reactive-Resume",
+    "website": "https://rxresu.me/",
+    "docs": "https://docs.rxresu.me/"
+  },
+  "tags": [
+    "resume",
+    "cv",
+    "productivity",
+    "document"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/reactive-resume"

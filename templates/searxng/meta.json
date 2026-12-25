@@ -1,5 +1,20 @@
 {
   "id": "searxng",
+  "name": "SearXNG",
+  "version": "latest",
+  "description": "SearXNG is a privacy-respecting metasearch engine that combines results from many search engines. Self-host it on your own server with Dokploy, which deploys SearXNG as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/searxng/searxng",
+    "website": "https://searxng.github.io/",
+    "docs": "https://docs.searxng.github.io/"
+  },
+  "tags": [
+    "search-engine",
+    "metasearch",
+    "privacy",
+    "self-hosted",
+    "aggregator"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/searxng"

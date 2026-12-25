@@ -1,5 +1,19 @@
 {
   "id": "gitlab-ce",
+  "name": "GitLab CE",
+  "version": "19.1.2",
+  "description": "GitLab CE is a platform for Git repositories, CI/CD, and project management. Self-host it on your own server with Dokploy, which deploys GitLab CE as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://gitlab.com/gitlab-org/gitlab-ce",
+    "website": "https://gitlab.com/",
+    "docs": "https://docs.gitlab.com/ee/"
+  },
+  "tags": [
+    "git",
+    "ci-cd",
+    "version-control",
+    "project-management"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/gitlab-ce"

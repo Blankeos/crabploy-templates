@@ -1,5 +1,18 @@
 {
   "id": "datasette",
+  "name": "Datasette",
+  "version": "0.65.7",
+  "description": "Datasette publishes SQLite databases as an explorable web app with a JSON API. This template starts it with an in-memory demo database so the interface works immediately; add your own SQLite files for real use.",
+  "links": {
+    "docs": "https://docs.datasette.io/en/stable/",
+    "github": "https://github.com/simonw/datasette",
+    "website": "https://datasette.io"
+  },
+  "tags": [
+    "database",
+    "sqlite",
+    "data"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/datasette"

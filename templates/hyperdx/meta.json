@@ -1,5 +1,18 @@
 {
   "id": "hyperdx",
+  "name": "HyperDX",
+  "version": "2.38.0",
+  "description": "HyperDX searches and visualizes logs, traces, metrics, and session replays. Includes ClickHouse, MongoDB, and the ClickStack OpenTelemetry collector.",
+  "links": {
+    "github": "https://github.com/hyperdxio/hyperdx",
+    "website": "https://hyperdx.io/",
+    "docs": "https://clickhouse.com/docs/use-cases/observability/clickstack"
+  },
+  "tags": [
+    "monitoring",
+    "logging",
+    "observability"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/hyperdx"

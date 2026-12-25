@@ -1,5 +1,18 @@
 {
   "id": "syncthing",
+  "name": "Syncthing",
+  "version": "latest",
+  "description": "Syncthing keeps your devices and files continuously in sync. Self-host it on your own server with Dokploy, which deploys Syncthing as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/syncthing/syncthing",
+    "website": "https://syncthing.net/",
+    "docs": "https://docs.syncthing.net/"
+  },
+  "tags": [
+    "file-sync",
+    "synchronization",
+    "backup"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/syncthing"

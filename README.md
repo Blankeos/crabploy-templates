@@ -9,20 +9,23 @@ Dokploy templates, converted into native [Crabploy](https://github.com/Blankeos/
 
 ## Use a template
 
-A template is a folder under `templates/`. Pick one, set its inputs, deploy it with the Crabploy CLI
-(install and `crabploy login <server>` first, see the Crabploy docs).
+With the Crabploy CLI (install it and run `crabploy login <server>` first, see the Crabploy docs):
 
 ```sh
-git clone https://github.com/Blankeos/crabploy-templates
-cd crabploy-templates/templates/directus
-
-crabploy env init --set DOMAIN=cms.example.com   # writes .env from vars.toml: your inputs, generated secrets
-crabploy deploy --dry-run                        # check the file and environment, sends nothing
-crabploy deploy
+crabploy template use directus --set DOMAIN=cms.example.com
+cd directus && crabploy deploy
 ```
 
-`DOMAIN` must have a DNS record pointing at the server (or use `domain = "auto"` in `crabploy.toml` for a generated
-name). Check the template's `REPORT.md` first: it says whether the template was deployed for real or only converted.
+No clone: it downloads that one folder, checks each file, and writes `.env` with your inputs and freshly generated
+secrets. `DOMAIN` needs a DNS record pointing at the server.
+
+```sh
+crabploy template ls postgres     # search
+crabploy template info directus   # status, inputs, files
+```
+
+**Status:** `deployed` was deployed for real and answered; `validated` passes the dry run only; `review` has something for
+you to decide, written in its `REPORT.md`.
 
 ## What is here
 
@@ -31,7 +34,8 @@ name). Check the template's `REPORT.md` first: it says whether the template was 
 | `src/translate.ts` | Pure converter: Dokploy `docker-compose.yml` + `template.toml` -> template files and warnings. No I/O, no network, deterministic. |
 | `src/validate.ts` | Offline validator for the draft format. Checks structure, references and files without a server. |
 | `src/secrets.ts` | Stand-in for first-deploy secret generation (`gen-env`). |
-| `src/cli.ts` | `convert`, `validate`, `gen-env`. |
+| `src/index.ts` | Builds the index the CLI and the docs gallery read. CI publishes it to the [`index`](https://github.com/Blankeos/crabploy-templates/tree/index) branch on every push to `main`. |
+| `src/cli.ts` | `convert`, `validate`, `gen-env`, `index`. |
 | `templates/` | All 804 converted upstream templates, one folder each, plus the hand-written ones (a `handWritten` flag in `meta.json`). Today: `noray-go`. The converter never touches a folder it did not create. |
 | `scripts/validate-engine.sh` | Runs the real client's `deploy --dry-run` on every template. |
 | `UPSTREAM` | The upstream commit the templates were converted from. |
@@ -48,7 +52,7 @@ templates/<id>/
   crabploy.toml    services, routes, env (values may reference ${VAR})
   vars.toml        [inputs] the deploy needs (DOMAIN, ...) and [generate] secrets (password:32, base64:64, ...)
   files/           config files the compose file mounted (only when the template has any)
-  meta.json        name, description, links, source
+  meta.json        name, description, tags, links, source
   REPORT.md        status, and every workaround or thing that needs a human
 ```
 
@@ -94,8 +98,8 @@ conversion and a dry run are never enough.
 `UPSTREAM` records the Dokploy commit the templates were converted from. To update, re-run the converter on a fresh clone of
 `Dokploy/templates` (see above), review new warning codes and any template that moves out of `ok`, and update `UPSTREAM`.
 
-Planned: a weekly workflow that does this and opens a pull request, and CI that runs `bun test`, the offline validator and the
-engine dry run. A template gets a `tested` badge only through a recorded deploy (see DEPLOY-RESULTS.md), never from conversion
+CI runs the tests and the offline validator, then publishes the index. Planned: a weekly workflow that converts again and opens
+a pull request, and the engine dry run in CI. A template gets a `tested` badge only through a recorded deploy (see DEPLOY-RESULTS.md), never from conversion
 alone.
 
 ## Limits

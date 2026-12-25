@@ -1,5 +1,19 @@
 {
   "id": "go2rtc",
+  "name": "go2rtc",
+  "version": "latest",
+  "description": "Ultimate camera streaming application with support for dozens formats and protocols.",
+  "links": {
+    "github": "https://github.com/AlexxIT/go2rtc",
+    "website": "https://go2rtc.org/",
+    "docs": "https://go2rtc.org/"
+  },
+  "tags": [
+    "streaming",
+    "webrtc",
+    "video",
+    "home-assistant"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/go2rtc"

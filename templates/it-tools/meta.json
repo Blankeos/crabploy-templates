@@ -1,5 +1,17 @@
 {
   "id": "it-tools",
+  "name": "IT Tools",
+  "version": "latest",
+  "description": "A collection of handy online it-tools for developers.",
+  "links": {
+    "github": "https://github.com/CorentinTh/it-tools",
+    "website": "https://it-tools.tech",
+    "docs": "https://it-tools.tech/docs"
+  },
+  "tags": [
+    "developer",
+    "tools"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/it-tools"

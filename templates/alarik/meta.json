@@ -1,5 +1,18 @@
 {
   "id": "alarik",
+  "name": "Alarik",
+  "version": "latest",
+  "description": "Alarik is a high-performance, S3-compatible object storage.",
+  "links": {
+    "github": "https://github.com/achtungsoftware/alarik",
+    "website": "https://alarik.io/",
+    "docs": "https://alarik.io/docs"
+  },
+  "tags": [
+    "storage",
+    "s3",
+    "object-storage"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/alarik"

@@ -1,5 +1,18 @@
 {
   "id": "fava",
+  "name": "Fava",
+  "version": "v1.30",
+  "description": "Web interface for Beancount double-entry accounting with charts and reports.",
+  "links": {
+    "docs": "https://beancount.github.io/fava/",
+    "github": "https://github.com/beancount/fava",
+    "website": "https://beancount.github.io/fava/"
+  },
+  "tags": [
+    "accounting",
+    "finance",
+    "beancount"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/fava"

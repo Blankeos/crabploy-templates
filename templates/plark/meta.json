@@ -1,5 +1,18 @@
 {
   "id": "plark",
+  "name": "Plark",
+  "version": "latest",
+  "description": "Self-hosted Website Builder",
+  "links": {
+    "github": "https://github.com/plark-inc/render",
+    "website": "https://plark.com",
+    "docs": "https://plark.com/get-started"
+  },
+  "tags": [
+    "cms",
+    "content-management",
+    "blog"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/plark"

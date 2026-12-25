@@ -1,5 +1,18 @@
 {
   "id": "swagger-ui",
+  "name": "Swagger UI",
+  "version": "5.36.0",
+  "description": "Swagger UI renders interactive API documentation from an OpenAPI specification. This template serves it from a single tiny nginx container; point SWAGGER_JSON_URL at your spec (defaults to the public Petstore demo).",
+  "links": {
+    "docs": "https://swagger.io/docs/open-source-tools/swagger-ui/",
+    "github": "https://github.com/swagger-api/swagger-ui",
+    "website": "https://swagger.io/tools/swagger-ui/"
+  },
+  "tags": [
+    "api",
+    "documentation",
+    "openapi"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/swagger-ui"

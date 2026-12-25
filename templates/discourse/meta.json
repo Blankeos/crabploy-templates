@@ -1,5 +1,18 @@
 {
   "id": "discourse",
+  "name": "Discourse",
+  "version": "2026.1.4",
+  "description": "Discourse is forum software for running online communities. Self-host it on your own server with Dokploy, which deploys Discourse as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/discourse/discourse",
+    "website": "https://www.discourse.org/",
+    "docs": "https://meta.discourse.org/"
+  },
+  "tags": [
+    "forum",
+    "community",
+    "discussion"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/discourse"

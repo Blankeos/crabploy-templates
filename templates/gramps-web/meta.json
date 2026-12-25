@@ -1,5 +1,18 @@
 {
   "id": "gramps-web",
+  "name": "Gramps Web",
+  "version": "26.11.3",
+  "description": "Gramps Web is a self-hosted web interface for the Gramps genealogy system - build, browse and share your family tree online, with bidirectional sync to Gramps Desktop.",
+  "links": {
+    "docs": "https://www.grampsweb.org/install_setup/deployment/",
+    "github": "https://github.com/gramps-project/gramps-web",
+    "website": "https://www.grampsweb.org/"
+  },
+  "tags": [
+    "genealogy",
+    "family-tree",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/gramps-web"

@@ -1,5 +1,18 @@
 {
   "id": "outline",
+  "name": "Outline",
+  "version": "0.82.0",
+  "description": "Outline is a self-hosted knowledge base for team documentation. Self-host it on your own server with Dokploy, which deploys Outline as a Docker Compose service in a few clicks.",
+  "links": {
+    "github": "https://github.com/outline/outline",
+    "website": "https://getoutline.com/",
+    "docs": "https://docs.getoutline.com/s/guide"
+  },
+  "tags": [
+    "documentation",
+    "knowledge-base",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/outline"

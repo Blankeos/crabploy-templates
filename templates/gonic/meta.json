@@ -1,5 +1,18 @@
 {
   "id": "gonic",
+  "name": "Gonic",
+  "version": "0.23.0",
+  "description": "Lightweight Subsonic-compatible music streaming server with a web player.",
+  "links": {
+    "docs": "",
+    "github": "https://github.com/sentriz/gonic",
+    "website": ""
+  },
+  "tags": [
+    "music",
+    "subsonic",
+    "streaming"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/gonic"

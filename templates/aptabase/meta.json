@@ -1,5 +1,17 @@
 {
   "id": "aptabase",
+  "name": "Aptabase",
+  "version": "v1.0.0",
+  "description": "Aptabase is a self-hosted web analytics platform that lets you track website traffic and user behavior.",
+  "links": {
+    "github": "https://github.com/aptabase/aptabase",
+    "website": "https://aptabase.com/",
+    "docs": "https://github.com/aptabase/aptabase/blob/main/README.md"
+  },
+  "tags": [
+    "analytics",
+    "self-hosted"
+  ],
   "source": {
     "repo": "Dokploy/templates",
     "path": "blueprints/aptabase"
